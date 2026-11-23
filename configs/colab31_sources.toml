@@ -1,0 +1,51 @@
+[sources.code]
+dataset = "codeparrot/codeparrot-clean-valid"
+revision = "4db92d2ec0c1b4c41eeb439cfae16854511d9dcd"
+split = "train"
+field = "content"
+
+[sources.german]
+dataset = "wikimedia/wikipedia"
+revision = "b04c8d1ceb2f5cd4588862100d08de323dccfbaa"
+config = "20231101.de"
+split = "train"
+
+[sources.dutch]
+dataset = "wikimedia/wikipedia"
+revision = "b04c8d1ceb2f5cd4588862100d08de323dccfbaa"
+config = "20231101.nl"
+split = "train"
+
+[sources.french]
+dataset = "wikimedia/wikipedia"
+revision = "b04c8d1ceb2f5cd4588862100d08de323dccfbaa"
+config = "20231101.fr"
+split = "train"
+
+[sources.pubmed]
+dataset = "timaeus/pile-pubmed_abstracts"
+revision = "2d733e1624c384e4a97acfd4b93c8e739420b32e"
+split = "train"
+
+[sources.web]
+dataset = "Salesforce/wikitext"
+revision = "b08601e04326c79dfdd32d625aee71d232d685c3"
+config = "wikitext-103-raw-v1"
+split = "validation"
+
+[sources.general]
+dataset = "Salesforce/wikitext"
+revision = "b08601e04326c79dfdd32d625aee71d232d685c3"
+config = "wikitext-103-raw-v1"
+split = "train"
+
+[sources.c4]
+dataset = "allenai/c4"
+revision = "1588ec454efa1a09f29cd18ddd04fe05fc8653a2"
+config = "en"
+split = "validation"
+
+[sources.pile]
+dataset = "NeelNanda/pile-10k"
+revision = "127bfedcd5047750df5ccf3a12979a47bfa0bafa"
+split = "train"

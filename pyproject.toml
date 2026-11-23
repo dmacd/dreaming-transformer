@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dreaming-transformer"
+version = "0.1.0"
+description = "Continual-learning experiments with dreaming transformers"
+requires-python = ">=3.11"
+dependencies = [
+    "torch==2.9.1",
+    "transformers==4.57.6",
+    "accelerate==1.12.0",
+    "datasets==4.4.2",
+    "pyarrow==21.0.0",
+    "safetensors==0.8.0",
+]
+
+[project.optional-dependencies]
+test = ["scipy==1.16.3"]
+
+[project.scripts]
+dreaming-transformer = "dreaming_transformer.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+

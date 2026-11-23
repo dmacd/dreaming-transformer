@@ -1,0 +1,421 @@
+"""Execute the shared schedule on one rank or a sharded learner."""
+
+from collections import Counter, defaultdict
+from contextlib import contextmanager
+from dataclasses import dataclass, field
+from itertools import chain
+import math
+from pathlib import Path
+from time import perf_counter
+
+import torch
+from torch import Tensor
+import torch.distributed as dist
+
+from .checkpoints import Checkpoints, write_json
+from .data import Day, Stream, tensor_sha256
+from .dreams import DreamPool, cache_distance, fp16_writer_for, live_targets, score_pool, write_dreams
+from .evaluation import DreamClassifier, KLReference, cross_entropy
+from .models import CausalModel, FrozenTeacher, writer_for
+from .objectives import Targets, dream_cross_entropy, text_cross_entropy
+from .randomness import DayRandomness, generator
+from .schedule import ARMS, Event, events
+from .snapshots import snapshot
+
+
+@dataclass(frozen=True)
+class RunOptions:
+    arm: str
+    seed: int
+    learning_rate: float
+    generation_batch: int
+    checkpoint_every: int
+    colab: bool = False
+    live_fixed_targets: bool = False
+    ema_tau: int = 776
+    validate_cache: bool = False
+    snapshot_nights: tuple[int, ...] = ()
+    fp16_dreams: bool = False
+
+    def __post_init__(self) -> None:
+        if not math.isfinite(self.learning_rate) or self.learning_rate <= 0:
+            raise ValueError("The learning rate must be positive and finite")
+        if self.generation_batch < 1 or self.checkpoint_every < 0:
+            raise ValueError("Invalid generation batch or checkpoint cadence")
+        if self.live_fixed_targets and ARMS[self.arm].anchor != "fixed":
+            raise ValueError("Live fixed targets require a fixed-anchor arm")
+        if self.fp16_dreams and self.colab:
+            raise ValueError("FP16 dream generation is incompatible with the Colab profile")
+
+
+@dataclass
+class DayRecord:
+    pools: dict[int, DreamPool] = field(default_factory=dict)
+    pool_sizes: dict[int, int] = field(default_factory=dict)
+    pool_hashes: dict[str, str] = field(default_factory=dict)
+    dream_stats: dict[str, dict] = field(default_factory=dict)
+    dream_kinds: dict[str, dict] = field(default_factory=dict)
+    held: KLReference | None = None
+    held_hash: str = ""
+    same_day: dict[str, dict] = field(default_factory=dict)
+    web: dict[str, dict] = field(default_factory=dict)
+    steps: Counter = field(default_factory=Counter)
+    blocks: Counter = field(default_factory=Counter)
+    timings: dict[str, float] = field(default_factory=lambda: defaultdict(float))
+    loss_sums: Counter = field(default_factory=Counter)
+    gradient_sum: float = 0.0
+
+
+class Trainer:
+    def __init__(self, learner: CausalModel, stream: Stream, output: Path, options: RunOptions):
+        self.learner = learner
+        self.parallel = learner.parallel
+        self.stream = stream
+        self.protocol = stream.protocol
+        self.options = options
+        self.arm = ARMS[options.arm]
+        self.output = output
+        if self.protocol.batch_size % self.parallel.size or self.protocol.held_dreams % self.parallel.size:
+            raise ValueError("Optimizer batches and held-KL windows must divide across ranks")
+        if self.protocol.top_k > learner.family.vocab:
+            raise ValueError("Teacher top-k exceeds the model vocabulary")
+        if options.colab and self.parallel.sharded:
+            raise ValueError("Colab validation uses one eager process")
+        if options.fp16_dreams and (not learner.bfloat16 or self.parallel.device.type != "cuda"):
+            raise ValueError("FP16 dream generation requires a BF16 CUDA learner")
+        self.params = list(learner.network.parameters())
+        self.optimizer = torch.optim.Adam(self.params, lr=options.learning_rate)
+        self.ema = FrozenTeacher(learner, tau=options.ema_tau) if self.arm.anchor == "ema" else None
+        self.checkpoints = Checkpoints(output, self.parallel)
+        self.loss_history = {"text": [0.0, 0], "dream": [0.0, 0]}
+        self.ref_dtype = torch.float32 if options.colab else torch.float16
+        self.local_batch = self.protocol.batch_size // self.parallel.size
+        self.drift_batch = max(1, self.local_batch // 2)
+
+    @property
+    def live_fixed(self) -> bool:
+        return self.arm.anchor == "fixed" and (
+            self.options.live_fixed_targets or self.options.colab and self.arm.schedule == "night"
+        )
+
+    @contextmanager
+    def _timer(self, record: DayRecord, component: str):
+        self.parallel.synchronize()
+        start = perf_counter()
+        yield
+        self.parallel.synchronize()
+        record.timings[component] += perf_counter() - start
+
+    @contextmanager
+    def _writer(self, source: CausalModel, record: DayRecord, *, fp16: bool = False):
+        nested = ("t_gen", "t_held_ref", "t_targets")
+        before = sum(record.timings[name] for name in nested)
+        materialize = fp16_writer_for if fp16 else writer_for
+        with self._timer(record, "t_writer"):
+            with materialize(source) as writer:
+                yield writer
+            del writer
+        record.timings["t_writer"] -= sum(record.timings[name] for name in nested) - before
+
+    def _base_samples(self, writer: CausalModel) -> Tensor:
+        cfg = self.protocol
+        data = self.stream.data
+        if self.options.validate_cache:
+            windows = self.parallel.local(data.evaluation["code"][:cfg.batch_size, :128])
+            check = cache_distance(writer, windows.to(self.parallel.device))
+            if not all(math.isfinite(value) for value in check.values()):
+                raise RuntimeError("Nonfinite total-variation distance in the cache check")
+            if self.parallel.primary:
+                metadata = {"precision": "fp16", "attention": "math_sdpa"} if self.options.fp16_dreams else {}
+                write_json(self.output / "cache_check.json", {**check, **metadata})
+            if check["max_tv"] >= 0.01:
+                raise RuntimeError(f"Cache maximum TV {check['max_tv']:.6g} exceeds the 0.01 tolerance")
+        samples = data.base_samples
+        if samples is None or len(samples) < cfg.base_dreams:
+            rng = (
+                torch.Generator(device=self.parallel.device).manual_seed(23) if self.options.colab
+                else generator(0, 0, "base", rank=self.parallel.rank, device=self.parallel.device)
+            )
+            local = write_dreams(
+                writer, cfg.base_dreams, cfg.text_length, cfg.burn, rng, self.options.generation_batch,
+                colab=self.options.colab,
+            )
+            samples = self.parallel.collect(local, cfg.base_dreams)
+        return samples[:cfg.base_dreams]
+
+    def prepare_baseline(self) -> tuple[KLReference, DreamClassifier]:
+        cfg = self.protocol
+        data = self.stream.data
+        samples = None
+        if self.options.fp16_dreams:
+            with fp16_writer_for(self.learner) as writer:
+                samples = self._base_samples(writer)
+            del writer
+        with writer_for(self.learner) as writer:
+            if samples is None:
+                samples = self._base_samples(writer)
+            held = self.parallel.local(samples[:cfg.held_dreams]).to(self.parallel.device)
+            reference = KLReference.capture(writer, held, self.drift_batch, self.ref_dtype)
+        return reference, DreamClassifier.fit(
+            data, samples, self.learner.family.vocab, alpha=0.5 if self.options.colab else 1.0,
+        )
+
+    def _ce(self, name: str) -> float:
+        return cross_entropy(self.learner, self.stream.data.evaluation[name], self.protocol.batch_size)
+
+    def _evaluate(self) -> dict:
+        return {name: {"ce": self._ce(name)} for name in self.stream.data.evaluation}
+
+    def _draw(
+        self, writer: CausalModel, event: Event, rng: DayRandomness, record: DayRecord,
+    ) -> tuple[Tensor, Tensor]:
+        with self._timer(record, "t_gen"):
+            local = write_dreams(
+                writer, event.count, self.protocol.dream_length, self.protocol.burn,
+                rng.dream(None if event.kind == "held" else event.stretch),
+                self.options.generation_batch, colab=self.options.colab,
+            )
+            return local, self.parallel.collect(local, event.count)
+
+    def _score(
+        self,
+        writer: CausalModel,
+        event: Event,
+        local: Tensor,
+        tokens: Tensor,
+        record: DayRecord,
+        classifier: DreamClassifier,
+        samples,
+        night: int,
+    ) -> None:
+        if event.kind == "held":
+            with self._timer(record, "t_held_ref"):
+                record.held = KLReference.capture(writer, local, self.local_batch, self.ref_dtype)
+                record.held_hash = tensor_sha256(tokens)
+            return
+
+        with self._timer(record, "t_targets"):
+            top_k = self.protocol.top_k if self.arm.anchor == "fixed" and not self.live_fixed else None
+            # Use the live teacher's per-rank shape when saving top-k targets.
+            scoring_batch = self.local_batch if top_k is not None else self.protocol.batch_size
+            health, targets = score_pool(writer, local, event.count, scoring_batch, top_k=top_k)
+            key = str(event.stretch)
+            record.pool_hashes[key] = tensor_sha256(tokens)
+            stats, kinds = classifier.summarize(tokens, health)
+            record.dream_stats[key] = stats
+            record.dream_kinds[key] = {"free": kinds}
+            record.pools[event.stretch] = DreamPool(tokens, targets)
+            record.pool_sizes[event.stretch] = event.count
+            if self.parallel.primary:
+                samples.write(f"Night {night} pool {event.stretch}\n")
+                for row in tokens[:3, :64].cpu():
+                    samples.write(self.learner.family.decode(row) + "\n")
+
+    def _write_events(
+        self, source: CausalModel, pending: list[Event], rng: DayRandomness, record: DayRecord,
+        classifier: DreamClassifier, samples, night: int,
+    ) -> None:
+        if self.options.fp16_dreams:
+            with self._writer(source, record, fp16=True) as sampler:
+                draws = [self._draw(sampler, event, rng, record) for event in pending]
+            del sampler
+            # Release the full FP16 replica before gathering the BF16 scoring replica.
+            with self._writer(source, record) as writer:
+                for event, (local, tokens) in zip(pending, draws, strict=True):
+                    self._score(writer, event, local, tokens, record, classifier, samples, night)
+            return
+        with self._writer(source, record) as writer:
+            for event in pending:
+                local, tokens = self._draw(writer, event, rng, record)
+                self._score(writer, event, local, tokens, record, classifier, samples, night)
+
+    def _check_loss(self, mean: float, kind: str, night: int) -> None:
+        previous_sum, previous_count = self.loss_history[kind]
+        if not math.isfinite(mean) or (previous_count and mean > 3 * previous_sum / previous_count):
+            raise FloatingPointError(f"Night {night} {kind} loss {mean} violates the stability check")
+
+    def _apply_gradients(self, mean: float, kind: str) -> tuple[float, float]:
+        gradient = self.parallel.clip_gradients(self.params, 1.0)
+        self.optimizer.step()
+        if self.ema is not None:
+            self.ema.update()
+        previous_sum, previous_count = self.loss_history[kind]
+        self.loss_history[kind] = [previous_sum + mean, previous_count + 1]
+        return mean, gradient
+
+    def _loss(self, batch: Tensor, targets: Targets | None) -> Tensor:
+        logits = self.learner.logits(batch)
+        return text_cross_entropy(logits, batch) if targets is None else dream_cross_entropy(logits, targets)
+
+    def _optimize_batch(self, batch: Tensor, targets: Targets | None, kind: str, night: int) -> tuple[float, float]:
+        loss = self._loss(batch, targets)
+        mean = self.parallel.reduce(loss.detach().clone()).item() / self.parallel.size
+        self._check_loss(mean, kind, night)
+        self.optimizer.zero_grad(set_to_none=True)
+        loss.backward()
+        return self._apply_gradients(mean, kind)
+
+    def _update(
+        self, day: Day, event: Event, rng: DayRandomness, record: DayRecord,
+        teacher: FrozenTeacher | None, night: int,
+    ) -> tuple[float, float]:
+        if event.kind == "text":
+            rows = self.parallel.local(torch.tensor(event.windows))
+            batch = day.train[rows].to(self.parallel.device)
+            return self._optimize_batch(batch, None, "text", night)
+        pool = record.pools[event.stretch]
+        order = torch.randperm(len(pool.tokens), generator=rng.text)[:self.protocol.batch_size]
+        rows = self.parallel.local(order).to(self.parallel.device)
+        batch = pool.tokens[rows]
+        if pool.targets is not None:
+            targets = pool.targets.select(rows)
+        else:
+            assert teacher is not None
+            targets = live_targets(teacher.model, batch, self.protocol.top_k)
+        return self._optimize_batch(batch, targets, "dream", night)
+
+    def _probe(self, record: DayRecord, day: Day, mark: str) -> None:
+        with self._timer(record, "t_probe"):
+            record.same_day[mark] = {name: self._ce(name) for name, _ in day.spec.quotas}
+            record.web[mark] = {"web": self._ce("web")}
+
+    def _assert_budget(self, record: DayRecord) -> None:
+        cfg = self.protocol
+        text = 3 * cfg.arrivals
+        actual = (record.steps["text"], record.steps["dream"], record.steps["rem"], sum(record.pool_sizes.values()))
+        expected = (text, 0, 0, 0) if self.arm.anchor == "none" else (text, text, cfg.block_steps, cfg.dreams)
+        if actual != expected or record.held is None:
+            raise RuntimeError(f"Budget mismatch, expected {expected}, observed {actual}")
+
+    def run_day(self, night: int, base: KLReference, classifier: DreamClassifier, steps, samples) -> dict:
+        start = perf_counter()
+        if self.parallel.device.type == "cuda":
+            torch.cuda.reset_peak_memory_stats(self.parallel.device)
+        rng = DayRandomness.create(
+            self.options.seed, night, self.parallel.device, self.parallel.rank,
+            colab=self.options.colab, nightly=self.arm.schedule == "night",
+        )
+        day = self.stream.day(night, rng.split)
+        plan = events(
+            self.protocol, self.arm,
+            lambda length: torch.randperm(length, generator=rng.text).tolist(),
+            lambda length: torch.randperm(length, generator=rng.shuffle).tolist(),
+        )
+        record = DayRecord()
+        teacher = FrozenTeacher(self.learner, tau=None) if self.live_fixed else self.ema
+        pending = []
+        for first_update in plan:
+            if first_update.kind not in ("held", "pool"):
+                break
+            pending.append(first_update)
+        self._write_events(self.learner, pending, rng, record, classifier, samples, night)
+        for event in chain((first_update,), plan):
+            if event.kind == "probe":
+                self._probe(record, day, event.mark)
+                continue
+            if event.kind == "pool":
+                assert self.ema is not None
+                self.optimizer.zero_grad(set_to_none=True)
+                self._write_events(self.ema.model, [event], rng, record, classifier, samples, night)
+                continue
+            with self._timer(record, "t_text" if event.kind == "text" else "t_dreams"):
+                loss, gradient = self._update(day, event, rng, record, teacher, night)
+            key = "rem" if event.block else event.kind
+            record.steps[key] += 1
+            if event.block:
+                record.blocks[event.stretch] += 1
+            record.loss_sums[event.kind] += loss
+            record.gradient_sum += gradient
+            if self.parallel.primary:
+                steps.write(f"{night},{key},{event.stretch},{loss:.9g},{gradient:.9g}\n")
+        self.optimizer.zero_grad(set_to_none=True)
+        self._assert_budget(record)
+        with self._timer(record, "t_eval"):
+            evaluation = self._evaluate()
+            kl_bed = record.held.compare(self.learner, self.local_batch)
+            drift = base.compare(self.learner, self.drift_batch)
+        return self._record(night, day, record, evaluation, kl_bed, drift, perf_counter() - start)
+
+    def _record(
+        self, night: int, day: Day, record: DayRecord, evaluation: dict, kl_bed: float, drift: float, elapsed: float,
+    ) -> dict:
+        cuda = self.parallel.device.type == "cuda"
+        allocated = torch.cuda.max_memory_allocated(self.parallel.device) if cuda else 0
+        reserved = torch.cuda.max_memory_reserved(self.parallel.device) if cuda else 0
+        keys = ("t_text", "t_dreams", "t_gen", "t_probe", "t_targets", "t_held_ref", "t_writer", "t_eval")
+        local = [*(record.timings[name] for name in keys), elapsed]
+        maxima = self.parallel.reduce(torch.tensor(local, device=self.parallel.device, dtype=torch.float64), dist.ReduceOp.MAX)
+        timing = dict(zip((*keys, "seconds"), maxima.tolist(), strict=True))
+        values = torch.tensor([[allocated, reserved]], device=self.parallel.device, dtype=torch.int64)
+        memory = self.parallel.collect(values, self.parallel.size).tolist()
+        counts = record.steps
+        return {
+            "night": night, "domain": day.spec.domain, "kind": day.spec.kind, "K": 1,
+            "eval": evaluation, "drift": drift, "kl_bed": {"0": kl_bed},
+            "sameday": record.same_day, "midday": record.web,
+            "day": {
+                "text": counts["text"], "dreams": counts["dream"], "rem": counts["rem"],
+                "pools": list(record.pool_sizes.values()),
+                "rems": [record.blocks[index] for index in record.pool_sizes],
+                "cycles": len(record.pools), "arrivals": self.protocol.arrivals,
+                **{name: timing[name] for name in keys if name != "t_eval"},
+            },
+            "text_batches": counts["text"], "dream_batches": counts["dream"], "rem_batches": counts["rem"],
+            "dream_stats": record.dream_stats, "dream_kinds": record.dream_kinds,
+            "dream_hashes": record.pool_hashes, "held_hash": record.held_hash,
+            "seconds": timing["seconds"] - timing["t_eval"],
+            "t_eval": timing["t_eval"], "seconds_total": timing["seconds"],
+            "peak_mem_gb": max(row[0] for row in memory) / 1e9,
+            "peak_reserved_gb": max(row[1] for row in memory) / 1e9,
+            "memory_by_rank": [
+                {"rank": rank, "allocated_bytes": row[0], "reserved_bytes": row[1]}
+                for rank, row in enumerate(memory)
+            ],
+            "lr": {"0": self.options.learning_rate},
+            "losses": {
+                "text": record.loss_sums["text"] / counts["text"],
+                "dream": record.loss_sums["dream"] / (counts["dream"] + counts["rem"]) if counts["dream"] else None,
+            },
+            "grad_norm_mean": record.gradient_sum / counts.total(),
+        }
+
+    def run(self, end: int, *, resume_existing: bool) -> list[dict]:
+        base, classifier = self.prepare_baseline()
+        ema = self.ema.model.network if self.ema is not None else None
+        records = [{"night": 0, "domain": None, "kind": None, "K": 1, "eval": self._evaluate(), "drift": 0.0}]
+        if resume_existing:
+            metadata = self.checkpoints.restore(self.learner.network, self.optimizer, ema)
+            records = metadata["records"]
+            self.loss_history = metadata["loss_history"]
+        elif 0 in self.options.snapshot_nights:
+            snapshot(self.learner, self.output / "snapshots", 0)
+        if self.parallel.primary:
+            print(f"{self.options.arm} seed {self.options.seed} beginning after night {records[-1]['night']}", flush=True)
+            write_json(self.output / "records.json", records)
+        start = records[-1]["night"] + 1
+        with (self.output / f"steps-from-{start:04d}.csv").open("w") if self.parallel.primary else open("/dev/null", "w") as steps:
+            with (self.output / "dreams_sample.txt").open("a") if self.parallel.primary else open("/dev/null", "w") as samples:
+                steps.write("night,step,stretch,loss,gradient_norm\n")
+                for night in range(start, end + 1):
+                    # Text loss changes scale when the stream changes domain.
+                    if records[-1]["domain"] != self.stream.days[night - 1].domain:
+                        self.loss_history["text"] = [0.0, 0]
+                    record = self.run_day(night, base, classifier, steps, samples)
+                    records.append(record)
+                    if night in self.options.snapshot_nights:
+                        snapshot(self.learner, self.output / "snapshots", night)
+                    if self.options.checkpoint_every and night % self.options.checkpoint_every == 0:
+                        self.checkpoints.save(
+                            self.learner.network, self.optimizer, ema,
+                            {"records": records, "loss_history": self.loss_history},
+                        )
+                    if self.parallel.primary:
+                        steps.flush()
+                        samples.flush()
+                        write_json(self.output / "records.json", records)
+                        web = record["eval"]["web"]["ce"]
+                        print(
+                            f"night {night:02d} {record['domain']} web CE {web:.5f} "
+                            f"elapsed {record['seconds_total']:.2f}s", flush=True,
+                        )
+        return records
