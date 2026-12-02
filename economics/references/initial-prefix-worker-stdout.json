@@ -1,0 +1,52 @@
+{
+  "ref-qwen-OAKSB02-16-0.0001": {
+    "label": "ref-qwen-OAKSB02-16-0.0001",
+    "seconds_rounded": 73,
+    "utc": "2026-12-02T23:19:38.740771+00:00"
+  },
+  "ref-qwen-OAKSB02-24-0.0001": {
+    "label": "ref-qwen-OAKSB02-24-0.0001",
+    "seconds_rounded": 97,
+    "utc": "2026-12-02T23:18:25.608903+00:00"
+  },
+  "ref-qwen-OAKSB02-32-0.0001": {
+    "label": "ref-qwen-OAKSB02-32-0.0001",
+    "seconds_rounded": 118,
+    "utc": "2026-12-02T23:18:46.645929+00:00"
+  },
+  "ref-qwen-OAKSB02-4-0.0001": {
+    "label": "ref-qwen-OAKSB02-4-0.0001",
+    "seconds_rounded": 30,
+    "utc": "2026-12-02T23:27:09.214652+00:00"
+  },
+  "ref-qwen-OAKSB02-8-0.0001": {
+    "label": "ref-qwen-OAKSB02-8-0.0001",
+    "seconds_rounded": 51,
+    "utc": "2026-12-02T23:19:30.753445+00:00"
+  },
+  "ref-qwen-OAKSB04-16-0.0001": {
+    "label": "ref-qwen-OAKSB04-16-0.0001",
+    "seconds_rounded": 66,
+    "utc": "2026-12-02T23:19:38.814893+00:00"
+  },
+  "ref-qwen-OAKSB04-24-0.0001": {
+    "label": "ref-qwen-OAKSB04-24-0.0001",
+    "seconds_rounded": 87,
+    "utc": "2026-12-02T23:18:43.690760+00:00"
+  },
+  "ref-qwen-OAKSB04-32-0.0001": {
+    "label": "ref-qwen-OAKSB04-32-0.0001",
+    "seconds_rounded": 111,
+    "utc": "2026-12-02T23:18:39.642968+00:00"
+  },
+  "ref-qwen-OAKSB04-4-0.0001": {
+    "label": "ref-qwen-OAKSB04-4-0.0001",
+    "seconds_rounded": 28,
+    "utc": "2026-12-02T23:19:54.857380+00:00"
+  },
+  "ref-qwen-OAKSB04-8-0.0001": {
+    "label": "ref-qwen-OAKSB04-8-0.0001",
+    "seconds_rounded": 44,
+    "utc": "2026-12-02T23:19:30.884038+00:00"
+  }
+}

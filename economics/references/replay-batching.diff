@@ -1,0 +1,55 @@
+--- measured-first-pilot/methods.py
++++ batched-replay/methods.py
+@@ -106,15 +106,16 @@
+         ids = tokenizer.encode(arrival.text, add_special_tokens=False, verbose=False)
+         for i in range(0, len(ids), self.setting.passage):
+             part = tuple(ids[i:i+self.setting.passage])
+-            self.passages.append(Passage(arrival.cutoff, i, part, Counter(words(tokenizer.decode(part)))))
++            counts = Counter() if self.setting.recent_only else Counter(words(tokenizer.decode(part)))
++            self.passages.append(Passage(arrival.cutoff,i,part,counts))
+ 
+     def context(self, query, tokenizer):
+         """Filter before computing BM25 corpus statistics; restore source order for presentation."""
+         if query.world != self.world:
+             raise ValueError("Query asks about another world")
+         eligible = [p for p in self.passages if p.cutoff <= query.cutoff]
+-        terms = set(words(query.text))
+-        mean_len = sum(sum(p.words.values()) for p in eligible) / max(1, len(eligible))
++        terms = set() if self.setting.recent_only else set(words(query.text))
++        mean_len = sum(sum(p.words.values()) for p in eligible)/max(1,len(eligible)) if terms else 0.
+         idf = {w:log(1 + (len(eligible)-df+.5)/(df+.5)) for w in terms
+                for df in [sum(w in p.words for p in eligible)]}
+         def score(p):
+@@ -212,18 +213,21 @@
+ 
+     def _replay(self, n, rng, stage):
+         """Spend fractional replay credit in real next-token predictions, admitting one window at a time."""
+-        while n > 0 and self.archive:
+-            candidates = self.archive
+-            if self.cfg.recency and rng.random() < .5:
+-                candidates = [item for item in self.archive if item[0] >= max(1,stage-4)]
+-                candidates = candidates or self.archive
+-            age, idx, example = rng.choice(candidates)
+-            available = sum(t != -100 for t in example.labels)
+-            if n < available:
++        recent = [item for item in self.archive if item[0]>=max(1,stage-4)] if self.cfg.recency else []
++        while n>0 and self.archive:
++            batch=[]
++            for _ in range(8):
++                candidates=recent if recent and rng.random()<.5 else self.archive
++                source,idx,example=rng.choice(candidates)
++                available=sum(t!=-100 for t in example.labels)
++                if n<available:
++                    break
++                batch.append(example)
++                self.exposures[source,idx]+=1
++                n-=available
++            if not batch:
+                 break
+-            self._text([example],"historical_replay")
+-            self.exposures[(age,idx)] += 1
+-            n -= available
++            self._text(batch,"historical_replay")
+         return n
+ 
+     def ingest(self, arrival: Arrival):

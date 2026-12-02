@@ -1,0 +1,121 @@
+{
+  "campaign": "oaks-babi-001",
+  "start_utc": "2026-12-02T23:04:57Z",
+  "deadline_utc": "2026-12-03T05:04:57Z",
+  "base_revision": "0ef7ce0eb5f1cf905f2b6470373a0429583953d5",
+  "horizon_ladder": [
+    32,
+    16
+  ],
+  "cutoffs": [
+    4,
+    8,
+    16,
+    24,
+    32
+  ],
+  "query_workload": {
+    "current": 16,
+    "historical": 16,
+    "batch": 8,
+    "seed_by_trajectory": true
+  },
+  "hardware": {
+    "gpus": 8,
+    "quota_per_worker_gpu": 1,
+    "cpu_quota": 4,
+    "host_memory_floor_GiB": 2,
+    "nice": 10
+  },
+  "models": {
+    "initial": "gpt2",
+    "fallback": "qwen",
+    "shared_context": 1024,
+    "new_tokens": 16
+  },
+  "split": {
+    "hash": "sha256(utf8('dt-economics-v1/' + world_id)) ascending",
+    "confirmation": [
+      "OAKSB03",
+      "OAKSB09"
+    ],
+    "confirmation_seeds": [
+      101,
+      202
+    ],
+    "tuning": [
+      "OAKSB02",
+      "OAKSB04"
+    ],
+    "preparation": [
+      "OAKSB06",
+      "OAKSB10",
+      "OAKSB07",
+      "OAKSB01",
+      "OAKSB05",
+      "OAKSB00",
+      "OAKSB08",
+      "OAKSB11"
+    ]
+  },
+  "shared_warmup": {
+    "seed": 1729,
+    "steps": 256,
+    "batch": 8,
+    "optimizer": "Adam",
+    "learning_rate": {
+      "gpt2": 0.00005,
+      "qwen": 0.00002
+    },
+    "evidence_probability": 0.8,
+    "rule": "Sample preparation worlds uniformly; sample stages 2..32, half with earlier cutoffs. Downsample Unknown examples with acceptance 0.2; skip demonstrations exceeding context. Loss only on answer and newline."
+  },
+  "evaluation": {
+    "raw_input": "257 tokens maximum including repeated masked public header, up to 256 shifted predictions, no overlap, all source tokens targeted exactly once per pass",
+    "native": "all fixed questions after every arrival; exact match to released accepted set; native question weighting",
+    "history": "answerable cohorts at each registered cutoff; each later arrival compared with best earlier audited score",
+    "changed": "known answer at cutoff with any intervening accepted-set transition",
+    "reader": "all annotated event sentences in source order through stage; over-context complete-evidence probes marked unavailable. Report current and previous registered cutoff, integration types and changed-answer cases.",
+    "control": "maximum of warmed closed-book and always Unknown separately on each cohort",
+    "qualification": {
+      "min_accuracy": 0.3,
+      "min_gain": 0.1,
+      "ceiling_control": 0.8,
+      "retention_floor_drop": 0.05,
+      "recipe": "Choose one development recipe per model by highest minimum qualifying margin across both worlds and acquisition cohorts, then mean margin and fewer passes. A cohort below either threshold is unqualified, except the preregistered ceiling exception. Require qualified acquisition at multiple cutoffs in both worlds. Apply the same thresholds to available evidence-reader panels; report historical/true-change diagnostics.",
+      "learning_rates": [
+        0.00003,
+        0.0001
+      ],
+      "passes": [
+        1,
+        3,
+        8,
+        16
+      ]
+    },
+    "operating_point": {
+      "min_gain_ratio": 0.9,
+      "max_historical_drop": 0.05
+    },
+    "uncertainty": "Paired question-ID cluster bootstrap, complete time series per sampled question, both controls, references and methods resampled together within world. Report percentile joint worst-case margins; retain unresolved denominators."
+  },
+  "economics": {
+    "reference": "common median of start GPU medians for elapsed BF16 GPT-2 forward batch 32x256, divided by 32",
+    "arithmetic": "PyTorch registered arithmetic FMA=2, and shape formulas; publish coverage",
+    "family_worker_hours": 5,
+    "query_cache": "no persistent answer cache in initial family candidates",
+    "deployment": "warm-up once + method initialization + all update/index operations + prescribed query service",
+    "campaign": "includes setup, failures, benchmark audits, references, scoring, confirmation and reporting"
+  },
+  "phase_minutes": [
+    30,
+    60,
+    150,
+    75,
+    30,
+    15
+  ],
+  "fallback": "Only after primary model fails, use Qwen2.5-0.5B-Instruct if available to all required method families and schedule fits. If qualification fails, deliver observed diagnostics and seal confirmation worlds.",
+  "optional": "Initial release uses uniformly interleaved and recency replay, recent context and BM25 retrieval. Optional dense, DER-style and SEEKR need separate validated implementations within their family allowance."
+}

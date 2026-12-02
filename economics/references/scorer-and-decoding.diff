@@ -1,0 +1,85 @@
+--- first-attempt/protocol.py
++++ corrected/protocol.py
+@@ -6,7 +6,8 @@
+ from pathlib import Path
+ import re
+ from statistics import mean
+-import unicodedata
++import string
++import os
+ 
+ DATA_REV = "0bbc4b3877eae5f9335f07c5e485aabf1d9136e9"
+ CODE_REV = "c1a76e66b5b2276973ee8ee3de7063721e22a88f"
+@@ -18,8 +19,8 @@
+ CONTEXT = 1024
+ WARM_STEPS = 256
+ WARM_SEED = 1729
+-START = 1796252697
+-CAMPAIGN = "oaks-babi-001"
++START = int(os.environ.get("DT_ECON_START_EPOCH", "1796252697"))
++CAMPAIGN = os.environ.get("DT_ECON_CAMPAIGN", "oaks-babi-001")
+ 
+ 
+ def digest(raw: bytes) -> str:
+@@ -43,13 +44,15 @@
+ 
+ 
+ def normalize(value: str) -> str:
+-    """Normalize case, whitespace, and surrounding punctuation without matching substrings."""
+-    return " ".join(unicodedata.normalize("NFKC", str(value)).casefold().strip().strip(" .!?,;:\"'`*").split())
++    """Apply the pinned OAKS-B scorer's lowercasing, ASCII punctuation, articles and whitespace rules."""
++    unpunctuated = str(value).lower().translate(str.maketrans("", "", string.punctuation))
++    return " ".join(re.sub(r"\b(a|an|the)\b", " ", unpunctuated).split())
+ 
+ 
+ def extract(text: str) -> str:
+-    stripped = re.split(r"(?i)##\s*answer\s*:", text)[-1].strip()
+-    return normalize(stripped.splitlines()[0]) if stripped else ""
++    # OAKS extracts after the last explicit Answer marker. Internal text remains part of the answer.
++    parts = re.split(r"(?:[\"'*#]*|###\s+)answer[\"'*#]*\s*:", text, flags=re.IGNORECASE)
++    return normalize(parts[-1].strip())
+ 
+ 
+ @dataclass(frozen=True)
+--- first-attempt/runtime.py
++++ corrected/runtime.py
+@@ -20,8 +20,9 @@
+ 
+ 
+ def model_location(name: str) -> Path:
+-    if name == "qwen":
+-        return Path("/inputs/qwen")
++    staged=Path("/inputs")/name
++    if name == "qwen" or (staged/"model.safetensors").is_file():
++        return staged
+     ident, rev = MODELS[name]
+     return Path("/cache/hub") / ("models--" + ident.replace("/", "--")) / "snapshots" / rev
+ 
+@@ -92,7 +93,8 @@
+     config = GenerationConfig(do_sample=False, num_beams=1, max_new_tokens=ANSWER_CAP,
+                               pad_token_id=pad, eos_token_id=stop_ids, use_cache=True)
+     with amp():
+-        result = model.generate(input_ids=ids, attention_mask=attention, generation_config=config)
++        result = model.generate(input_ids=ids, attention_mask=attention, generation_config=config,
++                                use_model_defaults=False, do_sample=False, num_beams=1, repetition_penalty=1.0)
+     generated = result[:, width:]
+     return tok.batch_decode(generated, skip_special_tokens=True), (len(encoded), width, generated.shape[1])
+ 
+--- first-attempt/smoke.py
++++ corrected/smoke.py
+@@ -100,7 +100,15 @@
+     for arrival in world.arrivals[:2]:
+         policy.ingest(arrival)
+     queries = [Query(world.key,1,q.text) for q in world.questions[:8]]
++    cpu_rng=torch.random.get_rng_state().clone()
++    cuda_rng=torch.cuda.get_rng_state().clone()
+     answers = policy.predict(queries)
++    if not torch.equal(cpu_rng,torch.random.get_rng_state()) or not torch.equal(cuda_rng,torch.cuda.get_rng_state()):
++        raise AssertionError("Greedy operational decoding changed a random stream")
++    second = policy.predict(queries)
++    if answers!=second:
++        raise AssertionError("Greedy operational decoding changed repeated predictions")
++    info["greedy_rng_unchanged"]=True
+     if policy.index:
+         assert all("source chunk 2\n" not in policy.index.context(q,policy.tok) for q in queries)
+     if family == "dt":
