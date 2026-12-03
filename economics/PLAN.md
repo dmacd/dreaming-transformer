@@ -8,6 +8,8 @@ All four policies missed a measured acquisition or retention bound by arrival 3 
 
 Development qualified 20 of 26 acquisition cells across seven sources. Retention covered all eight. Every family passed smoke and restart tests. The FP16 dream writer's maximum total-variation distance was 0.00818 against the 0.01 limit. The eight settings per family yielded three full development trajectories for DT, four each for replay and OSFT, and one for retrieval. The equal search allowance was 12.148 worker-hours per family. [Executable workload and recovery](trace/README.md) · [Attempted configurations](artifacts/trace-001/configurations.json)
 
+The revised TRACE paper follows the project reporting guide. It includes both complete arrival orders, the exact training and test inputs for a worked example, and the frozen settings at their recorded precision. The [rebuild command](trace/README.md#rebuild-the-completed-paper) uses the tracked measurements. [Worked example](artifacts/trace-001/stream-example.json) · [Report-writing requirements](../STYLE.md#reports)
+
 ## Archived campaign · OAKS-BABI
 
 The first campaign measured GPT-2 124M and Qwen2.5-0.5B-Instruct on two development worlds. The selected GPT-2 reference cleared the 30% absolute accuracy and ten-percentage-point gain requirements on zero of 20 acquisition cohorts. Qwen cleared five, all in OAKSB04. The complete-evidence readers cleared zero of 18 measurable cohorts each. The two cutoff-32 reader cohorts in OAKSB02 exceeded the common context. The held-out worlds OAKSB03 and OAKSB09 remain unscored.

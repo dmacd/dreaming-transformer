@@ -15,8 +15,8 @@ from economics.protocol import read_json,save_json
 from .analysis import raw_stage
 from .stream import CONFIRM,SOURCES,ZIP,Stream,prompt_id
 from .scoring import score
-from .plots import NAMES,figures,matched_exposure_plot
-from .report import report
+from .plots import NAMES
+from .report import render_report
 
 
 def table(path,rows):
@@ -37,6 +37,8 @@ def pack(out,root,files):
 
 
 def publish(root,out,archive=ZIP):
+    from .report_example import token_example
+
     out.mkdir(exist_ok=True,parents=True)
     settled=read_json(root/"outcome.json")
     if settled["status"]!="complete":
@@ -45,7 +47,7 @@ def publish(root,out,archive=ZIP):
     release=Path(__file__).resolve().parents[2]
     code=[*list((release/"src").rglob("*.py")),*list((release/"economics").glob("*.py")),
           *[p for p in (release/"economics/trace").rglob("*") if p.is_file() and "__pycache__" not in p.parts],
-          release/"economics/README.md",release/"economics/PLAN.md",release/"economics/references/provenance.json",
+          release/"AGENTS.md",release/"STYLE.md",release/"economics/README.md",release/"economics/PLAN.md",release/"economics/references/provenance.json",
           release/"economics/references/economics-brief.md",
           *[release/"economics/references/scaling"/n for n in ("phase1_pilot.md","experiment1.md","retention_comparison.md")]]
     pack(out/"executable-release.tar.gz",release,code)
@@ -192,7 +194,6 @@ def publish(root,out,archive=ZIP):
                               preparation_inclusive_fpe=r["inclusive_fpe"]))
     table(out/"deployment-breakdown.csv",breakdown)
     table(out/"matched-exposure.csv",matched)
-    matched_exposure_plot(out,matched)
     table(out/"bounds-sensitivity.csv",bounds)
     calib=[read_json(p) for p in (root/"calibration").glob("start-gpu-*.json")]
     final=[read_json(p) for p in (root/"calibration").glob("end-gpu-*.json")]
@@ -233,8 +234,8 @@ def publish(root,out,archive=ZIP):
             search_hours={f:sum(r["seconds"] for r in jobs if r["label"].startswith((f"tune-{f}-",f"pilot-{f}-")))/3600 for f in NAMES},
             trajectories=[{k:v for k,v in r.items() if k!="details"} for r in res])
     save_json(out/"summary.json",summary)
-    figures(out,res)
-    report(out,summary,res,freeze)
+    save_json(out/"stream-example.json",token_example(root,Stream(archive,"test")))
+    render_report(out)
     inventory={}
     for f in sorted(out.iterdir()):
         if f.is_file() and f.name!="SHA256SUMS":

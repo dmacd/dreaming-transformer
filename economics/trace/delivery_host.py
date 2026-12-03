@@ -8,7 +8,7 @@ import sys
 import time
 from zipfile import ZipFile
 
-from economics.cluster import IMAGE,PROJECT,RELEASE,RESULTS
+from economics.cluster import CACHE,IMAGE,PROJECT,RELEASE,RESULTS
 from economics.protocol import read_json,save_json
 from .checkpoints import main as index_checkpoints
 
@@ -41,7 +41,8 @@ def offline(args,seconds):
     command=["docker","run","--rm","--network","none","--cpus=4","--user",f"{os.getuid()}:{os.getgid()}",
              "--name",f"trace-report-{int(time.time())}","-e","PYTHONPATH=/work:/work/src:/inputs/trace-001/report-packages",
              "-e","MPLCONFIGDIR=/tmp/matplotlib","-e","OPENBLAS_NUM_THREADS=1","-e","OMP_NUM_THREADS=1",
-             "-v",f"{PROJECT}/inputs:/inputs:ro","-v",f"{RELEASE}:/work:ro","-v",f"{RESULTS}:/results",
+             "-v",f"{PROJECT}/inputs:/inputs:ro","-v",f"{CACHE}:/cache:ro",
+             "-v",f"{RELEASE}:/work:ro","-v",f"{RESULTS}:/results",
              "-w","/work",IMAGE,"nice","-n","10","python",*args]
     subprocess.run(command,timeout=max(seconds,1),check=True)
 

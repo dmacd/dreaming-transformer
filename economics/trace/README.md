@@ -31,3 +31,13 @@ TRACE_ZIP=/path/to/TRACE-Benchmark.zip python -m unittest economics.trace.test_s
 
 All task scorers work offline. The data member hashes and [native scorer provenance](vendor/sources.json) identify the exact comparison. The frequently audited panel is a fixed set of 32 prompt groups per source. The prompt bootstrap preserves this stratum and uses identical draws across all families, time points and source-only references within a seed. The two seeds remain separate throughout reporting.
 
+
+## Rebuild the completed paper
+
+From the economics worktree, run the following with Matplotlib 3.8 or later and ReportLab installed. It regenerates the figures and PDF from the tracked confirmation records, frozen policy choices and one recorded input example. A successful rebuild also refreshes the PDF and figure checksums. The example includes the full token IDs, supervised labels, demonstration boundaries and actual model outputs.
+
+```bash
+python -m economics.trace.report
+```
+
+The Git history records the revised paper. The cluster publication records the original overnight delivery. The campaign publisher can reconstruct the example from the pinned TRACE archive, tokenizer and saved predictions. The [report-writing requirements](../../STYLE.md#reports) apply to the rendered paper.
