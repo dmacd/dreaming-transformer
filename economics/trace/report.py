@@ -24,6 +24,24 @@ def time_label(epoch):
     return datetime.fromtimestamp(epoch,PST).strftime("%b %d, %H:%M %Z")
 
 
+def policy_description(config):
+    family=config["family"]
+    if family=="retrieval":
+        order="Most recent" if config["recent_only"] else "BM25-ranked"
+        return f"{order} demonstrations, {config['passage']} tokens per passage, {config['evidence']} evidence tokens."
+    passes=config["passes"]
+    training=f"{passes} current pass{'es' if passes!=1 else ''}, learning rate {config['lr']:.0e}."
+    if family=="dt":
+        return (f"{training} Write {config['written_ratio']:g} and train on {config['practice_ratio']:g} dream tokens "
+                f"per incoming token. Use {config['final_fraction']:.0%} of dream practice in final consolidation.")
+    if family=="replay":
+        if not config["replay_ratio"]:
+            return f"{training} Zero archived examples replayed."
+        sampling="recency-weighted" if config["recency"] else "uniform"
+        return f"{training} Replay {config['replay_ratio']:g} archived examples per incoming example with {sampling} sampling."
+    return f"{training} Preserve {config['rank']:.0%} of the projection rank."
+
+
 def report(out,summary,runs,freeze):
     doc=SimpleDocTemplate(str(out/"report.pdf"),pagesize=letter,rightMargin=42,leftMargin=42,topMargin=39,bottomMargin=42,
                           title="Recurring TRACE-500 | Continual-learning economics",author="Dreaming Transformer economics series")
@@ -59,22 +77,33 @@ def report(out,summary,runs,freeze):
     rows=[]
     for seed in CONFIRM:
         for f in NAMES:
-            r=by[f,seed];v=r["first_violation"]
+            r=by[f,seed]
+            miss,gap=r["first_bound_miss"],r["first_measurement_gap"]
+            status="Fail + gap" if miss and gap else "Fail" if miss else "Unresolved" if gap else "Pass"
+            first=min((x for x in (miss,gap) if x),key=lambda x:x["arrival"],default=None)
+            label="—" if first is None else f"{first['arrival']} · {first['reason']} · {first['source'] or 'all'}"
             rows.append([seed,NAMES[f],f"{r['seconds']/60:.1f}",f"{r['inclusive_fpe']/1e6:.3f}",
                          " / ".join(f"{r[k]:.1f}" if r.get(k) is not None else "—" for k in ("macro_full_48","macro_full_50")),
-                         "Unresolved" if r["unresolved"] else "Pass" if r["feasible"] else "Fail",
-                         "—" if not v else f"{v['arrival']} · {v['reason'].split(': ')[-1]}"])
-    tab(["Seed","Frozen policy","Worker min","Million FPE","Mean at 48 / 50","Bounds","First failure / gap"],rows,[30,101,55,55,76,65,140])
+                         status,label])
+    tab(["Seed","Frozen policy","Worker min","Million FPE","Mean at 48 / 50","Bounds","First failure / gap and affected source"],rows,[34,99,55,55,74,63,142])
     para("The cost includes one initialization, all 1,000 labeled training examples and 1,600 operational answers per trajectory. "
          "Each arrival contains 20 examples from one source. Six full rotations finish at arrival 48. "
          "A seventh visit goes to NumGLUE-cm and Py150 for seed 101, and C-STANCE and NumGLUE-cm for seed 202. The mean weights all eight full native task scores equally.")
+    para("Policies frozen after development","sub")
+    selected=[]
+    for f in NAMES:
+        d=freeze["development"][f]
+        result="Passed" if d["feasible"] else f"Missed by {d['violation_points']:.1f} points"
+        selected.append([NAMES[f],policy_description(by[f,CONFIRM[0]]["setting"]),result])
+    tab(["Family","Selected setting","Development bounds"],selected,[95,310,117])
+    para("Selection used the longest scored development horizon in each family. Among resolved candidates, the lowest-cost feasible policy took priority, followed by the policy with the smallest worst bound violation.","note")
     para(f"The experiment recorded {summary['physical_jobs']} physical GPU-worker attempts and {summary['gpu_worker_hours']:.2f} occupied GPU-hours. "
          f"Confirmation and final analysis finished {time_label(summary['completion_epoch'])}. The delivery deadline was Dec 03, 06:00 PST.","note")
     story.append(PageBreak())
     para("Deployment cost over time","head")
     img("cost-by-arrivals.png",520,206)
     img("cost-by-tokens.png",520,206)
-    para("Each line is one frozen method on one held-out schedule. Crosses mark the first failed competence bound. Squares mark a first unresolved reference or missing audit. "
+    para("Each line is one frozen method on one held-out schedule. A cross marks its first measured competence miss. An open square marks its first unresolved reference or missing audit. "
          "The dotted line at arrival 48 marks equal exposure of 120 examples per source. The final two visits add 40 examples.","note")
     para(f"One forward-pass equivalent (FPE) measured {1000*summary['tau_start']:.4f} ms per unpadded 256-token GPT-2 sequence at the start "
          f"and {1000*summary['tau_end']:.4f} ms at the end. The comparison uses synchronized worker time, including method-dependent CPU work. "

@@ -68,9 +68,18 @@ class MeasurementTests(unittest.TestCase):
             self.assertEqual(r["first_violation"],dict(arrival=2,source=name,reason="retention"))
             self.assertEqual(r["details"][-1]["scores"][name]["full"],100.)
             self.assertEqual(r["details"][-1]["worst_retention"],50.)
+            self.assertEqual(r["first_bound_miss"]["source"],name)
+            self.assertEqual(r["first_bound_miss"]["drop"],50.)
+            self.assertIsNone(r["first_measurement_gap"])
             self.assertFalse(r["feasible"])
             self.assertEqual(r["seconds"],4.)
             self.assertEqual(r["inclusive_fpe"],8.)
+            refs=plan.reference(3e-5)
+            refs[name][3]={g.id:0. for g in groups}
+            plan.reference=lambda rate:refs
+            with_gap=plan.trajectory("confirmation","replay",0,3,dict(rate=3e-5,required=["FOMC/1","FOMC/3"]))
+            self.assertEqual(with_gap["first_bound_miss"],r["first_bound_miss"])
+            self.assertEqual(with_gap["first_measurement_gap"],dict(arrival=3,source=name,visit=3,reason="unresolved reference"))
 
     def test_delivery_checksums_and_parallel_makespan(self):
         self.assertEqual(end_of_queue([12,8,4,3],2),15)

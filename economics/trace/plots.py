@@ -39,12 +39,16 @@ def figures(out,rows):
                 f=r["family"]; d=r["details"]
                 xs=[v["arrival"] if axis=="arrivals" else v["incoming_tokens"]/1000 for v in d]
                 ax.plot(xs,[v["inclusive_fpe"]/1e6 for v in d],color=COLORS[f],label=NAMES[f],lw=1.9)
-                first=r.get("first_violation")
-                if first:
-                    idx=first["arrival"]-1
-                    mark="s" if "unresolved" in first["reason"] or "missing" in first["reason"] else "X"
-                    ax.scatter(xs[idx],d[idx]["inclusive_fpe"]/1e6,marker=mark,color=COLORS[f],edgecolor="white",
-                               linewidth=.4,s=48,zorder=4)
+                miss=r["first_bound_miss"]
+                gap=r["first_measurement_gap"]
+                if miss:
+                    idx=miss["arrival"]-1
+                    ax.scatter(xs[idx],d[idx]["inclusive_fpe"]/1e6,marker="X",color=COLORS[f],edgecolor="white",
+                               linewidth=.4,s=45,zorder=4)
+                if gap:
+                    idx=gap["arrival"]-1
+                    ax.scatter(xs[idx],d[idx]["inclusive_fpe"]/1e6,marker="s",facecolors="none",edgecolors=COLORS[f],
+                               linewidth=1.1,s=63,zorder=5)
             ax.set_title(f"Confirmation seed {seed}",loc="left",fontweight="bold",fontsize=10)
             ax.set_xlabel("Arrivals" if axis=="arrivals" else "Incoming tokens (thousands)")
             ax.grid(axis="y",alpha=.2);ax.set_ylim(bottom=0)

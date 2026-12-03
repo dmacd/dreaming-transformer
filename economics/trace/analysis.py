@@ -115,6 +115,8 @@ class Analysis:
         acquisition_cells=0
         missing=[]
         first=None
+        first_bound=None
+        first_gap=None
         details=[]
         costs=Counter()
         fpe=arithmetic=0.
@@ -150,10 +152,14 @@ class Analysis:
             before=prior[v.source]
             transfer=None
             current_acq=None
+            retention_miss=None
+            acquisition_miss=None
             for s,panel in panels.items():
                 values=self.native(s,observed[s])
                 if set(values)!={q.id for q in panel}:
                     missing.append(f"arrival {t} {s}: missing audit")
+                    if first_gap is None:
+                        first_gap=dict(arrival=t,source=s,reason="missing audit")
                     continue
                 little=self.scores(s,values,True)
                 full=self.scores(s,values) if len(panel)==len(self.ids[s]) else None
@@ -164,7 +170,12 @@ class Analysis:
                             continue
                         prev=best.get((s,kind))
                         if prev is not None:
-                            drop=np.maximum(drop,prev-scores)
+                            losses=prev-scores
+                            drop=np.maximum(drop,losses)
+                            if first_bound is None and losses[0]>5.+1e-9 and (
+                                    retention_miss is None or losses[0]>retention_miss["drop"]):
+                                retention_miss=dict(arrival=t,source=s,reason="retention",panel=kind,
+                                                    best=float(prev[0]),score=float(scores[0]),drop=float(losses[0]))
                         best[s,kind]=scores.copy() if prev is None else np.maximum(prev,scores)
                 if s==v.source:
                     transfer=dict(pre=float(before[0]),post=float(little[0]),change=float(little[0]-before[0]),
@@ -184,7 +195,14 @@ class Analysis:
                             acq=np.minimum(acq,margin)
                             if lower<=1e-9:
                                 missing.append(f"arrival {t} {cell}: unresolved reference")
+                                if first_gap is None:
+                                    first_gap=dict(arrival=t,source=s,visit=v.visit,reason="unresolved reference")
+                            elif first_bound is None and margin[0]<-1e-9:
+                                acquisition_miss=dict(arrival=t,source=s,visit=v.visit,reason="acquisition",
+                                                      score=float(full[0]),target=float(full[0]-margin[0]))
                 prior[s]=little
+            if first_bound is None:
+                first_bound=acquisition_miss or retention_miss
             bad=(acq[0]<-1e-9 or drop[0]>5.+1e-9 or missing)
             if bad and first is None:
                 first=dict(arrival=t,source=v.source,reason=missing[-1] if missing else
@@ -196,12 +214,15 @@ class Analysis:
                                 component_seconds=dict(costs)))
         if not acquisition_cells:
             missing.append("no qualified acquisition visit observed")
+            if first_gap is None:
+                first_gap=dict(arrival=through,source=None,reason="no qualified acquisition visit")
         joint=np.minimum(acq,5.-drop)
         lower=float(np.quantile(joint[1:],.05)) if self.draws else None
         feasible=not missing and joint[0]>=-1e-9
         return dict(phase=phase,family=family,candidate=number,seed=self.seed,through=through,required_cells=acquisition_cells,
                     feasible=bool(feasible),uncertainty_supported=bool(feasible and lower is not None and lower>=-1e-9),
                     joint_lower95=lower,joint_margin=float(joint[0]),violation_points=max(0.,float(-joint[0])),
-                    unresolved=missing,first_violation=first,seconds=sum(costs.values()),inclusive_fpe=fpe,
+                    unresolved=missing,first_violation=first,first_bound_miss=first_bound,first_measurement_gap=first_gap,
+                    seconds=sum(costs.values()),inclusive_fpe=fpe,
                     arithmetic_fpe=arithmetic,costs=dict(costs),details=details)
 

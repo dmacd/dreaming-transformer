@@ -57,6 +57,8 @@ def publish(root,out,archive=ZIP):
             r=read_json(p)
             if r["through"]!=50 or len(r["details"])!=50:
                 raise ValueError(p)
+            start=read_json(root/"trajectories/confirmation"/f"{family}-{n}"/str(seed)/"start.json")
+            r["setting"]=start["identity"]["family"]
             res.append(r)
     for name in ("frozen.json","qualification.json","budget.json","selected-checkpoints.json","search-lanes.json","outcome.json"):
         shutil.copy2(root/name,out/name)
