@@ -21,6 +21,8 @@ Worker cost events and predictions are in `~/dreaming-transformer-economics/runs
 
 DT budgets dream writing and practice per incoming prompt-plus-answer token after clipping. Replay budgets old example presentations per incoming example. Its batch traces record actual target-token costs, presentation ages and repeated prompts.
 
+The published cost-event file includes every fully written stage. A development stage after its candidate's last restartable checkpoint has `checkpoint_committed=false`. These stages retain their predictions and measured events. The physical attempt records also charge time spent in an arrival interrupted before its stage file was written.
+
 Run the CPU protocol tests with the archive path available.
 
 ```bash

@@ -75,9 +75,10 @@ def publish(root,out,archive=ZIP):
     replay_rows=[]
     events_path=out/"cost-events.jsonl.gz"
     with gzip.open(events_path,"wt",encoding="utf8",compresslevel=4) as events:
-        def ledger(id,stage,records):
+        def ledger(id,stage,records,checkpoint_committed=True):
             for i,e in enumerate(records):
-                events.write(json.dumps(dict(event_id=f"{id}/{stage}/{i}",**e),separators=(",",":"))+"\n")
+                events.write(json.dumps(dict(event_id=f"{id}/{stage}/{i}",checkpoint_committed=checkpoint_committed,**e),
+                                        separators=(",",":"))+"\n")
         for control in sorted((root/"references").rglob("complete.json")):
             d=read_json(control);ledger(str(control.relative_to(root)),0,d["costs"])
         for phase in ("development","confirmation"):
@@ -99,9 +100,10 @@ def publish(root,out,archive=ZIP):
                     members.extend([start,path/"committed.json",*configscores])
                     for file in sorted(path.glob("stage-*.json.gz")):
                         stage=raw_stage(file)
-                        if stage["stage"]<=status["stage"]:
-                            ledger(run,stage["stage"],stage["events"])
-                            audit_seconds[phase]+=sum(e["occupied_seconds"] for e in stage["events"] if e["ledger"]=="audit")
+                        committed=stage["stage"]<=status["stage"]
+                        ledger(run,stage["stage"],stage["events"],checkpoint_committed=committed)
+                        audit_seconds[phase]+=sum(e["occupied_seconds"] for e in stage["events"] if e["ledger"]=="audit")
+                        if committed:
                             if phase=="development":
                                 audited={(r["source"],r["id"]):r["text"] for r in stage["audits"]}
                                 for r in stage["service"]:
@@ -225,6 +227,9 @@ def publish(root,out,archive=ZIP):
             tau_start=median(r["reference_seconds_per_sequence"] for r in calib),tau_end=median(r["reference_seconds_per_sequence"] for r in final),
             reference_gain_cells=freeze["reference"]["required"],feasible_both=feasible,ratios=ratios,
             search_allowance_hours=freeze["search_budget"]["family_worker_seconds_cap"]/3600,
+            development_coverage={f:dict(attempted=sum(c["phase"]=="development" and c["family"]==f for c in configurations),
+                                         full_horizon=sum(c["phase"]=="development" and c["family"]==f and c["analyzed"]==50 for c in configurations))
+                                  for f in NAMES},
             search_hours={f:sum(r["seconds"] for r in jobs if r["label"].startswith((f"tune-{f}-",f"pilot-{f}-")))/3600 for f in NAMES},
             trajectories=[{k:v for k,v in r.items() if k!="details"} for r in res])
     save_json(out/"summary.json",summary)

@@ -175,12 +175,15 @@ def report(out,summary,runs,freeze):
     para("Search and service","sub")
     service_keys={"reader_inference","archive_lookup","prompt_encoding","query_overhead"}
     init_keys={"method_initialization","trace_initialization"}
-    tab(["Family","Search GPU-h","Allowance GPU-h","Init min¹","Update min¹","Service min¹"],
-        [[NAMES[f],f"{summary['search_hours'][f]:.2f}",f"{summary['search_allowance_hours']:.2f}",
+    coverage=summary["development_coverage"]
+    tab(["Family","Settings at 50 / tried","Search GPU-h","Allowance GPU-h","Init min¹","Update min¹","Service min¹"],
+        [[NAMES[f],f"{coverage[f]['full_horizon']} / {coverage[f]['attempted']}",f"{summary['search_hours'][f]:.2f}",f"{summary['search_allowance_hours']:.2f}",
           f"{sum(sum(v for k,v in by[f,s]['costs'].items() if k in init_keys) for s in CONFIRM)/120:.2f}",
           f"{sum(sum(v for k,v in by[f,s]['costs'].items() if k not in service_keys|init_keys) for s in CONFIRM)/120:.2f}",
-          f"{sum(sum(v for k,v in by[f,s]['costs'].items() if k in service_keys) for s in CONFIRM)/120:.2f}"] for f in NAMES],[106,80,87,72,85,81])
-    para("¹ Mean of the two held-out trajectories. Query service uses batches of eight. Extra evaluations run with disposable query state. "
+          f"{sum(sum(v for k,v in by[f,s]['costs'].items() if k in service_keys) for s in CONFIRM)/120:.2f}"] for f in NAMES],[98,62,68,76,59,74,76])
+    overrun=max(0.,max(summary["search_hours"].values())-summary["search_allowance_hours"])*3600
+    para(f"¹ Mean of the two held-out trajectories. Search costs include worker shutdown. The largest measured excess over the family allowance was {overrun:.0f} seconds. "
+         "Query service uses batches of eight. Extra evaluations run with disposable query state. "
          "The 7B scaling study informed fixed-anchor dreaming, fresh top-32 targets and interleaved replay. All throughput and performance figures here were measured on TRACE with one L40S per trajectory.","note")
     phases=summary.get("phase_gpu_hours",{})
     if phases:
