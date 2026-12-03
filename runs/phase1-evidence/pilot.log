@@ -1,0 +1,3 @@
+2026-11-18T20:22:22Z WAITING_FOR_PREPARATION
+2026-11-18T20:22:22Z RUNNING timed/finetune_nodream
+2026-11-18T20:22:57Z STOPPED timed/finetune_nodream exited with status 1. See its run.log.

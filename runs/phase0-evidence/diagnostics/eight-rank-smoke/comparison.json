@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "world_size": 8,
+  "nccl_p2p_disabled": true,
+  "model": "synthetic 2-layer OLMo 2",
+  "checkpoint_night": 1,
+  "comparison_through": 2,
+  "matched_fields": [
+    "eval",
+    "drift",
+    "kl_bed",
+    "sameday",
+    "midday",
+    "dream_stats",
+    "dream_kinds",
+    "dream_hashes",
+    "held_hash",
+    "losses",
+    "grad_norm_mean"
+  ],
+  "snapshot_weights_equal": true,
+  "cache_checks": [
+    {
+      "max_tv": 0.0,
+      "mean_tv": 0.0
+    },
+    {
+      "max_tv": 0.0,
+      "mean_tv": 0.0
+    }
+  ]
+}

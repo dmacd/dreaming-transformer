@@ -1,0 +1,27 @@
+test_colab_split_and_first_pass_follow_original_rng (test_data.DataTests.test_colab_split_and_first_pass_follow_original_rng) ... ok
+test_streaming_windows_keep_only_complete_rows (test_data.DataTests.test_streaming_windows_keep_only_complete_rows) ... ok
+test_t9_audit_catches_overlaps_between_stride_positions (test_data.DataTests.test_t9_audit_catches_overlaps_between_stride_positions) ... ok
+test_t9_bundle_hash_is_stable_and_checked (test_data.DataTests.test_t9_bundle_hash_is_stable_and_checked) ... ok
+test_t9_stream_quotas (test_data.DataTests.test_t9_stream_quotas) ... ok
+test_t9_windows_are_disjoint_and_reproducible (test_data.DataTests.test_t9_windows_are_disjoint_and_reproducible) ... ok
+test_dream_target_retains_teacher_head_and_detaches_tail (test_dreams.DreamTests.test_dream_target_retains_teacher_head_and_detaches_tail) ... ok
+test_pdf_excludes_special_starts (test_dreams.DreamTests.test_pdf_excludes_special_starts) ... ok
+test_t3_fixed_teacher_and_ema_have_expected_weights (test_dreams.DreamTests.test_t3_fixed_teacher_and_ema_have_expected_weights) ... ok
+test_t4_precomputed_matches_live (test_dreams.DreamTests.test_t4_precomputed_matches_live) ... ok
+test_t7_cache_matches_full_pass (test_dreams.DreamTests.test_t7_cache_matches_full_pass) ... ok
+test_t8_fixed_prefix_samples_softmax (test_dreams.DreamTests.test_t8_fixed_prefix_samples_softmax) ... ok
+test_ema_writes_after_each_preceding_stretch (test_schedule.ScheduleTests.test_ema_writes_after_each_preceding_stretch) ... ok
+test_once_probes_precede_evening_passes (test_schedule.ScheduleTests.test_once_probes_precede_evening_passes) ... ok
+test_t1_reference_spread (test_schedule.ScheduleTests.test_t1_reference_spread) ... ok
+test_t2_budget_and_window_coverage (test_schedule.ScheduleTests.test_t2_budget_and_window_coverage) ... ok
+test_bfloat16_snapshot_reloads_without_mutating_learner (test_training.TrainingTests.test_bfloat16_snapshot_reloads_without_mutating_learner) ... ok
+test_failed_checkpoint_publication_can_retry (test_training.TrainingTests.test_failed_checkpoint_publication_can_retry) ... ok
+test_fp16_samples_are_scored_by_the_bf16_anchor (test_training.TrainingTests.test_fp16_samples_are_scored_by_the_bf16_anchor) ... ok
+test_t4_metrics_and_t5_pool_hashes_on_day_one (test_training.TrainingTests.test_t4_metrics_and_t5_pool_hashes_on_day_one) ... ok
+test_t6_resume_from_night_four (test_training.TrainingTests.test_t6_resume_from_night_four) ... ok
+test_text_loss_guard_separates_domain_changes_from_spikes (test_training.TrainingTests.test_text_loss_guard_separates_domain_changes_from_spikes) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 12.650s
+
+OK

@@ -1,0 +1,137 @@
+[
+  {
+    "run": "timed/finetune_nodream",
+    "seconds": 35.04698790801922,
+    "exit_code": 1
+  },
+  {
+    "run": "timed/finetune_nodream",
+    "seconds": 580.2180515709915,
+    "exit_code": 0
+  },
+  {
+    "run": "timed/finetune_free",
+    "seconds": 1548.9094671919884,
+    "exit_code": 0
+  },
+  {
+    "run": "timed/day_whole_morning_evening_dawn",
+    "seconds": 1594.0645731390105,
+    "exit_code": 0
+  },
+  {
+    "run": "timed/day_whole_morning_evening_dawn_live",
+    "seconds": 1811.1571175429854,
+    "exit_code": 0
+  },
+  {
+    "run": "diagnostic/t4-targets",
+    "seconds": 59.0,
+    "exit_code": 0
+  },
+  {
+    "run": "diagnostic/t4-corrected",
+    "seconds": 57.0,
+    "exit_code": 0
+  },
+  {
+    "run": "timed/finetune_nodream",
+    "seconds": 580.3167103090091,
+    "exit_code": 0
+  },
+  {
+    "run": "timed/finetune_free",
+    "seconds": 1542.5618987969938,
+    "exit_code": 0
+  },
+  {
+    "run": "timed/day_whole_morning_evening_dawn",
+    "seconds": 1597.2418346269988,
+    "exit_code": 0
+  },
+  {
+    "run": "timed/day_whole_morning_evening_dawn_live",
+    "seconds": 1810.4689583879954,
+    "exit_code": 0
+  },
+  {
+    "run": "timed/day_whole_morning_evening_once",
+    "seconds": 1595.503520141996,
+    "exit_code": 0
+  },
+  {
+    "run": "timed/day_whole_ema_2day",
+    "seconds": 1938.9849909420009,
+    "exit_code": 0
+  },
+  {
+    "run": "rates/3e-06/finetune_free",
+    "seconds": 12876.087407949002,
+    "exit_code": 0
+  },
+  {
+    "run": "rates/3e-06/finetune_nodream",
+    "seconds": 4288.961449424009,
+    "exit_code": 0
+  },
+  {
+    "run": "rates/1e-05/finetune_free",
+    "seconds": 13068.127987368003,
+    "exit_code": 0
+  },
+  {
+    "run": "rates/1e-05/finetune_nodream",
+    "seconds": 4295.601594074018,
+    "exit_code": 0
+  },
+  {
+    "run": "rates/3e-05/finetune_free",
+    "seconds": 13062.542063483997,
+    "exit_code": 0
+  },
+  {
+    "run": "rates/3e-05/finetune_nodream",
+    "seconds": 4287.436658272985,
+    "exit_code": 0
+  },
+  {
+    "run": "novelty/dutch",
+    "seconds": 589.4492932899739,
+    "exit_code": 0
+  },
+  {
+    "run": "novelty/pubmed",
+    "seconds": 587.2415627459995,
+    "exit_code": 0
+  },
+  {
+    "run": "novelty/french",
+    "seconds": 589.7903559939878,
+    "exit_code": 0
+  },
+  {
+    "run": "diagnostic/t3-anchors",
+    "seconds": 130.0,
+    "exit_code": 0
+  },
+  {
+    "run": "novelty-seed1/code",
+    "seconds": 589.0,
+    "exit_code": 0
+  },
+  {
+    "run": "novelty-seed1/dutch",
+    "seconds": 588.0,
+    "exit_code": 0
+  },
+  {
+    "run": "novelty-seed1/pubmed",
+    "seconds": 589.0,
+    "exit_code": 0
+  },
+  {
+    "run": "novelty-seed1/french",
+    "seconds": 587.0,
+    "exit_code": 0
+  }
+]

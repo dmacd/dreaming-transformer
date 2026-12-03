@@ -1,0 +1,122 @@
+{
+  "arm": "finetune_nodream",
+  "profile": "pdf",
+  "model": "allenai/OLMo-2-1124-7B",
+  "revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+  "days": 1,
+  "world_size": 8,
+  "fsdp2": true,
+  "first_day_domain": "pubmed",
+  "device": "NVIDIA L40S",
+  "precision": "bf16",
+  "checkpoint_activations": true,
+  "reshard_after_forward": "full",
+  "protocol": {
+    "text_length": 256,
+    "batch_size": 16,
+    "windows": 640,
+    "holdout": 32,
+    "dreams": 2048,
+    "dream_length": 128,
+    "burn": 16,
+    "top_k": 32,
+    "held_dreams": 64,
+    "block_steps": 160,
+    "stretch_size": 4,
+    "repeat_gap": 2,
+    "base_dreams": 512
+  },
+  "options": {
+    "arm": "finetune_nodream",
+    "seed": 1,
+    "learning_rate": 3e-06,
+    "generation_batch": 16,
+    "checkpoint_every": 6,
+    "colab": false,
+    "live_fixed_targets": false,
+    "ema_tau": 776,
+    "validate_cache": true,
+    "snapshot_nights": [],
+    "fp16_dreams": true
+  },
+  "data": {
+    "model": "allenai/OLMo-2-1124-7B",
+    "revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "colab": false,
+    "candidate_domain": "pubmed",
+    "candidate_source": {
+      "api": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+      "query": "SRC:MED AND HAS_ABSTRACT:Y AND OPEN_ACCESS:Y AND FIRST_PDATE:[2025-06-01 TO 2025-06-30]",
+      "licenses": [
+        "cc by",
+        "cc0"
+      ]
+    },
+    "raw_snapshot_sha256": "017c947c829422288bfefc0e0505303ed20b4ab2b98efd92db9ccd293d309295",
+    "document_split": {
+      "rule": "SHA-256 document-ID order, first fifth reserved for evaluation",
+      "ordered_id_sha256": "ae81dac2ae65a5f23eb92e41ac65c569229239154946495d9a19505f616cc6be",
+      "evaluation_documents": 199,
+      "training_documents": 799
+    },
+    "window_counts": {
+      "evaluation_candidates": 249,
+      "training_candidates": 997,
+      "removed_by_overlap_filter": 1
+    }
+  },
+  "data_hashes": {
+    "train/pubmed": "841fd1f763114ed1d4cb9ebbc2f010bc5c6b64653caa33c31721b1b132e8a20a",
+    "eval/c4": "2b0f8e1fa6d0613cf6872dbe1bc9ada6884de20252a6a2f384dc3e675c737375",
+    "eval/code": "be409d1b5df54a17180bb5989d1e4730900809112ba33606672447301cd1359d",
+    "eval/dutch": "4f25566f0da919e5dabc8643da271f57307f1c21ca10adf7c426b5be3f4f2fac",
+    "eval/french": "294a6def26dadf7d6b49e2aca97dea0925552475b7dfbd40686c5ce36e5f0919",
+    "eval/german": "0bc6e3f48137216bbc2a47af6722106b84bf3201cd77dd43cdc7f6d8fa539302",
+    "eval/pile": "7c0c05079e6a9491032414e4d9888e18d92e77ae25f3d3e55941ffee95cbc119",
+    "eval/pubmed": "1db10c9364ef19245ae867c23aee4b6ad847db3d7fe6963bc4fa92b2bae12e36",
+    "eval/web": "683f1dea272300f9039ec0b152d6a1d76bf9d4d0409cbe62949c57dbbb35b689",
+    "general": "889c5febd870fa6d31558c3cf2e2e66921eb0baaabe395d05d70437760ad3ccd"
+  },
+  "tokenizer": {
+    "vocab": 100352,
+    "bos": null,
+    "special": [
+      100256,
+      100257,
+      100258,
+      100259,
+      100260,
+      100261,
+      100262,
+      100263,
+      100264,
+      100265,
+      100266,
+      100267,
+      100268,
+      100269,
+      100270,
+      100271,
+      100272,
+      100273,
+      100274,
+      100275,
+      100276,
+      100277
+    ]
+  },
+  "packages": {
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.6",
+    "datasets": "4.4.2",
+    "accelerate": "1.12.0"
+  },
+  "image_id": "sha256:1c00ab0a587ae528d0258a6664952876249f29dfe4c06d45810d21951ea90111",
+  "distributed_environment": {
+    "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+    "NCCL_P2P_DISABLE": "1",
+    "NCCL_SOCKET_IFNAME": "lo"
+  },
+  "source_sha256": "4cd9e4ad84b53c46485465941fd86703c576a4c8f36f2bdb9bb1cfb55677a814"
+}

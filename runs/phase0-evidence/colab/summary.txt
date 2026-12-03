@@ -1,0 +1,13 @@
+GPT-2 Phase 0 validation
+Values show measured CE or drift and its delta from the reference mean.
+
+gpt2 finetune_free learned 3.1021 (+0.0031) lost 0.0690 (+0.0010) web_end 3.7792 (-0.0048) drift 0.1928 (-0.0022) PASS
+gpt2 finetune_nodream learned 3.1467 (+0.0027) lost 0.2713 (+0.0043) web_end 3.9421 (-0.0059) drift 0.4786 (-0.0004) PASS
+gpt2 day_whole_morning_evening_dawn learned 3.1299 (+0.0049) lost 0.0574 (-0.0056) web_end 3.7912 (+0.0062) drift 0.1931 (-0.0039) PASS
+gpt2 day_whole_ema_2day learned 3.1496 (-0.0004) lost 0.0512 (+0.0052) web_end 3.7740 (-0.0030) drift 0.1879 (+0.0009) PASS
+gpt2-medium finetune_free learned 2.8620 (-0.0080) lost 0.0413 (+0.0003) web_end 3.4652 (+0.0042) drift 0.2152 (+0.0002) PASS
+gpt2-medium day_whole_morning_evening_once learned 2.8613 (-0.0107) lost 0.0360 (-0.0060) web_end 3.4653 (+0.0033) drift 0.2271 (+0.0081) PASS
+
+Complete 6/6
+GPT-2 lost ratio 3.9318253591799968
+Suite status pass

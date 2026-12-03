@@ -1,0 +1,72 @@
+[
+  {
+    "run": "seed-0/finetune_free",
+    "started_at": "2026-11-24T02:22:52.232043+00:00",
+    "seconds": 54693.048921874026,
+    "exit_code": 0,
+    "ended_at": "2026-11-24T17:34:25.281531+00:00"
+  },
+  {
+    "run": "seed-0/finetune_nodream",
+    "started_at": "2026-11-24T17:34:25.465862+00:00",
+    "seconds": 17793.70131409797,
+    "exit_code": 0,
+    "ended_at": "2026-11-24T22:30:59.167555+00:00"
+  },
+  {
+    "run": "seed-0/day_whole_morning_evening_dawn",
+    "started_at": "2026-11-24T22:30:59.280458+00:00",
+    "seconds": 56676.57151630102,
+    "exit_code": 0,
+    "ended_at": "2026-11-25T14:15:35.852422+00:00"
+  },
+  {
+    "run": "seed-0/day_whole_morning_evening_once",
+    "started_at": "2026-11-25T14:15:36.025031+00:00",
+    "seconds": 56702.55002506799,
+    "exit_code": 0,
+    "ended_at": "2026-11-26T06:00:38.575617+00:00"
+  },
+  {
+    "run": "seed-0/day_whole_ema_2day",
+    "started_at": "2026-11-26T06:00:38.751270+00:00",
+    "seconds": 69354.3220425871,
+    "exit_code": 0,
+    "ended_at": "2026-11-27T01:16:33.073887+00:00"
+  },
+  {
+    "run": "seed-1/finetune_free",
+    "started_at": "2026-11-27T01:16:34.721975+00:00",
+    "seconds": 54721.68048824498,
+    "exit_code": 0,
+    "ended_at": "2026-11-27T16:28:36.403199+00:00"
+  },
+  {
+    "run": "seed-1/finetune_nodream",
+    "started_at": "2026-11-27T16:28:36.573173+00:00",
+    "seconds": 17796.62635898299,
+    "exit_code": 0,
+    "ended_at": "2026-11-27T21:25:13.199993+00:00"
+  },
+  {
+    "run": "seed-1/day_whole_morning_evening_dawn",
+    "started_at": "2026-11-27T21:25:13.343553+00:00",
+    "seconds": 56630.821101840935,
+    "exit_code": 0,
+    "ended_at": "2026-11-28T13:09:04.165172+00:00"
+  },
+  {
+    "run": "seed-1/day_whole_morning_evening_once",
+    "started_at": "2026-11-28T13:09:04.293544+00:00",
+    "seconds": 56666.28722245898,
+    "exit_code": 0,
+    "ended_at": "2026-11-29T04:53:30.581227+00:00"
+  },
+  {
+    "run": "seed-1/day_whole_ema_2day",
+    "started_at": "2026-11-29T04:53:30.747820+00:00",
+    "seconds": 69328.74244546099,
+    "exit_code": 0,
+    "ended_at": "2026-11-30T00:08:59.490754+00:00"
+  }
+]

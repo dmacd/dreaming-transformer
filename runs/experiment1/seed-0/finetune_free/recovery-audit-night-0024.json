@@ -1,0 +1,10 @@
+{
+  "observed_utc": "2026-11-24T12:08:04.142662+00:00",
+  "owner": "/pilot/seed-0/finetune_free",
+  "night": 24,
+  "nights_in_order": true,
+  "shards": 8,
+  "bytes_in_shards": 87597435775,
+  "disk_free_bytes": 844969279488,
+  "directory": "night-0024-e85a66a47eb6435bb3d032f0320cc8ca"
+}

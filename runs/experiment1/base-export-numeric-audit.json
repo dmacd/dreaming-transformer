@@ -1,0 +1,5 @@
+{
+  "export": "night-0000-11540d8a82034454a0a26917697b2fa3",
+  "matching_tensors_after_fp32_to_bf16": 355,
+  "matching_parameters": 7298617344
+}

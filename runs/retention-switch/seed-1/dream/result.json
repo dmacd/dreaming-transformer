@@ -1,0 +1,72 @@
+{
+  "method": "dream",
+  "seed": 1,
+  "model": "allenai/OLMo-2-1124-7B",
+  "revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+  "checkpoint": "night-0001-fb576c77d1e34062901cde3d334d83b1",
+  "adam_step_at_switch": 114,
+  "source_sha256": "f9342d594834424cce516b44434fc73edeec5aa9e50258a43772dbbe16b0d631",
+  "data_manifest_sha256": "7849488bf154f8277936076d19260899a284d964645d097205f699b711f30fd8",
+  "image": "sha256:1c00ab0a587ae528d0258a6664952876249f29dfe4c06d45810d21951ea90111",
+  "gpu_model": "NVIDIA L40S",
+  "world_size": 8,
+  "learning_rate": 3e-06,
+  "match_tolerance": 0.02,
+  "base_ce": {
+    "dutch": 2.754893396049738,
+    "german": 2.2059000078588724,
+    "web": 2.242540528997779
+  },
+  "after_dutch_ce": {
+    "dutch": 2.6066939495503902,
+    "german": 2.2836722191423178,
+    "web": 2.2790507338941097
+  },
+  "restore_max_ce_difference": 0.0,
+  "german_days": [
+    {
+      "night": 2,
+      "ce": {
+        "dutch": 2.5145542547106743,
+        "german": 2.13980077765882,
+        "web": 2.2450104989111423
+      },
+      "fresh_text_sha256": "0a6464ce347063de5e313ca51a9ab6fe01d3d8a0c4864520cdde8777d5fd4062",
+      "steps": {
+        "text": 114,
+        "dream": 274
+      },
+      "training_seconds": 1350.3592014480382,
+      "training_gpu_hours": 3.000798225440085,
+      "pool_seconds": 90.69001450494397,
+      "pool_windows": 2048,
+      "pool_sha256": "67a7108d0b23157027920334aa22031f10d59637ad6334d27667741914640394",
+      "archive_windows": 0,
+      "archive_sha256": null,
+      "replayed_windows": {},
+      "target_seconds": null
+    },
+    {
+      "night": 3,
+      "ce": {
+        "dutch": 2.519912738353014,
+        "german": 2.10097692720592,
+        "web": 2.2411703672260046
+      },
+      "fresh_text_sha256": "3c388e0f6d3e55c134ea55b6f8998cd025e03457163cde4b867e854d5777be86",
+      "steps": {
+        "text": 114,
+        "dream": 274
+      },
+      "training_seconds": 1350.0047035289463,
+      "training_gpu_hours": 3.0000104522865474,
+      "pool_seconds": 90.38095327396877,
+      "pool_windows": 2048,
+      "pool_sha256": "c33e2d0c8941418c9072d31b19b6d4e45114880be228426edb123b9a842af24a",
+      "archive_windows": 0,
+      "archive_sha256": null,
+      "replayed_windows": {},
+      "target_seconds": null
+    }
+  ]
+}

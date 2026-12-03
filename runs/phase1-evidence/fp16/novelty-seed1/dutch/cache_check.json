@@ -1,0 +1,6 @@
+{
+  "max_tv": 0.007338572293519974,
+  "mean_tv": 0.0005620042650172343,
+  "precision": "fp16",
+  "attention": "math_sdpa"
+}

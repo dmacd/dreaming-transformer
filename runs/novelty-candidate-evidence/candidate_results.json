@@ -1,0 +1,150 @@
+{
+  "model": "allenai/OLMo-2-1124-7B",
+  "revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+  "rate": 3e-06,
+  "threshold_nats": 0.05,
+  "node_hour_limit": 2.0,
+  "complete": true,
+  "runs": {
+    "code": {
+      "0": {
+        "ce_before": 1.83002904150635,
+        "ce_after": 1.7851824518293142,
+        "ce_drop": 0.04484658967703581,
+        "wiki_text_ce_rise": 0.055576080456376076,
+        "source": {
+          "repository": "JuliaLang/julia",
+          "release": "v1.12.5",
+          "revision": "5fe89b8ddc166260bfcd4a195b305aff0ccad686",
+          "archive": "https://codeload.github.com/JuliaLang/julia/tar.gz/5fe89b8ddc166260bfcd4a195b305aff0ccad686",
+          "archive_sha256": "b356064a31cd96608ebc6743cf1a012dba56526acad0f6c08dec369f03d1a305",
+          "license": "MIT"
+        },
+        "raw_snapshot_sha256": "9210355ad85709ca6874009c90d20ba530469f97d6173f320b018748b98c1077",
+        "seconds_in_day": 455.53909905208275
+      },
+      "1": {
+        "ce_before": 1.83002904150635,
+        "ce_after": 1.7650574743747711,
+        "ce_drop": 0.06497156713157892,
+        "wiki_text_ce_rise": 0.04950198344886303,
+        "source": {
+          "repository": "JuliaLang/julia",
+          "release": "v1.12.5",
+          "revision": "5fe89b8ddc166260bfcd4a195b305aff0ccad686",
+          "archive": "https://codeload.github.com/JuliaLang/julia/tar.gz/5fe89b8ddc166260bfcd4a195b305aff0ccad686",
+          "archive_sha256": "b356064a31cd96608ebc6743cf1a012dba56526acad0f6c08dec369f03d1a305",
+          "license": "MIT"
+        },
+        "raw_snapshot_sha256": "9210355ad85709ca6874009c90d20ba530469f97d6173f320b018748b98c1077",
+        "seconds_in_day": 455.26245470310096
+      }
+    },
+    "dutch": {
+      "0": {
+        "ce_before": 2.754893396049738,
+        "ce_after": 2.6150383334606886,
+        "ce_drop": 0.13985506258904934,
+        "wiki_text_ce_rise": 0.0346936360001564,
+        "source": {
+          "api": "https://nl.wikipedia.org/w/api.php",
+          "language": "nl",
+          "first_revision_from_utc": "2026-10-26T00:00:00Z",
+          "first_revision_to_utc": "2026-11-19T22:39:00Z",
+          "selection": "nonredirect mainspace creation revisions",
+          "parser": "mwparserfromhell 0.7.2"
+        },
+        "raw_snapshot_sha256": "cbab45d76494c61e883251159608fb47bda348c25de41d69b7cc94304bffa4ea",
+        "seconds_in_day": 455.65080719802063
+      },
+      "1": {
+        "ce_before": 2.754893396049738,
+        "ce_after": 2.6066939495503902,
+        "ce_drop": 0.1481994464993477,
+        "wiki_text_ce_rise": 0.03651020489633083,
+        "source": {
+          "api": "https://nl.wikipedia.org/w/api.php",
+          "language": "nl",
+          "first_revision_from_utc": "2026-10-26T00:00:00Z",
+          "first_revision_to_utc": "2026-11-19T22:39:00Z",
+          "selection": "nonredirect mainspace creation revisions",
+          "parser": "mwparserfromhell 0.7.2"
+        },
+        "raw_snapshot_sha256": "cbab45d76494c61e883251159608fb47bda348c25de41d69b7cc94304bffa4ea",
+        "seconds_in_day": 455.58479766501114
+      }
+    },
+    "pubmed": {
+      "0": {
+        "ce_before": 2.17198752425611,
+        "ce_after": 2.1840658970177174,
+        "ce_drop": -0.01207837276160717,
+        "wiki_text_ce_rise": 0.09606979228556156,
+        "source": {
+          "api": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+          "query": "SRC:MED AND HAS_ABSTRACT:Y AND OPEN_ACCESS:Y AND FIRST_PDATE:[2025-06-01 TO 2025-06-30]",
+          "licenses": [
+            "cc by",
+            "cc0"
+          ]
+        },
+        "raw_snapshot_sha256": "017c947c829422288bfefc0e0505303ed20b4ab2b98efd92db9ccd293d309295",
+        "seconds_in_day": 455.3089778799331
+      },
+      "1": {
+        "ce_before": 2.17198752425611,
+        "ce_after": 2.1736689265817404,
+        "ce_drop": -0.001681402325630188,
+        "wiki_text_ce_rise": 0.0907959695905447,
+        "source": {
+          "api": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+          "query": "SRC:MED AND HAS_ABSTRACT:Y AND OPEN_ACCESS:Y AND FIRST_PDATE:[2025-06-01 TO 2025-06-30]",
+          "licenses": [
+            "cc by",
+            "cc0"
+          ]
+        },
+        "raw_snapshot_sha256": "017c947c829422288bfefc0e0505303ed20b4ab2b98efd92db9ccd293d309295",
+        "seconds_in_day": 455.55159950698726
+      }
+    },
+    "french": {
+      "0": {
+        "ce_before": 2.3903501462191343,
+        "ce_after": 2.4249278269708157,
+        "ce_drop": -0.03457768075168133,
+        "wiki_text_ce_rise": 0.051533518359065056,
+        "source": {
+          "api": "https://fr.wikipedia.org/w/api.php",
+          "language": "fr",
+          "first_revision_from_utc": "2026-10-26T00:00:00Z",
+          "first_revision_to_utc": "2026-11-19T22:39:00Z",
+          "selection": "nonredirect mainspace creation revisions",
+          "parser": "mwparserfromhell 0.7.2"
+        },
+        "raw_snapshot_sha256": "8a674af5d2ace040edc73b3c1b245663445b2aa545e5de7aa0444ca1cd0f2932",
+        "seconds_in_day": 455.0187243720284
+      },
+      "1": {
+        "ce_before": 2.3903501462191343,
+        "ce_after": 2.418625880032778,
+        "ce_drop": -0.028275733813643456,
+        "wiki_text_ce_rise": 0.048321446403861046,
+        "source": {
+          "api": "https://fr.wikipedia.org/w/api.php",
+          "language": "fr",
+          "first_revision_from_utc": "2026-10-26T00:00:00Z",
+          "first_revision_to_utc": "2026-11-19T22:39:00Z",
+          "selection": "nonredirect mainspace creation revisions",
+          "parser": "mwparserfromhell 0.7.2"
+        },
+        "raw_snapshot_sha256": "8a674af5d2ace040edc73b3c1b245663445b2aa545e5de7aa0444ca1cd0f2932",
+        "seconds_in_day": 455.0862891859142
+      }
+    }
+  },
+  "elapsed_node_hours": 1.3043071512293924,
+  "passes_both_seeds": [
+    "dutch"
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "provenance": {
+    "model": "allenai/OLMo-2-1124-7B",
+    "revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "colab": false,
+    "candidate_domain": "dutch",
+    "candidate_source": {
+      "api": "https://nl.wikipedia.org/w/api.php",
+      "language": "nl",
+      "first_revision_from_utc": "2026-10-26T00:00:00Z",
+      "first_revision_to_utc": "2026-11-19T22:39:00Z",
+      "selection": "nonredirect mainspace creation revisions",
+      "parser": "mwparserfromhell 0.7.2"
+    },
+    "raw_snapshot_sha256": "cbab45d76494c61e883251159608fb47bda348c25de41d69b7cc94304bffa4ea",
+    "document_split": {
+      "rule": "SHA-256 document-ID order, first fifth reserved for evaluation",
+      "ordered_id_sha256": "1c7b1835697a80d1025e22b9116a996d92721b227b33d3e5857fe541469eae03",
+      "evaluation_documents": 103,
+      "training_documents": 415
+    },
+    "window_counts": {
+      "evaluation_candidates": 310,
+      "training_candidates": 1423,
+      "removed_by_overlap_filter": 2
+    },
+    "german_source": {
+      "dataset": "wikimedia/wikipedia",
+      "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa",
+      "config": "20231101.de",
+      "split": "train"
+    },
+    "german_input_sha256": "a9ddb6d67812b72196e074df5555dd7c075aaa7e89c06bef9b0cb4f61882149b",
+    "german_removed": 0,
+    "overlap_tokens": 32,
+    "overlap_stride": 1
+  },
+  "tensors": {
+    "train/dutch": {
+      "shape": [
+        640,
+        257
+      ],
+      "sha256": "0371a7c7c6f34d3141ac704c4868f4b955b2fcbfc0936927cf805da119462d5e"
+    },
+    "train/german": {
+      "shape": [
+        1280,
+        257
+      ],
+      "sha256": "ec7c7144c8160c0d942bda9786fff5d9c110b98c2056d9fd7f48c551211eb33b"
+    },
+    "eval/c4": {
+      "shape": [
+        128,
+        257
+      ],
+      "sha256": "2b0f8e1fa6d0613cf6872dbe1bc9ada6884de20252a6a2f384dc3e675c737375"
+    },
+    "eval/code": {
+      "shape": [
+        128,
+        257
+      ],
+      "sha256": "be409d1b5df54a17180bb5989d1e4730900809112ba33606672447301cd1359d"
+    },
+    "eval/dutch": {
+      "shape": [
+        128,
+        257
+      ],
+      "sha256": "9029e101a37c598c4351724bce89736b7d5d5207d6590e6d0c8ba27496abad90"
+    },
+    "eval/french": {
+      "shape": [
+        128,
+        257
+      ],
+      "sha256": "294a6def26dadf7d6b49e2aca97dea0925552475b7dfbd40686c5ce36e5f0919"
+    },
+    "eval/german": {
+      "shape": [
+        128,
+        257
+      ],
+      "sha256": "0bc6e3f48137216bbc2a47af6722106b84bf3201cd77dd43cdc7f6d8fa539302"
+    },
+    "eval/pile": {
+      "shape": [
+        128,
+        257
+      ],
+      "sha256": "7c0c05079e6a9491032414e4d9888e18d92e77ae25f3d3e55941ffee95cbc119"
+    },
+    "eval/pubmed": {
+      "shape": [
+        128,
+        257
+      ],
+      "sha256": "894ab82d5e68db8fc1b3f0675e3ab8f0922bf41f4858e16678c90eb33a1d4bdf"
+    },
+    "eval/web": {
+      "shape": [
+        128,
+        257
+      ],
+      "sha256": "683f1dea272300f9039ec0b152d6a1d76bf9d4d0409cbe62949c57dbbb35b689"
+    },
+    "general": {
+      "shape": [
+        1024,
+        257
+      ],
+      "sha256": "889c5febd870fa6d31558c3cf2e2e66921eb0baaabe395d05d70437760ad3ccd"
+    }
+  }
+}

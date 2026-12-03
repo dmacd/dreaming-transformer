@@ -88,6 +88,8 @@ Stop and report a projection over 1.5× the specification's estimate and obtain 
 
 ## Experiment 1 core replication
 
+The active 7B run uses the five required conditions, seeds 0 and 1, the pilot learning rate of 0.000003, and the expanded Dutch source. The researcher's decision on November 23 deferred additional historical-replay experiments. The five-condition run is projected at 139 eight-GPU node-hours before exports and checkpoints. [Active schedule and measurements](experiment1.md)
+
 | Arm | Implementation |
 | --- | --- |
 | `finetune_nodream` | N. Three shuffled passes at night, 114 text steps. |
@@ -110,6 +112,8 @@ Add `day_whole_ema_rolling` with τ=776 and 1552, both seeds. Keep the current a
 ### Experiment 3 calibration baselines
 
 Run `replay_stored` and `once_nodream` with both seeds. For stored replay, use a 4,096-window reservoir sampled uniformly from past learned windows and replace each N dream step with a 16-window replay text step starting on night 2. Update the reservoir after each day's training and checkpoint its sample count. Mark the stored-data arm as violating the no-archive rule in every table that includes it. For `once_nodream`, use D-once's text timing and shuffles with zero dream updates. Report prediction counts and elapsed time alongside retention because the baselines differ in optimizer work.
+
+The two-seed Dutch-to-German study compared dreaming with two historical replay schedules at equal measured GPU time over a two-day switch. [Focused replay results](retention_comparison.md)
 
 ### Experiment 4 capability evaluation
 

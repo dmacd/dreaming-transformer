@@ -1,0 +1,902 @@
+{
+  "0": [
+    {
+      "day": 1,
+      "sources": {
+        "code": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 2,
+      "sources": {
+        "code": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 3,
+      "sources": {
+        "code": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 4,
+      "sources": {
+        "code": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 5,
+      "sources": {
+        "code": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 6,
+      "sources": {
+        "code": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 7,
+      "sources": {
+        "german": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 8,
+      "sources": {
+        "german": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 9,
+      "sources": {
+        "german": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 10,
+      "sources": {
+        "german": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 11,
+      "sources": {
+        "german": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 12,
+      "sources": {
+        "german": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 13,
+      "sources": {
+        "code": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 14,
+      "sources": {
+        "code": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 15,
+      "sources": {
+        "german": {
+          "supplied": 480,
+          "withheld": 22,
+          "trained_once": 458,
+          "total_text_presentations": 1374
+        },
+        "dutch": {
+          "supplied": 160,
+          "withheld": 10,
+          "trained_once": 150,
+          "total_text_presentations": 450
+        }
+      }
+    },
+    {
+      "day": 16,
+      "sources": {
+        "german": {
+          "supplied": 320,
+          "withheld": 15,
+          "trained_once": 305,
+          "total_text_presentations": 915
+        },
+        "dutch": {
+          "supplied": 320,
+          "withheld": 17,
+          "trained_once": 303,
+          "total_text_presentations": 909
+        }
+      }
+    },
+    {
+      "day": 17,
+      "sources": {
+        "german": {
+          "supplied": 160,
+          "withheld": 13,
+          "trained_once": 147,
+          "total_text_presentations": 441
+        },
+        "dutch": {
+          "supplied": 480,
+          "withheld": 19,
+          "trained_once": 461,
+          "total_text_presentations": 1383
+        }
+      }
+    },
+    {
+      "day": 18,
+      "sources": {
+        "dutch": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 19,
+      "sources": {
+        "dutch": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 20,
+      "sources": {
+        "dutch": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 21,
+      "sources": {
+        "pubmed": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 22,
+      "sources": {
+        "pubmed": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 23,
+      "sources": {
+        "pubmed": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 24,
+      "sources": {
+        "pubmed": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 25,
+      "sources": {
+        "pubmed": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 26,
+      "sources": {
+        "pubmed": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 27,
+      "sources": {
+        "french": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 28,
+      "sources": {
+        "code": {
+          "supplied": 320,
+          "withheld": 17,
+          "trained_once": 303,
+          "total_text_presentations": 909
+        },
+        "pubmed": {
+          "supplied": 320,
+          "withheld": 15,
+          "trained_once": 305,
+          "total_text_presentations": 915
+        }
+      }
+    },
+    {
+      "day": 29,
+      "sources": {
+        "code": {
+          "supplied": 320,
+          "withheld": 16,
+          "trained_once": 304,
+          "total_text_presentations": 912
+        },
+        "pubmed": {
+          "supplied": 320,
+          "withheld": 16,
+          "trained_once": 304,
+          "total_text_presentations": 912
+        }
+      }
+    },
+    {
+      "day": 30,
+      "sources": {
+        "code": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 31,
+      "sources": {
+        "code": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 32,
+      "sources": {
+        "code": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 33,
+      "sources": {
+        "code": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 34,
+      "sources": {
+        "code": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 35,
+      "sources": {
+        "code": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 36,
+      "sources": {
+        "german": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 37,
+      "sources": {
+        "german": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 38,
+      "sources": {
+        "german": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    }
+  ],
+  "1": [
+    {
+      "day": 1,
+      "sources": {
+        "code": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 2,
+      "sources": {
+        "code": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 3,
+      "sources": {
+        "code": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 4,
+      "sources": {
+        "code": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 5,
+      "sources": {
+        "code": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 6,
+      "sources": {
+        "code": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 7,
+      "sources": {
+        "german": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 8,
+      "sources": {
+        "german": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 9,
+      "sources": {
+        "german": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 10,
+      "sources": {
+        "german": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 11,
+      "sources": {
+        "german": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 12,
+      "sources": {
+        "german": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 13,
+      "sources": {
+        "code": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 14,
+      "sources": {
+        "code": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 15,
+      "sources": {
+        "german": {
+          "supplied": 480,
+          "withheld": 23,
+          "trained_once": 457,
+          "total_text_presentations": 1371
+        },
+        "dutch": {
+          "supplied": 160,
+          "withheld": 9,
+          "trained_once": 151,
+          "total_text_presentations": 453
+        }
+      }
+    },
+    {
+      "day": 16,
+      "sources": {
+        "german": {
+          "supplied": 320,
+          "withheld": 17,
+          "trained_once": 303,
+          "total_text_presentations": 909
+        },
+        "dutch": {
+          "supplied": 320,
+          "withheld": 15,
+          "trained_once": 305,
+          "total_text_presentations": 915
+        }
+      }
+    },
+    {
+      "day": 17,
+      "sources": {
+        "german": {
+          "supplied": 160,
+          "withheld": 9,
+          "trained_once": 151,
+          "total_text_presentations": 453
+        },
+        "dutch": {
+          "supplied": 480,
+          "withheld": 23,
+          "trained_once": 457,
+          "total_text_presentations": 1371
+        }
+      }
+    },
+    {
+      "day": 18,
+      "sources": {
+        "dutch": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 19,
+      "sources": {
+        "dutch": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 20,
+      "sources": {
+        "dutch": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 21,
+      "sources": {
+        "pubmed": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 22,
+      "sources": {
+        "pubmed": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 23,
+      "sources": {
+        "pubmed": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 24,
+      "sources": {
+        "pubmed": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 25,
+      "sources": {
+        "pubmed": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 26,
+      "sources": {
+        "pubmed": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 27,
+      "sources": {
+        "french": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 28,
+      "sources": {
+        "code": {
+          "supplied": 320,
+          "withheld": 17,
+          "trained_once": 303,
+          "total_text_presentations": 909
+        },
+        "pubmed": {
+          "supplied": 320,
+          "withheld": 15,
+          "trained_once": 305,
+          "total_text_presentations": 915
+        }
+      }
+    },
+    {
+      "day": 29,
+      "sources": {
+        "code": {
+          "supplied": 320,
+          "withheld": 16,
+          "trained_once": 304,
+          "total_text_presentations": 912
+        },
+        "pubmed": {
+          "supplied": 320,
+          "withheld": 16,
+          "trained_once": 304,
+          "total_text_presentations": 912
+        }
+      }
+    },
+    {
+      "day": 30,
+      "sources": {
+        "code": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 31,
+      "sources": {
+        "code": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 32,
+      "sources": {
+        "code": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 33,
+      "sources": {
+        "code": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 34,
+      "sources": {
+        "code": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 35,
+      "sources": {
+        "code": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 36,
+      "sources": {
+        "german": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 37,
+      "sources": {
+        "german": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    },
+    {
+      "day": 38,
+      "sources": {
+        "german": {
+          "supplied": 640,
+          "withheld": 32,
+          "trained_once": 608,
+          "total_text_presentations": 1824
+        }
+      }
+    }
+  ]
+}

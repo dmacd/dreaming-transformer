@@ -1,0 +1,22 @@
+{
+  "revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+  "writer": "fp16_math_sdpa",
+  "scoring": "bf16_default",
+  "dream_count": 128,
+  "dream_hash": "8ae183b17b34ce878dae4616e8a8fe0236f1cb8f7a35ebe841bc9b2486e812a2",
+  "live_local_batch": 2,
+  "stored": {
+    "16": {
+      "max_probability_delta": 0.09509509801864624,
+      "different_token_ids": 130891,
+      "different_probabilities": 523975,
+      "comparisons": 524288
+    },
+    "2": {
+      "max_probability_delta": 0.0,
+      "different_token_ids": 0,
+      "different_probabilities": 0,
+      "comparisons": 524288
+    }
+  }
+}

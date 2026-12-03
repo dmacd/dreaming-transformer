@@ -1,0 +1,185 @@
+[
+  {
+    "night": 0,
+    "domain": null,
+    "kind": null,
+    "K": 1,
+    "eval": {
+      "c4": {
+        "ce": 2.702644681558013
+      },
+      "code": {
+        "ce": 1.8440802628174424
+      },
+      "dutch": {
+        "ce": 2.696059715002775
+      },
+      "french": {
+        "ce": 2.2550685480237007
+      },
+      "german": {
+        "ce": 2.2059000078588724
+      },
+      "pile": {
+        "ce": 2.5759466411545873
+      },
+      "pubmed": {
+        "ce": 2.1748973224312067
+      },
+      "web": {
+        "ce": 2.242540528997779
+      }
+    },
+    "drift": 0.0
+  },
+  {
+    "night": 1,
+    "domain": "code",
+    "kind": "new",
+    "K": 1,
+    "eval": {
+      "c4": {
+        "ce": 2.7364382669329643
+      },
+      "code": {
+        "ce": 1.9174714218825102
+      },
+      "dutch": {
+        "ce": 2.938647076487541
+      },
+      "french": {
+        "ce": 2.377694131806493
+      },
+      "german": {
+        "ce": 2.3826985713094473
+      },
+      "pile": {
+        "ce": 2.615214692428708
+      },
+      "pubmed": {
+        "ce": 2.2216101493686438
+      },
+      "web": {
+        "ce": 2.2989729065448046
+      }
+    },
+    "drift": 0.08015024947466065,
+    "kl_bed": {
+      "0": 0.12439895116169482
+    },
+    "sameday": {
+      "0": {
+        "code": 1.8440802628174424
+      }
+    },
+    "midday": {
+      "0": {
+        "web": 2.242540528997779
+      }
+    },
+    "day": {
+      "text": 114,
+      "dreams": 114,
+      "rem": 160,
+      "pools": [
+        2048
+      ],
+      "rems": [
+        160
+      ],
+      "cycles": 1,
+      "arrivals": 38,
+      "t_text": 364.2301566002425,
+      "t_dreams": 881.5216244069452,
+      "t_gen": 78.50982034401386,
+      "t_probe": 12.101384055975359,
+      "t_targets": 5.060344856989104,
+      "t_held_ref": 0.1565280500217341,
+      "t_writer": 10.952043932018569
+    },
+    "text_batches": 114,
+    "dream_batches": 114,
+    "rem_batches": 160,
+    "dream_stats": {
+      "0": {
+        "entropy": 2.864074230194092,
+        "surprisal": 2.9599785804748535,
+        "typicality": 1.5972673892974854,
+        "unique": 0.6922503113746643,
+        "degenerate": 0.00439453125,
+        "general_share": 0.6875
+      }
+    },
+    "dream_kinds": {
+      "0": {
+        "free": {
+          "general": 1408,
+          "code": 318,
+          "dutch": 7,
+          "french": 74,
+          "german": 24,
+          "pubmed": 217
+        }
+      }
+    },
+    "dream_hashes": {
+      "0": "b6c6fa5dd0e0b734fe14265ee1c53c830eed4bd938799400eae8bc39818fe29f"
+    },
+    "held_hash": "25b85a0b9a0537f47ce72771e1678223557adc674861838c18fd9fb5f11045a9",
+    "seconds": 1352.445518307999,
+    "t_eval": 57.49811907700496,
+    "seconds_total": 1409.943637385004,
+    "peak_mem_gb": 20.387393536,
+    "peak_reserved_gb": 33.961279488,
+    "memory_by_rank": [
+      {
+        "rank": 0,
+        "allocated_bytes": 20387393536,
+        "reserved_bytes": 33961279488
+      },
+      {
+        "rank": 1,
+        "allocated_bytes": 20387393536,
+        "reserved_bytes": 33961279488
+      },
+      {
+        "rank": 2,
+        "allocated_bytes": 20387393536,
+        "reserved_bytes": 33961279488
+      },
+      {
+        "rank": 3,
+        "allocated_bytes": 20387393536,
+        "reserved_bytes": 33961279488
+      },
+      {
+        "rank": 4,
+        "allocated_bytes": 20387393536,
+        "reserved_bytes": 33961279488
+      },
+      {
+        "rank": 5,
+        "allocated_bytes": 20387393536,
+        "reserved_bytes": 33961279488
+      },
+      {
+        "rank": 6,
+        "allocated_bytes": 20387393536,
+        "reserved_bytes": 33961279488
+      },
+      {
+        "rank": 7,
+        "allocated_bytes": 20387393536,
+        "reserved_bytes": 33961279488
+      }
+    ],
+    "lr": {
+      "0": 1e-05
+    },
+    "losses": {
+      "text": 1.0681471001160772,
+      "dream": 2.9417578547540373
+    },
+    "grad_norm_mean": 1.5652990347926576
+  }
+]

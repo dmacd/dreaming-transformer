@@ -1,0 +1,19 @@
+{
+  "model": "openai-community/gpt2-medium",
+  "revision": "6dcaa7a952f72f9298047fd5137cd6e4f05f41da",
+  "profile": "colab",
+  "learning_rate": 3e-05,
+  "days": 38,
+  "teacher_steps": [
+    776,
+    1552
+  ],
+  "seeds": [
+    0,
+    1
+  ],
+  "release": "/home/ubuntu/dreaming-transformer-phase0/releases/exp2-355m-30e81c92798cfa",
+  "image": "sha256:1c00ab0a587ae528d0258a6664952876249f29dfe4c06d45810d21951ea90111",
+  "controller_sha256": "77ddc1c900989d694039383681b577dabfff19b1f4bbff451ef2623c7ef43465",
+  "data_manifest_sha256": "d95824ffb26288efbaf6385536981ad291e5a129c5ee575676f1a0a8a183cc85"
+}

@@ -1,0 +1,70 @@
+{
+  "method": "plain",
+  "seed": 0,
+  "model": "allenai/OLMo-2-1124-7B",
+  "revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+  "checkpoint": "night-0001-89cd1326ed89471194a3df53dbcd4305",
+  "adam_step_at_switch": 114,
+  "source_sha256": "f9342d594834424cce516b44434fc73edeec5aa9e50258a43772dbbe16b0d631",
+  "data_manifest_sha256": "7849488bf154f8277936076d19260899a284d964645d097205f699b711f30fd8",
+  "image": "sha256:1c00ab0a587ae528d0258a6664952876249f29dfe4c06d45810d21951ea90111",
+  "gpu_model": "NVIDIA L40S",
+  "world_size": 8,
+  "learning_rate": 3e-06,
+  "match_tolerance": 0.02,
+  "base_ce": {
+    "dutch": 2.754893396049738,
+    "german": 2.2059000078588724,
+    "web": 2.242540528997779
+  },
+  "after_dutch_ce": {
+    "dutch": 2.6150383334606886,
+    "german": 2.280626829713583,
+    "web": 2.2772341649979353
+  },
+  "restore_max_ce_difference": 0.0,
+  "german_days": [
+    {
+      "night": 2,
+      "ce": {
+        "dutch": 3.3093244060873985,
+        "german": 2.231957418844104,
+        "web": 2.2946955766528845
+      },
+      "fresh_text_sha256": "1f4985dbe559d2f316df69ed05e1a8c70e4a7f0baee7d1dc19a994c7f9fca057",
+      "steps": {
+        "text": 114
+      },
+      "training_seconds": 371.88616520306095,
+      "training_gpu_hours": 0.8264137004512465,
+      "pool_seconds": 0.0,
+      "pool_windows": 0,
+      "pool_sha256": null,
+      "archive_windows": 0,
+      "archive_sha256": null,
+      "replayed_windows": {},
+      "target_seconds": null
+    },
+    {
+      "night": 3,
+      "ce": {
+        "dutch": 3.1607457287609577,
+        "german": 2.2271884363144636,
+        "web": 2.3045769296586514
+      },
+      "fresh_text_sha256": "b6b139c133d99a996e8cc65702c566cf487147a3a17c807ac6e0d0757611b905",
+      "steps": {
+        "text": 114
+      },
+      "training_seconds": 371.93065039406065,
+      "training_gpu_hours": 0.8265125564312459,
+      "pool_seconds": 0.0,
+      "pool_windows": 0,
+      "pool_sha256": null,
+      "archive_windows": 0,
+      "archive_sha256": null,
+      "replayed_windows": {},
+      "target_seconds": null
+    }
+  ]
+}

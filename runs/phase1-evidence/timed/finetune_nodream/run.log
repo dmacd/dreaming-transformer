@@ -1,0 +1,170 @@
+[W1118 20:22:24.253475343 socket.cpp:209] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1118 20:22:28.155954282 socket.cpp:209] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1118 20:22:28.211141452 socket.cpp:209] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1118 20:22:28.343596771 socket.cpp:209] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1118 20:22:28.494987753 socket.cpp:209] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1118 20:22:28.499484063 socket.cpp:209] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1118 20:22:28.528629779 socket.cpp:209] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1118 20:22:28.585102888 socket.cpp:209] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1118 20:22:28.605249256 socket.cpp:209] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+Loading checkpoint shards:   0%|          | 0/6 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 6/6 [00:00<00:00, 304.60it/s]
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank0]:   File "<frozen runpy>", line 88, in _run_code
+[rank0]:   File "/opt/conda/lib/python3.11/site-packages/dreaming_transformer/__main__.py", line 214, in <module>
+[rank0]:     main()
+[rank0]:   File "/opt/conda/lib/python3.11/site-packages/dreaming_transformer/__main__.py", line 194, in main
+[rank0]:     _run(args)
+[rank0]:   File "/opt/conda/lib/python3.11/site-packages/dreaming_transformer/__main__.py", line 182, in _run
+[rank0]:     Trainer(learner, stream, args.output, options).run(end, resume_existing=args.resume)
+[rank0]:   File "/opt/conda/lib/python3.11/site-packages/dreaming_transformer/trainer.py", line 341, in run
+[rank0]:     base, classifier = self.prepare_baseline()
+[rank0]:                        ^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/opt/conda/lib/python3.11/site-packages/dreaming_transformer/trainer.py", line 124, in prepare_baseline
+[rank0]:     raise RuntimeError(f"Cache maximum TV {check['max_tv']:.6g} exceeds the 0.01 tolerance")
+[rank0]: RuntimeError: Cache maximum TV 0.0455531 exceeds the 0.01 tolerance
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank1]:   File "<frozen runpy>", line 88, in _run_code
+[rank1]:   File "/opt/conda/lib/python3.11/site-packages/dreaming_transformer/__main__.py", line 214, in <module>
+[rank1]:     main()
+[rank1]:   File "/opt/conda/lib/python3.11/site-packages/dreaming_transformer/__main__.py", line 194, in main
+[rank1]:     _run(args)
+[rank1]:   File "/opt/conda/lib/python3.11/site-packages/dreaming_transformer/__main__.py", line 182, in _run
+[rank1]:     Trainer(learner, stream, args.output, options).run(end, resume_existing=args.resume)
+[rank1]:   File "/opt/conda/lib/python3.11/site-packages/dreaming_transformer/trainer.py", line 341, in run
+[rank1]:     base, classifier = self.prepare_baseline()
+[rank1]:                        ^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/opt/conda/lib/python3.11/site-packages/dreaming_transformer/trainer.py", line 124, in prepare_baseline
+[rank1]:     raise RuntimeError(f"Cache maximum TV {check['max_tv']:.6g} exceeds the 0.01 tolerance")
+[rank1]: RuntimeError: Cache maximum TV 0.0455531 exceeds the 0.01 tolerance
+[rank7]: Traceback (most recent call last):
+[rank7]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank7]:   File "<frozen runpy>", line 88, in _run_code
+[rank7]:   File "/opt/conda/lib/python3.11/site-packages/dreaming_transformer/__main__.py", line 214, in <module>
+[rank7]:     main()
+[rank7]:   File "/opt/conda/lib/python3.11/site-packages/dreaming_transformer/__main__.py", line 194, in main
+[rank7]:     _run(args)
+[rank7]:   File "/opt/conda/lib/python3.11/site-packages/dreaming_transformer/__main__.py", line 182, in _run
+[rank7]:     Trainer(learner, stream, args.output, options).run(end, resume_existing=args.resume)
+[rank7]:   File "/opt/conda/lib/python3.11/site-packages/dreaming_transformer/trainer.py", line 341, in run
+[rank7]:     base, classifier = self.prepare_baseline()
+[rank7]:                        ^^^^^^^^^^^^^^^^^^^^^^^
+[rank7]:   File "/opt/conda/lib/python3.11/site-packages/dreaming_transformer/trainer.py", line 124, in prepare_baseline
+[rank7]:     raise RuntimeError(f"Cache maximum TV {check['max_tv']:.6g} exceeds the 0.01 tolerance")
+[rank7]: RuntimeError: Cache maximum TV 0.0455531 exceeds the 0.01 tolerance
+[rank3]: Traceback (most recent call last):
+[rank3]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank3]:   File "<frozen runpy>", line 88, in _run_code
+[rank3]:   File "/opt/conda/lib/python3.11/site-packages/dreaming_transformer/__main__.py", line 214, in <module>
+[rank3]:     main()
+[rank3]:   File "/opt/conda/lib/python3.11/site-packages/dreaming_transformer/__main__.py", line 194, in main
+[rank3]:     _run(args)
+[rank3]:   File "/opt/conda/lib/python3.11/site-packages/dreaming_transformer/__main__.py", line 182, in _run
+[rank3]:     Trainer(learner, stream, args.output, options).run(end, resume_existing=args.resume)
+[rank3]:   File "/opt/conda/lib/python3.11/site-packages/dreaming_transformer/trainer.py", line 341, in run
+[rank3]:     base, classifier = self.prepare_baseline()
+[rank3]:                        ^^^^^^^^^^^^^^^^^^^^^^^
+[rank3]:   File "/opt/conda/lib/python3.11/site-packages/dreaming_transformer/trainer.py", line 124, in prepare_baseline
+[rank3]:     raise RuntimeError(f"Cache maximum TV {check['max_tv']:.6g} exceeds the 0.01 tolerance")
+[rank3]: RuntimeError: Cache maximum TV 0.0455531 exceeds the 0.01 tolerance
+[rank2]: Traceback (most recent call last):
+[rank2]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank2]:   File "<frozen runpy>", line 88, in _run_code
+[rank2]:   File "/opt/conda/lib/python3.11/site-packages/dreaming_transformer/__main__.py", line 214, in <module>
+[rank2]:     main()
+[rank2]:   File "/opt/conda/lib/python3.11/site-packages/dreaming_transformer/__main__.py", line 194, in main
+[rank2]:     _run(args)
+[rank2]:   File "/opt/conda/lib/python3.11/site-packages/dreaming_transformer/__main__.py", line 182, in _run
+[rank2]:     Trainer(learner, stream, args.output, options).run(end, resume_existing=args.resume)
+[rank2]:   File "/opt/conda/lib/python3.11/site-packages/dreaming_transformer/trainer.py", line 341, in run
+[rank2]:     base, classifier = self.prepare_baseline()
+[rank2]:                        ^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/opt/conda/lib/python3.11/site-packages/dreaming_transformer/trainer.py", line 124, in prepare_baseline
+[rank2]:     raise RuntimeError(f"Cache maximum TV {check['max_tv']:.6g} exceeds the 0.01 tolerance")
+[rank2]: RuntimeError: Cache maximum TV 0.0455531 exceeds the 0.01 tolerance
+[rank4]: Traceback (most recent call last):
+[rank4]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank4]:   File "<frozen runpy>", line 88, in _run_code
+[rank4]:   File "/opt/conda/lib/python3.11/site-packages/dreaming_transformer/__main__.py", line 214, in <module>
+[rank4]:     main()
+[rank4]:   File "/opt/conda/lib/python3.11/site-packages/dreaming_transformer/__main__.py", line 194, in main
+[rank4]:     _run(args)
+[rank4]:   File "/opt/conda/lib/python3.11/site-packages/dreaming_transformer/__main__.py", line 182, in _run
+[rank4]:     Trainer(learner, stream, args.output, options).run(end, resume_existing=args.resume)
+[rank4]:   File "/opt/conda/lib/python3.11/site-packages/dreaming_transformer/trainer.py", line 341, in run
+[rank4]:     base, classifier = self.prepare_baseline()
+[rank4]:                        ^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "/opt/conda/lib/python3.11/site-packages/dreaming_transformer/trainer.py", line 124, in prepare_baseline
+[rank4]:     raise RuntimeError(f"Cache maximum TV {check['max_tv']:.6g} exceeds the 0.01 tolerance")
+[rank4]: RuntimeError: Cache maximum TV 0.0455531 exceeds the 0.01 tolerance
+[rank6]: Traceback (most recent call last):
+[rank6]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank6]:   File "<frozen runpy>", line 88, in _run_code
+[rank6]:   File "/opt/conda/lib/python3.11/site-packages/dreaming_transformer/__main__.py", line 214, in <module>
+[rank6]:     main()
+[rank6]:   File "/opt/conda/lib/python3.11/site-packages/dreaming_transformer/__main__.py", line 194, in main
+[rank6]:     _run(args)
+[rank6]:   File "/opt/conda/lib/python3.11/site-packages/dreaming_transformer/__main__.py", line 182, in _run
+[rank6]:     Trainer(learner, stream, args.output, options).run(end, resume_existing=args.resume)
+[rank6]:   File "/opt/conda/lib/python3.11/site-packages/dreaming_transformer/trainer.py", line 341, in run
+[rank6]:     base, classifier = self.prepare_baseline()
+[rank6]:                        ^^^^^^^^^^^^^^^^^^^^^^^
+[rank6]:   File "/opt/conda/lib/python3.11/site-packages/dreaming_transformer/trainer.py", line 124, in prepare_baseline
+[rank6]:     raise RuntimeError(f"Cache maximum TV {check['max_tv']:.6g} exceeds the 0.01 tolerance")
+[rank6]: RuntimeError: Cache maximum TV 0.0455531 exceeds the 0.01 tolerance
+[rank5]: Traceback (most recent call last):
+[rank5]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank5]:   File "<frozen runpy>", line 88, in _run_code
+[rank5]:   File "/opt/conda/lib/python3.11/site-packages/dreaming_transformer/__main__.py", line 214, in <module>
+[rank5]:     main()
+[rank5]:   File "/opt/conda/lib/python3.11/site-packages/dreaming_transformer/__main__.py", line 194, in main
+[rank5]:     _run(args)
+[rank5]:   File "/opt/conda/lib/python3.11/site-packages/dreaming_transformer/__main__.py", line 182, in _run
+[rank5]:     Trainer(learner, stream, args.output, options).run(end, resume_existing=args.resume)
+[rank5]:   File "/opt/conda/lib/python3.11/site-packages/dreaming_transformer/trainer.py", line 341, in run
+[rank5]:     base, classifier = self.prepare_baseline()
+[rank5]:                        ^^^^^^^^^^^^^^^^^^^^^^^
+[rank5]:   File "/opt/conda/lib/python3.11/site-packages/dreaming_transformer/trainer.py", line 124, in prepare_baseline
+[rank5]:     raise RuntimeError(f"Cache maximum TV {check['max_tv']:.6g} exceeds the 0.01 tolerance")
+[rank5]: RuntimeError: Cache maximum TV 0.0455531 exceeds the 0.01 tolerance
+W1118 20:22:56.520000 51 site-packages/torch/distributed/elastic/multiprocessing/api.py:908] Sending process 58 closing signal SIGTERM
+W1118 20:22:56.521000 51 site-packages/torch/distributed/elastic/multiprocessing/api.py:908] Sending process 59 closing signal SIGTERM
+W1118 20:22:56.521000 51 site-packages/torch/distributed/elastic/multiprocessing/api.py:908] Sending process 60 closing signal SIGTERM
+W1118 20:22:56.521000 51 site-packages/torch/distributed/elastic/multiprocessing/api.py:908] Sending process 61 closing signal SIGTERM
+W1118 20:22:56.521000 51 site-packages/torch/distributed/elastic/multiprocessing/api.py:908] Sending process 62 closing signal SIGTERM
+W1118 20:22:56.521000 51 site-packages/torch/distributed/elastic/multiprocessing/api.py:908] Sending process 63 closing signal SIGTERM
+W1118 20:22:56.521000 51 site-packages/torch/distributed/elastic/multiprocessing/api.py:908] Sending process 64 closing signal SIGTERM
+E1118 20:22:57.200000 51 site-packages/torch/distributed/elastic/multiprocessing/api.py:882] failed (exitcode: 1) local_rank: 0 (pid: 57) of binary: /opt/conda/bin/python3.11
+Traceback (most recent call last):
+  File "/opt/conda/bin/torchrun", line 7, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 357, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/distributed/run.py", line 936, in main
+    run(args)
+  File "/opt/conda/lib/python3.11/site-packages/torch/distributed/run.py", line 927, in run
+    elastic_launch(
+  File "/opt/conda/lib/python3.11/site-packages/torch/distributed/launcher/api.py", line 156, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/distributed/launcher/api.py", line 293, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+dreaming_transformer FAILED
+------------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-11-18_20:22:56
+  host      : fb96223cbd83
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 57)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================

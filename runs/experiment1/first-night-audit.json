@@ -1,0 +1,28 @@
+{
+  "seed": 0,
+  "night": 1,
+  "condition": "finetune_free",
+  "verified_current_rows": 608,
+  "verified_ordered_batches": 388,
+  "batch_counts": {
+    "text": 114,
+    "dream": 114,
+    "block_dream": 160
+  },
+  "matching_pilot_held_dreams": true,
+  "matching_pilot_training_dreams": true,
+  "pilot_learning_rate": 3e-06,
+  "unchanged_evaluation_set_deltas_from_pilot": {
+    "c4": 0.00040456466376781464,
+    "code": -3.492925316095352e-05,
+    "french": 0.0024212412536144257,
+    "german": 0.001538500189781189,
+    "pile": 0.00027579721063375473,
+    "pubmed": 0.00019661709666252136,
+    "web": 5.649961531162262e-05
+  },
+  "maximum_absolute_ce_difference_on_unchanged_sets": 0.0024212412536144257,
+  "day_seconds": 1427.9524874800118,
+  "day_gpu_hours_including_evaluation": 3.173227749955582,
+  "records_sha256_at_audit": "5e63580ae9ad2f51abaa623dc9d997f7f0c5767bbc583c993e60dbb2a3af3d55"
+}

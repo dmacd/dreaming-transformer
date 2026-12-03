@@ -1,0 +1,82 @@
+{
+  "method": "replay",
+  "seed": 1,
+  "model": "allenai/OLMo-2-1124-7B",
+  "revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+  "checkpoint": "night-0001-fb576c77d1e34062901cde3d334d83b1",
+  "adam_step_at_switch": 114,
+  "source_sha256": "f9342d594834424cce516b44434fc73edeec5aa9e50258a43772dbbe16b0d631",
+  "data_manifest_sha256": "7849488bf154f8277936076d19260899a284d964645d097205f699b711f30fd8",
+  "image": "sha256:1c00ab0a587ae528d0258a6664952876249f29dfe4c06d45810d21951ea90111",
+  "gpu_model": "NVIDIA L40S",
+  "world_size": 8,
+  "learning_rate": 3e-06,
+  "match_tolerance": 0.02,
+  "base_ce": {
+    "dutch": 2.754893396049738,
+    "german": 2.2059000078588724,
+    "web": 2.242540528997779
+  },
+  "after_dutch_ce": {
+    "dutch": 2.6066939495503902,
+    "german": 2.2836722191423178,
+    "web": 2.2790507338941097
+  },
+  "restore_max_ce_difference": 0.0,
+  "german_days": [
+    {
+      "night": 2,
+      "ce": {
+        "dutch": 3.5396052449941635,
+        "german": 2.384959928691387,
+        "web": 2.4424156583845615
+      },
+      "fresh_text_sha256": "0a6464ce347063de5e313ca51a9ab6fe01d3d8a0c4864520cdde8777d5fd4062",
+      "steps": {
+        "text": 114,
+        "replay": 301
+      },
+      "training_seconds": 1350.3742162749404,
+      "training_gpu_hours": 3.00083159172209,
+      "pool_seconds": 0.0,
+      "pool_windows": 0,
+      "pool_sha256": null,
+      "archive_windows": 608,
+      "archive_sha256": "e63a2580418ea6f74597262412f1997886105fafc981432644e88c8a50c93aed",
+      "replayed_windows": {
+        "dutch": 4816,
+        "german": 0
+      },
+      "target_seconds": 1350.3592014480382,
+      "relative_time_difference": 1.1119135475912145e-05,
+      "within_time_tolerance": true
+    },
+    {
+      "night": 3,
+      "ce": {
+        "dutch": 3.779123641550541,
+        "german": 2.7372089438140392,
+        "web": 2.584082592278719
+      },
+      "fresh_text_sha256": "3c388e0f6d3e55c134ea55b6f8998cd025e03457163cde4b867e854d5777be86",
+      "steps": {
+        "text": 114,
+        "replay": 301
+      },
+      "training_seconds": 1350.2585082309088,
+      "training_gpu_hours": 3.000574462735353,
+      "pool_seconds": 0.0,
+      "pool_windows": 0,
+      "pool_sha256": null,
+      "archive_windows": 1216,
+      "archive_sha256": "5957007dcd76c0a0f2ff524781a70c6d9dfa579793173fe52b15e76aea474b7a",
+      "replayed_windows": {
+        "dutch": 2419,
+        "german": 2397
+      },
+      "target_seconds": 1350.0047035289463,
+      "relative_time_difference": 0.0001880028279153123,
+      "within_time_tolerance": true
+    }
+  ]
+}

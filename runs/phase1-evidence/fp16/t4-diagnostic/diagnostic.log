@@ -1,0 +1,11 @@
+[W1118 23:48:11.196549376 socket.cpp:209] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1118 23:48:15.846100523 socket.cpp:209] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1118 23:48:15.083942806 socket.cpp:209] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1118 23:48:15.246991001 socket.cpp:209] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1118 23:48:15.253323476 socket.cpp:209] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1118 23:48:15.264566382 socket.cpp:209] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1118 23:48:15.430973068 socket.cpp:209] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1118 23:48:15.435482576 socket.cpp:209] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1118 23:48:15.492033222 socket.cpp:209] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+Loading checkpoint shards:   0%|          | 0/6 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 6/6 [00:00<00:00, 301.60it/s]
+{'revision': '7df9a82518afdecae4e8c026b27adccc8c1f0032', 'writer': 'fp16_math_sdpa', 'scoring': 'bf16_default', 'dream_count': 128, 'dream_hash': '8ae183b17b34ce878dae4616e8a8fe0236f1cb8f7a35ebe841bc9b2486e812a2', 'live_local_batch': 2, 'stored': {'16': {'max_probability_delta': 0.08680135011672974, 'different_token_ids': 132383, 'different_probabilities': 523933, 'comparisons': 524288}, '2': {'max_probability_delta': 0.09524458646774292, 'different_token_ids': 129419, 'different_probabilities': 519907, 'comparisons': 524288}}}

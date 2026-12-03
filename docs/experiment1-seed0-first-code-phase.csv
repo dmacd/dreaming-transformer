@@ -1,0 +1,65 @@
+condition,day,measurement,new_batches_arrived,code_nats_per_token,general_english_nats_per_token
+Closely spaced daytime repeats,0,Pretrained,0,1.8440802628174424,2.242540528997779
+Closely spaced daytime repeats,1,During practice,10,1.865625279955566,2.250211000442505
+Closely spaced daytime repeats,1,During practice,19,1.905239949002862,2.2499166019260883
+Closely spaced daytime repeats,1,During practice,29,1.949921328574419,2.243471948429942
+Closely spaced daytime repeats,1,End of practice,38,1.8823473220691085,2.2332468293607235
+Closely spaced daytime repeats,2,During practice,10,1.911719954572618,2.2329656910151243
+Closely spaced daytime repeats,2,During practice,19,1.9992818599566817,2.2327450197190046
+Closely spaced daytime repeats,2,During practice,29,2.1113252826035023,2.2326538302004337
+Closely spaced daytime repeats,2,End of practice,38,1.8913467125967145,2.22900821082294
+Closely spaced daytime repeats,3,During practice,10,1.9476245380938053,2.2284509893506765
+Closely spaced daytime repeats,3,During practice,19,2.0031619872897863,2.22932281345129
+Closely spaced daytime repeats,3,During practice,29,2.1091954465955496,2.2294315341860056
+Closely spaced daytime repeats,3,End of practice,38,1.8894779179245234,2.2370994612574577
+Closely spaced daytime repeats,4,During practice,10,1.9703306313604116,2.234770918264985
+Closely spaced daytime repeats,4,During practice,19,2.0849430207163095,2.235032407566905
+Closely spaced daytime repeats,4,During practice,29,2.1093570683151484,2.2377028353512287
+Closely spaced daytime repeats,4,End of practice,38,1.9360780147835612,2.2428321335464716
+Closely spaced daytime repeats,5,During practice,10,2.0014588898047805,2.2403076831251383
+Closely spaced daytime repeats,5,During practice,19,2.0407536048442125,2.241980431601405
+Closely spaced daytime repeats,5,During practice,29,2.1521484572440386,2.242039892822504
+Closely spaced daytime repeats,5,End of practice,38,1.921709356829524,2.249510735273361
+Closely spaced daytime repeats,6,During practice,10,2.0089940074831247,2.2465850953012705
+Closely spaced daytime repeats,6,During practice,19,2.0978136137127876,2.2472382728010416
+Closely spaced daytime repeats,6,During practice,29,2.1360972598195076,2.2471959237009287
+Closely spaced daytime repeats,6,End of practice,38,1.9450516011565924,2.2576344572007656
+"Single daytime pass, evening review",0,Pretrained,0,1.8440802628174424,2.242540528997779
+"Single daytime pass, evening review",1,During practice,10,1.8194500505924225,2.2432226426899433
+"Single daytime pass, evening review",1,During practice,19,1.8086683712899685,2.2427161931991577
+"Single daytime pass, evening review",1,During practice,29,1.8065158389508724,2.23887737095356
+"Single daytime pass, evening review",1,End of practice,38,1.8424483146518469,2.2364529352635145
+"Single daytime pass, evening review",2,During practice,10,1.8242771765217185,2.236012740060687
+"Single daytime pass, evening review",2,During practice,19,1.820891110226512,2.2357029151171446
+"Single daytime pass, evening review",2,During practice,29,1.8195906328037381,2.235947275534272
+"Single daytime pass, evening review",2,End of practice,38,1.8490774612873793,2.233062257990241
+"Single daytime pass, evening review",3,During practice,10,1.832839209586382,2.2355506662279367
+"Single daytime pass, evening review",3,During practice,19,1.8304383466020226,2.235333265736699
+"Single daytime pass, evening review",3,During practice,29,1.827862166799605,2.234145564958453
+"Single daytime pass, evening review",3,End of practice,38,1.8578665554523468,2.2393689695745707
+"Single daytime pass, evening review",4,During practice,10,1.8409438412636518,2.2427452616393566
+"Single daytime pass, evening review",4,During practice,19,1.8380762813612819,2.241987893357873
+"Single daytime pass, evening review",4,During practice,29,1.836815843358636,2.2426306661218405
+"Single daytime pass, evening review",4,End of practice,38,1.858382711187005,2.2475733999162912
+"Single daytime pass, evening review",5,During practice,10,1.8469262570142746,2.2494912520051003
+"Single daytime pass, evening review",5,During practice,19,1.842480942606926,2.2492083869874477
+"Single daytime pass, evening review",5,During practice,29,1.840347453020513,2.249371251091361
+"Single daytime pass, evening review",5,End of practice,38,1.8642088184133172,2.255810094997287
+"Single daytime pass, evening review",6,During practice,10,1.8538189912214875,2.257533796131611
+"Single daytime pass, evening review",6,During practice,19,1.8492596186697483,2.257796686142683
+"Single daytime pass, evening review",6,During practice,29,1.8442419357597828,2.257590940222144
+"Single daytime pass, evening review",6,End of practice,38,1.8646980496123433,2.262808734551072
+Nightly dreaming,0,Pretrained,0,1.8440802628174424,2.242540528997779
+Nightly dreaming,1,End of practice,38,1.8399376459419727,2.227967754006386
+Nightly dreaming,2,End of practice,38,1.8481268594041467,2.231945550069213
+Nightly dreaming,3,End of practice,38,1.8524237088859081,2.237794214859605
+Nightly dreaming,4,End of practice,38,1.8558725276961923,2.246616903692484
+Nightly dreaming,5,End of practice,38,1.8632609313353896,2.257230596616864
+Nightly dreaming,6,End of practice,38,1.8667188631370664,2.2635129392147064
+Ordinary training,0,Pretrained,0,1.8440802628174424,2.242540528997779
+Ordinary training,1,End of practice,38,1.9202831601724029,2.307586833834648
+Ordinary training,2,End of practice,38,1.9987210799008608,2.328038949519396
+Ordinary training,3,End of practice,38,2.0406524911522865,2.3557587899267673
+Ordinary training,4,End of practice,38,2.091201374307275,2.3666550368070602
+Ordinary training,5,End of practice,38,2.096195539459586,2.373777985572815
+Ordinary training,6,End of practice,38,2.133436167612672,2.382156815379858

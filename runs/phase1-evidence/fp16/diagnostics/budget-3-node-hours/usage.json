@@ -1,0 +1,12 @@
+[
+  {
+    "run": "timed/finetune_nodream",
+    "seconds": 35.04698790801922,
+    "exit_code": 1
+  },
+  {
+    "run": "timed/finetune_nodream",
+    "seconds": 580.2180515709915,
+    "exit_code": 0
+  }
+]

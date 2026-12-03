@@ -1,0 +1,181 @@
+{
+  "arm": "day_whole_morning_evening_dawn",
+  "profile": "pdf",
+  "model": "allenai/OLMo-2-1124-7B",
+  "revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+  "days": 1,
+  "world_size": 8,
+  "fsdp2": true,
+  "first_day_domain": null,
+  "device": "NVIDIA L40S",
+  "precision": "bf16",
+  "checkpoint_activations": true,
+  "reshard_after_forward": "full",
+  "protocol": {
+    "text_length": 256,
+    "batch_size": 16,
+    "windows": 640,
+    "holdout": 32,
+    "dreams": 2048,
+    "dream_length": 128,
+    "burn": 16,
+    "top_k": 32,
+    "held_dreams": 64,
+    "block_steps": 160,
+    "stretch_size": 4,
+    "repeat_gap": 2,
+    "base_dreams": 512
+  },
+  "options": {
+    "arm": "day_whole_morning_evening_dawn",
+    "seed": 0,
+    "learning_rate": 1e-05,
+    "generation_batch": 16,
+    "checkpoint_every": 6,
+    "colab": false,
+    "live_fixed_targets": false,
+    "ema_tau": 776,
+    "validate_cache": true,
+    "snapshot_nights": [],
+    "fp16_dreams": true
+  },
+  "data": {
+    "model": "allenai/OLMo-2-1124-7B",
+    "revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "sources": {
+      "code": {
+        "dataset": "codeparrot/codeparrot-clean-valid",
+        "revision": "4db92d2ec0c1b4c41eeb439cfae16854511d9dcd",
+        "split": "train",
+        "field": "content"
+      },
+      "german": {
+        "dataset": "wikimedia/wikipedia",
+        "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa",
+        "config": "20231101.de",
+        "split": "train"
+      },
+      "dutch": {
+        "dataset": "wikimedia/wikipedia",
+        "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa",
+        "config": "20231101.nl",
+        "split": "train"
+      },
+      "french": {
+        "dataset": "wikimedia/wikipedia",
+        "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa",
+        "config": "20231101.fr",
+        "split": "train"
+      },
+      "pubmed": {
+        "dataset": "timaeus/pile-pubmed_abstracts",
+        "revision": "2d733e1624c384e4a97acfd4b93c8e739420b32e",
+        "split": "train"
+      },
+      "web": {
+        "dataset": "Salesforce/wikitext",
+        "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+        "config": "wikitext-103-raw-v1",
+        "split": "validation"
+      },
+      "general": {
+        "dataset": "Salesforce/wikitext",
+        "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+        "config": "wikitext-103-raw-v1",
+        "split": "train"
+      },
+      "c4": {
+        "dataset": "allenai/c4",
+        "revision": "1588ec454efa1a09f29cd18ddd04fe05fc8653a2",
+        "config": "en",
+        "split": "validation"
+      },
+      "pile": {
+        "dataset": "NeelNanda/pile-10k",
+        "revision": "127bfedcd5047750df5ccf3a12979a47bfa0bafa",
+        "split": "train"
+      }
+    },
+    "colab": false,
+    "overlap_filter": {
+      "code": {
+        "stride_8": 106,
+        "additional": 7
+      },
+      "german": {
+        "stride_8": 7,
+        "additional": 0
+      },
+      "dutch": {
+        "stride_8": 0,
+        "additional": 0
+      },
+      "pubmed": {
+        "stride_8": 0,
+        "additional": 0
+      },
+      "french": {
+        "stride_8": 4,
+        "additional": 0
+      }
+    }
+  },
+  "data_hashes": {
+    "train/code": "4afce356296aadebcb78b9ccb10d3ad87788823ebc76d76654dbecb34e7dee29",
+    "train/dutch": "725527b2d2d049f0c42434ff72c2fabc8121db2e96bd616566db1dadfa05497b",
+    "train/french": "2e55413c7001b1087d868c3973208bf89860d8b60626b0a612f9c31840fc19e8",
+    "train/german": "a9ddb6d67812b72196e074df5555dd7c075aaa7e89c06bef9b0cb4f61882149b",
+    "train/pubmed": "3b806f6527c2a690ed442d3ab25232974e20e3d4d29e24ad73d78784f5828b77",
+    "eval/c4": "2b0f8e1fa6d0613cf6872dbe1bc9ada6884de20252a6a2f384dc3e675c737375",
+    "eval/code": "be409d1b5df54a17180bb5989d1e4730900809112ba33606672447301cd1359d",
+    "eval/dutch": "4f25566f0da919e5dabc8643da271f57307f1c21ca10adf7c426b5be3f4f2fac",
+    "eval/french": "294a6def26dadf7d6b49e2aca97dea0925552475b7dfbd40686c5ce36e5f0919",
+    "eval/german": "0bc6e3f48137216bbc2a47af6722106b84bf3201cd77dd43cdc7f6d8fa539302",
+    "eval/pile": "7c0c05079e6a9491032414e4d9888e18d92e77ae25f3d3e55941ffee95cbc119",
+    "eval/pubmed": "894ab82d5e68db8fc1b3f0675e3ab8f0922bf41f4858e16678c90eb33a1d4bdf",
+    "eval/web": "683f1dea272300f9039ec0b152d6a1d76bf9d4d0409cbe62949c57dbbb35b689",
+    "general": "889c5febd870fa6d31558c3cf2e2e66921eb0baaabe395d05d70437760ad3ccd"
+  },
+  "tokenizer": {
+    "vocab": 100352,
+    "bos": null,
+    "special": [
+      100256,
+      100257,
+      100258,
+      100259,
+      100260,
+      100261,
+      100262,
+      100263,
+      100264,
+      100265,
+      100266,
+      100267,
+      100268,
+      100269,
+      100270,
+      100271,
+      100272,
+      100273,
+      100274,
+      100275,
+      100276,
+      100277
+    ]
+  },
+  "packages": {
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.6",
+    "datasets": "4.4.2",
+    "accelerate": "1.12.0"
+  },
+  "image_id": "sha256:1c00ab0a587ae528d0258a6664952876249f29dfe4c06d45810d21951ea90111",
+  "distributed_environment": {
+    "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+    "NCCL_P2P_DISABLE": "1",
+    "NCCL_SOCKET_IFNAME": "lo"
+  },
+  "source_sha256": "8d77f2dea0aeb603c3c9b5d6098a6c988e06f204200a2b85076f9596705d4e52"
+}

@@ -1,0 +1,12 @@
+{
+  "observed_utc": "2026-11-25T03:32:14.208503+00:00",
+  "arm": "day_whole_morning_evening_dawn",
+  "night": 12,
+  "parameters": 7298617344,
+  "tensors": 355,
+  "shards": 4,
+  "sampled_values": 1065,
+  "finite_sampled_values": 1065,
+  "changed_from_base_in_sample": 658,
+  "snapshot_index_sha256": "0e300c8d0d110dac86b307ef65bf0a48c3ba61f427dc71867a0a7b40a0246691"
+}

@@ -1,0 +1,19 @@
+{
+  "verified_at": "2026-11-26T06:00:38.662725+00:00",
+  "night": 38,
+  "records_sha256": "bf4bae96a22d18cb8de59533e29a083d0c8a0247733d79708af2315dcd288490",
+  "snapshots": {
+    "12": {
+      "directory": "night-0012-28c986fb002a456ab64c1fbb40fe1d80",
+      "parameters": 355
+    },
+    "26": {
+      "directory": "night-0026-e04dc564df3a4dd4af4c33cc9136b883",
+      "parameters": 355
+    },
+    "38": {
+      "directory": "night-0038-881bece9f56e4846b417af4da6b23c07",
+      "parameters": 355
+    }
+  }
+}

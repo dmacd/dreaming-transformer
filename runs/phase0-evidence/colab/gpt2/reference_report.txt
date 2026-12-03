@@ -1,0 +1,61 @@
+Run 25's questions. learned: mean over the domains of CE at the end of each one's first phase; lost: the same at the end of the stream minus learned (net of relearning on returns); end: the mean at the end. web and c4: general English kept by the learner alone (routed arms always include GPT-2). Dutch and French lost: each one's CE at the end minus at the end of its first phase. weights: weights each learner trains. Means (sd) over the seeds finished; a question's rows appear as their arms finish.
+
+Phase 0 comparison
+  arm                     seeds    learned (sd)       lost (sd)     end     web      c4  drift  dutch lost french lost  KL-bed  steps s/night    GB    K  weights  other
+  finetune_free               1   3.102 (0.000)   0.069 (0.000)   3.171   3.779   3.731  0.193       0.314       0.092  0.0109    388    43.6  13.1  1.0        -  
+  finetune_nodream            1   3.147 (0.000)   0.271 (0.000)   3.418   3.942   3.887  0.479       0.871       0.345  0.1619    114    14.0  12.6  1.0        -  
+  day_whole_morning_evening_dawn     1   3.130 (0.000)   0.057 (0.000)   3.187   3.791   3.735  0.193       0.317       0.062  0.0112    388    41.9  12.6  1.0        -  
+  day_whole_ema_2day          1   3.150 (0.000)   0.051 (0.000)   3.201   3.774   3.731  0.188       0.275       0.095  0.0332    388    50.6  13.1  1.0        -  
+
+What each domain's first phase taught: held-out CE on the domain at the end of its first phase minus the night before the domain first appears (mean over seeds; negative is learning). code: nights 1-6, german: nights 7-12, dutch: nights 15-20, pubmed: nights 21-26, french: nights 27-27.
+  arm                              seeds      code    german     dutch    pubmed    french      mean
+  finetune_free                        1    -1.480    -0.998    -1.962    -0.221    -0.670    -1.066
+  finetune_nodream                     1    -1.444    -1.158    -1.969    -0.616    -0.973    -1.232
+  day_whole_morning_evening_dawn       1    -1.448    -0.980    -1.946    -0.202    -0.657    -1.047
+  day_whole_ema_2day                   1    -1.425    -0.974    -2.023    -0.162    -0.587    -1.034
+
+The same-day benefit: the drop in CE on held-out windows of the day's domain from the start of the day, at a quarter, half and three quarters of the day's text, at the end of the day, and after the night (nats; mean (sd) over seeds). Arms that learn only at night gain nothing by day. 'by day': the end-of-day gain as a share of the gain after the night.
+
+first day of each new domain (nights [1, 7, 21, 27])
+  arm                     seeds        at 1/4        at 1/2        at 3/4    end of day   after night  by day
+  finetune_free               1   0.000 (0.000)   0.000 (0.000)   0.000 (0.000)   0.000 (0.000)   0.666 (0.000)    0.00
+  finetune_nodream            1   0.000 (0.000)   0.000 (0.000)   0.000 (0.000)   0.000 (0.000)   0.921 (0.000)    0.00
+  day_whole_morning_evening_dawn     1   0.504 (0.000)   0.584 (0.000)   0.642 (0.000)   0.648 (0.000)   0.648 (0.000)    1.00
+  day_whole_ema_2day          1   0.490 (0.000)   0.564 (0.000)   0.623 (0.000)   0.628 (0.000)   0.628 (0.000)    1.00
+
+return days (nights 13-38, 11 days)
+  arm                     seeds        at 1/4        at 1/2        at 3/4    end of day   after night  by day
+  finetune_free               1   0.000 (0.000)   0.000 (0.000)   0.000 (0.000)   0.000 (0.000)   0.022 (0.000)    0.00
+  finetune_nodream            1   0.000 (0.000)   0.000 (0.000)   0.000 (0.000)   0.000 (0.000)   0.086 (0.000)    0.00
+  day_whole_morning_evening_dawn     1  -0.013 (0.000)  -0.009 (0.000)   0.003 (0.000)   0.023 (0.000)   0.023 (0.000)    1.00
+  day_whole_ema_2day          1   0.003 (0.000)   0.009 (0.000)   0.031 (0.000)   0.006 (0.000)   0.006 (0.000)    1.00
+
+all days (nights 1-38, 38 days)
+  arm                     seeds        at 1/4        at 1/2        at 3/4    end of day   after night  by day
+  finetune_free               1   0.000 (0.000)   0.000 (0.000)   0.000 (0.000)   0.000 (0.000)   0.121 (0.000)    0.00
+  finetune_nodream            1   0.000 (0.000)   0.000 (0.000)   0.000 (0.000)   0.000 (0.000)   0.168 (0.000)    0.00
+  day_whole_morning_evening_dawn     1   0.067 (0.000)   0.086 (0.000)   0.104 (0.000)   0.120 (0.000)   0.120 (0.000)    1.00
+  day_whole_ema_2day          1   0.080 (0.000)   0.101 (0.000)   0.121 (0.000)   0.109 (0.000)   0.109 (0.000)    1.00
+
+General English during the day: web CE at a quarter, half and three quarters of the day's text, at the end of the day and after the night, minus its value at the start of the day (nats; mean (sd) over seeds; positive is worse). 'worst': the mean over days of the day's highest point. An arm that learns only at night does not move during the day; a day arm run without mid-day probes is left out.
+
+first day of each new domain (nights [1, 7, 21, 27])
+  arm                              seeds           at 1/4           at 1/2           at 3/4       end of day      after night            worst
+  finetune_free                        1  +0.0000 (0.0000)  +0.0000 (0.0000)  +0.0000 (0.0000)  +0.0000 (0.0000)  -0.0028 (0.0000)  +0.0000 (0.0000)
+  finetune_nodream                     1  +0.0000 (0.0000)  +0.0000 (0.0000)  +0.0000 (0.0000)  +0.0000 (0.0000)  -0.0313 (0.0000)  +0.0000 (0.0000)
+  day_whole_morning_evening_dawn       1  -0.0009 (0.0000)  +0.0042 (0.0000)  +0.0069 (0.0000)  +0.0027 (0.0000)  +0.0027 (0.0000)  +0.0146 (0.0000)
+  day_whole_ema_2day                   1  +0.0013 (0.0000)  +0.0025 (0.0000)  +0.0011 (0.0000)  +0.0092 (0.0000)  +0.0092 (0.0000)  +0.0119 (0.0000)
+
+return days (nights 13-38, 11 days)
+  arm                              seeds           at 1/4           at 1/2           at 3/4       end of day      after night            worst
+  finetune_free                        1  +0.0000 (0.0000)  +0.0000 (0.0000)  +0.0000 (0.0000)  +0.0000 (0.0000)  +0.0015 (0.0000)  +0.0000 (0.0000)
+  finetune_nodream                     1  +0.0000 (0.0000)  +0.0000 (0.0000)  +0.0000 (0.0000)  +0.0000 (0.0000)  -0.0003 (0.0000)  +0.0000 (0.0000)
+  day_whole_morning_evening_dawn       1  +0.0061 (0.0000)  +0.0074 (0.0000)  +0.0061 (0.0000)  +0.0016 (0.0000)  +0.0016 (0.0000)  +0.0094 (0.0000)
+  day_whole_ema_2day                   1  +0.0038 (0.0000)  +0.0026 (0.0000)  -0.0001 (0.0000)  +0.0003 (0.0000)  +0.0003 (0.0000)  +0.0066 (0.0000)
+
+all days (nights 1-38, 38 days)
+  arm                              seeds           at 1/4           at 1/2           at 3/4       end of day      after night            worst
+  finetune_free                        1  +0.0000 (0.0000)  +0.0000 (0.0000)  +0.0000 (0.0000)  +0.0000 (0.0000)  +0.0024 (0.0000)  +0.0000 (0.0000)
+  finetune_nodream                     1  +0.0000 (0.0000)  +0.0000 (0.0000)  +0.0000 (0.0000)  +0.0000 (0.0000)  +0.0067 (0.0000)  +0.0000 (0.0000)
+  day_whole_morning_evening_dawn       1  +0.0051 (0.0000)  +0.0063 (0.0000)  +0.0079 (0.0000)  +0.0027 (0.0000)  +0.0027 (0.0000)  +0.0106 (0.0000)
+  day_whole_ema_2day                   1  +0.0008 (0.0000)  +0.0006 (0.0000)  +0.0004 (0.0000)  +0.0022 (0.0000)  +0.0022 (0.0000)  +0.0058 (0.0000)

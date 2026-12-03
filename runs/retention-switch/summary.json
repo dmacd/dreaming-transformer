@@ -1,0 +1,208 @@
+{
+  "outcomes_by_seed": {
+    "0": {
+      "dream": {
+        "dutch_gain_before_switch": 0.13985506258904934,
+        "dutch_loss_rise_after_switch": -0.09361736662685871,
+        "german_loss_drop_after_switch": 0.18141560815274715,
+        "english_loss_rise_after_switch": -0.03873290307819843,
+        "switch_training_gpu_hours": 6.00055568700915,
+        "switch_worker_gpu_hours_including_setup_and_evaluation": 6.199134211944313,
+        "daily_ce": [
+          {
+            "dutch": 2.6150383334606886,
+            "german": 2.280626829713583,
+            "web": 2.2772341649979353
+          },
+          {
+            "dutch": 2.523163454607129,
+            "german": 2.138213699683547,
+            "web": 2.240081014111638
+          },
+          {
+            "dutch": 2.52142096683383,
+            "german": 2.099211221560836,
+            "web": 2.238501261919737
+          }
+        ],
+        "daily_training_seconds": [
+          1350.1715794811025,
+          1350.078479673015
+        ]
+      },
+      "plain": {
+        "dutch_gain_before_switch": 0.13985506258904934,
+        "dutch_loss_rise_after_switch": 0.5457073953002691,
+        "german_loss_drop_after_switch": 0.05343839339911938,
+        "english_loss_rise_after_switch": 0.027342764660716057,
+        "switch_training_gpu_hours": 1.6529262568824925,
+        "switch_worker_gpu_hours_including_setup_and_evaluation": 1.8471015714644454,
+        "daily_ce": [
+          {
+            "dutch": 2.6150383334606886,
+            "german": 2.280626829713583,
+            "web": 2.2772341649979353
+          },
+          {
+            "dutch": 3.3093244060873985,
+            "german": 2.231957418844104,
+            "web": 2.2946955766528845
+          },
+          {
+            "dutch": 3.1607457287609577,
+            "german": 2.2271884363144636,
+            "web": 2.3045769296586514
+          }
+        ],
+        "daily_training_seconds": [
+          371.88616520306095,
+          371.93065039406065
+        ]
+      },
+      "replay": {
+        "dutch_gain_before_switch": 0.13985506258904934,
+        "dutch_loss_rise_after_switch": 1.2057033721357584,
+        "german_loss_drop_after_switch": -0.45443136245012283,
+        "english_loss_rise_after_switch": 0.3011048547923565,
+        "switch_training_gpu_hours": 5.999302342724469,
+        "switch_worker_gpu_hours_including_setup_and_evaluation": 6.196392085702262,
+        "daily_ce": [
+          {
+            "dutch": 2.6150383334606886,
+            "german": 2.280626829713583,
+            "web": 2.2772341649979353
+          },
+          {
+            "dutch": 3.5650385431945324,
+            "german": 2.4193029273301363,
+            "web": 2.4511027950793505
+          },
+          {
+            "dutch": 3.820741705596447,
+            "german": 2.735058192163706,
+            "web": 2.578339019790292
+          }
+        ],
+        "daily_training_seconds": [
+          1349.8561023550574,
+          1349.8299518709537
+        ]
+      }
+    },
+    "1": {
+      "dream": {
+        "dutch_gain_before_switch": 0.1481994464993477,
+        "dutch_loss_rise_after_switch": -0.08678121119737625,
+        "german_loss_drop_after_switch": 0.18269529193639755,
+        "english_loss_rise_after_switch": -0.037880366668105125,
+        "switch_training_gpu_hours": 6.000808677726632,
+        "switch_worker_gpu_hours_including_setup_and_evaluation": 6.199047042322345,
+        "daily_ce": [
+          {
+            "dutch": 2.6066939495503902,
+            "german": 2.2836722191423178,
+            "web": 2.2790507338941097
+          },
+          {
+            "dutch": 2.5145542547106743,
+            "german": 2.13980077765882,
+            "web": 2.2450104989111423
+          },
+          {
+            "dutch": 2.519912738353014,
+            "german": 2.10097692720592,
+            "web": 2.2411703672260046
+          }
+        ],
+        "daily_training_seconds": [
+          1350.3592014480382,
+          1350.0047035289463
+        ]
+      },
+      "plain": {
+        "dutch_gain_before_switch": 0.1481994464993477,
+        "dutch_loss_rise_after_switch": 0.703600287437439,
+        "german_loss_drop_after_switch": 0.05307742953300476,
+        "english_loss_rise_after_switch": 0.03800085000693798,
+        "switch_training_gpu_hours": 1.648483670182371,
+        "switch_worker_gpu_hours_including_setup_and_evaluation": 1.846865021995424,
+        "daily_ce": [
+          {
+            "dutch": 2.6066939495503902,
+            "german": 2.2836722191423178,
+            "web": 2.2790507338941097
+          },
+          {
+            "dutch": 3.459624096751213,
+            "german": 2.221536809578538,
+            "web": 2.29787221737206
+          },
+          {
+            "dutch": 3.310294236987829,
+            "german": 2.230594789609313,
+            "web": 2.3170515839010477
+          }
+        ],
+        "daily_training_seconds": [
+          370.92278932302725,
+          370.89486225903966
+        ]
+      },
+      "replay": {
+        "dutch_gain_before_switch": 0.1481994464993477,
+        "dutch_loss_rise_after_switch": 1.1724296920001507,
+        "german_loss_drop_after_switch": -0.45353672467172146,
+        "english_loss_rise_after_switch": 0.3050318583846092,
+        "switch_training_gpu_hours": 6.001406054457442,
+        "switch_worker_gpu_hours_including_setup_and_evaluation": 6.197938980731285,
+        "daily_ce": [
+          {
+            "dutch": 2.6066939495503902,
+            "german": 2.2836722191423178,
+            "web": 2.2790507338941097
+          },
+          {
+            "dutch": 3.5396052449941635,
+            "german": 2.384959928691387,
+            "web": 2.4424156583845615
+          },
+          {
+            "dutch": 3.779123641550541,
+            "german": 2.7372089438140392,
+            "web": 2.584082592278719
+          }
+        ],
+        "daily_training_seconds": [
+          1350.3742162749404,
+          1350.2585082309088
+        ]
+      }
+    }
+  },
+  "paired_differences": {
+    "0": {
+      "dutch_loss_advantage_for_dreaming_over_replay": 1.2993207387626171,
+      "german_loss_advantage_for_dreaming_over_replay": 0.63584697060287,
+      "dutch_loss_advantage_for_dreaming_over_plain": 0.6393247619271278,
+      "relative_replay_time_difference": -0.00020887136959568675,
+      "daily_match": [
+        true,
+        true
+      ]
+    },
+    "1": {
+      "dutch_loss_advantage_for_dreaming_over_replay": 1.259210903197527,
+      "german_loss_advantage_for_dreaming_over_replay": 0.636232016608119,
+      "dutch_loss_advantage_for_dreaming_over_plain": 0.7903814986348152,
+      "relative_replay_time_difference": 9.954937124190266e-05,
+      "daily_match": [
+        true,
+        true
+      ]
+    }
+  },
+  "mean_dutch_loss_advantage_for_dreaming_over_replay": 1.279265820980072,
+  "mean_german_loss_advantage_for_dreaming_over_replay": 0.6360394936054945,
+  "all_four_days_cost_matched": true,
+  "all_jobs_node_hours": 3.9184660771397306
+}

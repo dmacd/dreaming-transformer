@@ -1,0 +1,100 @@
+{
+  "provenance": {
+    "model": "allenai/OLMo-2-1124-7B",
+    "revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "colab": false,
+    "candidate_domain": "pubmed",
+    "candidate_source": {
+      "api": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+      "query": "SRC:MED AND HAS_ABSTRACT:Y AND OPEN_ACCESS:Y AND FIRST_PDATE:[2025-06-01 TO 2025-06-30]",
+      "licenses": [
+        "cc by",
+        "cc0"
+      ]
+    },
+    "raw_snapshot_sha256": "017c947c829422288bfefc0e0505303ed20b4ab2b98efd92db9ccd293d309295",
+    "document_split": {
+      "rule": "SHA-256 document-ID order, first fifth reserved for evaluation",
+      "ordered_id_sha256": "ae81dac2ae65a5f23eb92e41ac65c569229239154946495d9a19505f616cc6be",
+      "evaluation_documents": 199,
+      "training_documents": 799
+    },
+    "window_counts": {
+      "evaluation_candidates": 249,
+      "training_candidates": 997,
+      "removed_by_overlap_filter": 1
+    }
+  },
+  "tensors": {
+    "train/pubmed": {
+      "shape": [
+        640,
+        257
+      ],
+      "sha256": "841fd1f763114ed1d4cb9ebbc2f010bc5c6b64653caa33c31721b1b132e8a20a"
+    },
+    "eval/c4": {
+      "shape": [
+        128,
+        257
+      ],
+      "sha256": "2b0f8e1fa6d0613cf6872dbe1bc9ada6884de20252a6a2f384dc3e675c737375"
+    },
+    "eval/code": {
+      "shape": [
+        128,
+        257
+      ],
+      "sha256": "be409d1b5df54a17180bb5989d1e4730900809112ba33606672447301cd1359d"
+    },
+    "eval/dutch": {
+      "shape": [
+        128,
+        257
+      ],
+      "sha256": "4f25566f0da919e5dabc8643da271f57307f1c21ca10adf7c426b5be3f4f2fac"
+    },
+    "eval/french": {
+      "shape": [
+        128,
+        257
+      ],
+      "sha256": "294a6def26dadf7d6b49e2aca97dea0925552475b7dfbd40686c5ce36e5f0919"
+    },
+    "eval/german": {
+      "shape": [
+        128,
+        257
+      ],
+      "sha256": "0bc6e3f48137216bbc2a47af6722106b84bf3201cd77dd43cdc7f6d8fa539302"
+    },
+    "eval/pile": {
+      "shape": [
+        128,
+        257
+      ],
+      "sha256": "7c0c05079e6a9491032414e4d9888e18d92e77ae25f3d3e55941ffee95cbc119"
+    },
+    "eval/pubmed": {
+      "shape": [
+        128,
+        257
+      ],
+      "sha256": "1db10c9364ef19245ae867c23aee4b6ad847db3d7fe6963bc4fa92b2bae12e36"
+    },
+    "eval/web": {
+      "shape": [
+        128,
+        257
+      ],
+      "sha256": "683f1dea272300f9039ec0b152d6a1d76bf9d4d0409cbe62949c57dbbb35b689"
+    },
+    "general": {
+      "shape": [
+        1024,
+        257
+      ],
+      "sha256": "889c5febd870fa6d31558c3cf2e2e66921eb0baaabe395d05d70437760ad3ccd"
+    }
+  }
+}

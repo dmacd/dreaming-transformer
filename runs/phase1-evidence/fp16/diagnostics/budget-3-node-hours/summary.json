@@ -1,0 +1,186 @@
+{
+  "model": "allenai/OLMo-2-1124-7B",
+  "revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+  "timed_rate": 1e-05,
+  "dream_precision": "fp16",
+  "timed": {
+    "finetune_nodream": {
+      "night": 1,
+      "domain": "code",
+      "kind": "new",
+      "K": 1,
+      "eval": {
+        "c4": {
+          "ce": 2.7761889044195414
+        },
+        "code": {
+          "ce": 2.172305580228567
+        },
+        "dutch": {
+          "ce": 2.8343967013061047
+        },
+        "french": {
+          "ce": 2.3653238154947758
+        },
+        "german": {
+          "ce": 2.3231221605092287
+        },
+        "pile": {
+          "ce": 2.6628389777615666
+        },
+        "pubmed": {
+          "ce": 2.242347376421094
+        },
+        "web": {
+          "ce": 2.3481888324022293
+        }
+      },
+      "drift": 0.14645541772927362,
+      "kl_bed": {
+        "0": 0.1833620414262693
+      },
+      "sameday": {
+        "0": {
+          "code": 1.844020014628768
+        }
+      },
+      "midday": {
+        "0": {
+          "web": 2.2423658967018127
+        }
+      },
+      "day": {
+        "text": 114,
+        "dreams": 0,
+        "rem": 0,
+        "pools": [],
+        "rems": [],
+        "cycles": 0,
+        "arrivals": 38,
+        "t_text": 364.79282182475436,
+        "t_dreams": 0.0,
+        "t_gen": 4.439708484977018,
+        "t_probe": 12.055972044006921,
+        "t_targets": 0.0,
+        "t_held_ref": 0.15569515200331807,
+        "t_writer": 10.926368660002481
+      },
+      "text_batches": 114,
+      "dream_batches": 0,
+      "rem_batches": 0,
+      "dream_stats": {},
+      "dream_kinds": {},
+      "dream_hashes": {},
+      "held_hash": "25b85a0b9a0537f47ce72771e1678223557adc674861838c18fd9fb5f11045a9",
+      "seconds": 392.3812022260099,
+      "t_eval": 57.33463886598474,
+      "seconds_total": 449.71584109199466,
+      "peak_mem_gb": 20.386204672,
+      "peak_reserved_gb": 33.961279488,
+      "memory_by_rank": [
+        {
+          "rank": 0,
+          "allocated_bytes": 20386204672,
+          "reserved_bytes": 33961279488
+        },
+        {
+          "rank": 1,
+          "allocated_bytes": 20386204672,
+          "reserved_bytes": 33961279488
+        },
+        {
+          "rank": 2,
+          "allocated_bytes": 20386204672,
+          "reserved_bytes": 33961279488
+        },
+        {
+          "rank": 3,
+          "allocated_bytes": 20386204672,
+          "reserved_bytes": 33961279488
+        },
+        {
+          "rank": 4,
+          "allocated_bytes": 20386204672,
+          "reserved_bytes": 33961279488
+        },
+        {
+          "rank": 5,
+          "allocated_bytes": 20386204672,
+          "reserved_bytes": 33961279488
+        },
+        {
+          "rank": 6,
+          "allocated_bytes": 20386204672,
+          "reserved_bytes": 33961279488
+        },
+        {
+          "rank": 7,
+          "allocated_bytes": 20386204672,
+          "reserved_bytes": 33961279488
+        }
+      ],
+      "lr": {
+        "0": 1e-05
+      },
+      "losses": {
+        "text": 1.0890224915847444,
+        "dream": null
+      },
+      "grad_norm_mean": 3.073613127467984
+    }
+  },
+  "night_0": {
+    "c4": {
+      "ce": 2.7026080954819918
+    },
+    "code": {
+      "ce": 1.844020014628768
+    },
+    "dutch": {
+      "ce": 2.6959415189921856
+    },
+    "french": {
+      "ce": 2.2551710810512304
+    },
+    "german": {
+      "ce": 2.2055826354771852
+    },
+    "pile": {
+      "ce": 2.5761969005689025
+    },
+    "pubmed": {
+      "ce": 2.174793105572462
+    },
+    "web": {
+      "ce": 2.2423658967018127
+    }
+  },
+  "tokenizer": {
+    "vocab": 100352,
+    "bos": null,
+    "special": [
+      100256,
+      100257,
+      100258,
+      100259,
+      100260,
+      100261,
+      100262,
+      100263,
+      100264,
+      100265,
+      100266,
+      100267,
+      100268,
+      100269,
+      100270,
+      100271,
+      100272,
+      100273,
+      100274,
+      100275,
+      100276,
+      100277
+    ]
+  }
+}

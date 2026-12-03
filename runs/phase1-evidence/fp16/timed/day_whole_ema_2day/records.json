@@ -1,0 +1,398 @@
+[
+  {
+    "night": 0,
+    "domain": null,
+    "kind": null,
+    "K": 1,
+    "eval": {
+      "c4": {
+        "ce": 2.702644681558013
+      },
+      "code": {
+        "ce": 1.8440802628174424
+      },
+      "dutch": {
+        "ce": 2.696059715002775
+      },
+      "french": {
+        "ce": 2.2550685480237007
+      },
+      "german": {
+        "ce": 2.2059000078588724
+      },
+      "pile": {
+        "ce": 2.5759466411545873
+      },
+      "pubmed": {
+        "ce": 2.1748973224312067
+      },
+      "web": {
+        "ce": 2.242540528997779
+      }
+    },
+    "drift": 0.0
+  },
+  {
+    "night": 1,
+    "domain": "code",
+    "kind": "new",
+    "K": 1,
+    "eval": {
+      "c4": {
+        "ce": 2.7172876205295324
+      },
+      "code": {
+        "ce": 2.338478099554777
+      },
+      "dutch": {
+        "ce": 2.914787571877241
+      },
+      "french": {
+        "ce": 2.324324080720544
+      },
+      "german": {
+        "ce": 2.323512189090252
+      },
+      "pile": {
+        "ce": 2.5991219207644463
+      },
+      "pubmed": {
+        "ce": 2.201105000451207
+      },
+      "web": {
+        "ce": 2.2741841971874237
+      }
+    },
+    "drift": 0.0599012018183307,
+    "kl_bed": {
+      "0": 0.09266873351911896
+    },
+    "sameday": {
+      "0": {
+        "code": 1.8440802628174424
+      },
+      "0.25": {
+        "code": 1.9764280710369349
+      },
+      "0.5": {
+        "code": 2.041770582087338
+      },
+      "0.75": {
+        "code": 2.1638127341866493
+      },
+      "1": {
+        "code": 2.338478099554777
+      }
+    },
+    "midday": {
+      "0": {
+        "web": 2.242540528997779
+      },
+      "0.25": {
+        "web": 2.234906367957592
+      },
+      "0.5": {
+        "web": 2.2428558878600597
+      },
+      "0.75": {
+        "web": 2.2639015149325132
+      },
+      "1": {
+        "web": 2.2741841971874237
+      }
+    },
+    "day": {
+      "text": 114,
+      "dreams": 114,
+      "rem": 160,
+      "pools": [
+        108,
+        215,
+        216,
+        216,
+        215,
+        216,
+        215,
+        216,
+        215,
+        216
+      ],
+      "rems": [
+        8,
+        17,
+        17,
+        17,
+        17,
+        17,
+        16,
+        17,
+        17,
+        17
+      ],
+      "cycles": 10,
+      "arrivals": 38,
+      "t_text": 367.77365097991424,
+      "t_dreams": 1096.8786494690867,
+      "t_gen": 91.39707637403626,
+      "t_probe": 60.460600376914954,
+      "t_targets": 3.457646940019913,
+      "t_held_ref": 0.15578976398683153,
+      "t_writer": 121.4601353550388
+    },
+    "text_batches": 114,
+    "dream_batches": 114,
+    "rem_batches": 160,
+    "dream_stats": {
+      "0": {
+        "entropy": 2.9288268089294434,
+        "surprisal": 3.05220627784729,
+        "typicality": 1.652980089187622,
+        "unique": 0.6884869337081909,
+        "degenerate": 0.0,
+        "general_share": 0.6851851851851852
+      },
+      "1": {
+        "entropy": 2.930432081222534,
+        "surprisal": 3.0200109481811523,
+        "typicality": 1.6230090856552124,
+        "unique": 0.6968451738357544,
+        "degenerate": 0.009302325546741486,
+        "general_share": 0.6744186046511628
+      },
+      "2": {
+        "entropy": 2.9683969020843506,
+        "surprisal": 3.069876194000244,
+        "typicality": 1.6370733976364136,
+        "unique": 0.6932960152626038,
+        "degenerate": 0.013888888992369175,
+        "general_share": 0.6851851851851852
+      },
+      "3": {
+        "entropy": 2.895616292953491,
+        "surprisal": 2.9883909225463867,
+        "typicality": 1.6102179288864136,
+        "unique": 0.6807349920272827,
+        "degenerate": 0.009259259328246117,
+        "general_share": 0.6527777777777778
+      },
+      "4": {
+        "entropy": 2.9699652194976807,
+        "surprisal": 3.072197198867798,
+        "typicality": 1.6482418775558472,
+        "unique": 0.6969894170761108,
+        "degenerate": 0.009302325546741486,
+        "general_share": 0.6511627906976745
+      },
+      "5": {
+        "entropy": 2.9231200218200684,
+        "surprisal": 3.0295517444610596,
+        "typicality": 1.627802848815918,
+        "unique": 0.6977102756500244,
+        "degenerate": 0.004629629664123058,
+        "general_share": 0.6990740740740741
+      },
+      "6": {
+        "entropy": 2.9582550525665283,
+        "surprisal": 3.042851448059082,
+        "typicality": 1.6361716985702515,
+        "unique": 0.6889129877090454,
+        "degenerate": 0.009302325546741486,
+        "general_share": 0.6511627906976745
+      },
+      "7": {
+        "entropy": 2.9911906719207764,
+        "surprisal": 3.074685573577881,
+        "typicality": 1.637065052986145,
+        "unique": 0.6894200444221497,
+        "degenerate": 0.009259259328246117,
+        "general_share": 0.6574074074074074
+      },
+      "8": {
+        "entropy": 3.06626033782959,
+        "surprisal": 3.1594865322113037,
+        "typicality": 1.6853383779525757,
+        "unique": 0.6886605024337769,
+        "degenerate": 0.004651162773370743,
+        "general_share": 0.7488372093023256
+      },
+      "9": {
+        "entropy": 2.9835522174835205,
+        "surprisal": 3.096292495727539,
+        "typicality": 1.6532843112945557,
+        "unique": 0.6969925165176392,
+        "degenerate": 0.004629629664123058,
+        "general_share": 0.6666666666666666
+      }
+    },
+    "dream_kinds": {
+      "0": {
+        "free": {
+          "general": 74,
+          "code": 18,
+          "dutch": 0,
+          "french": 2,
+          "german": 2,
+          "pubmed": 12
+        }
+      },
+      "1": {
+        "free": {
+          "general": 145,
+          "code": 34,
+          "dutch": 2,
+          "french": 9,
+          "german": 1,
+          "pubmed": 24
+        }
+      },
+      "2": {
+        "free": {
+          "general": 148,
+          "code": 38,
+          "dutch": 0,
+          "french": 6,
+          "german": 2,
+          "pubmed": 22
+        }
+      },
+      "3": {
+        "free": {
+          "general": 141,
+          "code": 50,
+          "dutch": 0,
+          "french": 6,
+          "german": 1,
+          "pubmed": 18
+        }
+      },
+      "4": {
+        "free": {
+          "general": 140,
+          "code": 41,
+          "dutch": 0,
+          "french": 13,
+          "german": 0,
+          "pubmed": 21
+        }
+      },
+      "5": {
+        "free": {
+          "general": 151,
+          "code": 39,
+          "dutch": 1,
+          "french": 6,
+          "german": 1,
+          "pubmed": 18
+        }
+      },
+      "6": {
+        "free": {
+          "general": 140,
+          "code": 44,
+          "dutch": 0,
+          "french": 6,
+          "german": 2,
+          "pubmed": 23
+        }
+      },
+      "7": {
+        "free": {
+          "general": 142,
+          "code": 41,
+          "dutch": 1,
+          "french": 5,
+          "german": 5,
+          "pubmed": 22
+        }
+      },
+      "8": {
+        "free": {
+          "general": 161,
+          "code": 36,
+          "dutch": 0,
+          "french": 1,
+          "german": 1,
+          "pubmed": 16
+        }
+      },
+      "9": {
+        "free": {
+          "general": 144,
+          "code": 45,
+          "dutch": 0,
+          "french": 5,
+          "german": 1,
+          "pubmed": 21
+        }
+      }
+    },
+    "dream_hashes": {
+      "0": "1c52eba6b661f061b83cdf69dff620be2d657322ad765e34576270aab960ae93",
+      "1": "533409ddf86676bb21c9d216461c8272873d09fd82f279ba81fcc56e253092cb",
+      "2": "4254e22498c484010ef16d42e7c2658716938a34b2590343e0f74f0177736f0a",
+      "3": "a04be1cbc9dfc1026bca705ca08d53ecd05ed3429fcd36c16fd1538e7d0eca2f",
+      "4": "75bca15ef7315003b572773a668cf41cdb93fe3ee8a83210caa2dabee21d3a52",
+      "5": "8664b958f5aca0654f5e7b5c76d1924ba1c52ee06321bc1ee53a5ed4c15f6a71",
+      "6": "a6a492e89939168e56f668ce47117847f94e147ebec3614ee0d8a2b38e68cfaf",
+      "7": "ba38256ebeec72fbfb8be69bfa6692f59d39df1ab0a679528cbdeca61afe58e1",
+      "8": "988583835b3925941fce65cbbddb8606a5a81cf36f35edf19089cf79e27b0032",
+      "9": "78f509baa2112bbe545f2b2d656ab1478ac615d17ed4bb53b0dfaa1c250ee800"
+    },
+    "held_hash": "25b85a0b9a0537f47ce72771e1678223557adc674861838c18fd9fb5f11045a9",
+    "seconds": 1741.4013482870068,
+    "t_eval": 57.492287064000266,
+    "seconds_total": 1798.893635351007,
+    "peak_mem_gb": 32.841451008,
+    "peak_reserved_gb": 43.68367616,
+    "memory_by_rank": [
+      {
+        "rank": 0,
+        "allocated_bytes": 32841451008,
+        "reserved_bytes": 43167776768
+      },
+      {
+        "rank": 1,
+        "allocated_bytes": 32841451008,
+        "reserved_bytes": 43167776768
+      },
+      {
+        "rank": 2,
+        "allocated_bytes": 32841451008,
+        "reserved_bytes": 43167776768
+      },
+      {
+        "rank": 3,
+        "allocated_bytes": 32841451008,
+        "reserved_bytes": 43167776768
+      },
+      {
+        "rank": 4,
+        "allocated_bytes": 32841451008,
+        "reserved_bytes": 43683676160
+      },
+      {
+        "rank": 5,
+        "allocated_bytes": 32841451008,
+        "reserved_bytes": 43683676160
+      },
+      {
+        "rank": 6,
+        "allocated_bytes": 32841451008,
+        "reserved_bytes": 43683676160
+      },
+      {
+        "rank": 7,
+        "allocated_bytes": 32841451008,
+        "reserved_bytes": 43683676160
+      }
+    ],
+    "lr": {
+      "0": 1e-05
+    },
+    "losses": {
+      "text": 1.1273524247502025,
+      "dream": 3.0163292832618214
+    },
+    "grad_norm_mean": 1.8827341686159251
+  }
+]

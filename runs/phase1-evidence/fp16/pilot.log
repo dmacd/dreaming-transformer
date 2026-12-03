@@ -1,0 +1,28 @@
+2026-11-18T20:22:22Z WAITING_FOR_PREPARATION
+2026-11-18T20:22:22Z RUNNING timed/finetune_nodream
+2026-11-18T20:22:57Z STOPPED timed/finetune_nodream exited with status 1. See its run.log.
+2026-11-18T21:00:55Z WAITING_FOR_PREPARATION
+2026-11-18T21:00:55Z RUNNING timed/finetune_nodream
+2026-11-18T21:10:35Z STOPPED Measured timings project 4.14 L40S node-hours for the pilot versus the 3-hour limit.
+2026-11-18T22:21:14Z WAITING_FOR_PREPARATION
+2026-11-18T22:21:14Z RUNNING timed/finetune_free
+2026-11-18T22:47:03Z RUNNING timed/day_whole_morning_evening_dawn
+2026-11-18T23:13:38Z RUNNING timed/day_whole_morning_evening_dawn_live
+2026-11-18T23:43:49Z STOPPED The live and precomputed target comparison failed. See summary.json.
+2026-11-18T23:53:07Z WAITING_FOR_PREPARATION
+2026-11-18T23:53:07Z RUNNING timed/finetune_nodream
+2026-11-19T00:02:48Z RUNNING timed/finetune_free
+2026-11-19T00:28:31Z RUNNING timed/day_whole_morning_evening_dawn
+2026-11-19T00:55:08Z RUNNING timed/day_whole_morning_evening_dawn_live
+2026-11-19T01:25:18Z RUNNING timed/day_whole_morning_evening_once
+2026-11-19T01:51:54Z RUNNING timed/day_whole_ema_2day
+2026-11-19T02:24:13Z RUNNING rates/3e-06/finetune_free
+2026-11-19T05:58:49Z RUNNING rates/3e-06/finetune_nodream
+2026-11-19T07:10:18Z RUNNING rates/1e-05/finetune_free
+2026-11-19T10:48:06Z RUNNING rates/1e-05/finetune_nodream
+2026-11-19T11:59:42Z RUNNING rates/3e-05/finetune_free
+2026-11-19T15:37:25Z RUNNING rates/3e-05/finetune_nodream
+2026-11-19T16:48:52Z RUNNING novelty/dutch
+2026-11-19T16:58:42Z RUNNING novelty/pubmed
+2026-11-19T17:08:29Z RUNNING novelty/french
+2026-11-19T17:18:19Z COMPLETE_AWAITING_G1

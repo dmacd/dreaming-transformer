@@ -1,0 +1,18 @@
+{
+  "revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+  "world_size": 8,
+  "steps": [
+    "text",
+    "dream"
+  ],
+  "tau": 776,
+  "ema_step_max_abs_delta": [
+    0.0,
+    0.0
+  ],
+  "base_reference_immutable": true,
+  "fixed_parameters_immutable": true,
+  "fixed_targets_immutable": true,
+  "post_update_drift": 0.0006503834351948406,
+  "passed": true
+}

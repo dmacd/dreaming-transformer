@@ -1,0 +1,52 @@
+[
+  {
+    "run": "seed-0/acquire",
+    "seconds": 642.9870741370833,
+    "exit_code": 0
+  },
+  {
+    "run": "seed-1/acquire",
+    "seconds": 644.5752921939129,
+    "exit_code": 0
+  },
+  {
+    "run": "seed-0/dream",
+    "seconds": 2789.6103953749407,
+    "exit_code": 0
+  },
+  {
+    "run": "seed-0/plain",
+    "seconds": 831.1957071590004,
+    "exit_code": 0
+  },
+  {
+    "run": "seed-0/replay",
+    "seconds": 2788.376438566018,
+    "exit_code": 0
+  },
+  {
+    "run": "seed-1/dream",
+    "seconds": 2789.5711690450553,
+    "exit_code": 0
+  },
+  {
+    "run": "seed-1/plain",
+    "seconds": 831.0892598979408,
+    "exit_code": 0
+  },
+  {
+    "run": "seed-1/replay",
+    "seconds": 2789.0725413290784,
+    "exit_code": 0
+  },
+  {
+    "run": "seed-0/replay_interleaved",
+    "seconds": 2784.75643101905,
+    "exit_code": 0
+  },
+  {
+    "run": "seed-1/replay_interleaved",
+    "seconds": 2789.889176276978,
+    "exit_code": 0
+  }
+]

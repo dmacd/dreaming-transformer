@@ -45,3 +45,9 @@ The cluster launcher in `scripts/run_colab_validation.sh` runs the six 38-day GP
 The approved `--fp16-dream-generation` pilot option selects FP16 for cached sampling and its parity check. It requires a BF16 CUDA learner. The learner and target-scoring forwards use BF16.
 
 [What the dreaming pilot found](docs/pilot_scientific_summary.md) explains the scientific results in narrative form. The [candidate-source results](docs/candidate_novelty_results.md) record the follow-up comparison.
+
+The [Dutch-to-German retention comparison](docs/retention_comparison.md) compares dreaming with two historical replay schedules at equal GPU cost and with ordinary training on the new language.
+
+## Experiment 1
+
+Both repeats of the 38-day OLMo 2 7B study are complete. After the Dutch lessons stopped, nightly dreaming preserved 86% and 89% of the model's improvement through 18 days of other subjects. Ordinary training lost the entire gain in both repeats. The full report compares five schedules with the earlier GPT-2 experiments and gives their measured GPU costs. [Final Experiment 1 report](docs/experiment1-final-report.pdf) · [Daily training schedule and results](docs/experiment1.md) · [Research roadmap](PLAN.md)

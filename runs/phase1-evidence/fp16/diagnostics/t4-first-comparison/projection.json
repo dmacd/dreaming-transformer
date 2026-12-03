@@ -1,0 +1,18 @@
+{
+  "measured_timed_days_seconds": {
+    "finetune_nodream": 449.71584109199466,
+    "finetune_free": 1415.5715266209736,
+    "day_whole_morning_evening_dawn": 1461.1900853599946
+  },
+  "elapsed_node_hours": 1.0439552999472248,
+  "projected_pilot_node_hours_from_measured_arms": 15.73699239331199,
+  "future_training_node_hours_from_measured_arms": 14.364418458757257,
+  "future_setup_node_hours_from_measured_arms": 0.32861863460750707,
+  "pilot_node_hour_limit": 20.0,
+  "experiment_1_measured_arms_node_hours_excluding_setup": 70.22563512042922,
+  "experiment_1_measured_arms": [
+    "finetune_nodream",
+    "finetune_free",
+    "day_whole_morning_evening_dawn"
+  ]
+}

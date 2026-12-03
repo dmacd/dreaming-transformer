@@ -1,0 +1,10 @@
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files:   8%|▊         | 1/12 [00:00<00:05,  2.10it/s]Fetching 12 files:  25%|██▌       | 3/12 [00:52<02:55, 19.48s/it]Fetching 12 files:  42%|████▏     | 5/12 [00:53<01:07,  9.67s/it]Fetching 12 files:  58%|█████▊    | 7/12 [01:43<01:20, 16.14s/it]Fetching 12 files: 100%|██████████| 12/12 [01:43<00:00,  8.62s/it]
+Staged 6 weight files, 29,194,510,544 bytes at 7df9a82518afdecae4e8c026b27adccc8c1f0032
+Repo card metadata block was not found. Setting CardData to empty.
+Verified window bundle saved to /data/olmo2-7b-pdf
+code: 9600 verified windows
+dutch: 2880 verified windows
+french: 640 verified windows
+german: 6720 verified windows
+pubmed: 4480 verified windows
+Model type olmo2, output vocabulary 100352, BOS None, 22 excluded first-token IDs

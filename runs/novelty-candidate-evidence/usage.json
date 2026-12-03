@@ -1,0 +1,42 @@
+[
+  {
+    "run": "probes/code/seed-0",
+    "seconds": 586.6366758209188,
+    "exit_code": 0
+  },
+  {
+    "run": "probes/dutch/seed-0",
+    "seconds": 585.6188188958913,
+    "exit_code": 0
+  },
+  {
+    "run": "probes/pubmed/seed-0",
+    "seconds": 587.4430568210082,
+    "exit_code": 0
+  },
+  {
+    "run": "probes/french/seed-0",
+    "seconds": 586.8111820350168,
+    "exit_code": 0
+  },
+  {
+    "run": "probes/code/seed-1",
+    "seconds": 587.2870212809648,
+    "exit_code": 0
+  },
+  {
+    "run": "probes/dutch/seed-1",
+    "seconds": 587.8327334749047,
+    "exit_code": 0
+  },
+  {
+    "run": "probes/pubmed/seed-1",
+    "seconds": 588.6949800070142,
+    "exit_code": 0
+  },
+  {
+    "run": "probes/french/seed-1",
+    "seconds": 585.1812760900939,
+    "exit_code": 0
+  }
+]

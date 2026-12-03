@@ -1,0 +1,21 @@
+{
+  "model": "allenai/OLMo-2-1124-7B",
+  "revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+  "rate": 3e-06,
+  "image": "sha256:1c00ab0a587ae528d0258a6664952876249f29dfe4c06d45810d21951ea90111",
+  "seeds": [
+    0,
+    1
+  ],
+  "order_each_seed": [
+    "finetune_free",
+    "finetune_nodream",
+    "day_whole_morning_evening_dawn",
+    "day_whole_morning_evening_once",
+    "day_whole_ema_2day"
+  ],
+  "days": 38,
+  "hard_limit_eight_gpu_node_hours": 160,
+  "data_manifest_sha256": "ece0dcc98b0589e3331ed50ec1a365bcd1e4acbd470167306f52855ab0a415cc",
+  "code_release": "experiment1-core1"
+}

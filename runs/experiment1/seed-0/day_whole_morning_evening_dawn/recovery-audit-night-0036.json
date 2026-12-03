@@ -1,0 +1,10 @@
+{
+  "observed_utc": "2026-11-25T13:28:02.243443+00:00",
+  "owner": "/pilot/seed-0/day_whole_morning_evening_dawn",
+  "night": 36,
+  "nights_in_order": true,
+  "shards": 8,
+  "bytes_in_shards": 87597435775,
+  "disk_free_bytes": 742217265152,
+  "directory": "night-0036-3a49493a431b4a14a5d2a36b93b817f6"
+}

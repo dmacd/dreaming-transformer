@@ -1,0 +1,37 @@
+[
+  {
+    "run": "timed/finetune_nodream",
+    "seconds": 35.04698790801922,
+    "exit_code": 1
+  },
+  {
+    "run": "timed/finetune_nodream",
+    "seconds": 580.2180515709915,
+    "exit_code": 0
+  },
+  {
+    "run": "timed/finetune_free",
+    "seconds": 1548.9094671919884,
+    "exit_code": 0
+  },
+  {
+    "run": "timed/day_whole_morning_evening_dawn",
+    "seconds": 1594.0645731390105,
+    "exit_code": 0
+  },
+  {
+    "run": "timed/day_whole_morning_evening_dawn_live",
+    "seconds": 1811.1571175429854,
+    "exit_code": 0
+  },
+  {
+    "run": "diagnostic/t4-targets",
+    "seconds": 59.0,
+    "exit_code": 0
+  },
+  {
+    "run": "diagnostic/t4-corrected",
+    "seconds": 57.0,
+    "exit_code": 0
+  }
+]
