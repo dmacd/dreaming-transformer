@@ -3,11 +3,13 @@ import csv
 from dataclasses import asdict, dataclass, fields
 import json
 from math import inf, isclose
+from operator import attrgetter, itemgetter
 from pathlib import Path
 from statistics import mean
 import tarfile
 
-from economics.trace.plots import COLORS, MARKS, NAMES
+from economics.trace.plots import COLORS, NAMES
+from matplotlib.lines import Line2D
 from matplotlib import pyplot as plt
 from economics.trace.stream import CONFIRM, SOURCES
 
@@ -86,70 +88,90 @@ def read_confirmation(root: Path, frozen: dict) -> dict[tuple[int, str], list[Ob
     return runs
 
 
-def draw(runs: dict, campaign: dict, destination: Path) -> None:
-    """Plot simultaneous full-panel means and the worst later loss on either unchanged panel."""
-    ink = "#203344"
-    muted = "#516170"
-    figure = plt.figure(figsize=(10.3, 6.8), facecolor="white")
-    grid = figure.add_gridspec(2, 2, height_ratios=[1.5, 1], left=.092, right=.972,
-                               bottom=.105, top=.805, hspace=.67, wspace=.13)
-    figure.text(.09, .945, "One TRACE score across eight tasks", fontsize=21, weight="bold", color=ink)
-    figure.text(.092, .906, "Each task counts equally. The dashed target adds 90% of the source-only gain to the starting score.",
-                fontsize=11, color=muted)
-    labels = {"dt": "DT", "replay": "Replay", "osft": "OSFT", "retrieval": "Retrieval"}
-    axes = []
-    for column, seed in enumerate(CONFIRM):
-        axis = figure.add_subplot(grid[0, column], sharey=axes[0] if axes else None)
-        axes.append(axis)
-        for family in NAMES:
-            full = [r for r in runs[seed, family] if r.full_score is not None]
-            axis.plot([r.arrival for r in full], [r.full_score for r in full], marker=MARKS[family],
-                      color=COLORS[family], lw=2, ms=5.2, label=labels[family], zorder=3)
-        targets = [r for r in runs[seed, "dt"] if r.acquisition_target is not None]
-        axis.plot([r.arrival for r in targets], [r.acquisition_target for r in targets],
-                  "--", color=ink, lw=1.8, label="90% acquisition target", zorder=2)
-        axis.set_title(f"Seed {seed}", fontsize=13, weight="bold", loc="left", color=ink, pad=6)
-        axis.set(xlim=(-1, 52), ylim=(10, 50), xticks=campaign["full_audits"], yticks=[10, 20, 30, 40, 50],
-                 xlabel="Full-audit arrival")
-        axis.get_xticklabels()[-2].set_ha("right")
-        axis.get_xticklabels()[-1].set_ha("left")
-    axes[0].set_ylabel("Mean TRACE score (0–100)")
-    axes[1].tick_params(labelleft=False)
-    figure.legend(*axes[0].get_legend_handles_labels(), ncol=5, frameon=False, fontsize=10,
-                  loc="center left", bbox_to_anchor=(.085, .861), borderaxespad=0,
-                  handlelength=2.1, columnspacing=1.7)
+@dataclass(frozen=True)
+class RetentionDrop:
+    panel: str
+    peak_arrival: int | None
+    peak_score: float | None
+    later_arrival: int | None
+    later_score: float | None
+    drop_points: float
 
-    loss_axis = figure.add_subplot(grid[1, :])
-    loss_axis.set_title("Largest drop from an earlier eight-task score", loc="left",
-                        fontsize=13, weight="bold", color=ink, pad=8)
+
+def peak_to_later_drop(rows: list[Observation], panel: str) -> RetentionDrop:
+    """Locate both ends of the largest recorded loss on one fixed panel after all tasks appeared."""
+    points = [(r.arrival, getattr(r, f"{panel}_score"), loss)
+              for r in rows if (loss := getattr(r, f"{panel}_drop_from_best")) is not None]
+    later_arrival, later_score, loss = max(points, key=itemgetter(2))
+    if loss == 0:
+        return RetentionDrop(panel, None, None, None, None, 0.0)
+    peak_arrival, peak_score, _ = max((p for p in points if p[0] <= later_arrival), key=itemgetter(1))
+    return RetentionDrop(panel, peak_arrival, peak_score, later_arrival, later_score, loss)
+
+
+def draw(runs: dict, drops: dict, campaign: dict, destination: Path) -> None:
+    """Show the full and frequent scores together and mark the two observations used for each loss."""
+    ink, muted = "#203344", "#526170"
+    names = {"dt": "DT", "replay": "Replay", "osft": "OSFT", "retrieval": "Retrieval"}
     limit = campaign["retention_points"]
-    for i, family in enumerate(NAMES):
-        for seed, offset, marker in zip(CONFIRM, (-.13, .13), ("o", "s")):
-            drops = [value for row in runs[seed, family] for value in
-                     (row.frequent_drop_from_best, row.full_drop_from_best) if value is not None]
-            worst = max(drops)
-            loss_axis.scatter(i + offset, worst, marker=marker, s=51, zorder=3,
-                              color=COLORS[family], facecolors=COLORS[family] if seed == CONFIRM[0] else "white",
-                              linewidths=1.7)
-            loss_axis.annotate(f"{worst:.1f}", (i + offset, worst), xytext=(0, 7 if worst > limit else -7),
-                               textcoords="offset points", ha="center", va="bottom" if worst > limit else "top",
-                               color=ink, fontsize=10)
-    loss_axis.axhline(limit, ls="--", lw=1.5, color=ink)
-    loss_axis.text(-.49, limit + .6, f"{limit:g}-point limit", color=ink, fontsize=9, ha="left")
-    for seed, marker, fill in zip(CONFIRM, ("o", "s"), (ink, "white")):
-        loss_axis.plot([], [], linestyle="none", marker=marker, markeredgecolor=ink,
-                       markerfacecolor=fill, markeredgewidth=1.5, label=f"Seed {seed}")
-    loss_axis.legend(ncol=2, loc="upper right", frameon=False, fontsize=10, handletextpad=.15)
-    loss_axis.set(xticks=range(len(labels)), xticklabels=[labels[f] for f in NAMES], xlim=(-.52, 3.53),
-                  ylim=(0, 23), yticks=[0, 5, 10, 15, 20], ylabel="Drop (points)")
-    for axis in [*axes, loss_axis]:
-        axis.set_axisbelow(True)
-        axis.grid(axis="y", color="#dce2e5", lw=.8)
-        axis.spines[["top", "right"]].set_visible(False)
-        axis.spines[["left", "bottom"]].set_color("#9ca9b0")
-        axis.tick_params(length=3, color="#9ca9b0", labelcolor=ink, labelsize=10)
-    figure.text(.092, .032, "Retention checks full panels and the same 32 prompts per task at every arrival from 8 to 50.",
-                fontsize=9.5, color=muted)
+    groups = len(SOURCES) * campaign["small_panel"]
+    full_groups = sum(source["test"] for source in campaign["counts"].values())
+    reference_series = next(iter(runs.values()))
+    post_exposure = [r.arrival for r in reference_series if r.frequent_score is not None]
+    figure, axes = plt.subplots(len(NAMES), len(CONFIRM), figsize=(10.8, 9.3), sharex=True, sharey=True)
+    figure.subplots_adjust(left=.085, right=.976, bottom=.1, top=.775, hspace=.55, wspace=.115)
+    figure.text(.085, .958, "Where the aggregate TRACE score fell", fontsize=21, weight="bold", color=ink)
+    figure.text(.085, .925, f"Each task counts equally. Retention allows a fall of {limit:g} points from an earlier best on the same panel.",
+                fontsize=10.8, color=muted)
+    figure.text(.085, .897, f"The colored line follows the same {groups} prompt groups at each arrival from {post_exposure[0]} to {post_exposure[-1]}. Headings show scores at the marked arrivals.",
+                fontsize=10.8, color=muted)
+    legend = [
+        Line2D([], [], color=ink, lw=1.7, label=f"{groups}-group score"),
+        Line2D([], [], marker="s", linestyle="none", markerfacecolor="white", markeredgecolor=ink,
+               label=f"{full_groups}-group full score"),
+        Line2D([], [], color=muted, lw=1.4, ls="--", label="Full-score acquisition target"),
+        Line2D([], [], marker="o", linestyle="none", color=ink, markerfacecolor="white", label="Earlier peak"),
+        Line2D([], [], marker="v", linestyle="none", color=ink, label="Later low"),
+    ]
+    figure.legend(handles=legend, loc="center left", bbox_to_anchor=(.08, .856), ncol=5, frameon=False,
+                  handlelength=1.6, columnspacing=1.45, handletextpad=.45, fontsize=9.4, borderaxespad=0)
+    for column, seed in enumerate(CONFIRM):
+        figure.text(axes[0, column].get_position().x0, .812, f"Seed {seed}", fontsize=13,
+                    color=ink, weight="bold")
+    for row, family in enumerate(NAMES):
+        for column, seed in enumerate(CONFIRM):
+            axis = axes[row, column]
+            series = runs[seed, family]
+            frequent = [r for r in series if r.frequent_score is not None]
+            full = [r for r in series if r.full_score is not None]
+            targets = [r for r in full if r.acquisition_target is not None]
+            loss = max(drops[seed, family], key=attrgetter("drop_points"))
+            color = COLORS[family]
+            axis.plot([r.arrival for r in targets], [r.acquisition_target for r in targets],
+                      ls="--", lw=1.2, color="#76828a", zorder=2)
+            axis.plot([r.arrival for r in frequent], [r.frequent_score for r in frequent],
+                      color=color, lw=1.85, zorder=3)
+            axis.scatter([r.arrival for r in full], [r.full_score for r in full], marker="s",
+                         s=29, edgecolors=ink, facecolors="white", linewidths=1.1, zorder=4)
+            axis.set_title(f"{names[family]}  ·  {loss.drop_points:.2f}-point drop", loc="left",
+                           fontsize=10.8, weight="bold", color=color, pad=5)
+            if loss.drop_points > 0:
+                axis.scatter(loss.peak_arrival, loss.peak_score, s=56, marker="o", edgecolors=color,
+                             facecolors="white", linewidths=2, zorder=5)
+                axis.scatter(loss.later_arrival, loss.later_score, s=58, marker="v", color=color, zorder=6)
+                endpoints = f"{loss.peak_score:.3f} at {loss.peak_arrival} → {loss.later_score:.3f} at {loss.later_arrival}"
+                axis.set_title(endpoints, loc="right", fontsize=9.1, color=muted, pad=5)
+            axis.set(xlim=(-1, 52), ylim=(10, 51), xticks=[0, 8, 16, 24, 32, 40, 50], yticks=[10, 20, 30, 40, 50])
+            axis.set_axisbelow(True)
+            axis.grid(axis="y", color="#dce2e5", lw=.7)
+            axis.spines[["top", "right"]].set_visible(False)
+            axis.spines[["left", "bottom"]].set_color("#a1aeb5")
+            axis.tick_params(length=3, color="#a1aeb5", labelcolor=ink, labelsize=9)
+    figure.supylabel("Mean TRACE score (0–100)", x=.015, y=.445, fontsize=11, color=ink)
+    figure.supxlabel("Completed arrivals", y=.048, fontsize=11, color=ink)
+    audit_arrivals = ", ".join(map(str, campaign["full_audits"]))
+    figure.text(.085, .017, f"Squares mark full audits at arrivals {audit_arrivals}. The acquisition target is evaluated at the four post-training full audits.",
+                fontsize=9.2, color=muted)
     figure.savefig(destination, dpi=180, facecolor="white")
     plt.close(figure)
 
@@ -165,7 +187,21 @@ def build(root: Path, out: Path) -> None:
         for seed in CONFIRM:
             for family in NAMES:
                 writer.writerows(asdict(row) for row in runs[seed, family])
-    draw(runs, frozen["campaign"], out / "trace-aggregate.png")
+    drops = {key: [peak_to_later_drop(series, panel) for panel in ("frequent", "full")]
+             for key, series in runs.items()}
+    with (out / "retention-drops.csv").open("w", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=["seed", "family", "panel", "peak_arrival", "peak_score",
+                                                   "later_arrival", "later_score", "drop_points", "largest_for_run"],
+                                lineterminator="\n")
+        writer.writeheader()
+        for seed in CONFIRM:
+            for family in NAMES:
+                pair = drops[seed, family]
+                maximum = max(d.drop_points for d in pair)
+                for d in pair:
+                    writer.writerow({"seed": seed, "family": family, **asdict(d),
+                                     "largest_for_run": d.drop_points == maximum})
+    draw(runs, drops, frozen["campaign"], out / "trace-aggregate.png")
 
 
 if __name__ == "__main__":
