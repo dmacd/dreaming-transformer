@@ -1,8 +1,12 @@
-# Dreaming Transformer economics on OAKS-BABI
+# Dreaming Transformer economics
+
+The recurring TRACE-500 campaign compared DT, all-history replay, OSFT and causal retrieval over 50 single-source arrivals. All four completed both held-out schedules and missed a registered competence bound by arrival 3. [TRACE report](artifacts/trace-001/report.pdf) · [Frozen policies and workload](artifacts/trace-001/frozen.json) · [Running the TRACE release](trace/README.md)
+
+## OAKS-BABI
 
 The first campaign tested whether each common small model could acquire answerable, dated facts from raw text before measuring the minimum cost of four continual-learning methods. Its result, development diagnostics and 32-arrival preparation-workload timings are in the [campaign report](artifacts/oaks-babi-001/report.pdf). The original research brief and the stopping rules accompany the release. [Brief](references/economics-brief.md) · [Registered campaign](campaign.json) · [Series roadmap](PLAN.md)
 
-## Read the evidence
+## Read the OAKS evidence
 
 - [Manifest](artifacts/oaks-babi-001/manifest.json) records world hashes, partitions, prompts, model revisions, common checkpoint hashes, hardware, calibration, family configurations, cost curves, qualification and uncertainty. Paths to large restartable weights point to the isolated campaign on snet-cluster.
 - [Acquisition cohorts](artifacts/oaks-babi-001/qualification-cohorts.csv) include question counts, the accuracy step for one question, both controls, reference accuracy and paired uncertainty for the chosen recipe. [Full reference recipe grid](artifacts/oaks-babi-001/reference-recipes.csv) · [Historical diagnostics](artifacts/oaks-babi-001/historical-diagnostics.csv) · [Threshold sensitivity](artifacts/oaks-babi-001/qualification-sensitivity.csv)

@@ -71,3 +71,16 @@ The common development reference learning rate is `1e-5`. Paired one-sided 95% l
 By 20:44 PST on December 2, every family had completed a 50-arrival development trajectory with all audits. Occupied worker time was 133.1 minutes for DT, 120.9 for replay, 112.4 for OSFT and 203.3 for retrieval. These measurements fit the reserved confirmation window. On these first configurations, DT and OSFT first lost more than five points on C-STANCE at arrival 2. Replay and retrieval first missed the required NumGLUE-cm gain at arrival 3.
 
 The four policies froze at 23:34:00 PST before the eight held-out trajectories started. Each family tried eight development settings. Three DT settings, four replay settings, four OSFT settings and one retrieval setting finished all 50 arrivals. Each family advanced the full-horizon candidate with the smallest measured violation. The frozen candidates are DT 5, replay 6, OSFT 5 and retrieval 1 in the registered grid. Search used 12.11–12.15 worker-hours per family including cutoff and shutdown.
+
+## Confirmed results
+
+All eight trajectories reached arrival 50. All 16 matched source-only references and both calibrations on all eight L40S GPUs finished. Confirmation and analysis finished at 03:03:11 PST on December 3 and the cluster published the release at 03:03:57. The campaign consumed 70.18 occupied GPU-worker hours, including 48.56 for development policies and 19.84 for confirmation policies. Per-sequence calibration was 1.6704 ms at startup and 1.6721 ms at the end. [Campaign bill](../artifacts/trace-001/summary.json) · [Physical attempts](../artifacts/trace-001/physical-attempts.csv)
+
+| Frozen policy | Deployment minutes, seed 101 / 202 | First measured miss, seed 101 / 202 |
+|---|---:|---|
+| Dreaming Transformer | 18.44 / 15.77 | Retention at 3 on ScienceQA / retention at 3 on C-STANCE |
+| All-history replay | 20.11 / 17.37 | Acquisition at 3 on FOMC / acquisition at 2 on NumGLUE-cm |
+| OSFT | 15.40 / 14.48 | Acquisition at 1 on MeetingBank / acquisition at 2 on NumGLUE-cm |
+| Causal retrieval | 25.25 / 23.17 | Acquisition at 1 on MeetingBank / acquisition at 2 on NumGLUE-cm |
+
+Each seed had 19 required acquisition cells. The 20Minuten reference gain was unresolved at visit three for seed 101 and visit six for seed 202. All eight trajectories crossed a measured bound before those gaps. None established point-estimate or uncertainty-supported feasibility. The observed worst retention drops ranged from 21.88 to 50.16 native-score points, against the five-point limit. [PDF report](../artifacts/trace-001/report.pdf) · [Frozen manifest](../artifacts/trace-001/frozen.json) · [Cumulative cost curves](../artifacts/trace-001/cost-curves.csv) · [Source and transfer measurements](../artifacts/trace-001/transfer.csv)

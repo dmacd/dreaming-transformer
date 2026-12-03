@@ -1,0 +1,214 @@
+{
+  "cells": {
+    "20Minuten/1": {
+      "base": 36.27661971471387,
+      "gain": 0.13684704449428864,
+      "lower95": -0.5142645170437458,
+      "ref": 36.413466759208156,
+      "required": false
+    },
+    "20Minuten/3": {
+      "base": 36.27661971471387,
+      "gain": 1.808693268916926,
+      "lower95": 1.034894376172759,
+      "ref": 38.08531298363079,
+      "required": true
+    },
+    "20Minuten/6": {
+      "base": 36.27661971471387,
+      "gain": 1.4490375215429694,
+      "lower95": 0.6735969140745695,
+      "ref": 37.725657236256836,
+      "required": true
+    },
+    "C-STANCE/1": {
+      "base": 36.0,
+      "gain": 1.0,
+      "lower95": -10.0,
+      "ref": 37.0,
+      "required": false
+    },
+    "C-STANCE/3": {
+      "base": 36.0,
+      "gain": -10.0,
+      "lower95": -22.0,
+      "ref": 26.0,
+      "required": false
+    },
+    "C-STANCE/6": {
+      "base": 36.0,
+      "gain": 1.0,
+      "lower95": -9.0,
+      "ref": 37.0,
+      "required": false
+    },
+    "C-STANCE/7": {
+      "base": 36.0,
+      "gain": 1.0,
+      "lower95": -10.049999999999997,
+      "ref": 37.0,
+      "required": false
+    },
+    "FOMC/1": {
+      "base": 0.0,
+      "gain": 26.19047619047619,
+      "lower95": 17.857142857142858,
+      "ref": 26.19047619047619,
+      "required": true
+    },
+    "FOMC/3": {
+      "base": 0.0,
+      "gain": 26.19047619047619,
+      "lower95": 19.047619047619047,
+      "ref": 26.19047619047619,
+      "required": true
+    },
+    "FOMC/6": {
+      "base": 0.0,
+      "gain": 26.19047619047619,
+      "lower95": 19.047619047619047,
+      "ref": 26.19047619047619,
+      "required": true
+    },
+    "MeetingBank/1": {
+      "base": 21.404606147886895,
+      "gain": 12.527247089812235,
+      "lower95": 8.867915717144918,
+      "ref": 33.93185323769913,
+      "required": true
+    },
+    "MeetingBank/3": {
+      "base": 21.404606147886895,
+      "gain": 20.751028997238038,
+      "lower95": 17.713727511663187,
+      "ref": 42.15563514512493,
+      "required": true
+    },
+    "MeetingBank/6": {
+      "base": 21.404606147886895,
+      "gain": 23.263108730796958,
+      "lower95": 19.853873246581674,
+      "ref": 44.66771487868385,
+      "required": true
+    },
+    "MeetingBank/7": {
+      "base": 21.404606147886895,
+      "gain": 25.264553255678976,
+      "lower95": 21.966573743889978,
+      "ref": 46.66915940356587,
+      "required": true
+    },
+    "NumGLUE-cm/1": {
+      "base": 0.0,
+      "gain": 9.75609756097561,
+      "lower95": 2.4390243902439024,
+      "ref": 9.75609756097561,
+      "required": true
+    },
+    "NumGLUE-cm/3": {
+      "base": 0.0,
+      "gain": 9.75609756097561,
+      "lower95": 2.4390243902439024,
+      "ref": 9.75609756097561,
+      "required": true
+    },
+    "NumGLUE-cm/6": {
+      "base": 0.0,
+      "gain": 4.878048780487805,
+      "lower95": 0.0,
+      "ref": 4.878048780487805,
+      "required": false
+    },
+    "NumGLUE-ds/1": {
+      "base": 0.0,
+      "gain": 23.404255319148938,
+      "lower95": 17.02127659574468,
+      "ref": 23.404255319148938,
+      "required": true
+    },
+    "NumGLUE-ds/3": {
+      "base": 0.0,
+      "gain": 25.53191489361702,
+      "lower95": 18.085106382978722,
+      "ref": 25.53191489361702,
+      "required": true
+    },
+    "NumGLUE-ds/6": {
+      "base": 0.0,
+      "gain": 23.404255319148938,
+      "lower95": 17.02127659574468,
+      "ref": 23.404255319148938,
+      "required": true
+    },
+    "Py150/1": {
+      "base": 4.857142857142857,
+      "gain": 43.3265306122449,
+      "lower95": 38.63265306122449,
+      "ref": 48.183673469387756,
+      "required": true
+    },
+    "Py150/3": {
+      "base": 4.857142857142857,
+      "gain": 44.03061224489796,
+      "lower95": 38.76479591836734,
+      "ref": 48.88775510204081,
+      "required": true
+    },
+    "Py150/6": {
+      "base": 4.857142857142857,
+      "gain": 41.43877551020408,
+      "lower95": 35.81581632653061,
+      "ref": 46.295918367346935,
+      "required": true
+    },
+    "ScienceQA/1": {
+      "base": 4.0,
+      "gain": 55.0,
+      "lower95": 47.0,
+      "ref": 59.0,
+      "required": true
+    },
+    "ScienceQA/3": {
+      "base": 4.0,
+      "gain": 52.0,
+      "lower95": 43.0,
+      "ref": 56.0,
+      "required": true
+    },
+    "ScienceQA/6": {
+      "base": 4.0,
+      "gain": 60.0,
+      "lower95": 51.0,
+      "ref": 64.0,
+      "required": true
+    }
+  },
+  "draws": 2000,
+  "rate": 1e-05,
+  "rate_scores": {
+    "1e-05": 34.9255064134358,
+    "3e-05": 32.753280265099875
+  },
+  "required": [
+    "FOMC/1",
+    "FOMC/3",
+    "FOMC/6",
+    "MeetingBank/1",
+    "MeetingBank/3",
+    "MeetingBank/6",
+    "MeetingBank/7",
+    "Py150/1",
+    "Py150/3",
+    "Py150/6",
+    "ScienceQA/1",
+    "ScienceQA/3",
+    "ScienceQA/6",
+    "NumGLUE-cm/1",
+    "NumGLUE-cm/3",
+    "NumGLUE-ds/1",
+    "NumGLUE-ds/3",
+    "NumGLUE-ds/6",
+    "20Minuten/3",
+    "20Minuten/6"
+  ]
+}

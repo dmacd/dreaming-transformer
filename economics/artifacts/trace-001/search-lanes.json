@@ -1,0 +1,50 @@
+[
+  {
+    "allowance": 20534.8983451128,
+    "family": "dt",
+    "lane": 0,
+    "worker_seconds": 20541.09347128868
+  },
+  {
+    "allowance": 20534.8983451128,
+    "family": "dt",
+    "lane": 1,
+    "worker_seconds": 20538.758794546127
+  },
+  {
+    "allowance": 20689.417307972908,
+    "family": "replay",
+    "lane": 0,
+    "worker_seconds": 20694.675780773163
+  },
+  {
+    "allowance": 20689.417307972908,
+    "family": "replay",
+    "lane": 1,
+    "worker_seconds": 20696.23285293579
+  },
+  {
+    "allowance": 20807.07841873169,
+    "family": "osft",
+    "lane": 0,
+    "worker_seconds": 20740.096279859543
+  },
+  {
+    "allowance": 20807.07841873169,
+    "family": "osft",
+    "lane": 1,
+    "worker_seconds": 20736.701528787613
+  },
+  {
+    "allowance": 20456.526556253433,
+    "family": "retrieval",
+    "lane": 0,
+    "worker_seconds": 20460.378884077072
+  },
+  {
+    "allowance": 20456.526556253433,
+    "family": "retrieval",
+    "lane": 1,
+    "worker_seconds": 20460.345605373383
+  }
+]

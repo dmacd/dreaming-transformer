@@ -1,0 +1,171 @@
+{
+  "analysis_reserve_seconds": 3000,
+  "confirmation_reserve_seconds": 19049.600000000002,
+  "deadline": 1796306400.0,
+  "family_worker_seconds_cap": 43733.35428214073,
+  "measured_at": 1796262427.9353511,
+  "pilot_worker_seconds": {
+    "dt": 2663.5575919151306,
+    "osft": 2119.197444677353,
+    "replay": 2354.5196661949158,
+    "retrieval": 2820.3011696338654
+  },
+  "profiles": {
+    "dt-0": {
+      "per_seed_seconds": {
+        "101": 11688,
+        "202": 11536
+      },
+      "pilot_seconds": 1161.707573890686,
+      "query_seconds": 36.32747531705536,
+      "source_batch_seconds": {
+        "20Minuten": 28.321818584110588,
+        "C-STANCE": 9.080922678112984,
+        "FOMC": 8.517937431111932,
+        "MeetingBank": 38.00437501817942,
+        "NumGLUE-cm": 8.262022732989863,
+        "NumGLUE-ds": 8.207594688981771,
+        "Py150": 37.95519757200964,
+        "ScienceQA": 9.344181031920016
+      }
+    },
+    "dt-1": {
+      "per_seed_seconds": {
+        "101": 11782,
+        "202": 11632
+      },
+      "pilot_seconds": 1501.8500180244446,
+      "query_seconds": 36.02219480276108,
+      "source_batch_seconds": {
+        "20Minuten": 28.3337212249171,
+        "C-STANCE": 9.021948446985334,
+        "FOMC": 8.593521317001432,
+        "MeetingBank": 37.97912279609591,
+        "NumGLUE-cm": 8.203873031074181,
+        "NumGLUE-ds": 8.13096750807017,
+        "Py150": 38.07200806797482,
+        "ScienceQA": 9.187556721037254
+      }
+    },
+    "osft-0": {
+      "per_seed_seconds": {
+        "101": 9913,
+        "202": 9696
+      },
+      "pilot_seconds": 1072.5363340377808,
+      "query_seconds": 30.75236311694607,
+      "source_batch_seconds": {
+        "20Minuten": 28.48562606004998,
+        "C-STANCE": 0.08228981401771307,
+        "FOMC": 0.06505829701200128,
+        "MeetingBank": 38.1530073590111,
+        "NumGLUE-cm": 4.517635160824284,
+        "NumGLUE-ds": 8.194911309052259,
+        "Py150": 38.15121738798916,
+        "ScienceQA": 9.23683361010626
+      }
+    },
+    "osft-1": {
+      "per_seed_seconds": {
+        "101": 10430,
+        "202": 10233
+      },
+      "pilot_seconds": 1046.6611106395721,
+      "query_seconds": 35.807775870896876,
+      "source_batch_seconds": {
+        "20Minuten": 28.403838047059253,
+        "C-STANCE": 0.08091414207592607,
+        "FOMC": 0.06347602210007608,
+        "MeetingBank": 37.980765069136396,
+        "NumGLUE-cm": 8.104937697993591,
+        "NumGLUE-ds": 8.01839493913576,
+        "Py150": 37.97428504494019,
+        "ScienceQA": 9.287062690127641
+      }
+    },
+    "replay-0": {
+      "per_seed_seconds": {
+        "101": 11626,
+        "202": 11477
+      },
+      "pilot_seconds": 1325.745824098587,
+      "query_seconds": 36.06951386388391,
+      "source_batch_seconds": {
+        "20Minuten": 28.45725652296096,
+        "C-STANCE": 9.14977867086418,
+        "FOMC": 8.597720469813794,
+        "MeetingBank": 38.117383351083845,
+        "NumGLUE-cm": 8.231153483036906,
+        "NumGLUE-ds": 8.165321584092453,
+        "Py150": 38.103792631067336,
+        "ScienceQA": 9.212285795016214
+      }
+    },
+    "replay-1": {
+      "per_seed_seconds": {
+        "101": 9172,
+        "202": 8942
+      },
+      "pilot_seconds": 1028.7738420963287,
+      "query_seconds": 27.68756275298074,
+      "source_batch_seconds": {
+        "20Minuten": 28.44539247895591,
+        "C-STANCE": 0.11299194092862308,
+        "FOMC": 0.06517361686564982,
+        "MeetingBank": 38.13046036590822,
+        "NumGLUE-cm": 0.17489742883481085,
+        "NumGLUE-ds": 0.18404648499563336,
+        "Py150": 38.24683697987348,
+        "ScienceQA": 9.328655636869371
+      }
+    },
+    "retrieval-0": {
+      "per_seed_seconds": {
+        "101": 10978,
+        "202": 10781
+      },
+      "pilot_seconds": 1185.569051027298,
+      "query_seconds": 33.749737811041996,
+      "source_batch_seconds": {
+        "20Minuten": 32.09271056998987,
+        "C-STANCE": 1.404291824221478,
+        "FOMC": 1.931813917139412,
+        "MeetingBank": 38.02943270811811,
+        "NumGLUE-cm": 8.195459397293494,
+        "NumGLUE-ds": 10.411068853240327,
+        "Py150": 37.99527354347943,
+        "ScienceQA": 12.63427284012349
+      }
+    },
+    "retrieval-1": {
+      "per_seed_seconds": {
+        "101": 14192,
+        "202": 14008
+      },
+      "pilot_seconds": 1634.7321186065674,
+      "query_seconds": 39.79753375612199,
+      "source_batch_seconds": {
+        "20Minuten": 38.10581885557622,
+        "C-STANCE": 0.5628136144950986,
+        "FOMC": 0.5373207444790751,
+        "MeetingBank": 38.135867649747524,
+        "NumGLUE-cm": 23.666858681215672,
+        "NumGLUE-ds": 23.61889858241193,
+        "Py150": 38.22940867099013,
+        "ScienceQA": 25.772710489183996
+      }
+    }
+  },
+  "reference_worker_seconds": {
+    "20Minuten": 360.39991211891174,
+    "C-STANCE": 13.22122836112976,
+    "FOMC": 16.25333046913147,
+    "MeetingBank": 612.5453724861145,
+    "NumGLUE-cm": 39.127198457717896,
+    "NumGLUE-ds": 53.26038575172424,
+    "Py150": 492.4366669654846,
+    "ScienceQA": 132.3089542388916
+  },
+  "references_reserve_seconds": 1115.386230289936,
+  "search_end_epoch": 1796283235.0137699
+}

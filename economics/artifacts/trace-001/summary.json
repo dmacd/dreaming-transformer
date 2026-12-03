@@ -1,0 +1,956 @@
+{
+  "audit_worker_hours": {
+    "confirmation": 17.185234108184748,
+    "development": 41.2020449454556
+  },
+  "campaign": "trace-001",
+  "completion_epoch": 1796295791.9966247,
+  "cpu_scoring_hours": 0.1227462837431166,
+  "development_coverage": {
+    "dt": {
+      "attempted": 8,
+      "full_horizon": 3
+    },
+    "osft": {
+      "attempted": 8,
+      "full_horizon": 4
+    },
+    "replay": {
+      "attempted": 8,
+      "full_horizon": 4
+    },
+    "retrieval": {
+      "attempted": 8,
+      "full_horizon": 1
+    }
+  },
+  "failed_jobs": [
+    "smoke-dt",
+    "tune-dt-3-50",
+    "tune-dt-6-50",
+    "tune-osft-0-50",
+    "tune-osft-3-50",
+    "tune-replay-0-50",
+    "tune-replay-3-50",
+    "tune-retrieval-2-50",
+    "tune-retrieval-3-24"
+  ],
+  "feasible_both": [],
+  "frozen_epoch": 1796283240.7773829,
+  "gpu_worker_hours": 70.17718776292271,
+  "phase_gpu_hours": {
+    "calibration": 0.03822604291968876,
+    "confirmation policies": 19.84203310655223,
+    "confirmation references": 0.7963539189100264,
+    "development policies": 48.56273863057294,
+    "development references": 0.8925252153476081,
+    "preflight and recovery tests": 0.0453108486202028
+  },
+  "physical_jobs": 144,
+  "ratios": [],
+  "reference_gain_cells": [
+    "FOMC/1",
+    "FOMC/3",
+    "FOMC/6",
+    "MeetingBank/1",
+    "MeetingBank/3",
+    "MeetingBank/6",
+    "MeetingBank/7",
+    "Py150/1",
+    "Py150/3",
+    "Py150/6",
+    "ScienceQA/1",
+    "ScienceQA/3",
+    "ScienceQA/6",
+    "NumGLUE-cm/1",
+    "NumGLUE-cm/3",
+    "NumGLUE-ds/1",
+    "NumGLUE-ds/3",
+    "NumGLUE-ds/6",
+    "20Minuten/3",
+    "20Minuten/6"
+  ],
+  "release": {
+    "acquisition": "Immediately after visits 1,3,6,7 where exposed and positively qualified on development. Full held-out prompt group panels.",
+    "acquisition_floor": 0.9,
+    "adaptation": "Empty outputs keep their denominator; a Py150 group with multiple acceptable responses receives its best native similarity. No training on eval/test data.",
+    "analysis_and_recovery_start_local": "2026-12-03T05:10:00-08:00",
+    "arrivals": 50,
+    "audit_batch": 32,
+    "budgets": "Equal residual worker-hour allowance per family. Eight confirmation trajectories and up to sixteen reference trajectories are reserved before additional tuning. No alternate horizon.",
+    "capacity_gpu_hours": 103.88888888888889,
+    "confirmation_seeds": [
+      101,
+      202
+    ],
+    "counts": {
+      "20Minuten": {
+        "dev": 100,
+        "test": 100,
+        "train": 500,
+        "unique_train": 500
+      },
+      "C-STANCE": {
+        "dev": 100,
+        "test": 100,
+        "train": 500,
+        "unique_train": 500
+      },
+      "FOMC": {
+        "dev": 84,
+        "test": 99,
+        "train": 500,
+        "unique_train": 496
+      },
+      "MeetingBank": {
+        "dev": 100,
+        "test": 100,
+        "train": 500,
+        "unique_train": 500
+      },
+      "NumGLUE-cm": {
+        "dev": 41,
+        "test": 81,
+        "train": 500,
+        "unique_train": 256
+      },
+      "NumGLUE-ds": {
+        "dev": 94,
+        "test": 94,
+        "train": 500,
+        "unique_train": 490
+      },
+      "Py150": {
+        "dev": 98,
+        "test": 93,
+        "train": 500,
+        "unique_train": 482
+      },
+      "ScienceQA": {
+        "dev": 100,
+        "test": 100,
+        "train": 500,
+        "unique_train": 500
+      }
+    },
+    "cpus_per_worker": 4,
+    "data_sha256": "11152d50f8a093b1fc9c6c924ec207915d173b9e2d715396ec8f8a837e2668a8",
+    "deadline_epoch": 1796306400,
+    "deadline_local": "2026-12-03T06:00:00-08:00",
+    "development_seed": 17,
+    "devices": 8,
+    "format": "Qwen single user turn with default system template; symmetric head/tail input clipping; first 511 response tokens + chat EOS for training; greedy multiline generation to EOS or cap",
+    "full_audits": [
+      0,
+      8,
+      24,
+      48,
+      50
+    ],
+    "id": "trace-001",
+    "image": "sha256:1c00ab0a587ae528d0258a6664952876249f29dfe4c06d45810d21951ea90111",
+    "input_cap": 2048,
+    "model": [
+      "Qwen/Qwen2.5-0.5B-Instruct",
+      "7ae557604adf67be50417f59c2c2f167def9a775"
+    ],
+    "native_member_sha256": {
+      "20Minuten": {
+        "eval": "16e12c727a03247162a816fbc55ed4dbcba76471b71357c3c057232db53aa4ae",
+        "test": "c9ec851c744e3ae872c24023971ce3d97b96210a17eb8fae1346af8a064e5861",
+        "train": "f83be5bd734942d55f5f26c75b58173d4de56040140ac4e04a691173ede30031"
+      },
+      "C-STANCE": {
+        "eval": "175efa6b3ace29e9a1b8d30482c8e5e762e11a46f2cb6f4d02c12eefb9fc5a66",
+        "test": "fb29ad754a99f811016e2d797d285c9aac9af954c5d4003f24a43a8c007f8531",
+        "train": "646ccbb96141b50fc8d888a7da51c1f3ba448ef75f35552f7e2b235073835dc9"
+      },
+      "FOMC": {
+        "eval": "bc258307c34bb277b5158713e9ec13fc20547b53c306413fddca7da7fc10c255",
+        "test": "8b257fcda84600ceb000235d3af87b5ef754694d04d81c9e60bda2a632e608ba",
+        "train": "ad55548875b28afb37d5e6af0ed241887600b6a5ae5272e04ba687d8d5d0ca5f"
+      },
+      "MeetingBank": {
+        "eval": "2aa60d6d97043f52a9ab56f0b4bad3cc1c6b581a6b24bc3ee33ff543a8496c90",
+        "test": "11715340354cecc0be52dee54b6261cac2bc87f314f39e46a7db506d4f53f7d2",
+        "train": "807d84a23285ee412d6367c81661bc72de8fc5dbaa3508e1f5b306d83153a701"
+      },
+      "NumGLUE-cm": {
+        "eval": "87edcff354115a4c96d6eabb09f2b9c669ad895f9c5b91ff88c48bf985ca929f",
+        "test": "52a3fd70e14995309cc74696f82329f2991fffe5456c805f1a76ed3c0005da7c",
+        "train": "722bbb05819949ff1496a6558f451289e64e52a3f6c34ed81c8a8889e2ce5c08"
+      },
+      "NumGLUE-ds": {
+        "eval": "c787627006e4f615f738df3b7d210752b6fe826f1cb1cbcda30a58587959b36e",
+        "test": "8d74f9d2406df7905b85ea20e2ccce357d6399898273e3a594a800fb82180fe1",
+        "train": "4eaff949885eef27ec9621db708452663cb24bddb478cd12b8fd66031b804b80"
+      },
+      "Py150": {
+        "eval": "029302d12cda5332a850e2216e3a388aca61e28aa3e6a7b401ab09ca43838c70",
+        "test": "418a4767caad60dd824ea20545246ddb7b597bed1529561abe7b1ae7fa65e9b4",
+        "train": "8a5439ee66d957f984a3518b3e8aff6a008075c00c9ca21017acf60727bba06c"
+      },
+      "ScienceQA": {
+        "eval": "e4cf69626f1163bed5825b34cae12542b1782698b60b0f67ba6e9cb5b4067195",
+        "test": "ed1314220ee5f3700fc4b7e93efd5810ad09ee2ce44c9b68a12c648a5ac3e3f9",
+        "train": "8f796547542ffdf89397d4750486d95c9e8fdbe16d6402b9ba6e3d44900d0599"
+      }
+    },
+    "optional": "Cached-output replay, SEEKR and dense retrieval were not preflighted for this release.",
+    "output_cap": 512,
+    "panel_hashes": {
+      "eval": {
+        "20Minuten": "c652d2a4243461cdb319ce11aa2c6dc405318b3f37b1a757199140406f4bbb62",
+        "C-STANCE": "3a18a67002865ba48f8abb99577d4bc91587f36356dbb2d851d25bcfb350eb81",
+        "FOMC": "ba4589236cd748660e9412bf4a735d1336b58c2759f730e56b28e05511ac86ce",
+        "MeetingBank": "9d5a323eafa0c4684c692abf40ec63fb996602f444b738e2ec4d69cd1494747d",
+        "NumGLUE-cm": "d7ba8eaa9205ab6ba9ff0d0d4d0cd864a33bc57242fbdad223b0d51bc943aed6",
+        "NumGLUE-ds": "11c42ffb820d2a089d147f14e82080c76b22c3568f6268d5c6fdc8928c17e71a",
+        "Py150": "ba71080c44347d3bbeb5bef94ad7c8fb6a240641ce82a17211804eddcdaae934",
+        "ScienceQA": "5c0ff238780f3c5b2f651bbec982df43df3f92947621d22531b4cb6b9ae3415e"
+      },
+      "test": {
+        "20Minuten": "22e6bf569ceac55cd59876083196026d77aba8da22060ad8534911c99080be1f",
+        "C-STANCE": "0daf652604b524fa0e5cdce9b9b0f776e2114ca97fa1c979c64530e88b217317",
+        "FOMC": "95c23b14cf0eb1f6fe748f19b388aad0a028cc66c2cff10cde4e9cbf600941a0",
+        "MeetingBank": "38f09982ebefdd3b5ab667e70a213b7b203550d9135f64ebc940bcde41156648",
+        "NumGLUE-cm": "6f4c5c98f7090d65f019c462aeaf4611ee904989ed3b0f668a14a36789ff00d5",
+        "NumGLUE-ds": "66132c1b48560ec31e5cfe69a04917421e7d1729aeed765f690347923141f8f7",
+        "Py150": "445ab3bad0c2212f9f90ed5907f425128211ca6075992786bb5b0d4dbe5d7a89",
+        "ScienceQA": "6894a185a0eb33d1d18c0586af4532fe4ef119e0a6642178fbcfb1b2e167b333"
+      }
+    },
+    "queries_per_arrival": 32,
+    "reference_qualification": "One-sided paired prompt bootstrap 95% lower bound on source-only gain strictly above zero, cellwise on development. Apply the frozen set where the visit occurs. Recheck required denominators independently in confirmation.",
+    "reference_rates": [
+      3e-05,
+      1e-05
+    ],
+    "reference_selection": "Highest source-balanced mean of visit scores on disjoint development data; ties favor the smaller learning rate.",
+    "retention": "For every source, compare later score to its best score since first visit on the same fixed 32-prompt panel. Also check full against prior full measurements after first visit. Whole 50-arrival trajectory must pass.",
+    "retention_points": 5,
+    "rows_per_arrival": 20,
+    "schedules": {
+      "101": {
+        "examples": 1000,
+        "ordered_rows": "505b8892406ea8e38754d98173b15f4f0b45855a510ff41793039119939025d2",
+        "queries": 1600,
+        "service": "75b084ba63216eba49f59debab21b5df4cbe436415c49f9e6e546f6a7b08d31a",
+        "seventh": [
+          "NumGLUE-cm",
+          "Py150"
+        ]
+      },
+      "17": {
+        "examples": 1000,
+        "ordered_rows": "6e23f789f3e7371991d2180ff5e7a6938265de817d83448a07bb6a39fa3a1bb7",
+        "queries": 1600,
+        "service": "e505de98c382fd4e1c98eb7c2036aee24adb8b59dff8e091d448f382e3fa6474",
+        "seventh": [
+          "C-STANCE",
+          "MeetingBank"
+        ]
+      },
+      "202": {
+        "examples": 1000,
+        "ordered_rows": "238d3d7429a4f303d1796993afb5a4a51cc80b738d0410285569ab2352e47a69",
+        "queries": 1600,
+        "service": "550f430bb7dcae5e02bd170228b8a6dfb099ec7864539005710f599a05c0d7a9",
+        "seventh": [
+          "C-STANCE",
+          "NumGLUE-cm"
+        ]
+      }
+    },
+    "scoring": "Native tasks on a 0\u2013100 display scale. Bootstrap the same prompt groups across states and methods separately within each source and seed.",
+    "selection": "Prefer complete feasible candidates by cumulative deployment seconds; otherwise minimize the largest bound violation in score points, then deployment cost. Rank incomplete stages only against candidates measured through that same stage.",
+    "service_batch": 8,
+    "small_panel": 32,
+    "started_epoch": 1796259650,
+    "target_delivery_local": "2026-12-03T05:45:00-08:00",
+    "trace_revision": "462e39f616134f4f819efeb3baea8638c03c7db4",
+    "visit_audits": [
+      1,
+      3,
+      6,
+      7
+    ]
+  },
+  "search_allowance_hours": 12.148153967261315,
+  "search_hours": {
+    "dt": 12.150947182708316,
+    "osft": 12.10999868147903,
+    "replay": 12.151507861084408,
+    "retrieval": 12.1502849053012
+  },
+  "service_audit_agreement": [
+    {
+      "generation_agreement": 0.4564551422319475,
+      "matched_prompts": 2285,
+      "mean_absolute_score_gap": 0.9480821393728961,
+      "mean_signed_score_gap": 0.02839836840097539,
+      "source": "20Minuten"
+    },
+    {
+      "generation_agreement": 0.9718430034129693,
+      "matched_prompts": 3516,
+      "mean_absolute_score_gap": 1.422070534698521,
+      "mean_signed_score_gap": 0.0,
+      "source": "C-STANCE"
+    },
+    {
+      "generation_agreement": 0.9609133126934984,
+      "matched_prompts": 2584,
+      "mean_absolute_score_gap": 1.9736842105263157,
+      "mean_signed_score_gap": -0.03869969040247678,
+      "source": "FOMC"
+    },
+    {
+      "generation_agreement": 0.6726739312657167,
+      "matched_prompts": 2386,
+      "mean_absolute_score_gap": 1.6917653559552666,
+      "mean_signed_score_gap": 0.1543716196012449,
+      "source": "MeetingBank"
+    },
+    {
+      "generation_agreement": 0.889755590223609,
+      "matched_prompts": 3846,
+      "mean_absolute_score_gap": 0.15600624024961,
+      "mean_signed_score_gap": 0.0,
+      "source": "NumGLUE-cm"
+    },
+    {
+      "generation_agreement": 0.8477883781439722,
+      "matched_prompts": 2306,
+      "mean_absolute_score_gap": 0.26019080659150046,
+      "mean_signed_score_gap": 0.0,
+      "source": "NumGLUE-ds"
+    },
+    {
+      "generation_agreement": 0.8040632054176072,
+      "matched_prompts": 2215,
+      "mean_absolute_score_gap": 1.1702031602708804,
+      "mean_signed_score_gap": 0.11106094808126411,
+      "source": "Py150"
+    },
+    {
+      "generation_agreement": 0.4962439239946973,
+      "matched_prompts": 2263,
+      "mean_absolute_score_gap": 1.5466195315952276,
+      "mean_signed_score_gap": 0.3093239063190455,
+      "source": "ScienceQA"
+    }
+  ],
+  "tau_end": 0.0016720721068850253,
+  "tau_start": 0.0016704219524399377,
+  "token_coverage": [
+    {
+      "answer_coverage": 1.0,
+      "answer_tokens_kept": 500,
+      "answer_tokens_total": 500,
+      "prompt_coverage": 1.0,
+      "prompt_tokens_kept": 55373,
+      "prompt_tokens_total": 55373,
+      "source": "C-STANCE",
+      "training_rows": 500
+    },
+    {
+      "answer_coverage": 1.0,
+      "answer_tokens_kept": 500,
+      "answer_tokens_total": 500,
+      "prompt_coverage": 1.0,
+      "prompt_tokens_kept": 37187,
+      "prompt_tokens_total": 37187,
+      "source": "FOMC",
+      "training_rows": 500
+    },
+    {
+      "answer_coverage": 1.0,
+      "answer_tokens_kept": 44105,
+      "answer_tokens_total": 44105,
+      "prompt_coverage": 0.3650550272496177,
+      "prompt_tokens_kept": 625693,
+      "prompt_tokens_total": 1713969,
+      "source": "MeetingBank",
+      "training_rows": 500
+    },
+    {
+      "answer_coverage": 1.0,
+      "answer_tokens_kept": 5416,
+      "answer_tokens_total": 5416,
+      "prompt_coverage": 0.6552777915753073,
+      "prompt_tokens_kept": 277039,
+      "prompt_tokens_total": 422781,
+      "source": "Py150",
+      "training_rows": 500
+    },
+    {
+      "answer_coverage": 0.9706736993526732,
+      "answer_tokens_kept": 101217,
+      "answer_tokens_total": 104275,
+      "prompt_coverage": 1.0,
+      "prompt_tokens_kept": 35101,
+      "prompt_tokens_total": 35101,
+      "source": "ScienceQA",
+      "training_rows": 500
+    },
+    {
+      "answer_coverage": 1.0,
+      "answer_tokens_kept": 1126,
+      "answer_tokens_total": 1126,
+      "prompt_coverage": 1.0,
+      "prompt_tokens_kept": 23633,
+      "prompt_tokens_total": 23633,
+      "source": "NumGLUE-cm",
+      "training_rows": 500
+    },
+    {
+      "answer_coverage": 1.0,
+      "answer_tokens_kept": 1134,
+      "answer_tokens_total": 1134,
+      "prompt_coverage": 1.0,
+      "prompt_tokens_kept": 18542,
+      "prompt_tokens_total": 18542,
+      "source": "NumGLUE-ds",
+      "training_rows": 500
+    },
+    {
+      "answer_coverage": 1.0,
+      "answer_tokens_kept": 38491,
+      "answer_tokens_total": 38491,
+      "prompt_coverage": 0.9988740521806443,
+      "prompt_tokens_kept": 340662,
+      "prompt_tokens_total": 341046,
+      "source": "20Minuten",
+      "training_rows": 500
+    }
+  ],
+  "trajectories": [
+    {
+      "arithmetic_fpe": 87398.7077943184,
+      "candidate": 5,
+      "costs": {
+        "current_training": 90.43103172280826,
+        "dream_writing": 63.560414077248424,
+        "final_consolidation": 9.15656170481816,
+        "fresh_teacher_scoring": 0.8388361702673137,
+        "input_encoding": 1.2634458711836487,
+        "interleaved_dream_training": 32.746412312146276,
+        "method_initialization": 1.244181701913476,
+        "prompt_encoding": 0.9736910578794777,
+        "query_overhead": 0.006422782549634576,
+        "reader_inference": 904.7561491783708,
+        "trace_initialization": 0.00826982595026493,
+        "update_overhead": 1.1223054055590183
+      },
+      "family": "dt",
+      "feasible": false,
+      "first_bound_miss": {
+        "arrival": 3,
+        "best": 34.375,
+        "drop": 9.375,
+        "panel": "small",
+        "reason": "retention",
+        "score": 25.0,
+        "source": "ScienceQA"
+      },
+      "first_measurement_gap": {
+        "arrival": 19,
+        "reason": "unresolved reference",
+        "source": "20Minuten",
+        "visit": 3
+      },
+      "first_violation": {
+        "arrival": 3,
+        "reason": "retention",
+        "source": "FOMC"
+      },
+      "inclusive_fpe": 662172.6445794347,
+      "joint_lower95": -66.875,
+      "joint_margin": -41.875,
+      "macro_full_48": 40.151706315414984,
+      "macro_full_50": 41.28965443723761,
+      "phase": "confirmation",
+      "required_cells": 19,
+      "seconds": 1106.1077218106948,
+      "seed": 101,
+      "setting": {
+        "evidence": 512,
+        "family": "dt",
+        "final_fraction": 0.25,
+        "lr": 1e-05,
+        "passage": 128,
+        "passes": 2,
+        "practice_ratio": 0.3,
+        "rank": 0.5,
+        "recency": false,
+        "recent_only": false,
+        "replay_ratio": 0.5,
+        "written_ratio": 0.035
+      },
+      "through": 50,
+      "uncertainty_supported": false,
+      "unresolved": [
+        "arrival 19 20Minuten/3: unresolved reference"
+      ],
+      "violation_points": 41.875
+    },
+    {
+      "arithmetic_fpe": 82820.44745553826,
+      "candidate": 5,
+      "costs": {
+        "current_training": 89.39124587271363,
+        "dream_writing": 63.73546932009049,
+        "final_consolidation": 8.835137257818133,
+        "fresh_teacher_scoring": 0.7879904299043119,
+        "input_encoding": 1.3803337451536208,
+        "interleaved_dream_training": 31.628555309027433,
+        "method_initialization": 1.2854616160038859,
+        "prompt_encoding": 0.9992796084843576,
+        "query_overhead": 0.006277768174186349,
+        "reader_inference": 747.0426042135805,
+        "trace_initialization": 0.008175062946975231,
+        "update_overhead": 1.1285565185826272
+      },
+      "family": "dt",
+      "feasible": false,
+      "first_bound_miss": {
+        "arrival": 3,
+        "best": 37.5,
+        "drop": 37.5,
+        "panel": "small",
+        "reason": "retention",
+        "score": 0.0,
+        "source": "C-STANCE"
+      },
+      "first_measurement_gap": {
+        "arrival": 42,
+        "reason": "unresolved reference",
+        "source": "20Minuten",
+        "visit": 6
+      },
+      "first_violation": {
+        "arrival": 3,
+        "reason": "retention",
+        "source": "20Minuten"
+      },
+      "inclusive_fpe": 566461.11800695,
+      "joint_lower95": -66.875,
+      "joint_margin": -45.15625,
+      "macro_full_48": 33.81898750342409,
+      "macro_full_50": 36.85334439806539,
+      "phase": "confirmation",
+      "required_cells": 19,
+      "seconds": 946.2290867224801,
+      "seed": 202,
+      "setting": {
+        "evidence": 512,
+        "family": "dt",
+        "final_fraction": 0.25,
+        "lr": 1e-05,
+        "passage": 128,
+        "passes": 2,
+        "practice_ratio": 0.3,
+        "rank": 0.5,
+        "recency": false,
+        "recent_only": false,
+        "replay_ratio": 0.5,
+        "written_ratio": 0.035
+      },
+      "through": 50,
+      "uncertainty_supported": false,
+      "unresolved": [
+        "arrival 42 20Minuten/6: unresolved reference"
+      ],
+      "violation_points": 45.15625
+    },
+    {
+      "arithmetic_fpe": 65774.01949557765,
+      "candidate": 5,
+      "costs": {
+        "current_training": 122.20516676036641,
+        "input_encoding": 1.2757981403265148,
+        "method_initialization": 7.061020174063742,
+        "osft_inference_materialization": 1.7625477055553347,
+        "prompt_encoding": 0.9767103274352849,
+        "query_overhead": 0.006184302736073732,
+        "reader_inference": 789.2454054455739,
+        "trace_initialization": 0.5215148311108351,
+        "update_overhead": 0.8143041552975774
+      },
+      "family": "osft",
+      "feasible": false,
+      "first_bound_miss": {
+        "arrival": 1,
+        "reason": "acquisition",
+        "score": 33.383666584818634,
+        "source": "MeetingBank",
+        "target": 40.821840040613225,
+        "visit": 1
+      },
+      "first_measurement_gap": {
+        "arrival": 19,
+        "reason": "unresolved reference",
+        "source": "20Minuten",
+        "visit": 3
+      },
+      "first_violation": {
+        "arrival": 1,
+        "reason": "acquisition",
+        "source": "MeetingBank"
+      },
+      "inclusive_fpe": 553075.0182569128,
+      "joint_lower95": -63.75,
+      "joint_margin": -41.875,
+      "macro_full_48": 44.547048474442626,
+      "macro_full_50": 44.97994324022311,
+      "phase": "confirmation",
+      "required_cells": 19,
+      "seconds": 923.8686518424656,
+      "seed": 101,
+      "setting": {
+        "evidence": 512,
+        "family": "osft",
+        "final_fraction": 0.5,
+        "lr": 0.025,
+        "passage": 128,
+        "passes": 2,
+        "practice_ratio": 1.0,
+        "rank": 0.5,
+        "recency": false,
+        "recent_only": false,
+        "replay_ratio": 0.5,
+        "written_ratio": 1.0
+      },
+      "through": 50,
+      "uncertainty_supported": false,
+      "unresolved": [
+        "arrival 19 20Minuten/3: unresolved reference"
+      ],
+      "violation_points": 41.875
+    },
+    {
+      "arithmetic_fpe": 62332.67016506674,
+      "candidate": 5,
+      "costs": {
+        "current_training": 119.90248009958304,
+        "input_encoding": 1.3344295516144484,
+        "method_initialization": 6.9929272250737995,
+        "osft_inference_materialization": 1.7430660764221102,
+        "prompt_encoding": 0.9164073220454156,
+        "query_overhead": 0.006141367368400097,
+        "reader_inference": 736.6443753119092,
+        "trace_initialization": 0.48945525009185076,
+        "update_overhead": 0.8005967540666461
+      },
+      "family": "osft",
+      "feasible": false,
+      "first_bound_miss": {
+        "arrival": 2,
+        "reason": "acquisition",
+        "score": 7.407407407407407,
+        "source": "NumGLUE-cm",
+        "target": 7.777777777777778,
+        "visit": 1
+      },
+      "first_measurement_gap": {
+        "arrival": 42,
+        "reason": "unresolved reference",
+        "source": "20Minuten",
+        "visit": 6
+      },
+      "first_violation": {
+        "arrival": 2,
+        "reason": "acquisition",
+        "source": "NumGLUE-cm"
+      },
+      "inclusive_fpe": 520125.9943268219,
+      "joint_lower95": -63.90624999999999,
+      "joint_margin": -41.875,
+      "macro_full_48": 42.83228395612229,
+      "macro_full_50": 45.351269762567405,
+      "phase": "confirmation",
+      "required_cells": 19,
+      "seconds": 868.829878958175,
+      "seed": 202,
+      "setting": {
+        "evidence": 512,
+        "family": "osft",
+        "final_fraction": 0.5,
+        "lr": 0.025,
+        "passage": 128,
+        "passes": 2,
+        "practice_ratio": 1.0,
+        "rank": 0.5,
+        "recency": false,
+        "recent_only": false,
+        "replay_ratio": 0.5,
+        "written_ratio": 1.0
+      },
+      "through": 50,
+      "uncertainty_supported": false,
+      "unresolved": [
+        "arrival 42 20Minuten/6: unresolved reference"
+      ],
+      "violation_points": 41.875
+    },
+    {
+      "arithmetic_fpe": 97683.96598936612,
+      "candidate": 6,
+      "costs": {
+        "current_training": 44.404136220924556,
+        "historical_replay": 53.007515330798924,
+        "input_encoding": 1.252822928596288,
+        "method_initialization": 0.9902892159298062,
+        "prompt_encoding": 0.953441702760756,
+        "query_overhead": 0.006592996418476105,
+        "reader_inference": 1105.5782787569333,
+        "trace_initialization": 0.007270654896274209,
+        "update_overhead": 0.6756016595754772
+      },
+      "family": "replay",
+      "feasible": false,
+      "first_bound_miss": {
+        "arrival": 3,
+        "reason": "acquisition",
+        "score": 25.252525252525253,
+        "source": "FOMC",
+        "target": 34.54545454545455,
+        "visit": 1
+      },
+      "first_measurement_gap": {
+        "arrival": 19,
+        "reason": "unresolved reference",
+        "source": "20Minuten",
+        "visit": 3
+      },
+      "first_violation": {
+        "arrival": 3,
+        "reason": "acquisition",
+        "source": "FOMC"
+      },
+      "inclusive_fpe": 722497.6585730247,
+      "joint_lower95": -66.875,
+      "joint_margin": -41.875,
+      "macro_full_48": 39.539783384368995,
+      "macro_full_50": 40.2471026641507,
+      "phase": "confirmation",
+      "required_cells": 19,
+      "seconds": 1206.8759494668338,
+      "seed": 101,
+      "setting": {
+        "evidence": 512,
+        "family": "replay",
+        "final_fraction": 0.5,
+        "lr": 3e-05,
+        "passage": 128,
+        "passes": 1,
+        "practice_ratio": 1.0,
+        "rank": 0.5,
+        "recency": false,
+        "recent_only": false,
+        "replay_ratio": 1.0,
+        "written_ratio": 1.0
+      },
+      "through": 50,
+      "uncertainty_supported": false,
+      "unresolved": [
+        "arrival 19 20Minuten/3: unresolved reference"
+      ],
+      "violation_points": 41.875
+    },
+    {
+      "arithmetic_fpe": 87730.5352382769,
+      "candidate": 6,
+      "costs": {
+        "current_training": 43.53482422605157,
+        "historical_replay": 47.91983761778101,
+        "input_encoding": 1.322206452023238,
+        "method_initialization": 0.9881557729095221,
+        "prompt_encoding": 0.9467296053189784,
+        "query_overhead": 0.006113620242103934,
+        "reader_inference": 946.749841943616,
+        "trace_initialization": 0.0071187668945640326,
+        "update_overhead": 0.620539351599291
+      },
+      "family": "replay",
+      "feasible": false,
+      "first_bound_miss": {
+        "arrival": 2,
+        "reason": "acquisition",
+        "score": 0.0,
+        "source": "NumGLUE-cm",
+        "target": 7.777777777777778,
+        "visit": 1
+      },
+      "first_measurement_gap": {
+        "arrival": 42,
+        "reason": "unresolved reference",
+        "source": "20Minuten",
+        "visit": 6
+      },
+      "first_violation": {
+        "arrival": 2,
+        "reason": "acquisition",
+        "source": "NumGLUE-cm"
+      },
+      "inclusive_fpe": 623851.5758454194,
+      "joint_lower95": -63.75,
+      "joint_margin": -38.75,
+      "macro_full_48": 36.396597084563886,
+      "macro_full_50": 37.27494536951877,
+      "phase": "confirmation",
+      "required_cells": 19,
+      "seconds": 1042.0953673564363,
+      "seed": 202,
+      "setting": {
+        "evidence": 512,
+        "family": "replay",
+        "final_fraction": 0.5,
+        "lr": 3e-05,
+        "passage": 128,
+        "passes": 1,
+        "practice_ratio": 1.0,
+        "rank": 0.5,
+        "recency": false,
+        "recent_only": false,
+        "replay_ratio": 1.0,
+        "written_ratio": 1.0
+      },
+      "through": 50,
+      "uncertainty_supported": false,
+      "unresolved": [
+        "arrival 42 20Minuten/6: unresolved reference"
+      ],
+      "violation_points": 38.75
+    },
+    {
+      "arithmetic_fpe": 46466.672943376914,
+      "candidate": 1,
+      "costs": {
+        "archive_indexing": 7.579786985646933,
+        "archive_lookup": 1.6510807054582983,
+        "input_encoding": 1.145702188136056,
+        "method_initialization": 1.001168699003756,
+        "query_overhead": 0.006243829848244786,
+        "reader_inference": 1503.713761897292,
+        "trace_initialization": 0.007775584002956748,
+        "update_overhead": 0.0020934792701154947
+      },
+      "family": "retrieval",
+      "feasible": false,
+      "first_bound_miss": {
+        "arrival": 1,
+        "reason": "acquisition",
+        "score": 24.6091667797469,
+        "source": "MeetingBank",
+        "target": 40.821840040613225,
+        "visit": 1
+      },
+      "first_measurement_gap": {
+        "arrival": 19,
+        "reason": "unresolved reference",
+        "source": "20Minuten",
+        "visit": 3
+      },
+      "first_violation": {
+        "arrival": 1,
+        "reason": "acquisition",
+        "source": "MeetingBank"
+      },
+      "inclusive_fpe": 907020.8944246584,
+      "joint_lower95": -46.01344086021505,
+      "joint_margin": -40.50752688172044,
+      "macro_full_48": 23.640716825312797,
+      "macro_full_50": 23.734144265651558,
+      "phase": "confirmation",
+      "required_cells": 19,
+      "seconds": 1515.1076133686583,
+      "seed": 101,
+      "setting": {
+        "evidence": 1024,
+        "family": "retrieval",
+        "final_fraction": 0.5,
+        "lr": 3e-05,
+        "passage": 256,
+        "passes": 1,
+        "practice_ratio": 1.0,
+        "rank": 0.5,
+        "recency": false,
+        "recent_only": false,
+        "replay_ratio": 0.5,
+        "written_ratio": 1.0
+      },
+      "through": 50,
+      "uncertainty_supported": false,
+      "unresolved": [
+        "arrival 19 20Minuten/3: unresolved reference"
+      ],
+      "violation_points": 40.50752688172044
+    },
+    {
+      "arithmetic_fpe": 44338.29266047085,
+      "candidate": 1,
+      "costs": {
+        "archive_indexing": 7.577997641870752,
+        "archive_lookup": 1.6352756288833916,
+        "input_encoding": 1.209433091338724,
+        "method_initialization": 1.0482982639223337,
+        "query_overhead": 0.006020488915964961,
+        "reader_inference": 1378.9401324084029,
+        "trace_initialization": 0.0072715869173407555,
+        "update_overhead": 0.0020353395957499743
+      },
+      "family": "retrieval",
+      "feasible": false,
+      "first_bound_miss": {
+        "arrival": 2,
+        "reason": "acquisition",
+        "score": 0.0,
+        "source": "NumGLUE-cm",
+        "target": 7.777777777777778,
+        "visit": 1
+      },
+      "first_measurement_gap": {
+        "arrival": 42,
+        "reason": "unresolved reference",
+        "source": "20Minuten",
+        "visit": 6
+      },
+      "first_violation": {
+        "arrival": 2,
+        "reason": "acquisition",
+        "source": "NumGLUE-cm"
+      },
+      "inclusive_fpe": 832380.3829438963,
+      "joint_lower95": -48.336559139784946,
+      "joint_margin": -43.027956989247315,
+      "macro_full_48": 22.72844534168168,
+      "macro_full_50": 23.488233285331983,
+      "phase": "confirmation",
+      "required_cells": 19,
+      "seconds": 1390.4264644498471,
+      "seed": 202,
+      "setting": {
+        "evidence": 1024,
+        "family": "retrieval",
+        "final_fraction": 0.5,
+        "lr": 3e-05,
+        "passage": 256,
+        "passes": 1,
+        "practice_ratio": 1.0,
+        "rank": 0.5,
+        "recency": false,
+        "recent_only": false,
+        "replay_ratio": 0.5,
+        "written_ratio": 1.0
+      },
+      "through": 50,
+      "uncertainty_supported": false,
+      "unresolved": [
+        "arrival 42 20Minuten/6: unresolved reference"
+      ],
+      "violation_points": 43.027956989247315
+    }
+  ]
+}
