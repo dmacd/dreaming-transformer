@@ -22,7 +22,7 @@ Worker cost events and predictions are in `~/dreaming-transformer-economics/runs
 Run the CPU protocol tests with the archive path available.
 
 ```bash
-TRACE_ZIP=/path/to/TRACE-Benchmark.zip python -m unittest economics.trace.test_stream
+TRACE_ZIP=/path/to/TRACE-Benchmark.zip python -m unittest economics.trace.test_stream economics.trace.test_analysis
 ```
 
 All task scorers work offline. The data member hashes and [native scorer provenance](vendor/sources.json) identify the exact comparison. The frequently audited panel is a fixed set of 32 prompt groups per source. The prompt bootstrap preserves this stratum and uses identical draws across all families, time points and source-only references within a seed. The two seeds remain separate throughout reporting.
