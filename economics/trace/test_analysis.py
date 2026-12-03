@@ -1,10 +1,12 @@
 import gzip
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
@@ -16,6 +18,26 @@ from .stream import Group,Visit
 
 
 class MeasurementTests(unittest.TestCase):
+    def test_confirmation_retries_a_worker_that_never_started(self):
+        with patch.dict(os.environ,{"TRACE_DEADLINE":"1796306400"}):
+            from . import campaign
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp);save_json(root/"frozen.json",dict(reference={"rate":1e-5},selected={"replay":0}))
+            profile={"per_seed_seconds":{"101":60}}
+            budget=dict(profiles={"replay-0":profile,"replay-1":profile},analysis_reserve_seconds=3000)
+            refused={"label":"confirm-replay-101","status":"active-external-load","seconds":0}
+            done={"label":"confirm-replay-101","status":"complete","seconds":60}
+            with (
+                patch.object(campaign,"RESULTS",root),
+                patch.object(campaign,"CONFIRM",(101,)),
+                patch.object(campaign,"SOURCES",()),
+                patch.object(campaign,"END",1e12),
+                patch.object(campaign,"dispatch",side_effect=[[refused],[done]]) as dispatch,
+            ):
+                records=campaign.confirm(budget)
+            self.assertEqual(records,[refused,done])
+            self.assertEqual(dispatch.call_args_list[0].args[0],dispatch.call_args_list[1].args[0])
+
     def test_transient_loss_survives_full_recovery(self):
         name="FOMC"
         groups=tuple(Group(str(i),f"q{i}",("A",)) for i in range(4))

@@ -67,7 +67,7 @@ def lane(family,lane_number,gpu,budget):
     allowance=max(0,(budget["family_worker_seconds_cap"]-budget["pilot_worker_seconds"][family])/2)
     def spent():
         rows=(read_json(f) for f in (RESULTS/"jobs").glob(f"tune-{family}-*.json"))
-        return sum(r["seconds"] for r in rows if int(r["invocation"][3]) in numbers)
+        return sum(r["seconds"] for r in rows if int(r["label"].split("-")[2]) in numbers)
     def try_job(n,h):
         dest=RESULTS/"trajectories/development"/f"{family}-{n}"/str(DEV_SEED)/"committed.json"
         if dest.exists() and read_json(dest)["stage"]>=h:
@@ -144,7 +144,8 @@ def confirm(budget):
                              "economics.trace.reference",s,"test",seed,lr)))
     ordered=[j for _,j in sorted(jobs,key=lambda p:-p[0])]
     result=dispatch(ordered,END-budget["analysis_reserve_seconds"])
-    retry=[tuple([r["label"],*r["invocation"]]) for r in result if r["status"]!="complete"]
+    completed={r["label"] for r in result if r["status"]=="complete"}
+    retry=[job for job in ordered if job[0] not in completed]
     if retry and time.time()<END-35*60:
         result+=dispatch(retry,END-35*60)
     return result
