@@ -1,6 +1,6 @@
 """Publish the selected TRACE trajectories, all attempts, raw predictions and native metrics."""
 import argparse
-from collections import Counter
+from collections import Counter,defaultdict
 import csv
 import gzip
 from hashlib import sha256
@@ -14,6 +14,7 @@ from statistics import mean
 from economics.protocol import read_json,save_json
 from .analysis import raw_stage
 from .stream import CONFIRM,SOURCES,ZIP,Stream,prompt_id
+from .scoring import score
 from .plots import NAMES,figures,matched_exposure_plot
 from .report import report
 
@@ -66,6 +67,8 @@ def publish(root,out,archive=ZIP):
     configurations=[]
     audit_seconds={"development":0.,"confirmation":0.}
     stream=Stream(archive)
+    dev_groups={(s,q.id):q for s,groups in stream.panels.items() for q in groups}
+    agreement=defaultdict(Counter)
     target_exposure={}
     replay_rows=[]
     events_path=out/"cost-events.jsonl.gz"
@@ -97,6 +100,14 @@ def publish(root,out,archive=ZIP):
                         if stage["stage"]<=status["stage"]:
                             ledger(run,stage["stage"],stage["events"])
                             audit_seconds[phase]+=sum(e["occupied_seconds"] for e in stage["events"] if e["ledger"]=="audit")
+                            if phase=="development":
+                                audited={(r["source"],r["id"]):r["text"] for r in stage["audits"]}
+                                for r in stage["service"]:
+                                    key=(r["source"],r["id"])
+                                    if key in audited:
+                                        group=dev_groups[key];a,b=r["text"],audited[key]
+                                        delta=score(key[0],group.prompt,a,group.answers)-score(key[0],group.prompt,b,group.answers)
+                                        agreement[key[0]].update(dict(matches=int(a==b),observations=1,signed_points=delta,absolute_points=abs(delta)))
                             label_tokens[stage["source"]]+=sum(x[3] for x in stage["trace"]["lengths"])
                             if phase=="confirmation":
                                 target_exposure[family,d["identity"]["seed"],stage["stage"]]=label_tokens[stage["source"]]
@@ -115,6 +126,10 @@ def publish(root,out,archive=ZIP):
                         members.append(file)
                 pack(out/f"raw-{phase}-{family}.tar.gz",root,members)
     save_json(out/"configurations.json",configurations)
+    comparisons=[dict(source=s,matched_prompts=v["observations"],generation_agreement=v["matches"]/v["observations"],
+                      mean_signed_score_gap=v["signed_points"]/v["observations"],mean_absolute_score_gap=v["absolute_points"]/v["observations"])
+                 for s,v in sorted(agreement.items())]
+    table(out/"service-audit-agreement.csv",comparisons)
     table(out/"replay-presentations.csv.gz",replay_rows)
     coverage=[]
     for s in SOURCES:
@@ -161,6 +176,17 @@ def publish(root,out,archive=ZIP):
     table(out/"cost-curves.csv",curves)
     table(out/"native-scores.csv",native)
     table(out/"transfer.csv",transfer)
+    query_parts={"reader_inference","archive_lookup","prompt_encoding","query_overhead"}
+    init_parts={"method_initialization","trace_initialization"}
+    breakdown=[]
+    for r in res:
+        init=sum(v for k,v in r["costs"].items() if k in init_parts)
+        queries=sum(v for k,v in r["costs"].items() if k in query_parts)
+        updates=sum(v for k,v in r["costs"].items() if k not in query_parts|init_parts)
+        breakdown.append(dict(seed=r["seed"],family=r["family"],shared_preparation_seconds=0.,initialization_seconds=init,
+                              update_only_seconds=updates,query_service_seconds=queries,preparation_inclusive_seconds=r["seconds"],
+                              preparation_inclusive_fpe=r["inclusive_fpe"]))
+    table(out/"deployment-breakdown.csv",breakdown)
     table(out/"matched-exposure.csv",matched)
     matched_exposure_plot(out,matched)
     table(out/"bounds-sensitivity.csv",bounds)
@@ -191,6 +217,7 @@ def publish(root,out,archive=ZIP):
         phases[phase]=phases.get(phase,0.)+r["seconds"]/3600
     summary=dict(campaign=freeze["campaign"]["id"],release=freeze["campaign"],frozen_epoch=freeze["epoch"],
             phase_gpu_hours=phases,audit_worker_hours={p:v/3600 for p,v in audit_seconds.items()},token_coverage=coverage,
+            service_audit_agreement=comparisons,
             completion_epoch=settled["epoch"],physical_jobs=len(jobs),gpu_worker_hours=sum(r["seconds"] for r in jobs)/3600,
             cpu_scoring_hours=sum(r["seconds"] for r in cpus)/3600,failed_jobs=[r["label"] for r in jobs if r["status"]!="complete"],
             tau_start=median(r["reference_seconds_per_sequence"] for r in calib),tau_end=median(r["reference_seconds_per_sequence"] for r in final),

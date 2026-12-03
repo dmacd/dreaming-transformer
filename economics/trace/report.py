@@ -122,6 +122,12 @@ def report(out,summary,runs,freeze):
     if unresolved:
         para("Some development-qualified gains had an unresolved denominator on confirmation. The results tables retain those cells and the per-trajectory reason. "
              "A missing or unresolved comparison precludes a feasibility claim.","note")
+    if summary.get("service_audit_agreement"):
+        pairs=summary["service_audit_agreement"]
+        worst=max(abs(p["mean_signed_score_gap"]) for p in pairs)
+        para(f"On {sum(p['matched_prompts'] for p in pairs):,} development queries observed in both service and audit batches at identical model state, "
+             f"the largest absolute source-average native score difference was {worst:.2f} points. Greedy outputs can vary with batch shape. "
+             "The raw agreement table also gives the absolute item-level differences.","note")
     if summary["ratios"]:
         para("Feasible policy cost ratios","sub")
         tab(["Seed","Numerator","Denominator","Cost ratio"],[[r["seed"],NAMES[r["numerator"]],NAMES[r["denominator"]],f"{r['ratio']:.3f}"] for r in summary["ratios"]],[50,145,145,115])
@@ -139,10 +145,12 @@ def report(out,summary,runs,freeze):
           "Yes" if q["cells"][s+"/6"]["required"] else "No"] for s in SOURCES],[96,57,65,58,75,120])
     para("Search and service","sub")
     service_keys={"reader_inference","archive_lookup","prompt_encoding","query_overhead"}
-    tab(["Family","Search GPU-h","Search allowance","Update + init min¹","Service min¹"],
+    init_keys={"method_initialization","trace_initialization"}
+    tab(["Family","Search GPU-h","Allowance GPU-h","Init min¹","Update min¹","Service min¹"],
         [[NAMES[f],f"{summary['search_hours'][f]:.2f}",f"{summary['search_allowance_hours']:.2f}",
-          f"{sum(sum(v for k,v in by[f,s]['costs'].items() if k not in service_keys) for s in CONFIRM)/120:.2f}",
-          f"{sum(sum(v for k,v in by[f,s]['costs'].items() if k in service_keys) for s in CONFIRM)/120:.2f}"] for f in NAMES],[108,77,90,120,100])
+          f"{sum(sum(v for k,v in by[f,s]['costs'].items() if k in init_keys) for s in CONFIRM)/120:.2f}",
+          f"{sum(sum(v for k,v in by[f,s]['costs'].items() if k not in service_keys|init_keys) for s in CONFIRM)/120:.2f}",
+          f"{sum(sum(v for k,v in by[f,s]['costs'].items() if k in service_keys) for s in CONFIRM)/120:.2f}"] for f in NAMES],[106,80,87,72,85,81])
     para("¹ Mean of the two held-out trajectories. Query service uses batches of eight. Extra evaluations run with disposable query state. "
          "The 7B scaling study informed fixed-anchor dreaming, fresh top-32 targets and interleaved replay. All throughput and performance figures here were measured on TRACE with one L40S per trajectory.","note")
     phases=summary.get("phase_gpu_hours",{})

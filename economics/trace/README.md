@@ -19,6 +19,8 @@ The overnight run also launches `python3 -m economics.trace.delivery_host` on sn
 
 Worker cost events and predictions are in `~/dreaming-transformer-economics/runs/$DT_ECON_CAMPAIGN/`. Each physical attempt has its own job record. The deployment ledger counts initialization, updates and the prescribed query service. External scoring, checkpoint publication and research audits appear in the campaign bill. Each committed stage file contains its 32 service predictions, audit predictions, cost events, source row IDs and batch trace. The latest checkpoint per candidate is published atomically. Resume tests compare the full next-arrival trace, resource counters, predictions and event sequence. A resumed worker's initialization counts as physical campaign spend.
 
+DT budgets dream writing and practice per incoming prompt-plus-answer token after clipping. Replay budgets old example presentations per incoming example. Its batch traces record actual target-token costs, presentation ages and repeated prompts.
+
 Run the CPU protocol tests with the archive path available.
 
 ```bash
