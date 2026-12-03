@@ -21,15 +21,38 @@ class ScheduleTests(unittest.TestCase):
             with self.subTest(arm=name):
                 trace = list(events(protocol, arm, range, range))
                 learned = [i for event in trace if event.kind == "text" for i in event.windows]
-                self.assertEqual(Counter(learned), dict.fromkeys(range(608), 3))
-                self.assertEqual(sum(e.kind == "text" for e in trace), 114)
+                passes = 1 if arm.schedule == "rolling" else 3
+                self.assertEqual(Counter(learned), dict.fromkeys(range(608), passes))
+                self.assertEqual(sum(e.kind == "text" for e in trace), 38 * passes)
                 self.assertEqual(sum(e.count for e in trace if e.kind == "held"), 64)
                 if arm.anchor == "none":
                     self.assertFalse(any(e.kind in ("dream", "pool") for e in trace))
                 else:
-                    self.assertEqual(sum(e.kind == "dream" and not e.block for e in trace), 114)
+                    self.assertEqual(sum(e.kind == "dream" and not e.block for e in trace), 38 * passes)
                     self.assertEqual(sum(e.kind == "dream" and e.block for e in trace), 160)
                     self.assertEqual(sum(e.count for e in trace if e.kind == "pool"), 2048)
+
+    def test_rolling_revisits_every_admitted_window_in_shuffled_order(self):
+        cfg = Protocol()
+        arm = ARMS["day_whole_ema_rolling"]
+        for prior_days in (0, 1, 2):
+            with self.subTest(prior_days=prior_days):
+                shuffled = list(range(prior_days * 608))[::2] + list(range(prior_days * 608))[1::2]
+                trace = list(events(cfg, arm, range, lambda n: shuffled, recent_days=prior_days))
+                real = [e.windows for e in trace if e.kind == "text"]
+                self.assertEqual(len(real), 38 * (1 + prior_days))
+                revisits = []
+                for t in range(38):
+                    group = real[t * (1 + prior_days):(t + 1) * (1 + prior_days)]
+                    self.assertEqual(group[0], tuple(range(t * 16, (t + 1) * 16)))
+                    revisits.extend(i for batch in group[1:] for i in batch)
+                self.assertEqual(revisits, [608 + i for i in shuffled])
+                self.assertTrue(all(trace[i + 1].kind == "dream" and not trace[i + 1].block
+                                    for i, e in enumerate(trace) if e.kind == "text"))
+                pools = [e.count for e in trace if e.kind == "pool"]
+                self.assertEqual(tuple(pools), budget_shares(2048, [4] * 9 + [2]))
+                blocks = Counter(e.stretch for e in trace if e.block)
+                self.assertEqual(tuple(blocks[i] for i in range(10)), budget_shares(160, [4] * 9 + [2]))
 
     def test_once_probes_precede_evening_passes(self):
         arm = ARMS["day_whole_morning_evening_once"]

@@ -32,12 +32,12 @@ class TrainingTests(unittest.TestCase):
     def setUpClass(cls):
         torch.set_num_threads(2)
 
-    def run_arm(self, root, name, arm, days, *, live=False, cadence=0, resume=False):
+    def run_arm(self, root, name, arm, days, *, live=False, cadence=0, resume=False, batches=False):
         path = root / name
         path.mkdir(exist_ok=True)
         family = ModelFamily.create("tiny", None)
         module = load_learner(family, Parallel(torch.device("cpu")), bfloat16=False, initialization_seed=0)
-        options = RunOptions(arm, 0, 3e-5, 8, cadence, live_fixed_targets=live)
+        options = RunOptions(arm, 0, 3e-5, 8, cadence, live_fixed_targets=live, record_batches=batches)
         trainer = Trainer(module, fixture_stream(TINY, family.vocab), path, options)
         with warnings.catch_warnings(), redirect_stdout(io.StringIO()):
             warnings.filterwarnings("ignore", message="torch.distributed is disabled")
@@ -56,6 +56,23 @@ class TrainingTests(unittest.TestCase):
             for row in (once, night):
                 self.assertEqual(dawn["dream_hashes"], row["dream_hashes"])
                 self.assertEqual(dawn["held_hash"], row["held_hash"])
+
+    def test_batch_trace_identifies_every_text_and_dream_update(self):
+        with TemporaryDirectory() as folder:
+            family = ModelFamily.create("tiny", None)
+            stream = fixture_stream(TINY, family.vocab)
+            learner = load_learner(family, Parallel(torch.device("cpu")), bfloat16=False, initialization_seed=0)
+            path = Path(folder)
+            trainer = Trainer(learner, stream, path, RunOptions("finetune_free", 0, 3e-5, 8, 0, record_batches=True))
+            row = trainer.run(1, resume_existing=False)[1]
+            trace = json.loads((path / "batches/night-0001.json").read_text())
+            self.assertEqual(trace["pool_sha256"], row["dream_hashes"])
+            self.assertEqual([s for s, _ in trace["current_windows"]], ["code"] * TINY.training_windows)
+            self.assertEqual(len(set(r for _, r in trace["current_windows"])), TINY.training_windows)
+            order = [i for kind, _, ids in trace["updates"] if kind == "text" for i in ids]
+            self.assertEqual(sorted(order), sorted(list(range(TINY.training_windows)) * 3))
+            kinds = [kind for kind, _, _ in trace["updates"]]
+            self.assertEqual(kinds, ["text", "dream"] * (3 * TINY.arrivals) + ["block_dream"] * TINY.block_steps)
 
     @unittest.skipUnless(torch.cuda.is_available(), "CUDA is required for the FP16 writer")
     def test_fp16_samples_are_scored_by_the_bf16_anchor(self):
@@ -94,6 +111,32 @@ class TrainingTests(unittest.TestCase):
             check = json.loads((Path(folder) / "cache_check.json").read_text())
             self.assertEqual(check["precision"], "fp16")
             self.assertLess(check["max_tv"], 0.01)
+
+    def test_rolling_checkpoint_restores_the_passages_and_revisit_order(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            arm = "day_whole_ema_rolling"
+            full = self.run_arm(root, "full", arm, 4, batches=True)
+            self.run_arm(root, "resumed", arm, 2, cadence=2, batches=True)
+            saved = Checkpoints(root / "resumed", Parallel(torch.device("cpu"))).latest()
+            kept = json.loads((saved / "run.json").read_text())["recent_days"]
+            self.assertEqual([d["night"] for d in kept], [2, 1])
+            base = fixture_stream(TINY, ModelFamily.create("tiny", None).vocab).data
+            from dreaming_transformer.data import DOMAINS
+            for day in kept:
+                self.assertEqual(len(day["tokens"]), TINY.training_windows)
+                for tokens, source, row in zip(day["tokens"], day["sources"], day["rows"], strict=True):
+                    self.assertEqual(tokens, base.train[DOMAINS[source]][row].tolist())
+            resumed = self.run_arm(root, "resumed", arm, 4, cadence=2, resume=True, batches=True)
+            prior = []
+            for n in range(1, 5):
+                for key in SCIENCE:
+                    self.assertEqual(full[n][key], resumed[n][key], (n, key))
+                path = Path("batches") / f"night-{n:04d}.json"
+                self.assertEqual((root / "full" / path).read_bytes(), (root / "resumed" / path).read_bytes())
+                trace = json.loads((root / "full" / path).read_text())
+                self.assertEqual(trace["revisit_days"], prior)
+                prior = [{"night": n, "windows": trace["current_windows"]}, *prior[:1]]
 
     def test_t6_resume_from_night_four(self):
         with TemporaryDirectory() as folder:

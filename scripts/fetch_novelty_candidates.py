@@ -96,11 +96,12 @@ def julia() -> dict:
     }
 
 
-def wiki(language: str) -> dict:
+def wiki(language: str, oldest=WIKI_OLDEST, newest=WIKI_NEWEST, characters_needed=TARGET_CHARACTERS) -> dict:
+    """Collect stable first revisions from a bounded MediaWiki creation interval."""
     api = f"https://{language}.wikipedia.org/w/api.php"
     params = dict(
         action="query", list="recentchanges", rctype="new", rcnamespace=0, rclimit=500,
-        rcprop="title|ids|timestamp|sizes|flags", rcstart=WIKI_NEWEST, rcend=WIKI_OLDEST,
+        rcprop="title|ids|timestamp|sizes|flags", rcstart=newest, rcend=oldest,
         rcshow="!redirect",
     )
     changes = {}
@@ -147,12 +148,12 @@ def wiki(language: str) -> dict:
             })
             characters += len(text)
         print(f"{language} {len(documents)} articles and {characters:,} characters", flush=True)
-        if characters >= TARGET_CHARACTERS:
+        if characters >= characters_needed:
             break
     return {
         "source": {
-            "api": api, "language": language, "first_revision_from_utc": WIKI_OLDEST,
-            "first_revision_to_utc": WIKI_NEWEST, "selection": "nonredirect mainspace creation revisions",
+            "api": api, "language": language, "first_revision_from_utc": oldest,
+            "first_revision_to_utc": newest, "selection": "nonredirect mainspace creation revisions",
             "parser": f"mwparserfromhell {version('mwparserfromhell')}",
         },
         "documents": documents,
@@ -195,6 +196,7 @@ def pubmed() -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("path", type=Path)
+    parser.add_argument("--experiment1-dutch", action="store_true", help="collect the expanded 38-day study source")
     args = parser.parse_args()
     args.path.mkdir(parents=True, exist_ok=True)
 
@@ -213,6 +215,9 @@ def main() -> None:
         staged.replace(output)
         print(f"{domain} archived {count:,} documents in {output.name}", flush=True)
 
+    if args.experiment1_dutch:
+        collect(("dutch", lambda: wiki("nl", WIKI_OLDEST, "2026-11-23T23:59:59Z", 4_800_000)))
+        return
     providers = {"code": julia, "dutch": lambda: wiki("nl"), "pubmed": pubmed, "french": lambda: wiki("fr")}
     for item in providers.items():
         collect(item)

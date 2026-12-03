@@ -161,6 +161,8 @@ class Day:
     spec: DaySpec
     train: Tensor
     holdout: Tensor
+    train_sources: Tensor
+    source_rows: Tensor
 
 
 class Stream:
@@ -196,7 +198,10 @@ class Stream:
         order = torch.randperm(self.protocol.windows, generator=split)
         shuffled = windows[order]
         cut = self.protocol.holdout
-        return Day(self.days[number - 1], shuffled[cut:], shuffled[:cut])
+        spec = self.days[number - 1]
+        sources = torch.cat([torch.full((n,), DOMAINS.index(name), dtype=torch.int32) for name, n in spec.quotas])
+        source_rows = torch.cat([torch.arange(rows.start, rows.stop) for _, rows in self.slices[number - 1]])
+        return Day(spec, shuffled[cut:], shuffled[:cut], sources[order[cut:]], source_rows[order[cut:]])
 
 
 def _take_windows(documents: Iterator[list[int]], width: int, count: int) -> Tensor:

@@ -52,6 +52,7 @@ def _parser() -> argparse.ArgumentParser:
     run.add_argument("--device", choices=("auto", "cuda", "cpu"), default="auto")
     run.add_argument("--precision", choices=("bf16", "fp32"))
     run.add_argument("--lr", type=float, default=3e-5)
+    run.add_argument("--ema-tau", type=int, default=776, help="moving teacher time constant in optimizer steps")
     run.add_argument("--days", type=int)
     run.add_argument("--until-night", type=int)
     run.add_argument("--first-day-domain", help="use a single-domain first day for a novelty probe")
@@ -59,6 +60,8 @@ def _parser() -> argparse.ArgumentParser:
     run.add_argument("--fp16-dream-generation", action="store_true", help="use FP16 only for cached dream sampling")
     run.add_argument("--checkpoint-every", type=int, default=6)
     run.add_argument("--resume", action="store_true")
+    run.add_argument("--checkpoint-workspace", type=Path, help="directory for a sequential campaign's rolling recovery slot")
+    run.add_argument("--record-batches", action="store_true", help="record the source and ordered passage IDs of every update")
     run.add_argument("--checkpoint-activations", action="store_true")
     run.add_argument("--live-fixed-targets", action="store_true")
     run.add_argument("--reshard-after-forward", choices=("full", "retain", "four"), default="full")
@@ -66,22 +69,32 @@ def _parser() -> argparse.ArgumentParser:
     return parser
 
 
-def _plan(arm: str, protocol: Protocol) -> None:
-    events_in_day = list(events(protocol, ARMS[arm], range, range))
+def _day_counts(arm: str, protocol: Protocol, recent_days: int) -> dict:
+    """Count updates, generated passages and evaluations for a day of the given schedule."""
+    events_in_day = list(events(protocol, ARMS[arm], range, range, recent_days=recent_days))
     counts = Counter("block" if event.block else event.kind for event in events_in_day)
-    print(json.dumps({
+    return {
         "arm": arm, "events": counts,
         "held_dreams": sum(event.count for event in events_in_day if event.kind == "held"),
         "pool_sizes": [event.count for event in events_in_day if event.kind == "pool"],
         "probes": [event.mark for event in events_in_day if event.kind == "probe"],
-    }, indent=2))
+    }
+
+
+def _plan(arm: str, protocol: Protocol) -> None:
+    if ARMS[arm].schedule == "rolling":
+        counts = {phase: _day_counts(arm, protocol, age)
+                  for age, phase in enumerate(("day_1", "day_2", "day_3_onward"))}
+    else:
+        counts = _day_counts(arm, protocol, 0)
+    print(json.dumps(counts, indent=2))
 
 
 def _run(args: argparse.Namespace) -> None:
     os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
     import torch
 
-    from .checkpoints import run_lock, write_json
+    from .checkpoints import Checkpoints, run_lock, write_json
     from .data import DOMAINS, DataBundle, DaySpec, Stream, core_stream, fixture_stream, tensor_sha256
     from .models import ModelFamily, load_learner
     from .parallel import parallel_session
@@ -96,9 +109,10 @@ def _run(args: argparse.Namespace) -> None:
     batch = (512 if colab else 16) if args.generation_batch is None else args.generation_batch
     options = RunOptions(
         args.arm, args.seed, args.lr, batch, args.checkpoint_every,
-        colab, args.live_fixed_targets, validate_cache=args.profile == "pdf" or args.fp16_dream_generation,
+        colab, args.live_fixed_targets, ema_tau=args.ema_tau, validate_cache=args.profile == "pdf" or args.fp16_dream_generation,
         snapshot_nights=tuple(sorted(set(args.snapshot_nights))),
         fp16_dreams=args.fp16_dream_generation,
+        record_batches=args.record_batches,
     )
     family = ModelFamily.create(args.model, args.revision)
     if colab and family.config.model_type != "gpt2":
@@ -183,7 +197,10 @@ def _run(args: argparse.Namespace) -> None:
             family, parallel, bfloat16=bf16, initialization_seed=args.seed,
             checkpoint_activations=checkpoint_activations, reshard_after_forward=reshard,
         )
-        Trainer(learner, stream, args.output, options).run(end, resume_existing=args.resume)
+        trainer = Trainer(learner, stream, args.output, options)
+        if args.checkpoint_workspace:
+            trainer.checkpoints = Checkpoints(args.checkpoint_workspace, parallel)
+        trainer.run(end, resume_existing=args.resume)
 
 
 def main() -> None:

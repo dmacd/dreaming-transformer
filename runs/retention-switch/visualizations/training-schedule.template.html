@@ -1,0 +1,251 @@
+<div id="dt-training-schedule">
+  <style>
+    #dt-training-schedule { --dt-unit: var(--font-size-base, 14px); }
+    #dt-training-schedule .dt-section { display: grid; gap: calc(.55 * var(--dt-unit)); margin-bottom: var(--dt-unit); }
+    #dt-training-schedule .dt-legend { display: flex; flex-wrap: wrap; gap: calc(.4 * var(--dt-unit)) var(--dt-unit); }
+    #dt-training-schedule .dt-key { display: inline-flex; align-items: center; gap: calc(.35 * var(--dt-unit)); }
+    #dt-training-schedule .dt-swatch { width: .85em; height: .85em; flex: none; }
+    #dt-training-schedule .dt-lanes { display: grid; gap: var(--dt-unit); }
+    #dt-training-schedule .dt-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0 .75em; }
+    #dt-training-schedule .dt-row { display: grid; gap: calc(.17 * var(--dt-unit)); }
+    #dt-training-schedule .dt-rail { display: block; width: 100%; height: calc(1.15 * var(--dt-unit)); touch-action: manipulation; }
+    #dt-training-schedule .dt-axis { position: relative; height: 1.35em; }
+    #dt-training-schedule .dt-axis > span { position: absolute; transform: translateX(-50%); }
+    #dt-training-schedule .dt-axis > span:first-child { transform: none; }
+    #dt-training-schedule .dt-axis > span:last-child { transform: translateX(-100%); }
+    #dt-training-schedule .dt-zoom { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: calc(.3 * var(--dt-unit)); }
+    #dt-training-schedule .dt-cell { display: grid; gap: .14em; text-align: center; min-width: 0; }
+    #dt-training-schedule .dt-cell[aria-current=true] .dt-tick { text-decoration: underline; font-weight: 500; }
+    #dt-training-schedule .dt-stripe { display: flex; height: calc(.62 * var(--dt-unit)); }
+    #dt-training-schedule .dt-ids { display: grid; grid-template-columns: repeat(auto-fit,minmax(6.5em,1fr)); gap: .3em; padding-inline-start: 1.65em; }
+    #dt-training-schedule details { margin-top: .25em; }
+    #dt-training-schedule .dt-number { max-width: 12em; }
+  </style>
+  <div class="dt-section">
+    <h2>Dutch → German training schedule</h2>
+    <p>All four conditions share day 1. They train on 608 Dutch Wikipedia passages, shuffled three times. Days 2 and 3 each introduce 608 different German Wikipedia passages.</p>
+    <div class="viz-controls">
+      <label class="form-label">Training day
+        <select data-day class="form-select">
+          <option value="1">Day 1 · shared Dutch training</option>
+          <option value="2" selected>Day 2 · first German set</option>
+          <option value="3">Day 3 · second German set</option>
+        </select>
+      </label>
+      <label class="form-label">Repeat
+        <select data-seed class="form-select">
+          <option value="0">First run · seed 0</option>
+          <option value="1">Second run · seed 1</option>
+        </select>
+      </label>
+    </div>
+    <p data-pools class="text-small"></p>
+  </div>
+  <div class="dt-section">
+    <h3>Optimizer updates from first to last</h3>
+    <p class="text-small">One column is one update on 16 passages together. Counts include repeats. Select a column to inspect its batch.</p>
+    <div data-legend class="dt-legend text-small" aria-label="Passage sources"></div>
+    <div data-lanes class="dt-lanes"></div>
+    <div data-axis class="dt-axis text-small text-muted tabular-nums" aria-label="Update number"></div>
+  </div>
+  <div class="dt-section">
+    <h3>Inspect a batch</h3>
+    <div class="viz-controls">
+      <label class="form-label">Condition
+        <select data-method class="form-select"></select>
+      </label>
+      <label class="form-label dt-number"><span data-step-label>Update number</span>
+        <input data-step class="form-control" type="number" min="1" step="1" value="2">
+      </label>
+    </div>
+    <div data-zoom class="dt-zoom" aria-label="Seven consecutive updates in this condition"></div>
+    <div data-inspection class="tabular-nums" aria-live="polite"></div>
+    <details data-details><summary>Show the 16 passage IDs in this batch</summary>
+      <ol data-ids class="dt-ids text-small tabular-nums"></ol>
+      <p class="text-small text-muted">NL and DE identify token windows in the Dutch and German data. Dream IDs refer to the pool generated for this repeat and day.</p>
+    </details>
+  </div>
+  <script type="application/json" data-observations>__SCHEDULE_DATA__</script>
+  <script>
+    (() => {
+      const root = document.getElementById("dt-training-schedule");
+      const field = name => root.querySelector("[data-" + name + "]");
+      const data = JSON.parse(field("observations").textContent);
+      const names = {shared: "Shared Dutch training", plain: "Ordinary training", dream: "Dreaming",
+        replay: "Historical replay with a final block", replay_interleaved: "Evenly interleaved historical replay"};
+      const sources = {
+        nl: {label: "Fresh Dutch Wikipedia", count: "fresh Dutch", short: "NL", color: "var(--viz-series-2)"},
+        de: {label: "Fresh German Wikipedia", count: "fresh German", short: "DE", color: "var(--viz-series-1)"},
+        dream: {label: "Model-generated dreams", count: "dreams", short: "Dream", color: "var(--viz-series-3)"},
+        pastNL: {label: "Stored Dutch from day 1", count: "stored Dutch", short: "Old NL", color: "var(--viz-series-2)"},
+        pastDE: {label: "Stored German from day 2", count: "stored German", short: "Old DE", color: "var(--viz-series-4)"}
+      };
+      const num = n => n.toLocaleString("en-US");
+      const svgNS = "http://www.w3.org/2000/svg";
+      const svgEl = (tag, attrs = {}) => {
+        const n = document.createElementNS(svgNS, tag);
+        Object.entries(attrs).forEach(([key, value]) => n.setAttribute(key, value));
+        return n;
+      };
+      const el = (tag, content = "", cls = "") => {
+        const n = document.createElement(tag);
+        n.textContent = content;
+        if (cls) n.className = cls;
+        return n;
+      };
+      const describe = counts => Object.entries(counts).map(([key, n]) => num(n) + " " + sources[key].count).join(" + ");
+      const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+      let state = {day: 2, seed: 0, method: "dream", update: 2};
+
+      function rule(method, length) {
+        if (method === "shared") return "Three shuffled passes of 38 Dutch batches";
+        if (method === "plain") return "Three shuffled passes of 38 German batches";
+        if (method === "dream") return "114 German → dream pairs, then 160 dream batches";
+        if (method === "replay") return "114 German → replay pairs, then " + (length - 228) + " replay batches";
+        return "Two or three replay batches after each of the 114 German batches";
+      }
+      function sourceOf(kind, id) {
+        if (kind === "d") return "dream";
+        if (kind === "r") return id < 640 ? "pastNL" : "pastDE";
+        return state.day === 1 ? "nl" : "de";
+      }
+      function idName(kind, index) {
+        if (kind === "d") return "dream-" + state.day + "-" + (index + 1);
+        return index < 640 ? "NL-" + (index + 1) : "DE-" + (index - 639);
+      }
+      function unpack(day, method) {
+        const counter = {t: 0, d: 0, r: 0};
+        const totals = {};
+        const steps = Array.from(day.order[method], kind => {
+          const ids = day.batches[kind][counter[kind]++];
+          const counts = {};
+          ids.forEach(id => {
+            const src = sourceOf(kind, id);
+            counts[src] = (counts[src] || 0) + 1;
+            totals[src] = (totals[src] || 0) + 1;
+          });
+          return {kind, ids, counts};
+        });
+        // Keep saved Dutch ahead of saved German in all displayed mixtures.
+        function ordered(counts) {
+          return Object.fromEntries(Object.keys(sources).filter(k => counts[k]).map(k => [k, counts[k]]));
+        }
+        steps.forEach(s => { s.counts = ordered(s.counts); });
+        return {steps, totals: ordered(totals)};
+      }
+      function drawLane(method, info, max) {
+        const row = el("div", "", "dt-row");
+        const header = el("div", "", "dt-head");
+        header.append(el("strong", names[method]), el("span", num(info.steps.length) + " updates · " +
+          num(info.steps.length * 16) + " presentations", "text-small tabular-nums"));
+        const chart = svgEl("svg", {class: "dt-rail cursor-interaction", viewBox: "0 0 " + max + " 16",
+          preserveAspectRatio: "none", role: "img", "aria-label": names[method] + ". " + rule(method, info.steps.length) + ". " + describe(info.totals)});
+        chart.append(svgEl("rect", {x: 0, y: 0, width: max, height: 16, fill: "var(--muted)", opacity: 0.5}));
+        info.steps.forEach((batch, index) => {
+          let y = 0;
+          Object.entries(batch.counts).forEach(([key, count]) => {
+            const rect = svgEl("rect", {x: index, y, width: 1, height: count, fill: sources[key].color,
+              "data-tooltip": "Update " + (index + 1) + " · " + describe(batch.counts)});
+            chart.append(rect);
+            y += count;
+          });
+        });
+        if (method === state.method) {
+          chart.append(svgEl("line", {x1: state.update - 0.5, x2: state.update - 0.5, y1: 0, y2: 16,
+            stroke: "var(--foreground)", "stroke-width": 2, "vector-effect": "non-scaling-stroke", "pointer-events": "none"}));
+        }
+        chart.addEventListener("click", ev => {
+          const box = chart.getBoundingClientRect();
+          const selected = Math.floor((ev.clientX - box.left) / box.width * max) + 1;
+          if (selected >= 1 && selected <= info.steps.length) change({method, update: selected});
+        });
+        row.append(header, el("div", rule(method, info.steps.length), "text-small"), chart,
+          el("div", describe(info.totals), "text-small tabular-nums"));
+        return row;
+      }
+      function drawInspector(steps) {
+        const active = steps[state.update - 1];
+        field("step-label").textContent = "Update 1–" + steps.length;
+        field("step").max = steps.length;
+        field("step").value = state.update;
+        const first = clamp(state.update - 3, 1, steps.length - 6);
+        const cellNodes = steps.slice(first - 1, first + 6).map((batch, offset) => {
+          const number = first + offset;
+          const cell = el("div", "", "dt-cell");
+          const keys = Object.keys(batch.counts);
+          cell.setAttribute("aria-current", number === state.update);
+          cell.dataset.tooltip = "Update " + number + " · " + describe(batch.counts);
+          cell.append(el("span", String(number), "dt-tick text-small tabular-nums"));
+          const stripe = el("div", "", "dt-stripe");
+          for (const [key, count] of Object.entries(batch.counts)) {
+            const swatch = el("span");
+            swatch.style.flexGrow = count;
+            swatch.style.backgroundColor = sources[key].color;
+            stripe.append(swatch);
+          }
+          cell.append(stripe, el("span", keys.length === 1 ? sources[keys[0]].short : "Mix", "text-small"));
+          return cell;
+        });
+        field("zoom").replaceChildren(...cellNodes);
+        field("inspection").textContent = names[state.method] + " · update " + state.update + " · " + describe(active.counts);
+        field("ids").replaceChildren(...active.ids.map(id => el("li", idName(active.kind, id))));
+      }
+      function validate(s) {
+        const seed = Number(s.seed) === 1 ? 1 : 0;
+        const day = [1,2,3].includes(Number(s.day)) ? Number(s.day) : 2;
+        const record = data[seed][day];
+        const method = Object.hasOwn(record.order, s.method) ? s.method : (day === 1 ? "shared" : "dream");
+        const update = clamp(Math.round(Number(s.update)) || 1, 1, record.order[method].length);
+        return {day, seed, method, update};
+      }
+      function render() {
+        const day = data[state.seed][state.day];
+        const methods = Object.keys(day.order);
+        const max = Math.max(...methods.map(m => day.order[m].length));
+        field("day").value = String(state.day);
+        field("seed").value = String(state.seed);
+        const methodsField = field("method");
+        if (Array.from(methodsField.options, o => o.value).join() !== methods.join()) {
+          methodsField.replaceChildren(...methods.map(m => new Option(names[m], m)));
+        }
+        methodsField.value = state.method;
+        field("pools").textContent = state.day === 1
+          ? "One shared checkpoint per repeat after 1,824 Dutch presentations. Each daily set has 32 additional passages set aside."
+          : "Dreaming starts with 2,048 new model-generated passages. Replay draws from " +
+            (state.day === 2 ? "608 saved Dutch passages." : "608 saved Dutch passages and 608 German passages from day 2.");
+        const relevant = state.day === 1 ? ["nl"] : state.day === 2 ? ["de","dream","pastNL"] : ["de","dream","pastNL","pastDE"];
+        field("legend").replaceChildren(...relevant.map(key => {
+          const legend = el("span", "", "dt-key");
+          const sw = el("span", "", "dt-swatch");
+          sw.style.backgroundColor = sources[key].color;
+          legend.append(sw, document.createTextNode(sources[key].label));
+          return legend;
+        }));
+        const unpacked = Object.fromEntries(methods.map(m => [m, unpack(day, m)]));
+        field("lanes").replaceChildren(...methods.map(m => drawLane(m, unpacked[m], max)));
+        const ticks = max === 114 ? [1,38,76,114] : [1,114,228,max];
+        field("axis").replaceChildren(...ticks.map(n => {
+          const tick = el("span", String(n));
+          tick.style.left = ((n - 1) / (max - 1) * 100) + "%";
+          return tick;
+        }));
+        drawInspector(unpacked[state.method].steps);
+      }
+      function change(part) {
+        state = validate({...state, ...part});
+        render();
+        if (window.openai?.setWidgetState) window.openai.setWidgetState({modelContent: state, privateContent: null}).catch(() => {});
+      }
+      field("day").addEventListener("change", e => change({day: Number(e.target.value), update: 1}));
+      field("seed").addEventListener("change", e => change({seed: Number(e.target.value)}));
+      field("method").addEventListener("change", e => change({method: e.target.value}));
+      field("step").addEventListener("change", e => change({update: Number(e.target.value)}));
+      const restore = saved => {
+        if (saved?.modelContent) { state = validate(saved.modelContent); render(); }
+      };
+      window.addEventListener("openai:set_globals", ev => restore(ev.detail?.globals?.widgetState));
+      state = validate(window.openai?.widgetState?.modelContent || state);
+      render();
+    })();
+  </script>
+</div>

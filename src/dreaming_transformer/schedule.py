@@ -61,7 +61,7 @@ TINY = Protocol(
 
 @dataclass(frozen=True)
 class Arm:
-    schedule: Literal["night", "bunched", "once", "spread"]
+    schedule: Literal["night", "bunched", "once", "spread", "rolling"]
     anchor: Literal["none", "fixed", "ema"]
 
 
@@ -71,6 +71,7 @@ ARMS = {
     "day_whole_morning_evening_dawn": Arm("bunched", "fixed"),
     "day_whole_morning_evening_once": Arm("once", "fixed"),
     "day_whole_ema_2day": Arm("spread", "ema"),
+    "day_whole_ema_rolling": Arm("rolling", "ema"),
     "day_whole_morning": Arm("spread", "fixed"),
 }
 
@@ -135,8 +136,12 @@ def _updates(arm: Arm, stretch: int, windows: tuple[int, ...]) -> Iterator[Event
         yield Event("dream", stretch)
 
 
-def events(protocol: Protocol, arm: Arm, text_order: Order, evening_order: Order) -> Iterator[Event]:
-    """Build events lazily so the night passes share the dream-step RNG."""
+def events(protocol: Protocol, arm: Arm, text_order: Order, evening_order: Order, *,
+           recent_days: int = 0) -> Iterator[Event]:
+    """Plan one day. Rolling indices address today, yesterday, then the preceding day."""
+    rolling = arm.schedule == "rolling"
+    if recent_days not in (0, 1, 2) or (recent_days and not rolling):
+        raise ValueError("Only the rolling schedule can revisit up to two earlier training days")
     yield Event("held", count=protocol.held_dreams)
     if arm.schedule == "night":
         if arm.anchor == "fixed":
@@ -150,9 +155,10 @@ def events(protocol: Protocol, arm: Arm, text_order: Order, evening_order: Order
         return
 
     once = arm.schedule == "once"
-    stretch_size = min(protocol.stretch_size, protocol.arrivals) if arm.schedule == "spread" else protocol.arrivals
-    stretches = arrival_stretches(protocol.arrivals, 0 if once else 2, protocol.repeat_gap, stretch_size)
-    weights = [sum(len(at.batches) for at in stretch) for stretch in stretches]
+    stretch_size = protocol.stretch_size if arm.schedule in ("spread", "rolling") else protocol.arrivals
+    stretches = arrival_stretches(protocol.arrivals, 0 if once or rolling else 2, protocol.repeat_gap, stretch_size)
+    weights = [sum(len(at.batches) for at in stretch) * (1 + recent_days) for stretch in stretches]
+    prior_order = evening_order(recent_days * protocol.training_windows) if recent_days else ()
     weights[-1] += 2 * protocol.arrivals if once else 0
     pools = budget_shares(protocol.dreams, weights)
     blocks = budget_shares(protocol.block_steps, weights)
@@ -171,6 +177,10 @@ def events(protocol: Protocol, arm: Arm, text_order: Order, evening_order: Order
             for batch in at.batches:
                 start = batch * protocol.batch_size
                 yield from _updates(arm, index, tuple(range(start, start + protocol.batch_size)))
+            for revisit in range(at.time * recent_days, (at.time + 1) * recent_days):
+                start = revisit * protocol.batch_size
+                windows = tuple(protocol.training_windows + row for row in prior_order[start:start + protocol.batch_size])
+                yield from _updates(arm, index, windows)
             for arrival, mark in marks:
                 if at.time + 1 == arrival:
                     yield Event("probe", mark=mark)

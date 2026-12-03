@@ -13,7 +13,7 @@ from torch import Tensor
 import torch.distributed as dist
 
 from .checkpoints import Checkpoints, write_json
-from .data import Day, Stream, tensor_sha256
+from .data import DOMAINS, Day, Stream, tensor_sha256
 from .dreams import DreamPool, cache_distance, fp16_writer_for, live_targets, score_pool, write_dreams
 from .evaluation import DreamClassifier, KLReference, cross_entropy
 from .models import CausalModel, FrozenTeacher, writer_for
@@ -36,12 +36,15 @@ class RunOptions:
     validate_cache: bool = False
     snapshot_nights: tuple[int, ...] = ()
     fp16_dreams: bool = False
+    record_batches: bool = False
 
     def __post_init__(self) -> None:
         if not math.isfinite(self.learning_rate) or self.learning_rate <= 0:
             raise ValueError("The learning rate must be positive and finite")
         if self.generation_batch < 1 or self.checkpoint_every < 0:
             raise ValueError("Invalid generation batch or checkpoint cadence")
+        if self.ema_tau < 1:
+            raise ValueError("The moving teacher needs a positive averaging time")
         if self.live_fixed_targets and ARMS[self.arm].anchor != "fixed":
             raise ValueError("Live fixed targets require a fixed-anchor arm")
         if self.fp16_dreams and self.colab:
@@ -64,6 +67,26 @@ class DayRecord:
     timings: dict[str, float] = field(default_factory=lambda: defaultdict(float))
     loss_sums: Counter = field(default_factory=Counter)
     gradient_sum: float = 0.0
+    batches: list = field(default_factory=list)
+
+
+@dataclass(frozen=True)
+class RetainedDay:
+    """The real training passages admitted on one day, including their source identities."""
+    night: int
+    tokens: Tensor
+    sources: Tensor
+    rows: Tensor
+
+    def checkpoint(self) -> dict:
+        return {"night": self.night, "tokens": self.tokens.tolist(), "sources": self.sources.tolist(),
+                "rows": self.rows.tolist()}
+
+    @classmethod
+    def restore(cls, saved: dict) -> "RetainedDay":
+        """Restore the actual recent text from the same atomic checkpoint as the optimizer."""
+        return cls(saved["night"], torch.tensor(saved["tokens"], dtype=torch.int32),
+                   torch.tensor(saved["sources"], dtype=torch.int32), torch.tensor(saved["rows"], dtype=torch.int64))
 
 
 class Trainer:
@@ -74,6 +97,7 @@ class Trainer:
         self.protocol = stream.protocol
         self.options = options
         self.arm = ARMS[options.arm]
+        self.recent_days: tuple[RetainedDay, ...] = ()
         self.output = output
         if self.protocol.batch_size % self.parallel.size or self.protocol.held_dreams % self.parallel.size:
             raise ValueError("Optimizer batches and held-KL windows must divide across ranks")
@@ -256,15 +280,19 @@ class Trainer:
         return self._apply_gradients(mean, kind)
 
     def _update(
-        self, day: Day, event: Event, rng: DayRandomness, record: DayRecord,
+        self, training_tokens: Tensor, event: Event, rng: DayRandomness, record: DayRecord,
         teacher: FrozenTeacher | None, night: int,
     ) -> tuple[float, float]:
         if event.kind == "text":
+            if self.options.record_batches and self.parallel.primary:
+                record.batches.append(["text", None, list(event.windows)])
             rows = self.parallel.local(torch.tensor(event.windows))
-            batch = day.train[rows].to(self.parallel.device)
+            batch = training_tokens[rows].to(self.parallel.device)
             return self._optimize_batch(batch, None, "text", night)
         pool = record.pools[event.stretch]
         order = torch.randperm(len(pool.tokens), generator=rng.text)[:self.protocol.batch_size]
+        if self.options.record_batches and self.parallel.primary:
+            record.batches.append(["block_dream" if event.block else "dream", event.stretch, order.tolist()])
         rows = self.parallel.local(order).to(self.parallel.device)
         batch = pool.tokens[rows]
         if pool.targets is not None:
@@ -281,7 +309,8 @@ class Trainer:
 
     def _assert_budget(self, record: DayRecord) -> None:
         cfg = self.protocol
-        text = 3 * cfg.arrivals
+        passes = 1 + len(self.recent_days) if self.arm.schedule == "rolling" else 3
+        text = passes * cfg.arrivals
         actual = (record.steps["text"], record.steps["dream"], record.steps["rem"], sum(record.pool_sizes.values()))
         expected = (text, 0, 0, 0) if self.arm.anchor == "none" else (text, text, cfg.block_steps, cfg.dreams)
         if actual != expected or record.held is None:
@@ -296,10 +325,15 @@ class Trainer:
             colab=self.options.colab, nightly=self.arm.schedule == "night",
         )
         day = self.stream.day(night, rng.split)
+        if self.arm.schedule == "rolling" and tuple(d.night for d in self.recent_days) != tuple(range(night - 1, max(0, night - 3), -1)):
+            raise ValueError(f"The recent training buffer does not cover the preceding days for night {night}")
+        training_tokens = (torch.cat((day.train, *(d.tokens for d in self.recent_days)))
+                           if self.recent_days else day.train)
         plan = events(
             self.protocol, self.arm,
             lambda length: torch.randperm(length, generator=rng.text).tolist(),
             lambda length: torch.randperm(length, generator=rng.shuffle).tolist(),
+            recent_days=len(self.recent_days),
         )
         record = DayRecord()
         teacher = FrozenTeacher(self.learner, tau=None) if self.live_fixed else self.ema
@@ -319,7 +353,7 @@ class Trainer:
                 self._write_events(self.ema.model, [event], rng, record, classifier, samples, night)
                 continue
             with self._timer(record, "t_text" if event.kind == "text" else "t_dreams"):
-                loss, gradient = self._update(day, event, rng, record, teacher, night)
+                loss, gradient = self._update(training_tokens, event, rng, record, teacher, night)
             key = "rem" if event.block else event.kind
             record.steps[key] += 1
             if event.block:
@@ -334,7 +368,11 @@ class Trainer:
             evaluation = self._evaluate()
             kl_bed = record.held.compare(self.learner, self.local_batch)
             drift = base.compare(self.learner, self.drift_batch)
-        return self._record(night, day, record, evaluation, kl_bed, drift, perf_counter() - start)
+        result = self._record(night, day, record, evaluation, kl_bed, drift, perf_counter() - start)
+        if self.arm.schedule == "rolling":
+            current = RetainedDay(night, day.train, day.train_sources, day.source_rows)
+            self.recent_days = (current, *self.recent_days[:1])
+        return result
 
     def _record(
         self, night: int, day: Day, record: DayRecord, evaluation: dict, kl_bed: float, drift: float, elapsed: float,
@@ -349,6 +387,21 @@ class Trainer:
         values = torch.tensor([[allocated, reserved]], device=self.parallel.device, dtype=torch.int64)
         memory = self.parallel.collect(values, self.parallel.size).tolist()
         counts = record.steps
+        if self.options.record_batches and self.parallel.primary:
+            directory = self.output / "batches"
+            directory.mkdir(exist_ok=True)
+            history = {}
+            if self.arm.schedule == "rolling":
+                history["revisit_days"] = [
+                    {"night": d.night, "windows": [[DOMAINS[source], row] for source, row in
+                                                    zip(d.sources.tolist(), d.rows.tolist(), strict=True)]}
+                    for d in self.recent_days]
+            write_json(directory / f"night-{night:04d}.json", {
+                "night": night, "columns": ["update_type", "dream_pool", "window_ids"],
+                "current_windows": [[DOMAINS[source], row] for source, row in
+                                    zip(day.train_sources.tolist(), day.source_rows.tolist(), strict=True)],
+                **history, "pool_sha256": record.pool_hashes, "updates": record.batches,
+            })
         return {
             "night": night, "domain": day.spec.domain, "kind": day.spec.kind, "K": 1,
             "eval": evaluation, "drift": drift, "kl_bed": {"0": kl_bed},
@@ -385,8 +438,12 @@ class Trainer:
         records = [{"night": 0, "domain": None, "kind": None, "K": 1, "eval": self._evaluate(), "drift": 0.0}]
         if resume_existing:
             metadata = self.checkpoints.restore(self.learner.network, self.optimizer, ema)
+            if metadata.get("output", str(self.output)) != str(self.output):
+                raise ValueError("The recovery checkpoint belongs to a different run")
             records = metadata["records"]
             self.loss_history = metadata["loss_history"]
+            if self.arm.schedule == "rolling":
+                self.recent_days = tuple(RetainedDay.restore(d) for d in metadata["recent_days"])
         elif 0 in self.options.snapshot_nights:
             snapshot(self.learner, self.output / "snapshots", 0)
         if self.parallel.primary:
@@ -405,9 +462,12 @@ class Trainer:
                     if night in self.options.snapshot_nights:
                         snapshot(self.learner, self.output / "snapshots", night)
                     if self.options.checkpoint_every and night % self.options.checkpoint_every == 0:
+                        metadata = {"records": records, "loss_history": self.loss_history, "output": str(self.output)}
+                        if self.arm.schedule == "rolling":
+                            metadata["recent_days"] = [d.checkpoint() for d in self.recent_days]
                         self.checkpoints.save(
                             self.learner.network, self.optimizer, ema,
-                            {"records": records, "loss_history": self.loss_history},
+                            metadata,
                         )
                     if self.parallel.primary:
                         steps.flush()
