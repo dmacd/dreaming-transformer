@@ -1,0 +1,22 @@
+{
+  "trace_commit": "462e39f616134f4f819efeb3baea8638c03c7db4",
+  "rouge": "1.0.1",
+  "fuzzywuzzy": "0.18.0 pure Python SequenceMatcher",
+  "sacrebleu": "2.4.3 Tokenizer13a",
+  "sari_commit": "c447fc8eda9c62af501bfdc6988919571050d950",
+  "sari_original_sha256": "c13a0034a2bfd2f041c418bca1bde6401405bd8f6806947f86ce8a4e37d21486",
+  "vendored": {
+    "LICENSE-rouge": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+    "LICENSE-sacrebleu": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "rouge_score.py": "8ee6d532297568be63d6ed84d2c1cdda3050fcc466f1c4308d83fa028d5b162d",
+    "sari_score.py": "3f33102040e555befe619abcda7f9aeaa43f8da319fd3e98047911bf6618abe9",
+    "tokenizer_13a.py": "ff50a5a503c81aa463eae6a496c15e800bd2654b656c4fb2ced9abe7574b8ab5",
+    "tokenizer_base.py": "60dbea2f7a16debb02b546cc35ab7a4619584a7d95959b8f1e0607063ea37c98",
+    "tokenizer_re.py": "386724de93e1c226dfe3c0ecb32fba71939bb0735eb706f72082675181918808"
+  },
+  "datasets_sari_parity": {
+    "version": "2.8.0",
+    "source_sha256": "7b4e5cb27e0aa4532da70e1b3f7f2130c20897bb50e1ba8c0ba5054d4bc6efde",
+    "check": "ASTs for SARIngram and SARIsent match the vendored functions; lowercase 13a normalization."
+  }
+}

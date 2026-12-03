@@ -1,0 +1,22 @@
+[
+  [
+    "resume-dt",
+    "economics.trace.resume",
+    "dt"
+  ],
+  [
+    "resume-osft",
+    "economics.trace.resume",
+    "osft"
+  ],
+  [
+    "resume-replay",
+    "economics.trace.resume",
+    "replay"
+  ],
+  [
+    "resume-retrieval",
+    "economics.trace.resume",
+    "retrieval"
+  ]
+]

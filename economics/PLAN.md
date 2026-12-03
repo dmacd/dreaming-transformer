@@ -2,7 +2,7 @@
 
 ## Next campaign · recurring TRACE arrivals
 
-Compare the cumulative cost of learning and retaining skills from a stream of labeled TRACE examples. The proposed first schedule rotates among eight sources, presents 20 examples per arrival and revisits each source 25 times. The next implementation step is the supervised stream adapter and a measured development pilot with the common reader, sequential fine-tuning and source-only references. The TRACE data and scorers have been inspected. Model qualification, throughput and method costs await that pilot. [TRACE campaign plan and audited split counts](trace/PLAN.md)
+Compare the cumulative cost of learning and retaining skills from a stream of labeled TRACE examples. The active overnight campaign uses 50 single-source arrivals of 20 examples, six complete rotations and two further visits. The deadline is Thursday, December 3 at 06:00 PST, with the four families sharing equal development search allowances after reserving time for confirmation and delivery. [TRACE campaign plan and audited split counts](trace/PLAN.md)
 
 ## Archived campaign · OAKS-BABI
 
