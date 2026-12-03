@@ -9,6 +9,7 @@ from pathlib import Path
 import shutil
 import tarfile
 from statistics import median
+from statistics import mean
 
 from economics.protocol import read_json,save_json
 from .analysis import raw_stage
@@ -127,10 +128,18 @@ def publish(root,out,archive=ZIP):
           *list((root/"calibration").glob("*.json")),*list((root/"analysis-jobs").glob("*")),*list(root.glob("hardware-*.json"))])
     native=[];transfer=[];curves=[];bounds=[];matched=[]
     for r in res:
+        seen=set()
         for row in r["details"]:
             common=dict(seed=r["seed"],family=r["family"],candidate=r["candidate"],arrival=row["arrival"])
+            seen.add(row["source"])
+            all_full=[v["full"] for v in row["scores"].values() if v["full"] is not None]
+            full_mean=mean(all_full) if len(all_full)==len(SOURCES) else None
+            if row["arrival"] in (48,50):
+                r[f"macro_full_{row['arrival']}"]=full_mean
             curves.append(dict(**common,incoming_tokens=row["incoming_tokens"],seconds=row["seconds"],inclusive_fpe=row["inclusive_fpe"],
-                               arithmetic_fpe=row["arithmetic_fpe"],worst_acquisition=row["worst_acquisition"],worst_retention=row["worst_retention"]))
+                               arithmetic_fpe=row["arithmetic_fpe"],worst_acquisition=row["worst_acquisition"],worst_retention=row["worst_retention"],
+                               sources_seen=len(seen),macro_seen_frequent=mean(row["scores"][src]["small"] for src in seen if src in row["scores"]),
+                               macro_all_full=full_mean))
             for source,v in row["scores"].items():
                 native.append(dict(**common,source=source,**v))
             change=row["transfer"] or {}

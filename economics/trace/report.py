@@ -61,12 +61,13 @@ def report(out,summary,runs,freeze):
         for f in NAMES:
             r=by[f,seed];v=r["first_violation"]
             rows.append([seed,NAMES[f],f"{r['seconds']/60:.1f}",f"{r['inclusive_fpe']/1e6:.3f}",
+                         " / ".join(f"{r[k]:.1f}" if r.get(k) is not None else "—" for k in ("macro_full_48","macro_full_50")),
                          "Unresolved" if r["unresolved"] else "Pass" if r["feasible"] else "Fail",
                          "—" if not v else f"{v['arrival']} · {v['reason'].split(': ')[-1]}"])
-    tab(["Seed","Frozen policy","Worker min","Million FPE","Bounds","First failure / gap"],rows,[37,116,66,72,62,169])
+    tab(["Seed","Frozen policy","Worker min","Million FPE","Mean at 48 / 50","Bounds","First failure / gap"],rows,[30,101,55,55,76,65,140])
     para("The cost includes one initialization, all 1,000 labeled training examples and 1,600 operational answers per trajectory. "
          "Each arrival contains 20 examples from one source. Six full rotations finish at arrival 48. "
-         "A seventh visit goes to NumGLUE-cm and Py150 for seed 101, and C-STANCE and NumGLUE-cm for seed 202.")
+         "A seventh visit goes to NumGLUE-cm and Py150 for seed 101, and C-STANCE and NumGLUE-cm for seed 202. The mean weights all eight full native task scores equally.")
     para(f"The experiment recorded {summary['physical_jobs']} physical GPU-worker attempts and {summary['gpu_worker_hours']:.2f} occupied GPU-hours. "
          f"Confirmation and final analysis finished {time_label(summary['completion_epoch'])}. The delivery deadline was Dec 03, 06:00 PST.","note")
     story.append(PageBreak())

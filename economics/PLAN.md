@@ -4,7 +4,7 @@
 
 Compare the cumulative cost of learning and retaining skills from a stream of labeled TRACE examples. The active overnight campaign uses 50 single-source arrivals of 20 examples, six complete rotations and two further visits. The deadline is Thursday, December 3 at 06:00 PST, with the four families sharing equal development search allowances after reserving time for confirmation and delivery. [TRACE campaign plan and audited split counts](trace/PLAN.md)
 
-Eight L40S workers completed the common calibration, and all four families passed their TRACE smoke tests. The FP16 dream writer passed the 0.01 total-variation limit on Qwen, with a maximum distance of 0.00818. The overnight controller is measuring two reference recipes and the complete development rotations before freezing the search allowance. [Executable workload and recovery instructions](trace/README.md) · [Registered manifest](trace/campaign.json)
+The development reference qualified 20 of 26 source/visit acquisition measurements. All four families passed their TRACE smoke and interruption tests. The FP16 dream writer passed the 0.01 total-variation limit on Qwen, with a maximum distance of 0.00818. Measured rotations set the search cutoff at 23:33:55 PST and the equal allowance at 12.148 worker-hours per family. [Executable workload and recovery instructions](trace/README.md) · [Registered manifest](trace/campaign.json)
 
 ## Archived campaign · OAKS-BABI
 
