@@ -11,7 +11,7 @@ from pathlib import Path
 import re
 import tomllib
 
-from .schedule import ARMS, Protocol, TINY, events
+from .schedule import ARMS, Protocol, TINY, events, replay_batch_count
 
 
 def _model_arguments(parser: argparse.ArgumentParser, *, required: bool) -> None:
@@ -48,6 +48,7 @@ def _parser() -> argparse.ArgumentParser:
     run.add_argument("--seed", type=int, default=0)
     run.add_argument("--profile", choices=("tiny", "colab", "pdf"), default="tiny")
     run.add_argument("--data", type=Path)
+    run.add_argument("--reference-batches", type=Path, help="reference arrival traces for uniform replay")
     run.add_argument("--output", type=Path, required=True)
     run.add_argument("--device", choices=("auto", "cuda", "cpu"), default="auto")
     run.add_argument("--precision", choices=("bf16", "fp32"))
@@ -82,7 +83,11 @@ def _day_counts(arm: str, protocol: Protocol, recent_days: int) -> dict:
 
 
 def _plan(arm: str, protocol: Protocol) -> None:
-    if ARMS[arm].schedule == "rolling":
+    if arm == "uniform_replay":
+        counts = {"arm": arm, "fraction_of_previous_windows": 0.013734, "fresh_batches_per_day": protocol.arrivals,
+                  "replay_batches_by_day": [sum(map(replay_batch_count, range(day * protocol.arrivals,
+                      (day + 1) * protocol.arrivals))) for day in range(38)]}
+    elif ARMS[arm].schedule == "rolling":
         counts = {phase: _day_counts(arm, protocol, age)
                   for age, phase in enumerate(("day_1", "day_2", "day_3_onward"))}
     else:
@@ -99,6 +104,7 @@ def _run(args: argparse.Namespace) -> None:
     from .models import ModelFamily, load_learner
     from .parallel import parallel_session
     from .trainer import RunOptions, Trainer
+    from .uniform_replay import ReplayArchive
 
     colab = args.profile == "colab"
     if colab:
@@ -142,6 +148,10 @@ def _run(args: argparse.Namespace) -> None:
         raise ValueError(f"Choose nights within the {len(stream.days)}-day stream")
     if any(night < 0 or night > days for night in options.snapshot_nights):
         raise ValueError("Snapshot nights must lie within the planned run")
+    if (args.arm == "uniform_replay") != (args.reference_batches is not None):
+        raise ValueError("Uniform replay requires the reference run's batch directory")
+    if args.arm == "uniform_replay" and colab:
+        raise ValueError("Uniform replay uses the Experiment 1 arrival protocol")
 
     with parallel_session(args.device) as parallel, run_lock(args.output, parallel):
         path = args.output / "manifest.json"
@@ -185,6 +195,11 @@ def _run(args: argparse.Namespace) -> None:
             },
             "source_sha256": code_hash.hexdigest(),
         }
+        archive = None
+        if args.reference_batches is not None:
+            archive = ReplayArchive.load(stream, args.seed, days, args.reference_batches)
+            identity["replay"] = {"fraction": 0.013734, "sampling": "uniform_without_replacement_per_arrival",
+                                  "rng": "python.random.Random", "arrivals_sha256": archive.arrivals_sha256}
         if args.resume:
             if json.loads(path.read_text()) != identity:
                 raise ValueError("Resume configuration or inputs differ from the saved manifest")
@@ -197,7 +212,7 @@ def _run(args: argparse.Namespace) -> None:
             family, parallel, bfloat16=bf16, initialization_seed=args.seed,
             checkpoint_activations=checkpoint_activations, reshard_after_forward=reshard,
         )
-        trainer = Trainer(learner, stream, args.output, options)
+        trainer = Trainer(learner, stream, args.output, options, archive=archive)
         if args.checkpoint_workspace:
             trainer.checkpoints = Checkpoints(args.checkpoint_workspace, parallel)
         trainer.run(end, resume_existing=args.resume)

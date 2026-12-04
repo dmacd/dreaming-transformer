@@ -1,4 +1,5 @@
 from contextlib import redirect_stdout
+from dataclasses import replace
 import io
 import json
 from pathlib import Path
@@ -12,14 +13,16 @@ import torch
 from transformers import AutoModelForCausalLM
 
 from dreaming_transformer.checkpoints import Checkpoints, write_json
-from dreaming_transformer.data import Stream, fixture_stream
+from dreaming_transformer.data import DOMAINS, Stream, fixture_stream
 from dreaming_transformer.dreams import score_pool, write_dreams
 from dreaming_transformer.evaluation import KLReference
 from dreaming_transformer.models import ModelFamily, load_learner
 from dreaming_transformer.parallel import Parallel
+from dreaming_transformer.randomness import generator
 from dreaming_transformer.schedule import TINY
 from dreaming_transformer.snapshots import snapshot
 from dreaming_transformer.trainer import RunOptions, Trainer
+from dreaming_transformer.uniform_replay import ReplayArchive
 
 
 SCIENCE = ("eval", "drift", "kl_bed", "sameday", "midday", "dream_hashes", "held_hash", "losses", "grad_norm_mean")
@@ -73,6 +76,36 @@ class TrainingTests(unittest.TestCase):
             self.assertEqual(sorted(order), sorted(list(range(TINY.training_windows)) * 3))
             kinds = [kind for kind, _, _ in trace["updates"]]
             self.assertEqual(kinds, ["text", "dream"] * (3 * TINY.arrivals) + ["block_dream"] * TINY.block_steps)
+
+    def test_uniform_replay_resumes_with_the_same_old_passages_and_optimizer(self):
+        family = ModelFamily.create("tiny", None)
+        stream = fixture_stream(replace(TINY, windows=80), family.vocab)
+        options = RunOptions("uniform_replay", 0, 3e-5, 8, 1, record_batches=True)
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            for night in (1, 2):
+                day = stream.day(night, generator(0, night, "split"))
+                ids = [[DOMAINS[s], r] for s, r in zip(day.train_sources.tolist(), day.source_rows.tolist())]
+                write_json(root / f"night-{night:04d}.json", {"night": night, "current_windows": ids})
+
+            def run(name, until, resume=False):
+                path = root / name
+                path.mkdir(exist_ok=True)
+                learner = load_learner(family, Parallel(torch.device("cpu")), bfloat16=False, initialization_seed=0)
+                archive = ReplayArchive.load(stream, 0, 2, root)
+                trainer = Trainer(learner, stream, path, options, archive=archive)
+                return trainer.run(until, resume_existing=resume)[-1]
+
+            control = run("continuous", 2)
+            first = run("resumed", 1)
+            resumed = run("resumed", 2, resume=True)
+            self.assertEqual((first["replay_batches"], resumed["replay_batches"]), (1, 38))
+            self.assertEqual(control["eval"], resumed["eval"])
+            trace = Path("batches/night-0002.json")
+            self.assertEqual((root / "continuous" / trace).read_bytes(), (root / "resumed" / trace).read_bytes())
+            write_json(root / "night-0001.json", {"night": 1, "current_windows": []})
+            with self.assertRaisesRegex(ValueError, "differ from the reference"):
+                ReplayArchive.load(stream, 0, 2, root)
 
     @unittest.skipUnless(torch.cuda.is_available(), "CUDA is required for the FP16 writer")
     def test_fp16_samples_are_scored_by_the_bf16_anchor(self):

@@ -3,6 +3,7 @@
 from collections.abc import Callable, Iterator, Sequence
 from dataclasses import dataclass
 from itertools import accumulate
+from random import Random
 from typing import Literal
 
 
@@ -61,11 +62,12 @@ TINY = Protocol(
 
 @dataclass(frozen=True)
 class Arm:
-    schedule: Literal["night", "bunched", "once", "spread", "rolling"]
+    schedule: Literal["night", "bunched", "once", "spread", "rolling", "uniform_replay"]
     anchor: Literal["none", "fixed", "ema"]
 
 
 ARMS = {
+    "uniform_replay": Arm("uniform_replay", "none"),
     "finetune_nodream": Arm("night", "none"),
     "finetune_free": Arm("night", "fixed"),
     "day_whole_morning_evening_dawn": Arm("bunched", "fixed"),
@@ -112,7 +114,7 @@ def budget_shares(total: int, text_steps: Sequence[int]) -> tuple[int, ...]:
 
 @dataclass(frozen=True)
 class Event:
-    kind: Literal["held", "pool", "text", "dream", "probe"]
+    kind: Literal["held", "pool", "text", "dream", "probe", "replay"]
     stretch: int = 0
     windows: tuple[int, ...] = ()
     count: int = 0
@@ -121,6 +123,11 @@ class Event:
 
 
 Order = Callable[[int], Sequence[int]]
+
+
+def replay_batch_count(prior_arrivals: int) -> int:
+    """Round 1.3734% of prior minibatches to the nearest minibatch, with half rounded up."""
+    return (13_734 * prior_arrivals + 500_000) // 1_000_000
 
 
 def _passes(protocol: Protocol, count: int, order: Order) -> Iterator[tuple[int, ...]]:
@@ -137,12 +144,25 @@ def _updates(arm: Arm, stretch: int, windows: tuple[int, ...]) -> Iterator[Event
 
 
 def events(protocol: Protocol, arm: Arm, text_order: Order, evening_order: Order, *,
-           recent_days: int = 0) -> Iterator[Event]:
+           recent_days: int = 0, prior_arrivals: int = 0, replay_rng: Random | None = None) -> Iterator[Event]:
     """Plan one day. Rolling indices address today, yesterday, then the preceding day."""
     rolling = arm.schedule == "rolling"
     if recent_days not in (0, 1, 2) or (recent_days and not rolling):
         raise ValueError("Only the rolling schedule can revisit up to two earlier training days")
     yield Event("held", count=protocol.held_dreams)
+    if arm.schedule == "uniform_replay":
+        if replay_rng is None and prior_arrivals:
+            raise ValueError("The replay sampler must continue across arrivals")
+        sampler = replay_rng if replay_rng is not None else Random(0)
+        yield Event("probe", mark="0")
+        batch = protocol.batch_size
+        for prior in range(prior_arrivals, prior_arrivals + protocol.arrivals):
+            boundary = prior * batch
+            drawn = sampler.sample(range(boundary), replay_batch_count(prior) * batch)
+            for start in range(0, len(drawn), batch):
+                yield Event("replay", prior, tuple(drawn[start:start + batch]))
+            yield Event("text", prior, tuple(range(boundary, boundary + batch)))
+        return
     if arm.schedule == "night":
         if arm.anchor == "fixed":
             yield Event("pool", count=protocol.dreams)

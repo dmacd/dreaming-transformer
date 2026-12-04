@@ -19,8 +19,9 @@ from .evaluation import DreamClassifier, KLReference, cross_entropy
 from .models import CausalModel, FrozenTeacher, writer_for
 from .objectives import Targets, dream_cross_entropy, text_cross_entropy
 from .randomness import DayRandomness, generator
-from .schedule import ARMS, Event, events
+from .schedule import ARMS, Event, events, replay_batch_count
 from .snapshots import snapshot
+from .uniform_replay import ReplayArchive
 
 
 @dataclass(frozen=True)
@@ -90,13 +91,17 @@ class RetainedDay:
 
 
 class Trainer:
-    def __init__(self, learner: CausalModel, stream: Stream, output: Path, options: RunOptions):
+    def __init__(self, learner: CausalModel, stream: Stream, output: Path, options: RunOptions,
+                 *, archive: ReplayArchive | None = None):
         self.learner = learner
         self.parallel = learner.parallel
         self.stream = stream
         self.protocol = stream.protocol
         self.options = options
         self.arm = ARMS[options.arm]
+        if (self.arm.schedule == "uniform_replay") != (archive is not None):
+            raise ValueError("The replay trainer needs the verified reference archive")
+        self.archive = archive
         self.recent_days: tuple[RetainedDay, ...] = ()
         self.output = output
         if self.protocol.batch_size % self.parallel.size or self.protocol.held_dreams % self.parallel.size:
@@ -112,6 +117,8 @@ class Trainer:
         self.ema = FrozenTeacher(learner, tau=options.ema_tau) if self.arm.anchor == "ema" else None
         self.checkpoints = Checkpoints(output, self.parallel)
         self.loss_history = {"text": [0.0, 0], "dream": [0.0, 0]}
+        if self.archive is not None:
+            self.loss_history["replay"] = [0.0, 0]
         self.ref_dtype = torch.float32 if options.colab else torch.float16
         self.local_batch = self.protocol.batch_size // self.parallel.size
         self.drift_batch = max(1, self.local_batch // 2)
@@ -283,12 +290,14 @@ class Trainer:
         self, training_tokens: Tensor, event: Event, rng: DayRandomness, record: DayRecord,
         teacher: FrozenTeacher | None, night: int,
     ) -> tuple[float, float]:
-        if event.kind == "text":
+        if event.kind in ("text", "replay"):
             if self.options.record_batches and self.parallel.primary:
-                record.batches.append(["text", None, list(event.windows)])
+                record.batches.append([event.kind, None, list(event.windows)])
+            if event.kind == "replay":
+                training_tokens = training_tokens[:event.stretch * self.protocol.batch_size]
             rows = self.parallel.local(torch.tensor(event.windows))
             batch = training_tokens[rows].to(self.parallel.device)
-            return self._optimize_batch(batch, None, "text", night)
+            return self._optimize_batch(batch, None, event.kind, night)
         pool = record.pools[event.stretch]
         order = torch.randperm(len(pool.tokens), generator=rng.text)[:self.protocol.batch_size]
         if self.options.record_batches and self.parallel.primary:
@@ -307,10 +316,15 @@ class Trainer:
             record.same_day[mark] = {name: self._ce(name) for name, _ in day.spec.quotas}
             record.web[mark] = {"web": self._ce("web")}
 
-    def _assert_budget(self, record: DayRecord) -> None:
+    def _assert_budget(self, record: DayRecord, night: int) -> None:
         cfg = self.protocol
         passes = 1 + len(self.recent_days) if self.arm.schedule == "rolling" else 3
         text = passes * cfg.arrivals
+        if self.archive is not None:
+            text = cfg.arrivals
+            expected_replay = sum(map(replay_batch_count, range((night - 1) * text, night * text)))
+            if record.steps["replay"] != expected_replay:
+                raise RuntimeError(f"Expected {expected_replay} replay updates on day {night}")
         actual = (record.steps["text"], record.steps["dream"], record.steps["rem"], sum(record.pool_sizes.values()))
         expected = (text, 0, 0, 0) if self.arm.anchor == "none" else (text, text, cfg.block_steps, cfg.dreams)
         if actual != expected or record.held is None:
@@ -327,14 +341,18 @@ class Trainer:
         day = self.stream.day(night, rng.split)
         if self.arm.schedule == "rolling" and tuple(d.night for d in self.recent_days) != tuple(range(night - 1, max(0, night - 3), -1)):
             raise ValueError(f"The recent training buffer does not cover the preceding days for night {night}")
-        training_tokens = (torch.cat((day.train, *(d.tokens for d in self.recent_days)))
-                           if self.recent_days else day.train)
-        plan = events(
-            self.protocol, self.arm,
-            lambda length: torch.randperm(length, generator=rng.text).tolist(),
-            lambda length: torch.randperm(length, generator=rng.shuffle).tolist(),
-            recent_days=len(self.recent_days),
-        )
+        if self.archive is not None:
+            training_tokens = self.archive.tokens[:night * self.protocol.training_windows]
+            plan = iter(self.archive.days[night - 1])
+        else:
+            training_tokens = (torch.cat((day.train, *(d.tokens for d in self.recent_days)))
+                               if self.recent_days else day.train)
+            plan = events(
+                self.protocol, self.arm,
+                lambda length: torch.randperm(length, generator=rng.text).tolist(),
+                lambda length: torch.randperm(length, generator=rng.shuffle).tolist(),
+                recent_days=len(self.recent_days),
+            )
         record = DayRecord()
         teacher = FrozenTeacher(self.learner, tau=None) if self.live_fixed else self.ema
         pending = []
@@ -352,7 +370,7 @@ class Trainer:
                 self.optimizer.zero_grad(set_to_none=True)
                 self._write_events(self.ema.model, [event], rng, record, classifier, samples, night)
                 continue
-            with self._timer(record, "t_text" if event.kind == "text" else "t_dreams"):
+            with self._timer(record, "t_text" if event.kind in ("text", "replay") else "t_dreams"):
                 loss, gradient = self._update(training_tokens, event, rng, record, teacher, night)
             key = "rem" if event.block else event.kind
             record.steps[key] += 1
@@ -362,8 +380,10 @@ class Trainer:
             record.gradient_sum += gradient
             if self.parallel.primary:
                 steps.write(f"{night},{key},{event.stretch},{loss:.9g},{gradient:.9g}\n")
+                if self.archive is not None and key == "text":
+                    steps.flush()
         self.optimizer.zero_grad(set_to_none=True)
-        self._assert_budget(record)
+        self._assert_budget(record, night)
         with self._timer(record, "t_eval"):
             evaluation = self._evaluate()
             kl_bed = record.held.compare(self.learner, self.local_batch)
@@ -391,6 +411,8 @@ class Trainer:
             directory = self.output / "batches"
             directory.mkdir(exist_ok=True)
             history = {}
+            if self.archive is not None:
+                history["window_indexing"] = "zero-based positions in all current_windows concatenated in day order"
             if self.arm.schedule == "rolling":
                 history["revisit_days"] = [
                     {"night": d.night, "windows": [[DOMAINS[source], row] for source, row in
@@ -414,6 +436,7 @@ class Trainer:
                 **{name: timing[name] for name in keys if name != "t_eval"},
             },
             "text_batches": counts["text"], "dream_batches": counts["dream"], "rem_batches": counts["rem"],
+            **({"replay_batches": counts["replay"]} if self.archive is not None else {}),
             "dream_stats": record.dream_stats, "dream_kinds": record.dream_kinds,
             "dream_hashes": record.pool_hashes, "held_hash": record.held_hash,
             "seconds": timing["seconds"] - timing["t_eval"],

@@ -1,4 +1,5 @@
 from collections import Counter
+from random import Random
 import unittest
 
 from dreaming_transformer.schedule import ARMS, Protocol, arrival_stretches, budget_shares, events
@@ -21,7 +22,7 @@ class ScheduleTests(unittest.TestCase):
             with self.subTest(arm=name):
                 trace = list(events(protocol, arm, range, range))
                 learned = [i for event in trace if event.kind == "text" for i in event.windows]
-                passes = 1 if arm.schedule == "rolling" else 3
+                passes = 1 if arm.schedule in ("rolling", "uniform_replay") else 3
                 self.assertEqual(Counter(learned), dict.fromkeys(range(608), passes))
                 self.assertEqual(sum(e.kind == "text" for e in trace), 38 * passes)
                 self.assertEqual(sum(e.count for e in trace if e.kind == "held"), 64)
@@ -31,6 +32,31 @@ class ScheduleTests(unittest.TestCase):
                     self.assertEqual(sum(e.kind == "dream" and not e.block for e in trace), 38 * passes)
                     self.assertEqual(sum(e.kind == "dream" and e.block for e in trace), 160)
                     self.assertEqual(sum(e.count for e in trace if e.kind == "pool"), 2048)
+
+    def test_all_replay_draws_precede_the_correct_arrival(self):
+        cfg = Protocol()
+        sampler = Random(0)
+        replay_batches = fresh_batches = 0
+        for day in range(38):
+            draw = []
+            for event in events(cfg, ARMS["uniform_replay"], range, range,
+                                prior_arrivals=day * cfg.arrivals, replay_rng=sampler):
+                if event.kind == "replay":
+                    self.assertEqual(len(event.windows), 16)
+                    draw.extend(event.windows)
+                    replay_batches += 1
+                if event.kind == "text":
+                    start = 16 * fresh_batches
+                    self.assertEqual(event.windows, tuple(range(start, start + 16)))
+                    self.assertTrue(all(0 <= idx < start for idx in draw))
+                    self.assertEqual(len(set(draw)), len(draw))
+                    self.assertEqual(len(draw), 16 * int(0.013734 * fresh_batches + 0.5))
+                    fresh_batches += 1
+                    draw = []
+            self.assertEqual(draw, [])
+            if day == 18:
+                self.assertEqual(replay_batches, 3574)
+        self.assertEqual((fresh_batches, replay_batches), (1444, 14307))
 
     def test_rolling_revisits_every_admitted_window_in_shuffled_order(self):
         cfg = Protocol()
