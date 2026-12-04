@@ -22,7 +22,13 @@ Nightly dreaming preserved 86.3% and 88.8% of the gain in Dutch over 18 days wit
 
 ## At the end of Experiment 1
 
-Experiment 4 can score the saved 7B weights to determine whether the retention advantage extends to language comprehension, question answering and code. The study owner selected the 355M version of Experiment 2 first. The 7B follow-ups await a decision. The historical-replay experiments remain deferred pending redesign. [Experiments 2–6 and decision criteria](docs/experiment_implementation_plan.md)
+The 38-day 7B replay comparison finished on December 4 at 10:35 a.m. Pacific. In this seed, nightly dreaming predicted unseen text better on all five subjects. Mean loss was **2.1816 for dreaming and 2.9761 for uniform replay**, a difference of 0.7944 nats per token. Dreaming used **121.540 GPU-hours** and replay used **121.512 GPU-hours** on eight L40S GPUs, a 0.024% difference. Both totals include all training, evaluation and checkpoint work. [Final report](docs/experiment1-uniform-replay/report.pdf) · [Day-38 losses](docs/experiment1-uniform-replay/results.json)
+
+French shows the difference between learning and retaining a subject. Replay had slightly lower loss immediately after the only French lesson on day 27 (2.244 versus 2.257). By the next day, replay's loss had risen to 2.504 while dreaming's was 2.260. Dutch last supplied new text on day 20. Over the next 18 days its loss rose from 2.353 to 2.409 with dreaming and from 2.582 to 3.316 with replay. [Daily loss curves](docs/experiment1-uniform-replay/learning-curves.png) · [Daily scores for both methods](docs/experiment1-uniform-replay/daily-losses.csv)
+
+Both methods started with identical predictions and received the same 23,104 new passages in the same order. Dreaming trained on every new passage three times and practised on generated text each night. Replay trained once on each new batch. Before each arrival it sampled a fixed 1.3734% of all previous passages, rounded to whole batches. The audit reconstructed all 1,444 fresh and 14,307 replay updates. This comparison measures the combined effect of each schedule in a single shared data order. [Replay protocol](docs/experiment1-replay-control.md) · [Day-34 interim report](docs/experiment1-uniform-replay/interim-day-34.pdf)
+
+Experiment 4 can score the saved 7B weights to determine whether the retention advantage extends to language comprehension, question answering and code. The study owner selected the 355M version of Experiment 2 first. The other 7B follow-ups await a decision. [Experiments 2–6 and decision criteria](docs/experiment_implementation_plan.md)
 
 ## Earlier evidence
 

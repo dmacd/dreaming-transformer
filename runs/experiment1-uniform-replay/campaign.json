@@ -1,0 +1,9 @@
+{
+  "release": "uniform-replay-badcabecaf39",
+  "image": "sha256:1c00ab0a587ae528d0258a6664952876249f29dfe4c06d45810d21951ea90111",
+  "fraction": 0.013734,
+  "fresh_updates": 1444,
+  "replay_updates": 14307,
+  "arrivals_sha256": "86b4d78326dc1a07bf842711d7b32d7602be2227b4f7e2e2ceaffb33b737f255",
+  "windows_sha256": "4e0831ed17b419e79ad5349dd4e97823cdd1da0dcf84ec2544631d601d7db5de"
+}

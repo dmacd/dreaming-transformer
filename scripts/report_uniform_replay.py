@@ -176,20 +176,30 @@ def report(reference: Path, study: Path) -> None:
     def para(text, style="BodyText"):
         return Paragraph(text, styles[style])
 
+    def footer(canvas, document):
+        canvas.setFillColor(colors.HexColor("#425965"))
+        canvas.setFont("Helvetica", 8)
+        canvas.drawString(50, 20, "7B retention study  /  Final results through day 38  /  4 December 2026")
+        canvas.drawRightString(562, 20, str(document.page))
+
     _, dreaming, replay = endpoint[-1]
     winner = METHODS[int(replay < dreaming)]
     wins = sum((r[2] < r[1]) if winner == METHODS[1] else (r[1] < r[2]) for r in endpoint[:-1])
+    subjects_won = "all five subjects" if wins == len(SUBJECTS) else f"{wins} of the five subjects"
     body = [para("Remembering five subjects with a 7B model", "Title"),
-            para("Does rereading earlier passages preserve what the model has learned as well as dreaming? "
-                 "In the original experiment the model practised predictions on self-generated text to retain "
-                 "earlier subjects. Here a second copy started with the same weights and learned the same "
-                 "stream. Before each new batch it reread a random sample of its past passages."),
-            para(f"After 38 days, <b>{winner.lower()}</b> had the lower average loss by <b>{abs(dreaming - replay):.3f} "
-                 f"nats per token</b> and the lower loss on {wins} of five subjects. Dreaming used {dream_hours:.2f} "
-                 f"GPU-hours and replay used {replay_hours:.2f} ({(replay_hours / dream_hours - 1):+.1%} for replay). "
-                 "Both clocks ran from launch to exit on eight L40S GPUs, including real-text repeats, dream "
-                 "generation, scoring and checkpoints. "
-                 "This comparison describes one training order and one seed."),
+            para("As a language model moves from one subject to the next, does rereading old passages help it "
+                 "remember as well as dreaming? Two copies of the same seven-billion-parameter OLMo 2 model "
+                 "received the same 23,104 new passages in the same order. One read each passage three times "
+                 "and practised on text it generated each night. The other read each passage once and reread "
+                 "a random sample of past passages before each new batch."),
+            para(f"After 38 days, <b>{winner.lower()}</b> predicted unseen text better on <b>{subjects_won}</b>. "
+                 f"Mean loss was <b>{dreaming:.3f} for dreaming</b> and <b>{replay:.3f} for "
+                 f"replay</b>, a difference of {abs(dreaming - replay):.3f} nats per token. Lower is better."),
+            para(f"Total GPU time differed by <b>{abs(replay_hours / dream_hours - 1):.3%}</b>. Dreaming used "
+                 f"{dream_hours:.2f} GPU-hours and replay used {replay_hours:.2f}. Both clocks ran from launch to "
+                 "exit on eight L40S GPUs, counting all passes through real text, dream generation and training, "
+                 "evaluation and checkpoints. This result compares the two complete training schedules in one "
+                 "run per method, with one shared data order."),
             Spacer(1, 10), Image(str(endpoint_file), width=490, height=220)]
     table = Table([["Day 38", *METHODS], *[[s, f"{d:.4f}", f"{r:.4f}"] for s, d, r in endpoint]],
                   colWidths=[180, 135, 120], hAlign="LEFT")
@@ -207,17 +217,19 @@ def report(reference: Path, study: Path) -> None:
              para(f"Dutch last supplied fresh text on day 20. Across the next 18 days, dreaming's Dutch loss went "
                   f"from <b>{dutch[0][0]:.3f} to {dutch[0][1]:.3f}</b>, and replay's went from "
                   f"<b>{dutch[1][0]:.3f} to {dutch[1][1]:.3f}</b>. Old Dutch passages remained eligible for replay. "
-                  "Shading marks days with fresh text from that subject. Each panel has its own loss scale."),
+                  "Each day brought 608 new passages. Shading marks when that subject supplied new text. "
+                  "Each panel has its own loss scale."),
              Spacer(1, 8), Image(str(curves_file), width=480, height=503),
              para(f"French had a single lesson on day 27. Immediately afterward replay scored {french[1][0]:.3f} "
                   f"and dreaming scored {french[0][0]:.3f}. After the switch to Python and biomedical abstracts "
                   f"the next day, their French losses were {french[1][1]:.3f} and {french[0][1]:.3f}, respectively."),
-             para("<b>How the models practised.</b> Nightly dreaming trained on each fresh passage three times and "
-                  "generated additional training targets from its own predictions. Uniform replay trained once on "
+             para("<b>How the models practised.</b> Before training each night, the dreaming model wrote its own "
+                  "passages and recorded how it predicted the next token. As it trained on the day's real text, "
+                  "it also practised reproducing those predictions. Uniform replay trained once on "
                   "each fresh batch of 16. Before its arrival, the model sampled 1.3734% of all earlier passages, "
                   "rounded to whole batches, without replacement within that draw. It made 1,444 fresh and 14,307 "
                   "replay updates. The fraction was fixed before training and the compute target applied at day 38.")]
-    doc.build(body)
+    doc.build(body, onFirstPage=footer, onLaterPages=footer)
 
 
 if __name__ == "__main__":

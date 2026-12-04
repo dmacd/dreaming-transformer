@@ -1,0 +1,36 @@
+{
+  "fresh_updates": 1444,
+  "replay_updates": 14307,
+  "replay_fraction": 0.013734,
+  "gpu_hours": {
+    "Nightly dreaming": 121.54010871527561,
+    "Uniform replay": 121.51151784654448
+  },
+  "day38_loss": {
+    "Python": {
+      "Nightly dreaming": 1.9141619484871626,
+      "Uniform replay": 2.6267770882695913
+    },
+    "German": {
+      "Nightly dreaming": 2.168273290619254,
+      "Uniform replay": 2.627033330500126
+    },
+    "Dutch": {
+      "Nightly dreaming": 2.4085209257900715,
+      "Uniform replay": 3.316264532506466
+    },
+    "Biomedical abstracts": {
+      "Nightly dreaming": 2.197761844843626,
+      "Uniform replay": 3.2480549961328506
+    },
+    "French": {
+      "Nightly dreaming": 2.219426531344652,
+      "Uniform replay": 3.0621290504932404
+    },
+    "Five-subject mean": {
+      "Nightly dreaming": 2.181628908216953,
+      "Uniform replay": 2.9760517995804547
+    }
+  },
+  "replay_records_sha256": "1a3cf5ce5e6ea7a01325ed5ce00b1551b27282a8374e5832ad217f5c94a1a153"
+}

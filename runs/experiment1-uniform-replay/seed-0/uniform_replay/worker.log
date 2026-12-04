@@ -1,0 +1,65 @@
+[W1204 03:24:11.550458593 socket.cpp:209] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1204 03:24:15.364511984 socket.cpp:209] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1204 03:24:16.712191533 socket.cpp:209] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1204 03:24:16.751534520 socket.cpp:209] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1204 03:24:16.900937222 socket.cpp:209] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1204 03:24:16.008849899 socket.cpp:209] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1204 03:24:16.019380194 socket.cpp:209] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1204 03:24:16.026827528 socket.cpp:209] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1204 03:24:16.048377553 socket.cpp:209] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+Loading checkpoint shards:   0%|          | 0/6 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 6/6 [00:00<00:00, 299.65it/s]
+uniform_replay seed 0 beginning after night 0
+/opt/conda/lib/python3.11/site-packages/torch/autograd/graph.py:841: UserWarning: Memory Efficient attention defaults to a non-deterministic algorithm. To explicitly enable determinism call torch.use_deterministic_algorithms(True, warn_only=False). (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/attention_backward.cu:897.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/opt/conda/lib/python3.11/site-packages/torch/autograd/graph.py:841: UserWarning: Memory Efficient attention defaults to a non-deterministic algorithm. To explicitly enable determinism call torch.use_deterministic_algorithms(True, warn_only=False). (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/attention_backward.cu:897.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/opt/conda/lib/python3.11/site-packages/torch/autograd/graph.py:841: UserWarning: Memory Efficient attention defaults to a non-deterministic algorithm. To explicitly enable determinism call torch.use_deterministic_algorithms(True, warn_only=False). (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/attention_backward.cu:897.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/opt/conda/lib/python3.11/site-packages/torch/autograd/graph.py:841: UserWarning: Memory Efficient attention defaults to a non-deterministic algorithm. To explicitly enable determinism call torch.use_deterministic_algorithms(True, warn_only=False). (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/attention_backward.cu:897.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/opt/conda/lib/python3.11/site-packages/torch/autograd/graph.py:841: UserWarning: Memory Efficient attention defaults to a non-deterministic algorithm. To explicitly enable determinism call torch.use_deterministic_algorithms(True, warn_only=False). (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/attention_backward.cu:897.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/opt/conda/lib/python3.11/site-packages/torch/autograd/graph.py:841: UserWarning: Memory Efficient attention defaults to a non-deterministic algorithm. To explicitly enable determinism call torch.use_deterministic_algorithms(True, warn_only=False). (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/attention_backward.cu:897.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/opt/conda/lib/python3.11/site-packages/torch/autograd/graph.py:841: UserWarning: Memory Efficient attention defaults to a non-deterministic algorithm. To explicitly enable determinism call torch.use_deterministic_algorithms(True, warn_only=False). (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/attention_backward.cu:897.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+/opt/conda/lib/python3.11/site-packages/torch/autograd/graph.py:841: UserWarning: Memory Efficient attention defaults to a non-deterministic algorithm. To explicitly enable determinism call torch.use_deterministic_algorithms(True, warn_only=False). (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/attention_backward.cu:897.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+night 01 code web CE 2.24130 elapsed 212.51s
+night 02 code web CE 2.27259 elapsed 332.02s
+night 03 code web CE 2.29114 elapsed 344.93s
+night 04 code web CE 2.31471 elapsed 454.67s
+night 05 code web CE 2.32657 elapsed 477.32s
+night 06 code web CE 2.35015 elapsed 577.51s
+night 07 german web CE 2.31354 elapsed 611.52s
+night 08 german web CE 2.35535 elapsed 698.04s
+night 09 german web CE 2.40068 elapsed 743.17s
+night 10 german web CE 2.45267 elapsed 820.63s
+night 11 german web CE 2.47008 elapsed 875.01s
+night 12 german web CE 2.50302 elapsed 943.01s
+night 13 code web CE 2.48563 elapsed 1005.67s
+night 14 code web CE 2.52671 elapsed 1063.60s
+night 15 german75+dutch25 web CE 2.60408 elapsed 1143.70s
+night 16 german50+dutch50 web CE 2.59652 elapsed 1191.11s
+night 17 german25+dutch75 web CE 2.62174 elapsed 1277.76s
+night 18 dutch web CE 2.65367 elapsed 1306.68s
+night 19 dutch web CE 2.69932 elapsed 1415.02s
+night 20 dutch web CE 2.75130 elapsed 1440.64s
+night 21 pubmed web CE 2.56662 elapsed 1548.07s
+night 22 pubmed web CE 2.60700 elapsed 1563.95s
+night 23 pubmed web CE 2.66830 elapsed 1680.83s
+night 24 pubmed web CE 2.71415 elapsed 1690.48s
+night 25 pubmed web CE 2.72940 elapsed 1795.65s
+night 26 pubmed web CE 2.81884 elapsed 1811.62s
+night 27 french web CE 2.70769 elapsed 1921.02s
+night 28 code50+pubmed50 web CE 2.81089 elapsed 1949.38s
+night 29 code50+pubmed50 web CE 2.86106 elapsed 2046.01s
+night 30 code web CE 2.92494 elapsed 2075.01s
+night 31 code web CE 2.91158 elapsed 2179.77s
+night 32 code web CE 2.97818 elapsed 2224.92s
+night 33 code web CE 3.02133 elapsed 2302.79s
+night 34 code web CE 3.16251 elapsed 2357.52s
+night 35 code web CE 3.15452 elapsed 2426.11s
+night 36 german web CE 3.17111 elapsed 2491.02s
+night 37 german web CE 3.21797 elapsed 2528.57s
+night 38 german web CE 3.22663 elapsed 2605.51s
