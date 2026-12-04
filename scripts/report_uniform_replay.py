@@ -23,8 +23,10 @@ def read(path: Path):
     return json.loads(path.read_text())
 
 
-def verify(reference: Path, study: Path) -> tuple[list, list]:
-    """Independently reconstruct each old draw and fresh arrival and check the base and exports."""
+def verify_days(reference: Path, study: Path, through: int) -> tuple[list, list]:
+    """Verify the shared starting model and reconstruct every real-text update through the cutoff."""
+    if not 1 <= through <= 38:
+        raise ValueError("Use a scored day between 1 and 38")
     dream, replay = reference / REFERENCE, study / NAME
     original, manifest = (read(path / "manifest.json") for path in (dream, replay))
     keys = ("model", "revision", "data_hashes", "protocol", "precision", "world_size", "device", "packages",
@@ -32,13 +34,15 @@ def verify(reference: Path, study: Path) -> tuple[list, list]:
     if any(original[k] != manifest[k] for k in keys) or manifest["replay"]["arrivals_sha256"] != FROZEN_ARRIVALS:
         raise ValueError("The replay model, data or computing configuration differs")
     a, b = (read(path / "records.json") for path in (dream, replay))
-    if any([r["night"] for r in records] != list(range(39)) for records in (a, b)) or a[0]["eval"] != b[0]["eval"]:
+    if through < 38:
+        a, b = a[:through + 1], b[:through + 1]
+    if any([r["night"] for r in records] != list(range(through + 1)) for records in (a, b)) or a[0]["eval"] != b[0]["eval"]:
         raise ValueError("Incomplete daily measurements or a different starting model")
     if not all(math.isfinite(r["eval"][s]["ce"]) for records in (a, b) for r in records for s in SUBJECTS):
         raise ValueError("Nonfinite task loss")
     rng = Random(0)
     fresh, replayed = 0, 0
-    for day in range(1, 39):
+    for day in range(1, through + 1):
         name = f"batches/night-{day:04d}.json"
         trace = read(replay / name)
         if trace["current_windows"] != read(dream / name)["current_windows"]:
@@ -59,8 +63,17 @@ def verify(reference: Path, study: Path) -> tuple[list, list]:
         if next(updates, None) is not None or (row["text_batches"], row["replay_batches"], row["dream_batches"],
                                                 row["rem_batches"]) != (38, replayed - before, 0, 0):
             raise ValueError(f"Unexpected updates on day {day}")
-    if (fresh, replayed) != (1444, 14307) or recovery_owner(study) != f"/pilot/{NAME}":
-        raise ValueError("Run totals or recovery owner differ")
+    if through == 38 and (fresh, replayed) != (1444, 14307):
+        raise ValueError("Final update totals differ")
+    return a, b
+
+
+def verify(reference: Path, study: Path) -> tuple[list, list]:
+    """Verify all 38 scored days, exported weights, optimizer recovery and the completed job ledger."""
+    rows = verify_days(reference, study, 38)
+    dream, replay = reference / REFERENCE, study / NAME
+    if recovery_owner(study) != f"/pilot/{NAME}":
+        raise ValueError("Wrong recovery owner")
     slot = study / "recovery/checkpoints"
     if read(slot / read(slot / "latest.json")["directory"] / "run.json")["records"][-1]["night"] != 36:
         raise ValueError("Missing day-36 optimizer checkpoint")
@@ -73,7 +86,13 @@ def verify(reference: Path, study: Path) -> tuple[list, list]:
     usage = read(study / "usage.json")
     if usage[-1]["exit_code"] != 0 or any(entry["exit_code"] is None for entry in usage):
         raise ValueError("Worker usage ledger is incomplete")
-    return a, b
+    return rows
+
+
+def task_endpoints(rows: tuple[list, list]) -> list:
+    """Read paired absolute losses at the last common day and give each subject equal weight."""
+    endpoint = [(name, *(rr[-1]["eval"][domain]["ce"] for rr in rows)) for domain, name in SUBJECTS.items()]
+    return [*endpoint, ("Five-subject mean", mean(r[1] for r in endpoint), mean(r[2] for r in endpoint))]
 
 
 def figures(output: Path, rows: tuple[list, list], calendar: list, endpoint: list) -> tuple[Path, Path]:
@@ -83,6 +102,7 @@ def figures(output: Path, rows: tuple[list, list], calendar: list, endpoint: lis
     import matplotlib.pyplot as plt
     from matplotlib.lines import Line2D
     from matplotlib.patches import Patch
+    last = rows[0][-1]["night"]
 
     plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False,
                          "axes.labelcolor": "#262e36", "text.color": "#262e36"})
@@ -96,24 +116,24 @@ def figures(output: Path, rows: tuple[list, list], calendar: list, endpoint: lis
     ax.set_yticks(range(len(endpoint)), [row[0] for row in endpoint])
     ax.axhline(4.5, lw=0.7, color="#c5c9ca")
     ax.invert_yaxis()
-    ax.set_xlabel("Day-38 held-out loss (nats per token, lower is better)")
+    ax.set_xlabel(f"Day-{last} held-out loss (nats per token, lower is better)")
     ax.grid(axis="x", color="#dde0e2", linewidth=0.6)
     ax.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, 1), ncol=2, frameon=False)
     endpoint_file = output / "endpoint.png"
     fig.savefig(endpoint_file, dpi=185)
     plt.close(fig)
 
-    phases = subject_phases(calendar)
+    phases = subject_phases(calendar[:last])
     fig, axes = plt.subplots(5, 1, figsize=(7.35, 7.7), sharex=True, layout="constrained")
     for ax, (domain, name) in zip(axes, SUBJECTS.items()):
-        for start, end in phases[domain]:
+        for start, end in phases.get(domain, []):
             ax.axvspan(start - 0.5, end + 0.5, color="#e4eee0", linewidth=0)
         for records, color, style in zip(rows, COLORS, ("-", "--")):
-            ax.plot(range(39), [r["eval"][domain]["ce"] for r in records], color=color, ls=style, lw=1.8)
+            ax.plot(range(last + 1), [r["eval"][domain]["ce"] for r in records], color=color, ls=style, lw=1.8)
         ax.set_title(name, loc="left", fontsize=10, weight="bold", pad=2)
         ax.grid(axis="y", linewidth=0.45, alpha=0.55)
-        ax.set_xlim(-0.25, 38.5)
-    axes[-1].set_xticks([0, 6, 12, 18, 24, 30, 38])
+        ax.set_xlim(-0.25, last + 0.5)
+    axes[-1].set_xticks([*(d for d in (0, 6, 12, 18, 24, 30) if d < last), last])
     axes[-1].set_xlabel("Days of new data received")
     fig.supylabel("Held-out loss (nats per token)", fontsize=10)
     lines = [Line2D([], [], color=c, ls=ls, label=m) for c, ls, m in zip(COLORS, ("-", "--"), METHODS)]
@@ -136,8 +156,7 @@ def report(reference: Path, study: Path) -> None:
     calendar = read(reference / "daily-source-counts.json")["0"]
     output = study / "report"
     output.mkdir(exist_ok=True)
-    endpoint = [(name, *(rr[-1]["eval"][domain]["ce"] for rr in rows)) for domain, name in SUBJECTS.items()]
-    endpoint.append(("Five-subject mean", mean(r[1] for r in endpoint), mean(r[2] for r in endpoint)))
+    endpoint = task_endpoints(rows)
     with (output / "daily-losses.csv").open("w", newline="") as file:
         writer = csv.writer(file)
         writer.writerow(("day", "subject", *METHODS))
@@ -168,7 +187,8 @@ def report(reference: Path, study: Path) -> None:
             para(f"After 38 days, <b>{winner.lower()}</b> had the lower average loss by <b>{abs(dreaming - replay):.3f} "
                  f"nats per token</b> and the lower loss on {wins} of five subjects. Dreaming used {dream_hours:.2f} "
                  f"GPU-hours and replay used {replay_hours:.2f} ({(replay_hours / dream_hours - 1):+.1%} for replay). "
-                 "Both numbers include all training, scoring and checkpoint time on eight L40S GPUs. "
+                 "Both clocks ran from launch to exit on eight L40S GPUs, including real-text repeats, dream "
+                 "generation, scoring and checkpoints. "
                  "This comparison describes one training order and one seed."),
             Spacer(1, 10), Image(str(endpoint_file), width=490, height=220)]
     table = Table([["Day 38", *METHODS], *[[s, f"{d:.4f}", f"{r:.4f}"] for s, d, r in endpoint]],
@@ -178,14 +198,20 @@ def report(reference: Path, study: Path) -> None:
                                ("ALIGN", (1, 0), (-1, -1), "RIGHT"),
                                ("LINEBELOW", (0, 0), (-1, 0), 0.6, colors.grey),
                                ("LINEABOVE", (0, -1), (-1, -1), 0.6, colors.grey)]))
+    dutch = [(rr[20]["eval"]["dutch"]["ce"], rr[38]["eval"]["dutch"]["ce"]) for rr in rows]
+    french = [(rr[27]["eval"]["french"]["ce"], rr[28]["eval"]["french"]["ce"]) for rr in rows]
     body += [table, Spacer(1, 8), para("<b>Reading the scores.</b> A passage contains 257 tokens. Task loss is the "
              "average surprise of the next-token prediction on 128 held-out passages per subject, measured in natural "
              "log units (nats). Lower is better. Each subject contributes equally to the five-subject mean."),
              PageBreak(), para("What happened as the subjects changed", "Heading1"),
-             para("Each point follows another 608 fresh passages. Shading marks when a subject supplied fresh text. "
-                  "A downward line means predictions improved. An upward line during an unshaded stretch means the "
-                  "model lost ground on that subject. The vertical scale follows each subject's loss range."),
+             para(f"Dutch last supplied fresh text on day 20. Across the next 18 days, dreaming's Dutch loss went "
+                  f"from <b>{dutch[0][0]:.3f} to {dutch[0][1]:.3f}</b>, and replay's went from "
+                  f"<b>{dutch[1][0]:.3f} to {dutch[1][1]:.3f}</b>. Old Dutch passages remained eligible for replay. "
+                  "Shading marks days with fresh text from that subject. Each panel has its own loss scale."),
              Spacer(1, 8), Image(str(curves_file), width=480, height=503),
+             para(f"French had a single lesson on day 27. Immediately afterward replay scored {french[1][0]:.3f} "
+                  f"and dreaming scored {french[0][0]:.3f}. After the switch to Python and biomedical abstracts "
+                  f"the next day, their French losses were {french[1][1]:.3f} and {french[0][1]:.3f}, respectively."),
              para("<b>How the models practised.</b> Nightly dreaming trained on each fresh passage three times and "
                   "generated additional training targets from its own predictions. Uniform replay trained once on "
                   "each fresh batch of 16. Before its arrival, the model sampled 1.3734% of all earlier passages, "

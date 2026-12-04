@@ -1,0 +1,14 @@
+{
+  "Nightly dreaming": {
+    "job_started_utc": "2026-11-24T02:22:52.232043+00:00",
+    "day34_trace_written_utc": "2026-11-24T15:58:03.504873+00:00",
+    "trace_sha256": "764f495e3354fa07a868415f603c8a2bcef9a3bbbb997eca253115ec3c9d719b",
+    "gpu_count": 8
+  },
+  "Uniform replay": {
+    "job_started_utc": "2026-12-04T03:24:09.781762+00:00",
+    "day34_trace_written_utc": "2026-12-04T15:46:15.457703+00:00",
+    "trace_sha256": "113a102eaa8e3e30e6ead9845b41b9dc1f65f5a7589dd5227bb30215b3f3fcd7",
+    "gpu_count": 8
+  }
+}
