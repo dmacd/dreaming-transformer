@@ -1,0 +1,20 @@
+{
+  "id": "citb-124m-v1",
+  "citb_revision": "bf50533b5bced4c388691ecc75e26773da96b3fd",
+  "scorer_revision": "7c0e4000901e7c148fbb8964042ebfc433f8d98e",
+  "model": "openai-community/gpt2",
+  "model_revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+  "image": "sha256:1c00ab0a587ae528d0258a6664952876249f29dfe4c06d45810d21951ea90111",
+  "split_seed": 3947,
+  "seeds": {"1": 17, "2": 101, "3": 202},
+  "context": 1024, "answer_limit": 128,
+  "train_rows": 100, "monitor_rows": 25, "milestone_rows": 100, "external_rows_per_task": 5,
+  "warmup": {"epochs": 5, "patience": 2, "lr": 0.00003, "batch": 16, "dev_per_task": 12},
+  "stream": {"passes": 3, "lr": 0.00003, "batch": 8, "decode_batch": 32},
+  "single_task": {"max_epochs": 12, "patience": 3},
+  "night": {"incoming": 155648, "written": 262144, "interleaved": 233472, "final": 327680, "length": 128, "burn": 16, "top_k": 32},
+  "policies": ["sequential", "dream-quarter", "dream-full", "replay-quarter", "replay-full", "extra-current"],
+  "milestones": [5, 10, 19, 28, 38],
+  "acquisition_targets": [0.5, 0.75, 0.9], "retention_limits": [2, 5, 10],
+  "bootstrap": {"draws": 2000, "seed": 418731}
+}

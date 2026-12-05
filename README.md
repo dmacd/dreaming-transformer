@@ -48,6 +48,16 @@ The approved `--fp16-dream-generation` pilot option selects FP16 for cached samp
 
 The [Dutch-to-German retention comparison](docs/retention_comparison.md) compares dreaming with two historical replay schedules at equal GPU cost and with ordinary training on the new language.
 
+## GPT-2 on continual instruction learning
+
+The 38-task study now also covers up to 500 distinct examples per task. Compare each task from warm-up through all 38 arrivals at both exposures, with six individual heatmaps and a dreaming/replay overlay for every order. [Task trajectories and exposure comparison](docs/citb-competence/README.md) · [500-example report](docs/citb-124m-500/report.pdf)
+
+GPT-2 completed all three 38-task InstrDialog++ sequences with the six original methods. A paired 19-task control selected a reset of Adam's first moment before final dream consolidation (+3.50 ROUGE-L points, 95% interval +2.62 to +4.38). Full-dose dreaming then improved the final expanded score over sequential training by 1.77 and 4.95 points on the two confirmation orders. Real replay finished highest on both. Five of nine competence targets could be priced through 38 tasks on one confirmation order. The other had an unresolved gain on its first task. [38-task report](docs/citb-124m-extension/report.pdf) · [Paired scores](docs/citb-124m-extension/score-matrices.csv) · [Competence costs](docs/citb-124m-extension/frontiers.csv)
+
+On the two held-out 19-task InstrDialog orders, quarter-dose dreaming reduced GPT-2’s mean forgetting by 6.1 and 7.7 ROUGE-L points relative to sequential fine-tuning. Its mean score immediately after each task’s own lesson was lower. Its final mean answer score differed by −2.4 and +0.9 points, with both paired intervals spanning zero. On development, isolated instruction learning and sequential forgetting were measurable, but none of the nine competence targets had a measured cost through 19 tasks. The study therefore stopped before InstrDialog++. [Pilot report](docs/citb-124m/report.pdf) · [Paired scores](docs/citb-124m/score-matrices.csv) · [Cost at sustained competence](docs/citb-124m/frontiers.csv)
+
+The manifest-driven runner is `python -m economics.citb`. The protocol describes the pinned inputs, common warm-up, two dream budgets, replay and extra-current controls, task-boundary recovery and independent checks. [Protocol and result files](docs/citb-124m/protocol.md) · [Run manifest](docs/citb-124m/run-manifest.json)
+
 ## Experiment 1
 
 Both repeats of the 38-day OLMo 2 7B study are complete. After the Dutch lessons stopped, nightly dreaming preserved 86% and 89% of the model's improvement through 18 days of other subjects. Ordinary training lost the entire gain in both repeats. The full report compares five schedules with the earlier GPT-2 experiments and gives their measured GPU costs. [Final Experiment 1 report](docs/experiment1-final-report.pdf) · [Daily training schedule and results](docs/experiment1.md) · [Research roadmap](PLAN.md)

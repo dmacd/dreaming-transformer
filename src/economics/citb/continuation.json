@@ -1,0 +1,19 @@
+{
+  "id": "citb-124m-momentum-and-38-v1",
+  "pilot_signature": "cc2d6afaf5cf37aa1ebf15765e49da9d938240e8965b6097d92d89423eac3fa7",
+  "bank_hash": "e9a8a770abd6e7320d5899a5099051a2f299d0aad2e680aa759b2a738cab0fba",
+  "development_order": 1,
+  "decision_orders": [2, 3],
+  "decision_doses": ["dream-quarter", "dream-full"],
+  "control": "Zero only Adam exp_avg immediately before every nonempty final dream consolidation. Follow the original interleaved schedule. Each learner generates its own dreams.",
+  "primary": "Final 19-task mean generated-answer ROUGE-L on every reserved test prompt. Average within task, then give each task, confirmation order and registered DT dose equal weight.",
+  "selection": "Use reset for both DT doses in all 38-task orders if the lower endpoint of the paired 95% prompt-bootstrap interval for reset minus original is strictly above zero. Otherwise use original Adam. Run 38 in either case.",
+  "uncertainty": "Use the pilot's 2000 within-task prompt resamples. Reuse the same draw for each shared test prompt panel across policies, training seeds, orders and doses. Condition on these tasks, orders and seeds.",
+  "secondary": ["mean acquisition during a lesson", "attained gain over warm-up", "forward transfer", "backward transfer", "update and audit cost", "competence frontiers", "dialogue score by age"],
+  "long_orders": [1, 2, 3],
+  "long_policies": ["sequential", "dream-quarter", "dream-full", "replay-quarter", "replay-full", "extra-current"],
+  "long_references": ["shared frozen warm-up", "independent development-selected specialists", "independent three-pass specialists"],
+  "long_milestones": [5, 10, 19, 28, 38],
+  "long_exposure": "Same shared 94-task warm-up, same frozen rows, three common shuffled passes. Use all 100 training inputs on 36 tasks and the available 42 and 47 on the remaining two. Reuse the pilot's frozen practice calibration.",
+  "authorization": "The study owner requested the full 38-task run under either 19-task result. The pilot's original failed development gate remains on record."
+}

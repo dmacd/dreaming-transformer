@@ -1,0 +1,231 @@
+{
+  "stream": 19,
+  "source_revision": "bf50533b5bced4c388691ecc75e26773da96b3fd",
+  "bank_hash": "e9a8a770abd6e7320d5899a5099051a2f299d0aad2e680aa759b2a738cab0fba",
+  "exclusion": "Count unused labeled queries by the pilot's normalized input key. Exclude every assigned query across both streams, the shared initialization and the evaluation panels, plus all demonstration inputs eligible for rendered prompts.",
+  "frozen_query_count": 21187,
+  "excluded_demo_count": 485,
+  "pilot_distinct_training": 1900,
+  "additional_distinct_queries": 59132,
+  "additional_task_query_pairs": 59133,
+  "distinct_additional_with_multiple_tasks": 1,
+  "shared_by_task_group": [
+    {
+      "tasks": [
+        "task1600_smcalflow_sentence_generation",
+        "task1603_smcalflow_sentence_generation"
+      ],
+      "queries": 1
+    }
+  ],
+  "feasible_training_totals_by_per_task_cap": {
+    "100": {
+      "tasks_reaching_cap": 19,
+      "distinct_training_examples": 1900
+    },
+    "200": {
+      "tasks_reaching_cap": 15,
+      "distinct_training_examples": 3400
+    },
+    "500": {
+      "tasks_reaching_cap": 15,
+      "distinct_training_examples": 7900
+    },
+    "1000": {
+      "tasks_reaching_cap": 13,
+      "distinct_training_examples": 14980
+    }
+  },
+  "tasks": {
+    "task848_pubmedqa_classification": {
+      "raw_rows": 6499,
+      "unique_source_queries": 6499,
+      "pilot_train": 100,
+      "retained_dev": 100,
+      "retained_test": 100,
+      "additional_eligible": 6199,
+      "eligible_total": 6299,
+      "additional_exclusive_to_task": 6199
+    },
+    "task611_mutual_multi_turn_dialogue": {
+      "raw_rows": 6500,
+      "unique_source_queries": 6500,
+      "pilot_train": 100,
+      "retained_dev": 100,
+      "retained_test": 100,
+      "additional_eligible": 6200,
+      "eligible_total": 6300,
+      "additional_exclusive_to_task": 6200
+    },
+    "task565_circa_answer_generation": {
+      "raw_rows": 2943,
+      "unique_source_queries": 2942,
+      "pilot_train": 100,
+      "retained_dev": 100,
+      "retained_test": 100,
+      "additional_eligible": 2642,
+      "eligible_total": 2742,
+      "additional_exclusive_to_task": 2642
+    },
+    "task1714_convai3_sentence_generation": {
+      "raw_rows": 2295,
+      "unique_source_queries": 2295,
+      "pilot_train": 100,
+      "retained_dev": 100,
+      "retained_test": 100,
+      "additional_eligible": 1995,
+      "eligible_total": 2095,
+      "additional_exclusive_to_task": 1995
+    },
+    "task574_air_dialogue_sentence_generation": {
+      "raw_rows": 6500,
+      "unique_source_queries": 6500,
+      "pilot_train": 100,
+      "retained_dev": 100,
+      "retained_test": 100,
+      "additional_eligible": 6200,
+      "eligible_total": 6300,
+      "additional_exclusive_to_task": 6200
+    },
+    "task1590_diplomacy_text_generation": {
+      "raw_rows": 158,
+      "unique_source_queries": 158,
+      "pilot_train": 100,
+      "retained_dev": 25,
+      "retained_test": 33,
+      "additional_eligible": 0,
+      "eligible_total": 100,
+      "additional_exclusive_to_task": 0
+    },
+    "task1730_personachat_choose_next": {
+      "raw_rows": 6495,
+      "unique_source_queries": 6495,
+      "pilot_train": 100,
+      "retained_dev": 100,
+      "retained_test": 100,
+      "additional_eligible": 6195,
+      "eligible_total": 6295,
+      "additional_exclusive_to_task": 6195
+    },
+    "task294_storycommonsense_motiv_text_generation": {
+      "raw_rows": 6500,
+      "unique_source_queries": 6500,
+      "pilot_train": 100,
+      "retained_dev": 100,
+      "retained_test": 100,
+      "additional_eligible": 6087,
+      "eligible_total": 6187,
+      "additional_exclusive_to_task": 6087
+    },
+    "task576_curiosity_dialogs_answer_generation": {
+      "raw_rows": 6463,
+      "unique_source_queries": 6463,
+      "pilot_train": 100,
+      "retained_dev": 100,
+      "retained_test": 100,
+      "additional_eligible": 6163,
+      "eligible_total": 6263,
+      "additional_exclusive_to_task": 6163
+    },
+    "task1600_smcalflow_sentence_generation": {
+      "raw_rows": 1029,
+      "unique_source_queries": 1029,
+      "pilot_train": 100,
+      "retained_dev": 100,
+      "retained_test": 100,
+      "additional_eligible": 729,
+      "eligible_total": 829,
+      "additional_exclusive_to_task": 728
+    },
+    "task1500_dstc3_classification": {
+      "raw_rows": 951,
+      "unique_source_queries": 951,
+      "pilot_train": 100,
+      "retained_dev": 100,
+      "retained_test": 100,
+      "additional_eligible": 651,
+      "eligible_total": 751,
+      "additional_exclusive_to_task": 651
+    },
+    "task639_multi_woz_user_utterance_generation": {
+      "raw_rows": 178,
+      "unique_source_queries": 178,
+      "pilot_train": 100,
+      "retained_dev": 25,
+      "retained_test": 53,
+      "additional_eligible": 0,
+      "eligible_total": 100,
+      "additional_exclusive_to_task": 0
+    },
+    "task1729_personachat_generate_next": {
+      "raw_rows": 6499,
+      "unique_source_queries": 6499,
+      "pilot_train": 100,
+      "retained_dev": 100,
+      "retained_test": 100,
+      "additional_eligible": 6199,
+      "eligible_total": 6299,
+      "additional_exclusive_to_task": 6199
+    },
+    "task1501_dstc3_answer_generation": {
+      "raw_rows": 1450,
+      "unique_source_queries": 1450,
+      "pilot_train": 100,
+      "retained_dev": 100,
+      "retained_test": 100,
+      "additional_eligible": 1150,
+      "eligible_total": 1250,
+      "additional_exclusive_to_task": 1150
+    },
+    "task1713_convai3_sentence_generation": {
+      "raw_rows": 182,
+      "unique_source_queries": 182,
+      "pilot_train": 100,
+      "retained_dev": 25,
+      "retained_test": 57,
+      "additional_eligible": 0,
+      "eligible_total": 100,
+      "additional_exclusive_to_task": 0
+    },
+    "task766_craigslist_bargains_classification": {
+      "raw_rows": 200,
+      "unique_source_queries": 200,
+      "pilot_train": 100,
+      "retained_dev": 25,
+      "retained_test": 75,
+      "additional_eligible": 0,
+      "eligible_total": 100,
+      "additional_exclusive_to_task": 0
+    },
+    "task1603_smcalflow_sentence_generation": {
+      "raw_rows": 2779,
+      "unique_source_queries": 2779,
+      "pilot_train": 100,
+      "retained_dev": 100,
+      "retained_test": 100,
+      "additional_eligible": 2479,
+      "eligible_total": 2579,
+      "additional_exclusive_to_task": 2478
+    },
+    "task1384_deal_or_no_dialog_classification": {
+      "raw_rows": 4209,
+      "unique_source_queries": 4209,
+      "pilot_train": 100,
+      "retained_dev": 100,
+      "retained_test": 100,
+      "additional_eligible": 3909,
+      "eligible_total": 4009,
+      "additional_exclusive_to_task": 3909
+    },
+    "task573_air_dialogue_classification": {
+      "raw_rows": 2635,
+      "unique_source_queries": 2635,
+      "pilot_train": 100,
+      "retained_dev": 100,
+      "retained_test": 100,
+      "additional_eligible": 2335,
+      "eligible_total": 2435,
+      "additional_exclusive_to_task": 2335
+    }
+  }
+}

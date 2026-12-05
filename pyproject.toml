@@ -18,10 +18,15 @@ dependencies = [
 
 [project.optional-dependencies]
 test = ["scipy==1.16.3"]
+citb = ["rouge-score==0.1.2", "nltk==3.9.2", "absl-py==2.3.1"]
+citb-report = ["matplotlib>=3.6", "reportlab>=3.6"]
 
 [project.scripts]
 dreaming-transformer = "dreaming_transformer.__main__:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+"economics.citb" = ["pilot.json", "continuation.json"]
 

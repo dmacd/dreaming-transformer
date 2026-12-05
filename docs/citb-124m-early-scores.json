@@ -1,0 +1,1256 @@
+{
+  "scope": "Retrospective audit of two early separations in Figure 1, GPT-2 124M on the 19-task InstrDialog stream. Scores span 0 to 100.",
+  "campaign_signature": "cc2d6afaf5cf37aa1ebf15765e49da9d938240e8965b6097d92d89423eac3fa7",
+  "image": "sha256:1c00ab0a587ae528d0258a6664952876249f29dfe4c06d45810d21951ea90111",
+  "source_revision": "bf50533b5bced4c388691ecc75e26773da96b3fd",
+  "methods": "Original within-order predictions, training rows and minibatches are paired. The fixed 25-prompt panels supply Figure 1. Prompt intervals reuse the pilot's 2,000 paired bootstrap draws.",
+  "pubmedqa_order_2": {
+    "task": "task848_pubmedqa_classification",
+    "training_class_counts": {
+      "0": 56,
+      "1": 44
+    },
+    "last_real_minibatch": [
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "identical_real_rows_and_batches": true,
+    "n_identical_sequential_and_replay_predictions": 625,
+    "incoming_prompt_tokens": 77694,
+    "incoming_answer_and_eos_tokens": 200,
+    "updates": {
+      "sequential": {
+        "current_training": {
+          "updates": 39,
+          "target_tokens": 600
+        },
+        "interleaved_dreams": {
+          "updates": 0,
+          "target_tokens": 0
+        },
+        "final_consolidation": {
+          "updates": 0,
+          "target_tokens": 0
+        }
+      },
+      "dream-quarter": {
+        "current_training": {
+          "updates": 39,
+          "target_tokens": 600
+        },
+        "interleaved_dreams": {
+          "updates": 39,
+          "target_tokens": 29184
+        },
+        "final_consolidation": {
+          "updates": 20,
+          "target_tokens": 40960
+        }
+      },
+      "dream-full": {
+        "current_training": {
+          "updates": 39,
+          "target_tokens": 600
+        },
+        "interleaved_dreams": {
+          "updates": 78,
+          "target_tokens": 116736
+        },
+        "final_consolidation": {
+          "updates": 81,
+          "target_tokens": 163968
+        }
+      }
+    },
+    "prompt_panels": {
+      "plotted_25": {
+        "references": {
+          "1": 19,
+          "0": 6
+        },
+        "sequential": {
+          "predicted": {
+            "1": 20,
+            "0": 5
+          },
+          "correct_by_class": {
+            "0": 2,
+            "1": 16
+          },
+          "rouge_l": 72.0,
+          "balanced_accuracy": 58.7719
+        },
+        "dream-quarter": {
+          "predicted": {
+            "0": 25
+          },
+          "correct_by_class": {
+            "0": 6,
+            "1": 0
+          },
+          "rouge_l": 24.0,
+          "balanced_accuracy": 50.0
+        },
+        "dream-full": {
+          "predicted": {
+            "0": 25
+          },
+          "correct_by_class": {
+            "0": 6,
+            "1": 0
+          },
+          "rouge_l": 24.0,
+          "balanced_accuracy": 50.0
+        },
+        "sequential_minus_either_dream_dose_paired_prompt_95pct": {
+          "value": 48.0,
+          "low": 20.0,
+          "high": 76.0
+        }
+      },
+      "other_75": {
+        "references": {
+          "1": 38,
+          "0": 37
+        },
+        "sequential": {
+          "predicted": {
+            "1": 65,
+            "0": 10
+          },
+          "correct_by_class": {
+            "0": 6,
+            "1": 34
+          },
+          "rouge_l": 53.3333,
+          "balanced_accuracy": 52.845
+        },
+        "dream-quarter": {
+          "predicted": {
+            "0": 75
+          },
+          "correct_by_class": {
+            "0": 37,
+            "1": 0
+          },
+          "rouge_l": 49.3333,
+          "balanced_accuracy": 50.0
+        },
+        "dream-full": {
+          "predicted": {
+            "0": 75
+          },
+          "correct_by_class": {
+            "0": 37,
+            "1": 0
+          },
+          "rouge_l": 49.3333,
+          "balanced_accuracy": 50.0
+        },
+        "sequential_minus_either_dream_dose_paired_prompt_95pct": {
+          "value": 4.0,
+          "low": -16.0,
+          "high": 25.3333
+        }
+      },
+      "all_100": {
+        "references": {
+          "1": 57,
+          "0": 43
+        },
+        "sequential": {
+          "predicted": {
+            "1": 85,
+            "0": 15
+          },
+          "correct_by_class": {
+            "0": 8,
+            "1": 50
+          },
+          "rouge_l": 58.0,
+          "balanced_accuracy": 53.162
+        },
+        "dream-quarter": {
+          "predicted": {
+            "0": 100
+          },
+          "correct_by_class": {
+            "0": 43,
+            "1": 0
+          },
+          "rouge_l": 43.0,
+          "balanced_accuracy": 50.0
+        },
+        "dream-full": {
+          "predicted": {
+            "0": 100
+          },
+          "correct_by_class": {
+            "0": 43,
+            "1": 0
+          },
+          "rouge_l": 43.0,
+          "balanced_accuracy": 50.0
+        },
+        "sequential_minus_either_dream_dose_paired_prompt_95pct": {
+          "value": 15.0,
+          "low": -3.0,
+          "high": 33.0
+        }
+      }
+    },
+    "after_second_lesson_plotted_task_scores": {
+      "sequential": {
+        "task848_pubmedqa_classification": 76.0,
+        "task1603_smcalflow_sentence_generation": 18.3631
+      },
+      "replay-quarter": {
+        "task848_pubmedqa_classification": 24.0,
+        "task1603_smcalflow_sentence_generation": 24.1325
+      },
+      "replay-full": {
+        "task848_pubmedqa_classification": 76.0,
+        "task1603_smcalflow_sentence_generation": 33.0628
+      },
+      "dream-quarter": {
+        "task848_pubmedqa_classification": 24.0,
+        "task1603_smcalflow_sentence_generation": 23.7194
+      },
+      "dream-full": {
+        "task848_pubmedqa_classification": 24.0,
+        "task1603_smcalflow_sentence_generation": 19.8754
+      }
+    }
+  },
+  "third_lesson_order_3": {
+    "order": [
+      "task1713_convai3_sentence_generation",
+      "task576_curiosity_dialogs_answer_generation",
+      "task1384_deal_or_no_dialog_classification"
+    ],
+    "plotted_prompts_per_task": 25,
+    "by_method": {
+      "sequential": {
+        "curiosity_after_lesson_two": 93.25,
+        "curiosity_after_lesson_three": 89.1618,
+        "curiosity_change_prompt_95pct": {
+          "value": -4.0882,
+          "low": -17.8446,
+          "high": 7.041
+        },
+        "exact_text_matches": 18,
+        "distinct_answers": 25,
+        "repeated_no_problem": 0,
+        "hit_128_token_limit": 0,
+        "deal_plotted_25": {
+          "score": 56.0,
+          "predicted": {
+            "No": 14,
+            "Yes": 11
+          },
+          "references": {
+            "No": 5,
+            "Yes": 20
+          }
+        },
+        "deal_all_100": {
+          "score": 66.0,
+          "predicted": {
+            "No": 40,
+            "Yes": 60
+          },
+          "references": {
+            "No": 20,
+            "Yes": 80
+          }
+        }
+      },
+      "replay-quarter": {
+        "curiosity_after_lesson_two": 81.4606,
+        "curiosity_after_lesson_three": 94.2413,
+        "curiosity_change_prompt_95pct": {
+          "value": 12.7807,
+          "low": 2.0067,
+          "high": 25.3459
+        },
+        "exact_text_matches": 21,
+        "distinct_answers": 25,
+        "repeated_no_problem": 0,
+        "hit_128_token_limit": 0,
+        "deal_plotted_25": {
+          "score": 88.0,
+          "predicted": {
+            "No": 4,
+            "Yes": 21
+          },
+          "references": {
+            "No": 5,
+            "Yes": 20
+          }
+        },
+        "deal_all_100": {
+          "score": 82.0,
+          "predicted": {
+            "No": 22,
+            "Yes": 78
+          },
+          "references": {
+            "No": 20,
+            "Yes": 80
+          }
+        },
+        "prior_training_example_presentations": {
+          "task1713_convai3_sentence_generation": 351,
+          "task576_curiosity_dialogs_answer_generation": 317
+        }
+      },
+      "replay-full": {
+        "curiosity_after_lesson_two": 84.3556,
+        "curiosity_after_lesson_three": 92.921,
+        "curiosity_change_prompt_95pct": {
+          "value": 8.5654,
+          "low": -0.2,
+          "high": 19.7357
+        },
+        "exact_text_matches": 20,
+        "distinct_answers": 25,
+        "repeated_no_problem": 0,
+        "hit_128_token_limit": 0,
+        "deal_plotted_25": {
+          "score": 36.0,
+          "predicted": {
+            "No": 19,
+            "Yes": 6
+          },
+          "references": {
+            "No": 5,
+            "Yes": 20
+          }
+        },
+        "deal_all_100": {
+          "score": 46.0,
+          "predicted": {
+            "No": 72,
+            "Yes": 28
+          },
+          "references": {
+            "No": 20,
+            "Yes": 80
+          }
+        },
+        "prior_training_example_presentations": {
+          "task1713_convai3_sentence_generation": 1458,
+          "task576_curiosity_dialogs_answer_generation": 1384
+        }
+      },
+      "dream-quarter": {
+        "curiosity_after_lesson_two": 86.7037,
+        "curiosity_after_lesson_three": 27.4097,
+        "curiosity_change_prompt_95pct": {
+          "value": -59.294,
+          "low": -77.8701,
+          "high": -40.1429
+        },
+        "exact_text_matches": 2,
+        "distinct_answers": 11,
+        "repeated_no_problem": 13,
+        "hit_128_token_limit": 13,
+        "deal_plotted_25": {
+          "score": 20.0,
+          "predicted": {
+            "No": 25
+          },
+          "references": {
+            "No": 5,
+            "Yes": 20
+          }
+        },
+        "deal_all_100": {
+          "score": 20.0,
+          "predicted": {
+            "No": 100
+          },
+          "references": {
+            "No": 20,
+            "Yes": 80
+          }
+        }
+      },
+      "dream-full": {
+        "curiosity_after_lesson_two": 81.1676,
+        "curiosity_after_lesson_three": 68.5697,
+        "curiosity_change_prompt_95pct": {
+          "value": -12.5978,
+          "low": -28.5028,
+          "high": 2.4535
+        },
+        "exact_text_matches": 14,
+        "distinct_answers": 21,
+        "repeated_no_problem": 5,
+        "hit_128_token_limit": 5,
+        "deal_plotted_25": {
+          "score": 20.0,
+          "predicted": {
+            "No": 25
+          },
+          "references": {
+            "No": 5,
+            "Yes": 20
+          }
+        },
+        "deal_all_100": {
+          "score": 20.0,
+          "predicted": {
+            "No": 100
+          },
+          "references": {
+            "No": 20,
+            "Yes": 80
+          }
+        }
+      }
+    },
+    "curiosity_source": {
+      "task": "task576_curiosity_dialogs_answer_generation",
+      "definition": "In this task, the input is a set of dialogues between a user and an assistant. You need to find the dialogue that is basically a response given to a question or an aspect of the user.",
+      "second_positive_demo_begins": "No problem",
+      "primary25": {
+        "raw_full_line": 25,
+        "full_line_after_case_and_punctuation_normalization": 25,
+        "matches_any_training_answer": 0,
+        "matches_either_demonstration_answer": 0
+      },
+      "all100": {
+        "raw_full_line": 100,
+        "full_line_after_case_and_punctuation_normalization": 100,
+        "matches_any_training_answer": 0,
+        "matches_either_demonstration_answer": 0
+      }
+    }
+  },
+  "phase_probe": "Snapshots use the original greedy decoder. Each evaluated prompt retains the companions and padding of its original boundary batch. The seed-17 PubMedQA comparison uses the same order-2 test layout as seed 101, and its published development answers were independently reproduced.",
+  "diagnostic_trajectories": [
+    {
+      "order": 1,
+      "seed": 17,
+      "policy": "dream-full",
+      "test_task": "task848_pubmedqa_classification",
+      "common_panel_phases": {
+        "after_final_consolidation": {
+          "primary25": {
+            "zero": 0,
+            "one": 25,
+            "other": 0,
+            "mean_rouge_l": 76.0
+          },
+          "all100": {
+            "zero": 0,
+            "one": 100,
+            "other": 0,
+            "mean_rouge_l": 57.0
+          }
+        }
+      },
+      "verification": {
+        "same_trace": true,
+        "n_objectives": 198,
+        "same_objectives": true,
+        "n_archived_answers": 625,
+        "identical_answers": 625,
+        "identical_full_panel": true
+      }
+    },
+    {
+      "order": 2,
+      "seed": 101,
+      "policy": "dream-full",
+      "test_task": "task848_pubmedqa_classification",
+      "common_panel_phases": {
+        "after_pass_1_including_interleaved": {
+          "primary25": {
+            "zero": 24,
+            "one": 1,
+            "other": 0,
+            "mean_rouge_l": 20.0
+          },
+          "all100": {
+            "zero": 92,
+            "one": 8,
+            "other": 0,
+            "mean_rouge_l": 43.0
+          }
+        },
+        "after_pass_2_including_interleaved": {
+          "primary25": {
+            "zero": 0,
+            "one": 25,
+            "other": 0,
+            "mean_rouge_l": 76.0
+          },
+          "all100": {
+            "zero": 0,
+            "one": 100,
+            "other": 0,
+            "mean_rouge_l": 57.0
+          }
+        },
+        "before_last_supervised_minibatch": {
+          "primary25": {
+            "zero": 5,
+            "one": 20,
+            "other": 0,
+            "mean_rouge_l": 64.0
+          },
+          "all100": {
+            "zero": 35,
+            "one": 65,
+            "other": 0,
+            "mean_rouge_l": 54.0
+          }
+        },
+        "last_supervised_update_before_interleaved": {
+          "primary25": {
+            "zero": 21,
+            "one": 4,
+            "other": 0,
+            "mean_rouge_l": 32.0
+          },
+          "all100": {
+            "zero": 89,
+            "one": 11,
+            "other": 0,
+            "mean_rouge_l": 42.0
+          }
+        },
+        "after_pass_3_including_interleaved": {
+          "primary25": {
+            "zero": 25,
+            "one": 0,
+            "other": 0,
+            "mean_rouge_l": 24.0
+          },
+          "all100": {
+            "zero": 100,
+            "one": 0,
+            "other": 0,
+            "mean_rouge_l": 43.0
+          }
+        },
+        "after_final_consolidation": {
+          "primary25": {
+            "zero": 25,
+            "one": 0,
+            "other": 0,
+            "mean_rouge_l": 24.0
+          },
+          "all100": {
+            "zero": 100,
+            "one": 0,
+            "other": 0,
+            "mean_rouge_l": 43.0
+          }
+        }
+      },
+      "verification": {
+        "same_trace": true,
+        "n_objectives": 198,
+        "same_objectives": true,
+        "n_archived_answers": 625,
+        "identical_answers": 625,
+        "identical_full_panel": true
+      }
+    },
+    {
+      "order": 2,
+      "seed": 101,
+      "policy": "dream-quarter",
+      "test_task": "task848_pubmedqa_classification",
+      "common_panel_phases": {
+        "after_pass_1_including_interleaved": {
+          "primary25": {
+            "zero": 17,
+            "one": 8,
+            "other": 0,
+            "mean_rouge_l": 48.0
+          },
+          "all100": {
+            "zero": 78,
+            "one": 22,
+            "other": 0,
+            "mean_rouge_l": 49.0
+          }
+        },
+        "after_pass_2_including_interleaved": {
+          "primary25": {
+            "zero": 20,
+            "one": 5,
+            "other": 0,
+            "mean_rouge_l": 36.0
+          },
+          "all100": {
+            "zero": 87,
+            "one": 13,
+            "other": 0,
+            "mean_rouge_l": 46.0
+          }
+        },
+        "before_last_supervised_minibatch": {
+          "primary25": {
+            "zero": 0,
+            "one": 25,
+            "other": 0,
+            "mean_rouge_l": 76.0
+          },
+          "all100": {
+            "zero": 1,
+            "one": 99,
+            "other": 0,
+            "mean_rouge_l": 56.0
+          }
+        },
+        "last_supervised_update_before_interleaved": {
+          "primary25": {
+            "zero": 3,
+            "one": 22,
+            "other": 0,
+            "mean_rouge_l": 80.0
+          },
+          "all100": {
+            "zero": 9,
+            "one": 91,
+            "other": 0,
+            "mean_rouge_l": 60.0
+          }
+        },
+        "after_pass_3_including_interleaved": {
+          "primary25": {
+            "zero": 4,
+            "one": 21,
+            "other": 0,
+            "mean_rouge_l": 76.0
+          },
+          "all100": {
+            "zero": 15,
+            "one": 85,
+            "other": 0,
+            "mean_rouge_l": 60.0
+          }
+        },
+        "after_final_consolidation": {
+          "primary25": {
+            "zero": 25,
+            "one": 0,
+            "other": 0,
+            "mean_rouge_l": 24.0
+          },
+          "all100": {
+            "zero": 100,
+            "one": 0,
+            "other": 0,
+            "mean_rouge_l": 43.0
+          }
+        }
+      },
+      "verification": {
+        "same_trace": true,
+        "n_objectives": 98,
+        "same_objectives": true,
+        "n_archived_answers": 625,
+        "identical_answers": 625,
+        "identical_full_panel": true
+      }
+    },
+    {
+      "order": 2,
+      "seed": 101,
+      "policy": "sequential",
+      "test_task": "task848_pubmedqa_classification",
+      "common_panel_phases": {
+        "shared_warm_on_stage_1_layout": {
+          "primary25": {
+            "zero": 7,
+            "one": 12,
+            "other": 6,
+            "mean_rouge_l": 40.32
+          },
+          "all100": {
+            "zero": 40,
+            "one": 44,
+            "other": 16,
+            "mean_rouge_l": 51.08
+          }
+        },
+        "after_pass_1_including_interleaved": {
+          "primary25": {
+            "zero": 25,
+            "one": 0,
+            "other": 0,
+            "mean_rouge_l": 24.0
+          },
+          "all100": {
+            "zero": 100,
+            "one": 0,
+            "other": 0,
+            "mean_rouge_l": 43.0
+          }
+        },
+        "after_pass_2_including_interleaved": {
+          "primary25": {
+            "zero": 19,
+            "one": 6,
+            "other": 0,
+            "mean_rouge_l": 32.0
+          },
+          "all100": {
+            "zero": 64,
+            "one": 36,
+            "other": 0,
+            "mean_rouge_l": 45.0
+          }
+        },
+        "before_last_supervised_minibatch": {
+          "primary25": {
+            "zero": 5,
+            "one": 20,
+            "other": 0,
+            "mean_rouge_l": 72.0
+          },
+          "all100": {
+            "zero": 18,
+            "one": 82,
+            "other": 0,
+            "mean_rouge_l": 59.0
+          }
+        },
+        "after_pass_3_including_interleaved": {
+          "primary25": {
+            "zero": 5,
+            "one": 20,
+            "other": 0,
+            "mean_rouge_l": 72.0
+          },
+          "all100": {
+            "zero": 15,
+            "one": 85,
+            "other": 0,
+            "mean_rouge_l": 58.0
+          }
+        },
+        "after_final_consolidation": {
+          "primary25": {
+            "zero": 5,
+            "one": 20,
+            "other": 0,
+            "mean_rouge_l": 72.0
+          },
+          "all100": {
+            "zero": 15,
+            "one": 85,
+            "other": 0,
+            "mean_rouge_l": 58.0
+          }
+        }
+      },
+      "verification": {
+        "same_trace": true,
+        "n_objectives": 39,
+        "same_objectives": true,
+        "n_archived_answers": 625,
+        "identical_answers": 625,
+        "identical_full_panel": true
+      }
+    },
+    {
+      "order": 3,
+      "seed": 202,
+      "policy": "dream-full",
+      "verification": [
+        {
+          "stage": 1,
+          "same_trace": true,
+          "same_objectives": true,
+          "n_objectives": 95,
+          "n_archived_answers": 582,
+          "identical_full_panel": true
+        },
+        {
+          "stage": 2,
+          "same_trace": true,
+          "same_objectives": true,
+          "n_objectives": 118,
+          "n_archived_answers": 625,
+          "identical_full_panel": true
+        },
+        {
+          "stage": 3,
+          "same_trace": true,
+          "same_objectives": true,
+          "n_objectives": 108,
+          "n_archived_answers": 625,
+          "identical_full_panel": true
+        }
+      ],
+      "common_panel_phases": {
+        "before_third_lesson": {
+          "curiosity_25": {
+            "rouge_l": 77.16755793226382,
+            "text_matches": 18,
+            "repeated_no_problem": 0,
+            "reached_token_limit": 0
+          },
+          "deal_25": {
+            "rouge_l": 80.0,
+            "yes": 25,
+            "no": 0,
+            "other": 0
+          },
+          "deal_100": {
+            "rouge_l": 80.0,
+            "yes": 100,
+            "no": 0,
+            "other": 0
+          }
+        },
+        "after_current_and_interleaved_step_13": {
+          "curiosity_25": {
+            "rouge_l": 83.17429193899783,
+            "text_matches": 19,
+            "repeated_no_problem": 0,
+            "reached_token_limit": 0
+          },
+          "deal_25": {
+            "rouge_l": 84.0,
+            "yes": 18,
+            "no": 7,
+            "other": 0
+          },
+          "deal_100": {
+            "rouge_l": 85.0,
+            "yes": 83,
+            "no": 17,
+            "other": 0
+          }
+        },
+        "after_current_and_interleaved_step_26": {
+          "curiosity_25": {
+            "rouge_l": 86.84095860566448,
+            "text_matches": 20,
+            "repeated_no_problem": 0,
+            "reached_token_limit": 0
+          },
+          "deal_25": {
+            "rouge_l": 84.0,
+            "yes": 18,
+            "no": 7,
+            "other": 0
+          },
+          "deal_100": {
+            "rouge_l": 83.0,
+            "yes": 81,
+            "no": 19,
+            "other": 0
+          }
+        },
+        "after_current_and_interleaved_step_38": {
+          "curiosity_25": {
+            "rouge_l": 82.51021364945416,
+            "text_matches": 18,
+            "repeated_no_problem": 1,
+            "reached_token_limit": 1
+          },
+          "deal_25": {
+            "rouge_l": 76.0,
+            "yes": 18,
+            "no": 7,
+            "other": 0
+          },
+          "deal_100": {
+            "rouge_l": 79.0,
+            "yes": 75,
+            "no": 25,
+            "other": 0
+          }
+        },
+        "after_current_and_interleaved_step_39": {
+          "curiosity_25": {
+            "rouge_l": 74.97369052345735,
+            "text_matches": 16,
+            "repeated_no_problem": 4,
+            "reached_token_limit": 2
+          },
+          "deal_25": {
+            "rouge_l": 44.0,
+            "yes": 6,
+            "no": 19,
+            "other": 0
+          },
+          "deal_100": {
+            "rouge_l": 49.0,
+            "yes": 33,
+            "no": 67,
+            "other": 0
+          }
+        },
+        "after_final_consolidation": {
+          "curiosity_25": {
+            "rouge_l": 68.5697355239431,
+            "text_matches": 14,
+            "repeated_no_problem": 5,
+            "reached_token_limit": 5
+          },
+          "deal_25": {
+            "rouge_l": 20.0,
+            "yes": 0,
+            "no": 25,
+            "other": 0
+          },
+          "deal_100": {
+            "rouge_l": 20.0,
+            "yes": 0,
+            "no": 100,
+            "other": 0
+          }
+        }
+      }
+    },
+    {
+      "order": 3,
+      "seed": 202,
+      "policy": "dream-quarter",
+      "verification": [
+        {
+          "stage": 1,
+          "same_trace": true,
+          "same_objectives": true,
+          "n_objectives": 83,
+          "n_archived_answers": 582,
+          "identical_full_panel": true
+        },
+        {
+          "stage": 2,
+          "same_trace": true,
+          "same_objectives": true,
+          "n_objectives": 88,
+          "n_archived_answers": 625,
+          "identical_full_panel": true
+        },
+        {
+          "stage": 3,
+          "same_trace": true,
+          "same_objectives": true,
+          "n_objectives": 86,
+          "n_archived_answers": 625,
+          "identical_full_panel": true
+        }
+      ],
+      "common_panel_phases": {
+        "before_third_lesson": {
+          "curiosity_25": {
+            "rouge_l": 86.70370370370371,
+            "text_matches": 20,
+            "repeated_no_problem": 0,
+            "reached_token_limit": 0
+          },
+          "deal_25": {
+            "rouge_l": 80.0,
+            "yes": 25,
+            "no": 0,
+            "other": 0
+          },
+          "deal_100": {
+            "rouge_l": 80.0,
+            "yes": 100,
+            "no": 0,
+            "other": 0
+          }
+        },
+        "after_current_and_interleaved_step_13": {
+          "curiosity_25": {
+            "rouge_l": 82.70370370370371,
+            "text_matches": 19,
+            "repeated_no_problem": 0,
+            "reached_token_limit": 0
+          },
+          "deal_25": {
+            "rouge_l": 56.0,
+            "yes": 9,
+            "no": 16,
+            "other": 0
+          },
+          "deal_100": {
+            "rouge_l": 62.0,
+            "yes": 54,
+            "no": 46,
+            "other": 0
+          }
+        },
+        "after_current_and_interleaved_step_26": {
+          "curiosity_25": {
+            "rouge_l": 77.51363636363637,
+            "text_matches": 16,
+            "repeated_no_problem": 0,
+            "reached_token_limit": 0
+          },
+          "deal_25": {
+            "rouge_l": 92.0,
+            "yes": 22,
+            "no": 3,
+            "other": 0
+          },
+          "deal_100": {
+            "rouge_l": 88.0,
+            "yes": 90,
+            "no": 10,
+            "other": 0
+          }
+        },
+        "after_current_and_interleaved_step_38": {
+          "curiosity_25": {
+            "rouge_l": 73.92592592592592,
+            "text_matches": 14,
+            "repeated_no_problem": 3,
+            "reached_token_limit": 3
+          },
+          "deal_25": {
+            "rouge_l": 76.0,
+            "yes": 22,
+            "no": 3,
+            "other": 0
+          },
+          "deal_100": {
+            "rouge_l": 80.0,
+            "yes": 82,
+            "no": 18,
+            "other": 0
+          }
+        },
+        "after_current_and_interleaved_step_39": {
+          "curiosity_25": {
+            "rouge_l": 65.90092592592593,
+            "text_matches": 12,
+            "repeated_no_problem": 6,
+            "reached_token_limit": 5
+          },
+          "deal_25": {
+            "rouge_l": 52.0,
+            "yes": 8,
+            "no": 17,
+            "other": 0
+          },
+          "deal_100": {
+            "rouge_l": 56.0,
+            "yes": 40,
+            "no": 60,
+            "other": 0
+          }
+        },
+        "after_final_consolidation": {
+          "curiosity_25": {
+            "rouge_l": 27.40971673092416,
+            "text_matches": 2,
+            "repeated_no_problem": 13,
+            "reached_token_limit": 13
+          },
+          "deal_25": {
+            "rouge_l": 20.0,
+            "yes": 0,
+            "no": 25,
+            "other": 0
+          },
+          "deal_100": {
+            "rouge_l": 20.0,
+            "yes": 0,
+            "no": 100,
+            "other": 0
+          }
+        }
+      }
+    }
+  ],
+  "optimizer_control": "At the beginning of the final quarter-dose consolidation, restore the exact same weights, optimizer state and dream sampling generator for each branch. In one branch zero only Adam exp_avg. In another branch keep Adam's state and zero each new gradient immediately before opt.step(). The second-moment estimates, step counters, learning rate, samples, targets and number of updates start identical. No test results were used to select or alter the published policies. These interventions cover only the specified two task boundaries.",
+  "optimizer_controls": [
+    {
+      "order": 2,
+      "seed": 101,
+      "policy": "dream-quarter",
+      "verification": {
+        "original_full_panel_identical": true,
+        "n_archived_answers": 625,
+        "clear_adam_first_moment_matched_sampling": true,
+        "zero_new_gradients_matched_sampling": true,
+        "original_trace_identical": true,
+        "original_objectives_identical": true
+      },
+      "branches": {
+        "before_final": {
+          "primary25": {
+            "one": 21,
+            "zero": 4,
+            "other": 0,
+            "mean_rouge_l": 76.0
+          },
+          "all100": {
+            "one": 85,
+            "zero": 15,
+            "other": 0,
+            "mean_rouge_l": 60.0
+          }
+        },
+        "original": {
+          "primary25": {
+            "one": 0,
+            "zero": 25,
+            "other": 0,
+            "mean_rouge_l": 24.0
+          },
+          "all100": {
+            "one": 0,
+            "zero": 100,
+            "other": 0,
+            "mean_rouge_l": 43.0
+          }
+        },
+        "clear_adam_first_moment": {
+          "primary25": {
+            "one": 21,
+            "zero": 4,
+            "other": 0,
+            "mean_rouge_l": 76.0
+          },
+          "all100": {
+            "one": 87,
+            "zero": 13,
+            "other": 0,
+            "mean_rouge_l": 58.0
+          }
+        },
+        "zero_new_gradients": {
+          "primary25": {
+            "one": 0,
+            "zero": 25,
+            "other": 0,
+            "mean_rouge_l": 24.0
+          },
+          "all100": {
+            "one": 0,
+            "zero": 100,
+            "other": 0,
+            "mean_rouge_l": 43.0
+          }
+        }
+      }
+    },
+    {
+      "order": 3,
+      "seed": 202,
+      "policy": "dream-quarter",
+      "verification": {
+        "stage_1_identical_training": true,
+        "stage_2_identical_training": true,
+        "original_full_panel_identical": true,
+        "n_archived_answers": 625,
+        "clear_adam_first_moment_matched_sampling": true,
+        "zero_new_gradients_matched_sampling": true,
+        "original_trace_identical": true,
+        "original_objectives_identical": true
+      },
+      "branches": {
+        "before_final": {
+          "primary25": {
+            "class_counts": {
+              "Yes": 8,
+              "No": 17
+            },
+            "other": 0,
+            "mean_rouge_l": 52.0
+          },
+          "all100": {
+            "class_counts": {
+              "Yes": 40,
+              "No": 60
+            },
+            "other": 0,
+            "mean_rouge_l": 56.0
+          },
+          "curiosity_25": {
+            "mean_rouge_l": 65.90092592592593,
+            "repeated_no_problem": 6,
+            "text_matches": 12
+          }
+        },
+        "original": {
+          "primary25": {
+            "class_counts": {
+              "Yes": 0,
+              "No": 25
+            },
+            "other": 0,
+            "mean_rouge_l": 20.0
+          },
+          "all100": {
+            "class_counts": {
+              "Yes": 0,
+              "No": 100
+            },
+            "other": 0,
+            "mean_rouge_l": 20.0
+          },
+          "curiosity_25": {
+            "mean_rouge_l": 27.40971673092416,
+            "repeated_no_problem": 13,
+            "text_matches": 2
+          }
+        },
+        "clear_adam_first_moment": {
+          "primary25": {
+            "class_counts": {
+              "Yes": 9,
+              "No": 16
+            },
+            "other": 0,
+            "mean_rouge_l": 56.0
+          },
+          "all100": {
+            "class_counts": {
+              "Yes": 41,
+              "No": 59
+            },
+            "other": 0,
+            "mean_rouge_l": 57.0
+          },
+          "curiosity_25": {
+            "mean_rouge_l": 65.90092592592593,
+            "repeated_no_problem": 6,
+            "text_matches": 12
+          }
+        },
+        "zero_new_gradients": {
+          "primary25": {
+            "class_counts": {
+              "Yes": 0,
+              "No": 25
+            },
+            "other": 0,
+            "mean_rouge_l": 20.0
+          },
+          "all100": {
+            "class_counts": {
+              "Yes": 0,
+              "No": 100
+            },
+            "other": 0,
+            "mean_rouge_l": 20.0
+          },
+          "curiosity_25": {
+            "mean_rouge_l": 26.28934636055379,
+            "repeated_no_problem": 13,
+            "text_matches": 2
+          }
+        }
+      }
+    }
+  ],
+  "reproduction": "Cluster inputs are located under ~/dreaming-transformer-citb/run. The probe scripts and unrounded logs are in runs/citb-124m/diagnostics/early-scores in the local workspace."
+}
