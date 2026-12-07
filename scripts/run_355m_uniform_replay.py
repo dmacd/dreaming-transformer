@@ -37,11 +37,12 @@ ARRIVALS = 38
 
 def gpu():
     """Choose a free L40S with capacity for the measured GPT-2 medium workload."""
+    required_mib = math.ceil(max(r["peak_reserved_gb"] for r in read_json(DREAM / "records.json")[1:]) * 1e9 / 2**20)
     output = subprocess.check_output(["nvidia-smi", "--query-gpu=uuid,name,memory.free,utilization.gpu",
                                       "--format=csv,noheader,nounits"], text=True)
     devices = [tuple(field.strip() for field in line.split(",")) for line in output.splitlines()]
     candidates = sorted((int(util), -int(free), uuid) for uuid, name, free, util in devices
-                        if "L40S" in name and int(free) >= 25_000 and int(util) < 30)
+                        if "L40S" in name and int(free) >= required_mib and int(util) < 30)
     if not candidates:
         raise RuntimeError("No L40S currently has capacity for this run")
     return candidates[0][-1]
@@ -55,7 +56,9 @@ def check_inputs() -> dict:
     """Verify the frozen passage order, input hashes, and archived baseline measurements."""
     original = read_json(DREAM / "manifest.json")
     order_manifest = read_json(ORDER.parent / "manifest.json")
-    if original["data_hashes"] != order_manifest["data_hashes"] or original["options"]["seed"] != 0:
+    shared = ("model", "revision", "data_hashes", "profile", "precision", "world_size")
+    if (original["arm"] != "finetune_free" or any(original[k] != order_manifest[k] for k in shared)
+            or any(m["options"]["seed"] != 0 for m in (original, order_manifest))):
         raise ValueError("The saved training passages do not belong to the archived seed-0 input")
     digest = hashlib.sha256()
     seen = set()
@@ -105,6 +108,7 @@ def worker(name: str, days: int, ppm: int, original: dict, device: str) -> None:
     attempts.append(attempt)
     write_json(ledger, attempts)
     start = time.monotonic()
+    budget = read_json(STUDY / "uniform-budget.json") if name == "uniform_replay" else None
     with (root / "worker.log").open("a") as log, subprocess.Popen(
             cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1) as process:
         assert process.stdout is not None
@@ -118,8 +122,15 @@ def worker(name: str, days: int, ppm: int, original: dict, device: str) -> None:
             if match:
                 day = int(match.group(1))
                 attempt["day_finished_seconds"][str(day)] = stamp
-                fraction = (day * ARRIVALS + replay_total(ppm, day)) / (days * ARRIVALS + replay_total(ppm, days))
-                eta = stamp * (1 / fraction - 1)
+                due = days * ARRIVALS + replay_total(ppm, days)
+                done = day * ARRIVALS + replay_total(ppm, day)
+                if budget:
+                    measured = read_json(root / "records.json")[1:]
+                    update_seconds = sum(r["day"]["t_text"] for r in measured) / done
+                    daily_overhead = (budget["projected_overhead_seconds"] - attempt["base_finished_seconds"]) / days
+                    eta = (due - done) * update_seconds + (days - day) * daily_overhead
+                else:
+                    eta = stamp * (due / done - 1)
                 print(f"{name} [{'#' * (20 * day // days):<20}] day {day}/{days}, roughly {eta/60:.1f} minutes left", flush=True)
             if match or "beginning after night " in line:
                 attempt["seconds"] = stamp

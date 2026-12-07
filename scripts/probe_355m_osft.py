@@ -1,6 +1,7 @@
 """Measure useful repeat training and retention in a three-lesson, held-out OSFT diagnostic."""
 
 from contextlib import contextmanager
+from hashlib import sha256
 from pathlib import Path
 import time
 
@@ -89,6 +90,19 @@ def scores(model, heldout: dict) -> dict:
     return {name: cross_entropy(model, rows, 16) for name, rows in heldout.items()}
 
 
+def audit_inputs(study, lessons: tuple, heldout: dict) -> dict:
+    """Check exact passage contents across development training, development scoring and official evaluation."""
+    def hashes(rows):
+        return {sha256(row.numpy().tobytes()).digest() for row in rows}
+    train = set.union(*(hashes(day.train) for day in lessons))
+    dev = set.union(*(hashes(rows) for rows in heldout.values()))
+    official = set.union(*(hashes(rows) for rows in study.stream.data.evaluation.values()))
+    if len(dev) != 64 or len(train) != 1_824 or train & dev or official & dev or train & official:
+        raise ValueError("Duplicate or overlapping development passages")
+    return {"input_hashes": len(study.original["data_hashes"]), "dev_unique": len(dev), "training_unique": len(train),
+            "development_training_overlap": 0, "development_official_overlap": 0, "training_official_overlap": 0}
+
+
 def train_pass(model, optimizer, rows) -> float:
     """Read the same 608 passages once, in their archived order, and time all 38 updates."""
     model.parallel.synchronize()
@@ -102,8 +116,9 @@ def train_pass(model, optimizer, rows) -> float:
 def run() -> None:
     """Probe one, three and the affordable number of passes before a common second German lesson."""
     study = ArchivedStudy.load()
-    dutch, german = study.day(20), study.day(36)
+    dutch, german, following = (study.day(n) for n in (20, 36, 37))
     heldout = {"Dutch": dutch.holdout, "German": german.holdout}
+    write_json(RESULT / "input-audit.json", audit_inputs(study, (dutch, german, following), heldout))
     model = study.model()
     budget = read_json(Path("/budget/uniform-budget.json"))
     clock = read_json(Path("/budget/calibration/usage.json"))[0]
@@ -168,7 +183,6 @@ def run() -> None:
         print(f"[{'#' * min(20, int(20*total/max(1., available))):<20}] German pass {passes}, "
               f"{max(0.,available-total):.1f}s of training budget left, held-out {result['heldout']}", flush=True)
     # The two branches get identical follow-up data, step count and preserved subspace.
-    following = study.day(37)
     for n in sorted({3, affordable} if affordable and affordable != 3 else {1, 3}):
         with torch.no_grad():
             for name, p in trainable.items():
