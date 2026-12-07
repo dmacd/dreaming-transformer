@@ -18,7 +18,7 @@ from dreaming_transformer.dreams import score_pool, write_dreams
 from dreaming_transformer.evaluation import KLReference
 from dreaming_transformer.models import ModelFamily, load_learner
 from dreaming_transformer.parallel import Parallel
-from dreaming_transformer.randomness import generator
+from dreaming_transformer.randomness import DayRandomness, generator
 from dreaming_transformer.schedule import TINY
 from dreaming_transformer.snapshots import snapshot
 from dreaming_transformer.trainer import RunOptions, Trainer
@@ -106,6 +106,24 @@ class TrainingTests(unittest.TestCase):
             write_json(root / "night-0001.json", {"night": 1, "current_windows": []})
             with self.assertRaisesRegex(ValueError, "differ from the reference"):
                 ReplayArchive.load(stream, 0, 2, root)
+
+    def test_colab_replay_uses_archived_split_and_calibrated_fraction(self):
+        stream = fixture_stream(TINY, ModelFamily.create("tiny", None).vocab)
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            for night in (1, 2):
+                rng = torch.Generator().manual_seed(1_000_003 + 7919 * night)
+                day = stream.day(night, rng)
+                ids = [[DOMAINS[s], r] for s, r in zip(day.train_sources.tolist(), day.source_rows.tolist())]
+                write_json(root / f"night-{night:04d}.json", {"night": night, "current_windows": ids})
+                original = DayRandomness.create(0, night, torch.device("cpu"), 0, colab=True, nightly=True)
+                self.assertIs(original.split, original.text)
+            archive = ReplayArchive.load(stream, 0, 2, root, colab=True, ppm=500_000)
+            replay = [[e for e in day if e.kind == "replay"] for day in archive.days]
+            self.assertEqual([len(day) for day in replay], [4, 12])
+            self.assertTrue(all(max(e.windows) < e.stretch * TINY.batch_size for day in replay for e in day))
+            with self.assertRaisesRegex(ValueError, "differ from the reference"):
+                ReplayArchive.load(stream, 0, 2, root, ppm=500_000)
 
     @unittest.skipUnless(torch.cuda.is_available(), "CUDA is required for the FP16 writer")
     def test_fp16_samples_are_scored_by_the_bf16_anchor(self):

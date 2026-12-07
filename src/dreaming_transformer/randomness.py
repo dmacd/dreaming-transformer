@@ -20,6 +20,13 @@ def generator(
     return torch.Generator(device=device).manual_seed(value)
 
 
+def day_split_generator(seed: int, night: int, *, colab: bool) -> torch.Generator:
+    """Reproduce the protocol's shuffle before admitting a day's fresh windows."""
+    if colab:
+        return torch.Generator().manual_seed(1_000_003 * (seed + 1) + 7919 * night)
+    return generator(seed, night, "split")
+
+
 @dataclass
 class DayRandomness:
     seed: int
@@ -35,15 +42,15 @@ class DayRandomness:
     def create(
         cls, seed: int, night: int, device: torch.device, rank: int, *, colab: bool, nightly: bool,
     ) -> "DayRandomness":
+        split = day_split_generator(seed, night, colab=colab)
         if not colab:
             return cls(
                 seed, night, device, rank,
-                generator(seed, night, "split"),
+                split,
                 generator(seed, night, "text"),
                 generator(seed, night, "shuffle"),
             )
         base = seed + 1
-        split = torch.Generator().manual_seed(1_000_003 * base + 7919 * night)
         text = split if nightly else torch.Generator().manual_seed(5_000_011 * base + 7919 * night)
         dream_factor = 2_000_029 if nightly else 6_000_007
         dreams = torch.Generator(device=device).manual_seed(dream_factor * base + 104_729 * night)

@@ -11,7 +11,7 @@ from pathlib import Path
 import re
 import tomllib
 
-from .schedule import ARMS, Protocol, TINY, events, replay_batch_count
+from .schedule import ARMS, EXPERIMENT1_REPLAY_PPM, Protocol, TINY, events, replay_batch_count
 
 
 def _model_arguments(parser: argparse.ArgumentParser, *, required: bool) -> None:
@@ -49,6 +49,7 @@ def _parser() -> argparse.ArgumentParser:
     run.add_argument("--profile", choices=("tiny", "colab", "pdf"), default="tiny")
     run.add_argument("--data", type=Path)
     run.add_argument("--reference-batches", type=Path, help="reference arrival traces for uniform replay")
+    run.add_argument("--replay-ppm", type=int, help="precalibrated share of past passages in millionths per fresh arrival")
     run.add_argument("--output", type=Path, required=True)
     run.add_argument("--device", choices=("auto", "cuda", "cpu"), default="auto")
     run.add_argument("--precision", choices=("bf16", "fp32"))
@@ -150,8 +151,10 @@ def _run(args: argparse.Namespace) -> None:
         raise ValueError("Snapshot nights must lie within the planned run")
     if (args.arm == "uniform_replay") != (args.reference_batches is not None):
         raise ValueError("Uniform replay requires the reference run's batch directory")
-    if args.arm == "uniform_replay" and colab:
-        raise ValueError("Uniform replay uses the Experiment 1 arrival protocol")
+    if args.replay_ppm is not None and args.arm != "uniform_replay":
+        raise ValueError("Only uniform replay uses an archive sampling fraction")
+    if args.arm == "uniform_replay" and colab and args.replay_ppm is None:
+        raise ValueError("Use the replay fraction calibrated on the Colab model")
 
     with parallel_session(args.device) as parallel, run_lock(args.output, parallel):
         path = args.output / "manifest.json"
@@ -197,8 +200,9 @@ def _run(args: argparse.Namespace) -> None:
         }
         archive = None
         if args.reference_batches is not None:
-            archive = ReplayArchive.load(stream, args.seed, days, args.reference_batches)
-            identity["replay"] = {"fraction": 0.013734, "sampling": "uniform_without_replacement_per_arrival",
+            ppm = EXPERIMENT1_REPLAY_PPM if args.replay_ppm is None else args.replay_ppm
+            archive = ReplayArchive.load(stream, args.seed, days, args.reference_batches, colab=colab, ppm=ppm)
+            identity["replay"] = {"fraction": ppm / 1_000_000, "sampling": "uniform_without_replacement_per_arrival",
                                   "rng": "python.random.Random", "arrivals_sha256": archive.arrivals_sha256}
         if args.resume:
             if json.loads(path.read_text()) != identity:

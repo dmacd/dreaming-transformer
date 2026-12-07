@@ -322,7 +322,7 @@ class Trainer:
         text = passes * cfg.arrivals
         if self.archive is not None:
             text = cfg.arrivals
-            expected_replay = sum(map(replay_batch_count, range((night - 1) * text, night * text)))
+            expected_replay = sum(replay_batch_count(n, self.archive.ppm) for n in range((night - 1) * text, night * text))
             if record.steps["replay"] != expected_replay:
                 raise RuntimeError(f"Expected {expected_replay} replay updates on day {night}")
         actual = (record.steps["text"], record.steps["dream"], record.steps["rem"], sum(record.pool_sizes.values()))
