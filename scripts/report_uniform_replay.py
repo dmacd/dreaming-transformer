@@ -40,17 +40,25 @@ def verify_days(reference: Path, study: Path, through: int) -> tuple[list, list]
         raise ValueError("Incomplete daily measurements or a different starting model")
     if not all(math.isfinite(r["eval"][s]["ce"]) for records in (a, b) for r in records for s in SUBJECTS):
         raise ValueError("Nonfinite task loss")
+    fresh, replayed = verify_replay_updates(replay / "batches", dream / "batches", b, through, 13_734)
+    if through == 38 and (fresh, replayed) != (1444, 14307):
+        raise ValueError("Final update totals differ")
+    return a, b
+
+
+def verify_replay_updates(traces: Path, admissions: Path, records: list, through: int, ppm: int) -> tuple[int, int]:
+    """Reconstruct each fixed-fraction seed-0 draw from strictly earlier passages and check its update."""
     rng = Random(0)
     fresh, replayed = 0, 0
     for day in range(1, through + 1):
-        name = f"batches/night-{day:04d}.json"
-        trace = read(replay / name)
-        if trace["current_windows"] != read(dream / name)["current_windows"]:
+        name = f"night-{day:04d}.json"
+        trace = read(traces / name)
+        if trace["current_windows"] != read(admissions / name)["current_windows"]:
             raise ValueError(f"New arrivals differ on day {day}")
         updates = iter(trace["updates"])
         before = replayed
         for _ in range(38):
-            old_steps = math.floor(0.013734 * fresh + 0.5)
+            old_steps = (ppm * fresh + 500_000) // 1_000_000
             old = rng.sample(range(16 * fresh), 16 * old_steps)
             for start in range(0, len(old), 16):
                 if next(updates, None) != ["replay", None, old[start:start + 16]]:
@@ -59,13 +67,11 @@ def verify_days(reference: Path, study: Path, through: int) -> tuple[list, list]
                 raise ValueError(f"Fresh data differs at arrival {fresh + 1}")
             replayed += old_steps
             fresh += 1
-        row = b[day]
+        row = records[day]
         if next(updates, None) is not None or (row["text_batches"], row["replay_batches"], row["dream_batches"],
                                                 row["rem_batches"]) != (38, replayed - before, 0, 0):
             raise ValueError(f"Unexpected updates on day {day}")
-    if through == 38 and (fresh, replayed) != (1444, 14307):
-        raise ValueError("Final update totals differ")
-    return a, b
+    return fresh, replayed
 
 
 def verify(reference: Path, study: Path) -> tuple[list, list]:
@@ -89,13 +95,14 @@ def verify(reference: Path, study: Path) -> tuple[list, list]:
     return rows
 
 
-def task_endpoints(rows: tuple[list, list]) -> list:
+def task_endpoints(rows: tuple[list, ...]) -> list:
     """Read paired absolute losses at the last common day and give each subject equal weight."""
     endpoint = [(name, *(rr[-1]["eval"][domain]["ce"] for rr in rows)) for domain, name in SUBJECTS.items()]
-    return [*endpoint, ("Five-subject mean", mean(r[1] for r in endpoint), mean(r[2] for r in endpoint))]
+    return [*endpoint, ("Five-subject mean", *(mean(scores) for scores in zip(*(r[1:] for r in endpoint))))]
 
 
-def figures(output: Path, rows: tuple[list, list], calendar: list, endpoint: list) -> tuple[Path, Path]:
+def figures(output: Path, rows: tuple[list, ...], calendar: list, endpoint: list,
+            methods: tuple[str, ...] = METHODS) -> tuple[Path, Path]:
     """Draw a paired endpoint plot and a shared-day learning curve for each subject."""
     import matplotlib
     matplotlib.use("Agg")
@@ -103,22 +110,26 @@ def figures(output: Path, rows: tuple[list, list], calendar: list, endpoint: lis
     from matplotlib.lines import Line2D
     from matplotlib.patches import Patch
     last = rows[0][-1]["night"]
+    colors = (*COLORS, "#177865")[:len(methods)]
+    markers = ("o", "s", "^")[:len(methods)]
+    styles = ("-", "--", "-.")[:len(methods)]
+    offsets = (-.10, 0., .10) if len(methods) == 3 else (0., 0.)
 
     plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False,
                          "axes.labelcolor": "#262e36", "text.color": "#262e36"})
     handles = [Line2D([], [], marker=marker, color=color, label=method, lw=0)
-               for method, marker, color in zip(METHODS, ("o", "s"), COLORS)]
+               for method, marker, color in zip(methods, markers, colors, strict=True)]
     fig, ax = plt.subplots(figsize=(7.35, 3.3), layout="constrained")
-    for y, (label, dreaming, replay) in enumerate(endpoint):
-        ax.plot((dreaming, replay), (y, y), color="#b7bdc1", zorder=1)
-        for x, marker, color in zip((dreaming, replay), ("o", "s"), COLORS):
-            ax.scatter(x, y, marker=marker, color=color, s=42, zorder=2)
+    for y, (label, *scores) in enumerate(endpoint):
+        ax.plot((min(scores), max(scores)), (y, y), color="#b7bdc1", zorder=1)
+        for x, marker, color, offset in zip(scores, markers, colors, offsets, strict=True):
+            ax.scatter(x, y + offset, marker=marker, color=color, s=42, zorder=2)
     ax.set_yticks(range(len(endpoint)), [row[0] for row in endpoint])
     ax.axhline(4.5, lw=0.7, color="#c5c9ca")
     ax.invert_yaxis()
     ax.set_xlabel(f"Day-{last} held-out loss (nats per token, lower is better)")
     ax.grid(axis="x", color="#dde0e2", linewidth=0.6)
-    ax.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, 1), ncol=2, frameon=False)
+    ax.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, 1), ncol=len(methods), frameon=False)
     endpoint_file = output / "endpoint.png"
     fig.savefig(endpoint_file, dpi=185)
     plt.close(fig)
@@ -128,7 +139,7 @@ def figures(output: Path, rows: tuple[list, list], calendar: list, endpoint: lis
     for ax, (domain, name) in zip(axes, SUBJECTS.items()):
         for start, end in phases.get(domain, []):
             ax.axvspan(start - 0.5, end + 0.5, color="#e4eee0", linewidth=0)
-        for records, color, style in zip(rows, COLORS, ("-", "--")):
+        for records, color, style in zip(rows, colors, styles, strict=True):
             ax.plot(range(last + 1), [r["eval"][domain]["ce"] for r in records], color=color, ls=style, lw=1.8)
         ax.set_title(name, loc="left", fontsize=10, weight="bold", pad=2)
         ax.grid(axis="y", linewidth=0.45, alpha=0.55)
@@ -136,9 +147,10 @@ def figures(output: Path, rows: tuple[list, list], calendar: list, endpoint: lis
     axes[-1].set_xticks([*(d for d in (0, 6, 12, 18, 24, 30) if d < last), last])
     axes[-1].set_xlabel("Days of new data received")
     fig.supylabel("Held-out loss (nats per token)", fontsize=10)
-    lines = [Line2D([], [], color=c, ls=ls, label=m) for c, ls, m in zip(COLORS, ("-", "--"), METHODS)]
-    axes[0].legend(handles=[*lines, Patch(color="#e4eee0", label="New text from this subject")],
-                   loc="lower left", bbox_to_anchor=(0, 1.23), ncol=3, frameon=False, fontsize=9)
+    lines = [Line2D([], [], color=c, ls=ls, label=m) for c, ls, m in zip(colors, styles, methods, strict=True)]
+    fig.legend(handles=[*lines, Patch(color="#e4eee0", label="New text in subject")],
+               loc="outside upper center", ncol=len(methods)+1, frameon=False, fontsize=9,
+               columnspacing=1.1, handletextpad=.5)
     curve_file = output / "learning-curves.png"
     fig.savefig(curve_file, dpi=185)
     plt.close(fig)

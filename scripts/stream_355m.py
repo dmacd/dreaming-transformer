@@ -1,6 +1,7 @@
 """Shared model, admission checks, and evaluation for the archived Run 31 baselines."""
 
 from dataclasses import dataclass
+from hashlib import sha256
 import json
 from pathlib import Path
 
@@ -53,3 +54,17 @@ class ArchivedStudy:
         """Read out the same held-out next-token losses as the archived dreaming worker."""
         return {name: {"ce": cross_entropy(model, rows, self.stream.protocol.batch_size)}
                 for name, rows in self.stream.data.evaluation.items()}
+
+    def audit_text(self) -> dict:
+        """Count distinct complete training passages and exact overlaps with each held-out set."""
+        def hashes(rows):
+            return {sha256(row.numpy().tobytes()).digest() for row in rows}
+        counts = self.stream.protocol.training_windows * len(self.stream.days)
+        seen = set.union(*(hashes(self.day(n).train) for n in range(1, len(self.stream.days) + 1)))
+        return {"admitted_rows": counts, "unique_full_token_sequences": len(seen),
+                "exact_train_eval_overlap_by_set": {s: len(seen & hashes(rows))
+                                                    for s, rows in self.stream.data.evaluation.items()}}
+
+
+if __name__ == "__main__":
+    print(json.dumps(ArchivedStudy.load().audit_text(), indent=2))

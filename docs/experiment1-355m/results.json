@@ -1,0 +1,663 @@
+{
+  "model": "openai-community/gpt2-medium",
+  "revision": "6dcaa7a952f72f9298047fd5137cd6e4f05f41da",
+  "seed": 0,
+  "archive_sha256": "374d866d41d8d655060dab1a5eb3f2cac643a48a6a6a87e0fd7a0382665dd772",
+  "uniform": {
+    "target_clock": {
+      "container": "b217143d1626b776130a8f3f5e98c9f420e62f79defe0e54ae2cade6777d3bc7",
+      "launch_log_created_utc": "2026-11-18T01:04:05.684795+00:00",
+      "container_deleted_utc": "2026-11-18T02:04:50.265081+00:00"
+    },
+    "target_seconds": 3644.580286,
+    "calibration_seconds": 216.77359113306738,
+    "update_seconds": 0.22576340952531285,
+    "projected_overhead_seconds": 368.7206473191269,
+    "replay_ppm": 12541,
+    "fresh_updates": 1444,
+    "replay_updates": 13066,
+    "predicted_seconds": 3644.547719531416,
+    "arrival_sha256": "374d866d41d8d655060dab1a5eb3f2cac643a48a6a6a87e0fd7a0382665dd772"
+  },
+  "demand": {
+    "admitted": 23104,
+    "selected_passages": 102816,
+    "old_selections": 53,
+    "updates": 6426,
+    "specialist_updates": 4332,
+    "traces_sha256": "6c18dc475f6679d53db1e4a22bcff08098bcec8b1026dd1c0e5ade21b7ed37e5"
+  },
+  "total_seconds_on_one_l40s": {
+    "Nightly dreaming": 3644.580286,
+    "Uniform replay": 3648.4612524320837,
+    "Streaming RoD": 3643.579106267076
+  },
+  "day38_loss": {
+    "Python": {
+      "Nightly dreaming": 1.740937501192093,
+      "Uniform replay": 2.909256339073181,
+      "Streaming RoD": 1.781539499759674
+    },
+    "German": {
+      "Nightly dreaming": 2.8780715465545654,
+      "Uniform replay": 4.1454402804374695,
+      "Streaming RoD": 2.8431882560253143
+    },
+    "Dutch": {
+      "Nightly dreaming": 3.515968471765518,
+      "Uniform replay": 5.379994750022888,
+      "Streaming RoD": 4.273292779922485
+    },
+    "Biomedical abstracts": {
+      "Nightly dreaming": 2.9434955716133118,
+      "Uniform replay": 3.5814809799194336,
+      "Streaming RoD": 3.0951302647590637
+    },
+    "French": {
+      "Nightly dreaming": 3.4379119873046875,
+      "Uniform replay": 4.540714859962463,
+      "Streaming RoD": 3.649439662694931
+    },
+    "Five-subject mean": {
+      "Nightly dreaming": 2.9032770156860352,
+      "Uniform replay": 4.1113774418830875,
+      "Streaming RoD": 3.1285180926322935
+    }
+  },
+  "pretrained_loss": {
+    "Python": 2.703824818134308,
+    "German": 3.656212419271469,
+    "Dutch": 4.662443935871124,
+    "Biomedical abstracts": 2.9877471923828125,
+    "French": 3.778254449367523
+  },
+  "daily_training": [
+    {
+      "day": 1,
+      "new_passages_by_subject": {
+        "code": 608
+      },
+      "dreaming_real_updates": 114,
+      "dreaming_generated_updates": 274,
+      "uniform_old_updates": 0,
+      "rod_learner_updates": 175,
+      "rod_old_passages_selected": 3
+    },
+    {
+      "day": 2,
+      "new_passages_by_subject": {
+        "code": 608
+      },
+      "dreaming_real_updates": 114,
+      "dreaming_generated_updates": 274,
+      "uniform_old_updates": 36,
+      "rod_learner_updates": 174,
+      "rod_old_passages_selected": 0
+    },
+    {
+      "day": 3,
+      "new_passages_by_subject": {
+        "code": 608
+      },
+      "dreaming_real_updates": 114,
+      "dreaming_generated_updates": 274,
+      "uniform_old_updates": 38,
+      "rod_learner_updates": 174,
+      "rod_old_passages_selected": 0
+    },
+    {
+      "day": 4,
+      "new_passages_by_subject": {
+        "code": 608
+      },
+      "dreaming_real_updates": 114,
+      "dreaming_generated_updates": 274,
+      "uniform_old_updates": 70,
+      "rod_learner_updates": 174,
+      "rod_old_passages_selected": 0
+    },
+    {
+      "day": 5,
+      "new_passages_by_subject": {
+        "code": 608
+      },
+      "dreaming_real_updates": 114,
+      "dreaming_generated_updates": 274,
+      "uniform_old_updates": 76,
+      "rod_learner_updates": 174,
+      "rod_old_passages_selected": 1
+    },
+    {
+      "day": 6,
+      "new_passages_by_subject": {
+        "code": 608
+      },
+      "dreaming_real_updates": 114,
+      "dreaming_generated_updates": 274,
+      "uniform_old_updates": 104,
+      "rod_learner_updates": 160,
+      "rod_old_passages_selected": 0
+    },
+    {
+      "day": 7,
+      "new_passages_by_subject": {
+        "german": 608
+      },
+      "dreaming_real_updates": 114,
+      "dreaming_generated_updates": 274,
+      "uniform_old_updates": 114,
+      "rod_learner_updates": 174,
+      "rod_old_passages_selected": 3
+    },
+    {
+      "day": 8,
+      "new_passages_by_subject": {
+        "german": 608
+      },
+      "dreaming_real_updates": 114,
+      "dreaming_generated_updates": 274,
+      "uniform_old_updates": 138,
+      "rod_learner_updates": 174,
+      "rod_old_passages_selected": 4
+    },
+    {
+      "day": 9,
+      "new_passages_by_subject": {
+        "german": 608
+      },
+      "dreaming_real_updates": 114,
+      "dreaming_generated_updates": 274,
+      "uniform_old_updates": 152,
+      "rod_learner_updates": 174,
+      "rod_old_passages_selected": 1
+    },
+    {
+      "day": 10,
+      "new_passages_by_subject": {
+        "german": 608
+      },
+      "dreaming_real_updates": 114,
+      "dreaming_generated_updates": 274,
+      "uniform_old_updates": 173,
+      "rod_learner_updates": 174,
+      "rod_old_passages_selected": 0
+    },
+    {
+      "day": 11,
+      "new_passages_by_subject": {
+        "german": 608
+      },
+      "dreaming_real_updates": 114,
+      "dreaming_generated_updates": 274,
+      "uniform_old_updates": 190,
+      "rod_learner_updates": 174,
+      "rod_old_passages_selected": 0
+    },
+    {
+      "day": 12,
+      "new_passages_by_subject": {
+        "german": 608
+      },
+      "dreaming_real_updates": 114,
+      "dreaming_generated_updates": 274,
+      "uniform_old_updates": 207,
+      "rod_learner_updates": 154,
+      "rod_old_passages_selected": 0
+    },
+    {
+      "day": 13,
+      "new_passages_by_subject": {
+        "code": 608
+      },
+      "dreaming_real_updates": 114,
+      "dreaming_generated_updates": 274,
+      "uniform_old_updates": 228,
+      "rod_learner_updates": 173,
+      "rod_old_passages_selected": 1
+    },
+    {
+      "day": 14,
+      "new_passages_by_subject": {
+        "code": 608
+      },
+      "dreaming_real_updates": 114,
+      "dreaming_generated_updates": 274,
+      "uniform_old_updates": 241,
+      "rod_learner_updates": 174,
+      "rod_old_passages_selected": 1
+    },
+    {
+      "day": 15,
+      "new_passages_by_subject": {
+        "german": 458,
+        "dutch": 150
+      },
+      "dreaming_real_updates": 114,
+      "dreaming_generated_updates": 274,
+      "uniform_old_updates": 266,
+      "rod_learner_updates": 173,
+      "rod_old_passages_selected": 2
+    },
+    {
+      "day": 16,
+      "new_passages_by_subject": {
+        "dutch": 305,
+        "german": 303
+      },
+      "dreaming_real_updates": 114,
+      "dreaming_generated_updates": 274,
+      "uniform_old_updates": 275,
+      "rod_learner_updates": 173,
+      "rod_old_passages_selected": 1
+    },
+    {
+      "day": 17,
+      "new_passages_by_subject": {
+        "dutch": 459,
+        "german": 149
+      },
+      "dreaming_real_updates": 114,
+      "dreaming_generated_updates": 274,
+      "uniform_old_updates": 304,
+      "rod_learner_updates": 173,
+      "rod_old_passages_selected": 1
+    },
+    {
+      "day": 18,
+      "new_passages_by_subject": {
+        "dutch": 608
+      },
+      "dreaming_real_updates": 114,
+      "dreaming_generated_updates": 274,
+      "uniform_old_updates": 310,
+      "rod_learner_updates": 139,
+      "rod_old_passages_selected": 1
+    },
+    {
+      "day": 19,
+      "new_passages_by_subject": {
+        "dutch": 608
+      },
+      "dreaming_real_updates": 114,
+      "dreaming_generated_updates": 274,
+      "uniform_old_updates": 342,
+      "rod_learner_updates": 173,
+      "rod_old_passages_selected": 0
+    },
+    {
+      "day": 20,
+      "new_passages_by_subject": {
+        "dutch": 608
+      },
+      "dreaming_real_updates": 114,
+      "dreaming_generated_updates": 274,
+      "uniform_old_updates": 344,
+      "rod_learner_updates": 173,
+      "rod_old_passages_selected": 2
+    },
+    {
+      "day": 21,
+      "new_passages_by_subject": {
+        "pubmed": 608
+      },
+      "dreaming_real_updates": 114,
+      "dreaming_generated_updates": 274,
+      "uniform_old_updates": 380,
+      "rod_learner_updates": 173,
+      "rod_old_passages_selected": 2
+    },
+    {
+      "day": 22,
+      "new_passages_by_subject": {
+        "pubmed": 608
+      },
+      "dreaming_real_updates": 114,
+      "dreaming_generated_updates": 274,
+      "uniform_old_updates": 380,
+      "rod_learner_updates": 173,
+      "rod_old_passages_selected": 1
+    },
+    {
+      "day": 23,
+      "new_passages_by_subject": {
+        "pubmed": 608
+      },
+      "dreaming_real_updates": 114,
+      "dreaming_generated_updates": 274,
+      "uniform_old_updates": 416,
+      "rod_learner_updates": 173,
+      "rod_old_passages_selected": 0
+    },
+    {
+      "day": 24,
+      "new_passages_by_subject": {
+        "pubmed": 608
+      },
+      "dreaming_real_updates": 114,
+      "dreaming_generated_updates": 274,
+      "uniform_old_updates": 418,
+      "rod_learner_updates": 140,
+      "rod_old_passages_selected": 0
+    },
+    {
+      "day": 25,
+      "new_passages_by_subject": {
+        "pubmed": 608
+      },
+      "dreaming_real_updates": 114,
+      "dreaming_generated_updates": 274,
+      "uniform_old_updates": 451,
+      "rod_learner_updates": 174,
+      "rod_old_passages_selected": 0
+    },
+    {
+      "day": 26,
+      "new_passages_by_subject": {
+        "pubmed": 608
+      },
+      "dreaming_real_updates": 114,
+      "dreaming_generated_updates": 274,
+      "uniform_old_updates": 456,
+      "rod_learner_updates": 173,
+      "rod_old_passages_selected": 0
+    },
+    {
+      "day": 27,
+      "new_passages_by_subject": {
+        "french": 608
+      },
+      "dreaming_real_updates": 114,
+      "dreaming_generated_updates": 274,
+      "uniform_old_updates": 485,
+      "rod_learner_updates": 173,
+      "rod_old_passages_selected": 1
+    },
+    {
+      "day": 28,
+      "new_passages_by_subject": {
+        "pubmed": 308,
+        "code": 300
+      },
+      "dreaming_real_updates": 114,
+      "dreaming_generated_updates": 274,
+      "uniform_old_updates": 494,
+      "rod_learner_updates": 174,
+      "rod_old_passages_selected": 4
+    },
+    {
+      "day": 29,
+      "new_passages_by_subject": {
+        "code": 303,
+        "pubmed": 305
+      },
+      "dreaming_real_updates": 114,
+      "dreaming_generated_updates": 274,
+      "uniform_old_updates": 519,
+      "rod_learner_updates": 173,
+      "rod_old_passages_selected": 5
+    },
+    {
+      "day": 30,
+      "new_passages_by_subject": {
+        "code": 608
+      },
+      "dreaming_real_updates": 114,
+      "dreaming_generated_updates": 274,
+      "uniform_old_updates": 532,
+      "rod_learner_updates": 140,
+      "rod_old_passages_selected": 0
+    },
+    {
+      "day": 31,
+      "new_passages_by_subject": {
+        "code": 608
+      },
+      "dreaming_real_updates": 114,
+      "dreaming_generated_updates": 274,
+      "uniform_old_updates": 553,
+      "rod_learner_updates": 174,
+      "rod_old_passages_selected": 4
+    },
+    {
+      "day": 32,
+      "new_passages_by_subject": {
+        "code": 608
+      },
+      "dreaming_real_updates": 114,
+      "dreaming_generated_updates": 274,
+      "uniform_old_updates": 570,
+      "rod_learner_updates": 173,
+      "rod_old_passages_selected": 9
+    },
+    {
+      "day": 33,
+      "new_passages_by_subject": {
+        "code": 608
+      },
+      "dreaming_real_updates": 114,
+      "dreaming_generated_updates": 274,
+      "uniform_old_updates": 588,
+      "rod_learner_updates": 174,
+      "rod_old_passages_selected": 4
+    },
+    {
+      "day": 34,
+      "new_passages_by_subject": {
+        "code": 608
+      },
+      "dreaming_real_updates": 114,
+      "dreaming_generated_updates": 274,
+      "uniform_old_updates": 608,
+      "rod_learner_updates": 173,
+      "rod_old_passages_selected": 1
+    },
+    {
+      "day": 35,
+      "new_passages_by_subject": {
+        "code": 608
+      },
+      "dreaming_real_updates": 114,
+      "dreaming_generated_updates": 274,
+      "uniform_old_updates": 622,
+      "rod_learner_updates": 173,
+      "rod_old_passages_selected": 1
+    },
+    {
+      "day": 36,
+      "new_passages_by_subject": {
+        "german": 608
+      },
+      "dreaming_real_updates": 114,
+      "dreaming_generated_updates": 274,
+      "uniform_old_updates": 646,
+      "rod_learner_updates": 140,
+      "rod_old_passages_selected": 0
+    },
+    {
+      "day": 37,
+      "new_passages_by_subject": {
+        "german": 608
+      },
+      "dreaming_real_updates": 114,
+      "dreaming_generated_updates": 274,
+      "uniform_old_updates": 656,
+      "rod_learner_updates": 174,
+      "rod_old_passages_selected": 0
+    },
+    {
+      "day": 38,
+      "new_passages_by_subject": {
+        "german": 608
+      },
+      "dreaming_real_updates": 114,
+      "dreaming_generated_updates": 274,
+      "uniform_old_updates": 684,
+      "rod_learner_updates": 173,
+      "rod_old_passages_selected": 0
+    }
+  ],
+  "osft_development": {
+    "method": "fixed-rank OSFT",
+    "days_in_original_stream": [
+      20,
+      36,
+      37
+    ],
+    "german_learning_rate": 0.01,
+    "optimizer": "SGD",
+    "preserved_rank_fraction": 0.5,
+    "day_budget_seconds": 95.91000752631578,
+    "fixed_daily_seconds_estimate": 2.002987855420399,
+    "holdout_count_per_subject": 32,
+    "original": {
+      "Dutch": 4.673797607421875,
+      "German": 3.813504934310913
+    },
+    "passes": [
+      {
+        "count": 1,
+        "train_seconds": 10.509426560951397,
+        "cumulative_train_seconds": 10.509426560951397,
+        "affordable": true,
+        "heldout": {
+          "Dutch": 4.041521072387695,
+          "German": 3.7379965782165527
+        }
+      },
+      {
+        "count": 2,
+        "train_seconds": 10.514696142170578,
+        "cumulative_train_seconds": 21.024122703121975,
+        "affordable": true,
+        "heldout": {
+          "Dutch": 4.121635913848877,
+          "German": 3.67546010017395
+        }
+      },
+      {
+        "count": 3,
+        "train_seconds": 10.533025451004505,
+        "cumulative_train_seconds": 31.55714815412648,
+        "affordable": true,
+        "heldout": {
+          "Dutch": 4.154481887817383,
+          "German": 3.644425392150879
+        }
+      },
+      {
+        "count": 4,
+        "train_seconds": 10.548695454141125,
+        "cumulative_train_seconds": 42.105843608267605,
+        "affordable": true,
+        "heldout": {
+          "Dutch": 4.1742777824401855,
+          "German": 3.6232831478118896
+        }
+      },
+      {
+        "count": 5,
+        "train_seconds": 10.558993408922106,
+        "cumulative_train_seconds": 52.66483701718971,
+        "affordable": true,
+        "heldout": {
+          "Dutch": 4.191973686218262,
+          "German": 3.6065568923950195
+        }
+      },
+      {
+        "count": 6,
+        "train_seconds": 10.554821881931275,
+        "cumulative_train_seconds": 63.21965889912099,
+        "affordable": true,
+        "heldout": {
+          "Dutch": 4.20876932144165,
+          "German": 3.593302607536316
+        }
+      },
+      {
+        "count": 7,
+        "train_seconds": 10.564937036950141,
+        "cumulative_train_seconds": 73.78459593607113,
+        "affordable": true,
+        "heldout": {
+          "Dutch": 4.218844890594482,
+          "German": 3.5827476978302
+        }
+      }
+    ],
+    "following_lesson": {
+      "3": {
+        "heldout": {
+          "Dutch": 4.155987501144409,
+          "German": 3.6192771196365356
+        },
+        "train_seconds": 10.56446448317729
+      },
+      "7": {
+        "heldout": {
+          "Dutch": 4.209547281265259,
+          "German": 3.5659523010253906
+        },
+        "train_seconds": 10.55742032197304
+      }
+    },
+    "after_dutch": {
+      "Dutch": 3.724819540977478,
+      "German": 4.2677106857299805
+    },
+    "implementation": {
+      "peft_version": "0.22.0",
+      "converted_layers": 96,
+      "trainable_parameters": 201375744,
+      "max_conversion_logit_error": 8.392333984375e-05,
+      "max_adapter_logit_error": 6.866455078125e-05
+    },
+    "decomposition_and_install_seconds": 5.767855447018519,
+    "before_german": {
+      "Dutch": 3.7247118949890137,
+      "German": 4.268216371536255
+    },
+    "evaluation_seconds": 6.863239787053317,
+    "available_training_seconds": 81.27592443682354,
+    "projection_check": {
+      "U": {
+        "displacement_norm": 0.005767437629401684,
+        "protected_fraction": 0.0002394471163880393
+      },
+      "V": {
+        "displacement_norm": 0.0015636748867109418,
+        "protected_fraction": 0.0017018159801338087
+      }
+    },
+    "affordable_whole_passes": 7,
+    "complete": true,
+    "total_worker_seconds": 145.08640272682533,
+    "input_audit": {
+      "input_hashes": 14,
+      "dev_unique": 64,
+      "training_unique": 1824,
+      "development_training_overlap": 0,
+      "development_official_overlap": 0,
+      "training_official_overlap": 0
+    }
+  },
+  "records_sha256": {
+    "Nightly dreaming": "abe2584f8b01c1c58aed4a90b0662800d2c5cc32cb24436c856168978d0bc900",
+    "Uniform replay": "497b84ea1658e1cb7816d89e82ba77139867c8502391ef1f89e707e97891098f",
+    "Streaming RoD": "c88caa4aad5e26827eec8c860e76eb8f77858905425250d8ea7507602762ec62"
+  },
+  "passage_overlap_audit": {
+    "admitted_rows": 23104,
+    "unique_full_token_sequences": 23104,
+    "exact_train_eval_overlap_by_set": {
+      "c4": 0,
+      "code": 0,
+      "dutch": 0,
+      "french": 0,
+      "german": 0,
+      "pile": 0,
+      "pubmed": 0,
+      "web": 0
+    }
+  }
+}
