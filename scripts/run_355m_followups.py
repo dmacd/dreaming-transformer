@@ -1,4 +1,4 @@
-"""Run the OSFT development switch and the single-seed RoD comparison serially on snet-cluster."""
+"""Run the OSFT development switch and the two single-seed follow-ups serially on snet-cluster."""
 
 from datetime import datetime, timezone
 import fcntl
@@ -27,7 +27,7 @@ def launch(folder: str, script: str, original: dict) -> None:
     mounts = [(RELEASE, "/work"), (PROJECT / "cache", "/cache"),
               (PROJECT / "data/gpt2-medium-colab-rebuilt", "/data"), (DREAM, "/dream"), (ORDER, "/order"),
               (STUDY, "/budget")]
-    if folder == "osft-probe":
+    if folder in ("osft-probe", "osft"):
         mounts.append((package_dir, "/addons"))
     cmd = ["docker", "run", "--rm", "--network", "none", "--gpus", f"device={device}", "--shm-size=2g",
            "--user", f"{os.getuid()}:{os.getgid()}", "-e", "CUDA_DEVICE_ORDER=PCI_BUS_ID",
@@ -62,7 +62,8 @@ def run() -> None:
         if not (STUDY / "uniform-budget.json").exists():
             raise ValueError("Missing frozen GPU-time reference")
         failures = []
-        for folder, script in (("osft-probe", "probe_355m_osft"), ("demand_replay", "run_355m_demand")):
+        for folder, script in (("osft-probe", "probe_355m_osft"), ("demand_replay", "run_355m_demand"),
+                               ("osft", "run_355m_osft")):
             try:
                 launch(folder, script, original)
             except Exception as exc:
@@ -70,7 +71,9 @@ def run() -> None:
                 print(str(exc), flush=True)
         if failures:
             raise RuntimeError(". ".join(failures))
-        status(STUDY, "COMPLETE 355M OSFT development probe and 38-day streaming Replay on Demand")
+        if [r["night"] for r in read_json(STUDY / "osft/records.json")] != list(range(39)):
+            raise ValueError("Missing OSFT daily measurements")
+        status(STUDY, "COMPLETE 355M OSFT development probe, 38-day streaming Replay on Demand and 38-day OSFT")
 
 
 if __name__ == "__main__":
