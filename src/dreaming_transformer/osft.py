@@ -22,11 +22,30 @@ def precise():
         torch.set_float32_matmul_precision(previous)
 
 
+@torch.no_grad()
+def double_logits(network: nn.Module, example: torch.Tensor) -> torch.Tensor:
+    """Evaluate a short prefix in FP64 without modifying the learner's parameters or buffers."""
+    state = {name: value.double() for name, value in (*network.named_parameters(), *network.named_buffers())
+             if value.is_floating_point()}
+    return torch.func.functional_call(network, state, (example,), {"use_cache": False}).logits
+
+
+def check_predictions(before, after, before_double, network, example) -> tuple[float, float, float]:
+    """Check token distributions and use FP64 to resolve an FP32 logit discrepancy against the same limit."""
+    raw = (before - after).abs().max().item()
+    tv = .5 * (before.double().softmax(-1) - after.double().softmax(-1)).abs().sum(-1).max().item()
+    verified = raw if raw <= .001 else (before_double - double_logits(network, example)).abs().max().item()
+    if not (0 <= verified <= .001 and 0 <= tv <= .0001):
+        raise ValueError(f"OSFT prediction mismatch: FP32 error {raw}, checked error {verified}, maximum TV {tv}")
+    return raw, verified, tv
+
+
 def constrain(model: CausalModel, example: torch.Tensor) -> dict:
     """Check the GPT-2 projection orientation and unchanged predictions when attaching OSFT."""
     from peft import OSFConfig, get_peft_model
     with torch.no_grad(), precise():
         original = model.network(example, use_cache=False).logits
+        original_double = double_logits(model.network, example)
         layers = [(name, layer) for name, layer in model.network.named_modules() if isinstance(layer, Conv1D)]
         for name, layer in layers:
             parent, _, field = name.rpartition(".")
@@ -34,22 +53,29 @@ def constrain(model: CausalModel, example: torch.Tensor) -> dict:
             linear = nn.Linear(inputs, outputs, device=layer.weight.device, dtype=layer.weight.dtype)
             linear.weight.copy_(layer.weight.T)
             linear.bias.copy_(layer.bias)
+            if not (torch.equal(linear.weight.T, layer.weight) and torch.equal(linear.bias, layer.bias)):
+                raise ValueError(f"GPT-2 projection was copied incorrectly: {name}")
             setattr(model.network.get_submodule(parent), field, linear)
         converted = model.network(example, use_cache=False).logits
-        conversion_error = (original - converted).abs().max().item()
-    if len(layers) != 4 * model.family.config.n_layer or conversion_error > .001:
-        raise ValueError(f"Incorrect GPT-2 projection conversion, {len(layers)} modules, {conversion_error=}")
+        conversion = check_predictions(original, converted, original_double, model.network, example)
+    if len(layers) != 4 * model.family.config.n_layer:
+        raise ValueError(f"Incorrect GPT-2 projection count: {len(layers)}")
     del layers
     config = OSFConfig(target_modules=["c_attn", "c_proj", "c_fc"], effective_rank=.5)
     model.network = get_peft_model(model.network, config).eval()
     with torch.no_grad(), precise():
+        for layer in (layer for layer in model.network.modules() if hasattr(layer, "osf_svd_params")):
+            factors = layer.osf_svd_params["default"]
+            if any(not torch.equal(factors[f"{axis}_low"], getattr(layer, f"_osf_{axis}_low_init")["default"])
+                   for axis in ("U", "S", "V")):
+                raise ValueError("OSFT factors differ from their frozen copies before the first update")
         adapted = model.network(example, use_cache=False).logits
-        error = (original - adapted).abs().max().item()
-    if error > .001:
-        raise ValueError(f"OSFT changed initial FP32 logits by {error}")
+        adapter = check_predictions(original, adapted, original_double, model.network, example)
     return {"peft_version": version("peft"), "converted_layers": 4 * model.family.config.n_layer,
             "trainable_parameters": sum(p.numel() for p in model.network.parameters() if p.requires_grad),
-            "max_conversion_logit_error": conversion_error, "max_adapter_logit_error": error}
+            "max_conversion_logit_error": conversion[0], "checked_conversion_logit_error": conversion[1],
+            "max_conversion_tv": conversion[2], "max_adapter_logit_error": adapter[0],
+            "checked_adapter_logit_error": adapter[1], "max_adapter_tv": adapter[2]}
 
 
 @torch.no_grad()
@@ -79,10 +105,11 @@ def check_displacement(model: CausalModel) -> dict:
 
 
 @torch.no_grad()
-def materialize(model: CausalModel, example: torch.Tensor) -> float:
+def materialize(model: CausalModel, example: torch.Tensor) -> tuple[float, float, float]:
     """Merge learned factors into standard GPT-2 weights and check predictions across the transition."""
     with precise():
         reference = model.network(example, use_cache=False).logits
+        reference_double = double_logits(model.network, example)
         dense = model.network.merge_and_unload(safe_merge=True)
         # GPT-2's original Conv1D stores its projection weights transposed relative to nn.Linear.
         layers = [(name, layer) for name, layer in dense.named_modules()
@@ -98,7 +125,4 @@ def materialize(model: CausalModel, example: torch.Tensor) -> float:
             setattr(dense.get_submodule(parent), field, restored)
         model.network = dense.eval()
         result = dense(example, use_cache=False).logits
-        error = (reference - result).abs().max().item()
-    if not 0 <= error <= .001:
-        raise ValueError(f"Merging OSFT changed FP32 logits by {error}")
-    return error
+        return check_predictions(reference, result, reference_double, dense, example)

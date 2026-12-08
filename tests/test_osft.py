@@ -5,12 +5,27 @@ import torch
 
 from dreaming_transformer.demand_replay import text_update
 from dreaming_transformer.models import ModelFamily, load_learner
-from dreaming_transformer.osft import SGD_LR, check_displacement, constrain, materialize
+from dreaming_transformer.osft import SGD_LR, check_displacement, check_predictions, constrain, double_logits, materialize
 from dreaming_transformer.parallel import Parallel
 
 
 @unittest.skipUnless(find_spec("peft"), "requires the OSFT optional dependency")
 class OSFTTests(unittest.TestCase):
+    def test_probability_check_distinguishes_a_common_offset_from_a_prediction_change(self):
+        model = load_learner(ModelFamily.create("tiny", None), Parallel(torch.device("cpu")),
+                             bfloat16=False, initialization_seed=0)
+        prefix = torch.tensor([[2, 5, 8, 7]])
+        before = model.network(prefix, use_cache=False).logits.detach()
+        accurate = double_logits(model.network, prefix)
+        raw, verified, tv = check_predictions(before, before + .002, accurate, model.network, prefix)
+        self.assertGreater(raw, .001)
+        self.assertEqual(verified, 0)
+        self.assertLess(tv, 1.e-6)
+        perturbed = before.clone()
+        perturbed[..., 2] += 1.
+        with self.assertRaises(ValueError):
+            check_predictions(before, perturbed, accurate, model.network, prefix)
+
     def test_two_days_of_merges_restore_vanilla_gpt2(self):
         torch.set_num_threads(2)
         family = ModelFamily.create("tiny", None)

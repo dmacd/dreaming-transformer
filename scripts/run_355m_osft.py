@@ -98,7 +98,7 @@ def run() -> None:
         training = time.monotonic() - start
         start = time.monotonic()
         displacement = check_displacement(model)
-        merge_error = materialize(model, example)
+        merge_error, checked_merge, merge_tv = materialize(model, example)
         clock["merge"] = time.monotonic() - start
         start = time.monotonic()
         scores = study.eval(model)
@@ -108,7 +108,8 @@ def run() -> None:
         records.append({"night": number, "domain": day.spec.domain, "eval": scores,
                         "fresh_available": len(day.train), "learner_updates": updates, "decomposition_seconds": decomposition,
                         "training_seconds": training, "merge_seconds": clock["merge"], "evaluation_seconds": clock["evaluate"],
-                        "implementation": installed, "projection_check": displacement, "max_merge_logit_error": merge_error})
+                        "implementation": installed, "projection_check": displacement, "max_merge_logit_error": merge_error,
+                        "checked_merge_logit_error": checked_merge, "max_merge_tv": merge_tv})
         start = time.monotonic()
         temporary = recovery.with_suffix(".pt.part")
         with temporary.open("wb") as file:
