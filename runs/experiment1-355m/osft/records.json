@@ -1,0 +1,2155 @@
+[
+  {
+    "night": 0,
+    "eval": {
+      "c4": {
+        "ce": 3.3961042165756226
+      },
+      "code": {
+        "ce": 2.703824818134308
+      },
+      "dutch": {
+        "ce": 4.662443935871124
+      },
+      "french": {
+        "ce": 3.778254449367523
+      },
+      "german": {
+        "ce": 3.656212419271469
+      },
+      "pile": {
+        "ce": 3.227233588695526
+      },
+      "pubmed": {
+        "ce": 2.9877471923828125
+      },
+      "web": {
+        "ce": 3.3699871301651
+      }
+    }
+  },
+  {
+    "night": 1,
+    "domain": "code",
+    "eval": {
+      "c4": {
+        "ce": 3.387057512998581
+      },
+      "code": {
+        "ce": 2.102523922920227
+      },
+      "dutch": {
+        "ce": 4.634027540683746
+      },
+      "french": {
+        "ce": 3.725214660167694
+      },
+      "german": {
+        "ce": 3.585777372121811
+      },
+      "pile": {
+        "ce": 3.161282330751419
+      },
+      "pubmed": {
+        "ce": 2.9749427437782288
+      },
+      "web": {
+        "ce": 3.3881452083587646
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 294,
+    "decomposition_seconds": 5.768280516844243,
+    "training_seconds": 81.35215532407165,
+    "merge_seconds": 0.13793417299166322,
+    "evaluation_seconds": 4.103688910137862,
+    "implementation": {
+      "peft_version": "0.22.0",
+      "converted_layers": 96,
+      "trainable_parameters": 201375744,
+      "max_conversion_logit_error": 0.000152587890625,
+      "max_adapter_logit_error": 0.0001983642578125
+    },
+    "projection_check": {
+      "U": {
+        "displacement_norm": 0.04718032106757164,
+        "protected_fraction": 0.00010011749979344933
+      },
+      "V": {
+        "displacement_norm": 0.016797129064798355,
+        "protected_fraction": 0.0007260354270441866
+      }
+    },
+    "max_merge_logit_error": 0.00018548965454101562
+  },
+  {
+    "night": 2,
+    "domain": "code",
+    "eval": {
+      "c4": {
+        "ce": 3.391248434782028
+      },
+      "code": {
+        "ce": 1.935153141617775
+      },
+      "dutch": {
+        "ce": 4.638878226280212
+      },
+      "french": {
+        "ce": 3.7226185500621796
+      },
+      "german": {
+        "ce": 3.582422226667404
+      },
+      "pile": {
+        "ce": 3.1598836481571198
+      },
+      "pubmed": {
+        "ce": 2.97901913523674
+      },
+      "web": {
+        "ce": 3.4022158682346344
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 304,
+    "decomposition_seconds": 5.35971766198054,
+    "training_seconds": 84.3853430619929,
+    "merge_seconds": 0.12584282108582556,
+    "evaluation_seconds": 4.138177619082853,
+    "implementation": {
+      "peft_version": "0.22.0",
+      "converted_layers": 96,
+      "trainable_parameters": 201375744,
+      "max_conversion_logit_error": 7.772445678710938e-05,
+      "max_adapter_logit_error": 0.00010132789611816406
+    },
+    "projection_check": {
+      "U": {
+        "displacement_norm": 0.025160474702715874,
+        "protected_fraction": 0.00016698052861964868
+      },
+      "V": {
+        "displacement_norm": 0.00982777588069439,
+        "protected_fraction": 0.0009298287869495591
+      }
+    },
+    "max_merge_logit_error": 0.000164031982421875
+  },
+  {
+    "night": 3,
+    "domain": "code",
+    "eval": {
+      "c4": {
+        "ce": 3.3949466049671173
+      },
+      "code": {
+        "ce": 1.871797502040863
+      },
+      "dutch": {
+        "ce": 4.641480922698975
+      },
+      "french": {
+        "ce": 3.7283680737018585
+      },
+      "german": {
+        "ce": 3.588006615638733
+      },
+      "pile": {
+        "ce": 3.1589564085006714
+      },
+      "pubmed": {
+        "ce": 2.9819762110710144
+      },
+      "web": {
+        "ce": 3.410353034734726
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 304,
+    "decomposition_seconds": 5.357147881994024,
+    "training_seconds": 84.10853915684856,
+    "merge_seconds": 0.12728640483692288,
+    "evaluation_seconds": 4.157669443171471,
+    "implementation": {
+      "peft_version": "0.22.0",
+      "converted_layers": 96,
+      "trainable_parameters": 201375744,
+      "max_conversion_logit_error": 6.866455078125e-05,
+      "max_adapter_logit_error": 7.62939453125e-05
+    },
+    "projection_check": {
+      "U": {
+        "displacement_norm": 0.02039637602865696,
+        "protected_fraction": 0.00019993821821324428
+      },
+      "V": {
+        "displacement_norm": 0.008132963441312313,
+        "protected_fraction": 0.0010563726123801532
+      }
+    },
+    "max_merge_logit_error": 9.918212890625e-05
+  },
+  {
+    "night": 4,
+    "domain": "code",
+    "eval": {
+      "c4": {
+        "ce": 3.399336099624634
+      },
+      "code": {
+        "ce": 1.8079684674739838
+      },
+      "dutch": {
+        "ce": 4.643490672111511
+      },
+      "french": {
+        "ce": 3.7242020666599274
+      },
+      "german": {
+        "ce": 3.5868053138256073
+      },
+      "pile": {
+        "ce": 3.1522286236286163
+      },
+      "pubmed": {
+        "ce": 2.988618940114975
+      },
+      "web": {
+        "ce": 3.4084815979003906
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 304,
+    "decomposition_seconds": 5.360995223047212,
+    "training_seconds": 84.10223831585608,
+    "merge_seconds": 0.12745253392495215,
+    "evaluation_seconds": 4.124206175794825,
+    "implementation": {
+      "peft_version": "0.22.0",
+      "converted_layers": 96,
+      "trainable_parameters": 201375744,
+      "max_conversion_logit_error": 0.00016021728515625,
+      "max_adapter_logit_error": 0.0001220703125
+    },
+    "projection_check": {
+      "U": {
+        "displacement_norm": 0.01806299202144146,
+        "protected_fraction": 0.00022416791011493174
+      },
+      "V": {
+        "displacement_norm": 0.00763067277148366,
+        "protected_fraction": 0.0010980954995943367
+      }
+    },
+    "max_merge_logit_error": 0.000152587890625
+  },
+  {
+    "night": 5,
+    "domain": "code",
+    "eval": {
+      "c4": {
+        "ce": 3.40260311961174
+      },
+      "code": {
+        "ce": 1.7631087899208069
+      },
+      "dutch": {
+        "ce": 4.65119868516922
+      },
+      "french": {
+        "ce": 3.7289920449256897
+      },
+      "german": {
+        "ce": 3.5896559357643127
+      },
+      "pile": {
+        "ce": 3.1527591049671173
+      },
+      "pubmed": {
+        "ce": 2.990671694278717
+      },
+      "web": {
+        "ce": 3.4162570536136627
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 303,
+    "decomposition_seconds": 5.500293663935736,
+    "training_seconds": 84.05988440779038,
+    "merge_seconds": 0.12616408499889076,
+    "evaluation_seconds": 4.114106294931844,
+    "implementation": {
+      "peft_version": "0.22.0",
+      "converted_layers": 96,
+      "trainable_parameters": 201375744,
+      "max_conversion_logit_error": 0.000102996826171875,
+      "max_adapter_logit_error": 0.00017547607421875
+    },
+    "projection_check": {
+      "U": {
+        "displacement_norm": 0.019608767703175545,
+        "protected_fraction": 0.0002068941285406968
+      },
+      "V": {
+        "displacement_norm": 0.008111025206744671,
+        "protected_fraction": 0.0010472031409907308
+      }
+    },
+    "max_merge_logit_error": 0.000110626220703125
+  },
+  {
+    "night": 6,
+    "domain": "code",
+    "eval": {
+      "c4": {
+        "ce": 3.404476284980774
+      },
+      "code": {
+        "ce": 1.7415871918201447
+      },
+      "dutch": {
+        "ce": 4.650035738945007
+      },
+      "french": {
+        "ce": 3.7315099239349365
+      },
+      "german": {
+        "ce": 3.5889134109020233
+      },
+      "pile": {
+        "ce": 3.154499500989914
+      },
+      "pubmed": {
+        "ce": 2.9924954771995544
+      },
+      "web": {
+        "ce": 3.422802120447159
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 303,
+    "decomposition_seconds": 5.358924752101302,
+    "training_seconds": 84.06232379400171,
+    "merge_seconds": 0.12607269803993404,
+    "evaluation_seconds": 4.106185256969184,
+    "implementation": {
+      "peft_version": "0.22.0",
+      "converted_layers": 96,
+      "trainable_parameters": 201375744,
+      "max_conversion_logit_error": 0.0001068115234375,
+      "max_adapter_logit_error": 0.0002288818359375
+    },
+    "projection_check": {
+      "U": {
+        "displacement_norm": 0.016986245289444923,
+        "protected_fraction": 0.00023593167841844072
+      },
+      "V": {
+        "displacement_norm": 0.00703559210523963,
+        "protected_fraction": 0.0011665076359955733
+      }
+    },
+    "max_merge_logit_error": 0.0001373291015625
+  },
+  {
+    "night": 7,
+    "domain": "german",
+    "eval": {
+      "c4": {
+        "ce": 3.403120517730713
+      },
+      "code": {
+        "ce": 1.8054437637329102
+      },
+      "dutch": {
+        "ce": 4.616184234619141
+      },
+      "french": {
+        "ce": 3.6445098519325256
+      },
+      "german": {
+        "ce": 3.3924954533576965
+      },
+      "pile": {
+        "ce": 3.1432973742485046
+      },
+      "pubmed": {
+        "ce": 3.002467542886734
+      },
+      "web": {
+        "ce": 3.4022727608680725
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 304,
+    "decomposition_seconds": 5.356318955076858,
+    "training_seconds": 84.25804216810502,
+    "merge_seconds": 0.1255538600962609,
+    "evaluation_seconds": 4.302576511865482,
+    "implementation": {
+      "peft_version": "0.22.0",
+      "converted_layers": 96,
+      "trainable_parameters": 201375744,
+      "max_conversion_logit_error": 5.91278076171875e-05,
+      "max_adapter_logit_error": 3.4332275390625e-05
+    },
+    "projection_check": {
+      "U": {
+        "displacement_norm": 0.018471799790859222,
+        "protected_fraction": 0.00021763173302640916
+      },
+      "V": {
+        "displacement_norm": 0.007494553457945585,
+        "protected_fraction": 0.0011058403427713598
+      }
+    },
+    "max_merge_logit_error": 5.53131103515625e-05
+  },
+  {
+    "night": 8,
+    "domain": "german",
+    "eval": {
+      "c4": {
+        "ce": 3.4137666821479797
+      },
+      "code": {
+        "ce": 1.8497959673404694
+      },
+      "dutch": {
+        "ce": 4.63677054643631
+      },
+      "french": {
+        "ce": 3.654567688703537
+      },
+      "german": {
+        "ce": 3.342358559370041
+      },
+      "pile": {
+        "ce": 3.153482347726822
+      },
+      "pubmed": {
+        "ce": 3.015050083398819
+      },
+      "web": {
+        "ce": 3.417607069015503
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 301,
+    "decomposition_seconds": 5.357346181059256,
+    "training_seconds": 83.50505495304242,
+    "merge_seconds": 0.12675361894071102,
+    "evaluation_seconds": 4.1304255339782685,
+    "implementation": {
+      "peft_version": "0.22.0",
+      "converted_layers": 96,
+      "trainable_parameters": 201375744,
+      "max_conversion_logit_error": 3.814697265625e-05,
+      "max_adapter_logit_error": 4.00543212890625e-05
+    },
+    "projection_check": {
+      "U": {
+        "displacement_norm": 0.015130588784813881,
+        "protected_fraction": 0.0002600305562074543
+      },
+      "V": {
+        "displacement_norm": 0.005671486258506775,
+        "protected_fraction": 0.0013719427664436348
+      }
+    },
+    "max_merge_logit_error": 5.626678466796875e-05
+  },
+  {
+    "night": 9,
+    "domain": "german",
+    "eval": {
+      "c4": {
+        "ce": 3.4255274534225464
+      },
+      "code": {
+        "ce": 1.8903740346431732
+      },
+      "dutch": {
+        "ce": 4.670534551143646
+      },
+      "french": {
+        "ce": 3.6663893163204193
+      },
+      "german": {
+        "ce": 3.3034863770008087
+      },
+      "pile": {
+        "ce": 3.1689003109931946
+      },
+      "pubmed": {
+        "ce": 3.0341009199619293
+      },
+      "web": {
+        "ce": 3.439354509115219
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 303,
+    "decomposition_seconds": 5.364857924869284,
+    "training_seconds": 84.11954474286176,
+    "merge_seconds": 0.12614831211976707,
+    "evaluation_seconds": 4.100039705866948,
+    "implementation": {
+      "peft_version": "0.22.0",
+      "converted_layers": 96,
+      "trainable_parameters": 201375744,
+      "max_conversion_logit_error": 3.910064697265625e-05,
+      "max_adapter_logit_error": 5.340576171875e-05
+    },
+    "projection_check": {
+      "U": {
+        "displacement_norm": 0.013511749915778637,
+        "protected_fraction": 0.0002906803443961872
+      },
+      "V": {
+        "displacement_norm": 0.005266014486551285,
+        "protected_fraction": 0.0014657447793973303
+      }
+    },
+    "max_merge_logit_error": 0.000102996826171875
+  },
+  {
+    "night": 10,
+    "domain": "german",
+    "eval": {
+      "c4": {
+        "ce": 3.4404619336128235
+      },
+      "code": {
+        "ce": 1.9135591238737106
+      },
+      "dutch": {
+        "ce": 4.7246880531311035
+      },
+      "french": {
+        "ce": 3.676382005214691
+      },
+      "german": {
+        "ce": 3.277949094772339
+      },
+      "pile": {
+        "ce": 3.18368798494339
+      },
+      "pubmed": {
+        "ce": 3.046327829360962
+      },
+      "web": {
+        "ce": 3.4530292451381683
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 302,
+    "decomposition_seconds": 5.361590167041868,
+    "training_seconds": 84.21655945503153,
+    "merge_seconds": 0.12626350508071482,
+    "evaluation_seconds": 4.12613160489127,
+    "implementation": {
+      "peft_version": "0.22.0",
+      "converted_layers": 96,
+      "trainable_parameters": 201375744,
+      "max_conversion_logit_error": 4.57763671875e-05,
+      "max_adapter_logit_error": 6.29425048828125e-05
+    },
+    "projection_check": {
+      "U": {
+        "displacement_norm": 0.012930843979120255,
+        "protected_fraction": 0.00030201099198385624
+      },
+      "V": {
+        "displacement_norm": 0.004998968914151192,
+        "protected_fraction": 0.0015200880279615553
+      }
+    },
+    "max_merge_logit_error": 0.00011444091796875
+  },
+  {
+    "night": 11,
+    "domain": "german",
+    "eval": {
+      "c4": {
+        "ce": 3.451666235923767
+      },
+      "code": {
+        "ce": 1.9374079704284668
+      },
+      "dutch": {
+        "ce": 4.733963131904602
+      },
+      "french": {
+        "ce": 3.6851475834846497
+      },
+      "german": {
+        "ce": 3.255450189113617
+      },
+      "pile": {
+        "ce": 3.1966724395751953
+      },
+      "pubmed": {
+        "ce": 3.059748351573944
+      },
+      "web": {
+        "ce": 3.470838963985443
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 304,
+    "decomposition_seconds": 5.3564477080944926,
+    "training_seconds": 84.22206254699267,
+    "merge_seconds": 0.1262217320036143,
+    "evaluation_seconds": 4.142924451967701,
+    "implementation": {
+      "peft_version": "0.22.0",
+      "converted_layers": 96,
+      "trainable_parameters": 201375744,
+      "max_conversion_logit_error": 4.57763671875e-05,
+      "max_adapter_logit_error": 7.82012939453125e-05
+    },
+    "projection_check": {
+      "U": {
+        "displacement_norm": 0.012360841035842896,
+        "protected_fraction": 0.00031553341905554873
+      },
+      "V": {
+        "displacement_norm": 0.004738752264529467,
+        "protected_fraction": 0.0015963107504667912
+      }
+    },
+    "max_merge_logit_error": 0.00014495849609375
+  },
+  {
+    "night": 12,
+    "domain": "german",
+    "eval": {
+      "c4": {
+        "ce": 3.458550065755844
+      },
+      "code": {
+        "ce": 1.9598059803247452
+      },
+      "dutch": {
+        "ce": 4.770908772945404
+      },
+      "french": {
+        "ce": 3.6956407725811005
+      },
+      "german": {
+        "ce": 3.2325552701950073
+      },
+      "pile": {
+        "ce": 3.2057166695594788
+      },
+      "pubmed": {
+        "ce": 3.06732714176178
+      },
+      "web": {
+        "ce": 3.476651042699814
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 303,
+    "decomposition_seconds": 5.360205898992717,
+    "training_seconds": 84.00037815980613,
+    "merge_seconds": 0.1259672709275037,
+    "evaluation_seconds": 4.277666351059452,
+    "implementation": {
+      "peft_version": "0.22.0",
+      "converted_layers": 96,
+      "trainable_parameters": 201375744,
+      "max_conversion_logit_error": 6.103515625e-05,
+      "max_adapter_logit_error": 8.58306884765625e-05
+    },
+    "projection_check": {
+      "U": {
+        "displacement_norm": 0.01122620515525341,
+        "protected_fraction": 0.0003474839809492182
+      },
+      "V": {
+        "displacement_norm": 0.004612734075635672,
+        "protected_fraction": 0.001631655690121193
+      }
+    },
+    "max_merge_logit_error": 0.000171661376953125
+  },
+  {
+    "night": 13,
+    "domain": "code",
+    "eval": {
+      "c4": {
+        "ce": 3.3975061774253845
+      },
+      "code": {
+        "ce": 1.736705243587494
+      },
+      "dutch": {
+        "ce": 4.650392591953278
+      },
+      "french": {
+        "ce": 3.661484509706497
+      },
+      "german": {
+        "ce": 3.2624583542346954
+      },
+      "pile": {
+        "ce": 3.1261806190013885
+      },
+      "pubmed": {
+        "ce": 3.0048578679561615
+      },
+      "web": {
+        "ce": 3.4127029478549957
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 303,
+    "decomposition_seconds": 5.363250790163875,
+    "training_seconds": 83.94734097993933,
+    "merge_seconds": 0.12558921496383846,
+    "evaluation_seconds": 4.081016413867474,
+    "implementation": {
+      "peft_version": "0.22.0",
+      "converted_layers": 96,
+      "trainable_parameters": 201375744,
+      "max_conversion_logit_error": 8.392333984375e-05,
+      "max_adapter_logit_error": 0.0001220703125
+    },
+    "projection_check": {
+      "U": {
+        "displacement_norm": 0.021966321393847466,
+        "protected_fraction": 0.0001849192715596156
+      },
+      "V": {
+        "displacement_norm": 0.007964786142110825,
+        "protected_fraction": 0.0010635798998587954
+      }
+    },
+    "max_merge_logit_error": 0.00012969970703125
+  },
+  {
+    "night": 14,
+    "domain": "code",
+    "eval": {
+      "c4": {
+        "ce": 3.401850938796997
+      },
+      "code": {
+        "ce": 1.7316403836011887
+      },
+      "dutch": {
+        "ce": 4.642147898674011
+      },
+      "french": {
+        "ce": 3.6659399271011353
+      },
+      "german": {
+        "ce": 3.2790213525295258
+      },
+      "pile": {
+        "ce": 3.1291379928588867
+      },
+      "pubmed": {
+        "ce": 3.0059392750263214
+      },
+      "web": {
+        "ce": 3.4274256825447083
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 304,
+    "decomposition_seconds": 5.358192371902987,
+    "training_seconds": 84.29715863196179,
+    "merge_seconds": 0.1260486131068319,
+    "evaluation_seconds": 4.120801784098148,
+    "implementation": {
+      "peft_version": "0.22.0",
+      "converted_layers": 96,
+      "trainable_parameters": 201375744,
+      "max_conversion_logit_error": 0.00014495849609375,
+      "max_adapter_logit_error": 0.00014495849609375
+    },
+    "projection_check": {
+      "U": {
+        "displacement_norm": 0.014679054729640484,
+        "protected_fraction": 0.0002715403751043285
+      },
+      "V": {
+        "displacement_norm": 0.0060279397293925285,
+        "protected_fraction": 0.0013124421912869637
+      }
+    },
+    "max_merge_logit_error": 0.000213623046875
+  },
+  {
+    "night": 15,
+    "domain": "german75+dutch25",
+    "eval": {
+      "c4": {
+        "ce": 3.412796229124069
+      },
+      "code": {
+        "ce": 1.7870440781116486
+      },
+      "dutch": {
+        "ce": 4.399260252714157
+      },
+      "french": {
+        "ce": 3.6445634365081787
+      },
+      "german": {
+        "ce": 3.2305006086826324
+      },
+      "pile": {
+        "ce": 3.152369886636734
+      },
+      "pubmed": {
+        "ce": 3.0208482146263123
+      },
+      "web": {
+        "ce": 3.4248204231262207
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 303,
+    "decomposition_seconds": 5.3589121859986335,
+    "training_seconds": 84.29969007894397,
+    "merge_seconds": 0.1260777071584016,
+    "evaluation_seconds": 4.1346477759070694,
+    "implementation": {
+      "peft_version": "0.22.0",
+      "converted_layers": 96,
+      "trainable_parameters": 201375744,
+      "max_conversion_logit_error": 0.0001068115234375,
+      "max_adapter_logit_error": 0.0001068115234375
+    },
+    "projection_check": {
+      "U": {
+        "displacement_norm": 0.01366092823445797,
+        "protected_fraction": 0.00028746268635411985
+      },
+      "V": {
+        "displacement_norm": 0.00556573923677206,
+        "protected_fraction": 0.0013967427564775215
+      }
+    },
+    "max_merge_logit_error": 8.392333984375e-05
+  },
+  {
+    "night": 16,
+    "domain": "german50+dutch50",
+    "eval": {
+      "c4": {
+        "ce": 3.431157648563385
+      },
+      "code": {
+        "ce": 1.8075235486030579
+      },
+      "dutch": {
+        "ce": 4.250674188137054
+      },
+      "french": {
+        "ce": 3.662784218788147
+      },
+      "german": {
+        "ce": 3.23268061876297
+      },
+      "pile": {
+        "ce": 3.1685504019260406
+      },
+      "pubmed": {
+        "ce": 3.0371968746185303
+      },
+      "web": {
+        "ce": 3.439938724040985
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 304,
+    "decomposition_seconds": 5.357313629006967,
+    "training_seconds": 84.19426237000152,
+    "merge_seconds": 0.12609491497278214,
+    "evaluation_seconds": 4.0949921880383044,
+    "implementation": {
+      "peft_version": "0.22.0",
+      "converted_layers": 96,
+      "trainable_parameters": 201375744,
+      "max_conversion_logit_error": 6.866455078125e-05,
+      "max_adapter_logit_error": 4.1961669921875e-05
+    },
+    "projection_check": {
+      "U": {
+        "displacement_norm": 0.012819161638617516,
+        "protected_fraction": 0.0003048972480188122
+      },
+      "V": {
+        "displacement_norm": 0.004996030125766993,
+        "protected_fraction": 0.0015280065109583066
+      }
+    },
+    "max_merge_logit_error": 4.863739013671875e-05
+  },
+  {
+    "night": 17,
+    "domain": "german25+dutch75",
+    "eval": {
+      "c4": {
+        "ce": 3.4443527460098267
+      },
+      "code": {
+        "ce": 1.8161187022924423
+      },
+      "dutch": {
+        "ce": 4.113279193639755
+      },
+      "french": {
+        "ce": 3.6965585350990295
+      },
+      "german": {
+        "ce": 3.2532664835453033
+      },
+      "pile": {
+        "ce": 3.1827468872070312
+      },
+      "pubmed": {
+        "ce": 3.0540479719638824
+      },
+      "web": {
+        "ce": 3.454402446746826
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 304,
+    "decomposition_seconds": 5.3669177340343595,
+    "training_seconds": 84.26641901116818,
+    "merge_seconds": 0.12573570292443037,
+    "evaluation_seconds": 4.276713059982285,
+    "implementation": {
+      "peft_version": "0.22.0",
+      "converted_layers": 96,
+      "trainable_parameters": 201375744,
+      "max_conversion_logit_error": 0.0001373291015625,
+      "max_adapter_logit_error": 0.0001983642578125
+    },
+    "projection_check": {
+      "U": {
+        "displacement_norm": 0.012351945042610168,
+        "protected_fraction": 0.000316403621348339
+      },
+      "V": {
+        "displacement_norm": 0.004861173685640097,
+        "protected_fraction": 0.0015662325556280595
+      }
+    },
+    "max_merge_logit_error": 0.00020694732666015625
+  },
+  {
+    "night": 18,
+    "domain": "dutch",
+    "eval": {
+      "c4": {
+        "ce": 3.4766405522823334
+      },
+      "code": {
+        "ce": 1.8602228462696075
+      },
+      "dutch": {
+        "ce": 4.005268633365631
+      },
+      "french": {
+        "ce": 3.7599779069423676
+      },
+      "german": {
+        "ce": 3.354796290397644
+      },
+      "pile": {
+        "ce": 3.211713284254074
+      },
+      "pubmed": {
+        "ce": 3.0887179374694824
+      },
+      "web": {
+        "ce": 3.486934185028076
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 303,
+    "decomposition_seconds": 5.348834002157673,
+    "training_seconds": 84.01546218292788,
+    "merge_seconds": 0.12532766116783023,
+    "evaluation_seconds": 4.098848440917209,
+    "implementation": {
+      "peft_version": "0.22.0",
+      "converted_layers": 96,
+      "trainable_parameters": 201375744,
+      "max_conversion_logit_error": 5.340576171875e-05,
+      "max_adapter_logit_error": 8.58306884765625e-05
+    },
+    "projection_check": {
+      "U": {
+        "displacement_norm": 0.012435817159712315,
+        "protected_fraction": 0.00031314960495205257
+      },
+      "V": {
+        "displacement_norm": 0.0047650993801653385,
+        "protected_fraction": 0.001588412347424595
+      }
+    },
+    "max_merge_logit_error": 7.62939453125e-05
+  },
+  {
+    "night": 19,
+    "domain": "dutch",
+    "eval": {
+      "c4": {
+        "ce": 3.4990918338298798
+      },
+      "code": {
+        "ce": 1.8772564232349396
+      },
+      "dutch": {
+        "ce": 3.9314394295215607
+      },
+      "french": {
+        "ce": 3.814165085554123
+      },
+      "german": {
+        "ce": 3.4306581020355225
+      },
+      "pile": {
+        "ce": 3.2351242303848267
+      },
+      "pubmed": {
+        "ce": 3.10440331697464
+      },
+      "web": {
+        "ce": 3.5119036436080933
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 304,
+    "decomposition_seconds": 5.357520209858194,
+    "training_seconds": 84.25166526599787,
+    "merge_seconds": 0.12540948810055852,
+    "evaluation_seconds": 4.112785661127418,
+    "implementation": {
+      "peft_version": "0.22.0",
+      "converted_layers": 96,
+      "trainable_parameters": 201375744,
+      "max_conversion_logit_error": 9.1552734375e-05,
+      "max_adapter_logit_error": 9.1552734375e-05
+    },
+    "projection_check": {
+      "U": {
+        "displacement_norm": 0.011973172426223755,
+        "protected_fraction": 0.0003255832479928199
+      },
+      "V": {
+        "displacement_norm": 0.0044685411266982555,
+        "protected_fraction": 0.0016920487920689604
+      }
+    },
+    "max_merge_logit_error": 0.0001373291015625
+  },
+  {
+    "night": 20,
+    "domain": "dutch",
+    "eval": {
+      "c4": {
+        "ce": 3.50775682926178
+      },
+      "code": {
+        "ce": 1.85764841735363
+      },
+      "dutch": {
+        "ce": 3.8665329217910767
+      },
+      "french": {
+        "ce": 3.848494231700897
+      },
+      "german": {
+        "ce": 3.5277625620365143
+      },
+      "pile": {
+        "ce": 3.24086457490921
+      },
+      "pubmed": {
+        "ce": 3.1109843850135803
+      },
+      "web": {
+        "ce": 3.520002067089081
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 302,
+    "decomposition_seconds": 5.473168360069394,
+    "training_seconds": 83.90902511496097,
+    "merge_seconds": 0.12559728603810072,
+    "evaluation_seconds": 4.129509425954893,
+    "implementation": {
+      "peft_version": "0.22.0",
+      "converted_layers": 96,
+      "trainable_parameters": 201375744,
+      "max_conversion_logit_error": 0.0001068115234375,
+      "max_adapter_logit_error": 0.0001373291015625
+    },
+    "projection_check": {
+      "U": {
+        "displacement_norm": 0.011066132225096226,
+        "protected_fraction": 0.00035183167631263284
+      },
+      "V": {
+        "displacement_norm": 0.004308185540139675,
+        "protected_fraction": 0.0017383869900388122
+      }
+    },
+    "max_merge_logit_error": 0.00022125244140625
+  },
+  {
+    "night": 21,
+    "domain": "pubmed",
+    "eval": {
+      "c4": {
+        "ce": 3.403702825307846
+      },
+      "code": {
+        "ce": 1.8486793041229248
+      },
+      "dutch": {
+        "ce": 4.056073218584061
+      },
+      "french": {
+        "ce": 3.798248201608658
+      },
+      "german": {
+        "ce": 3.543595552444458
+      },
+      "pile": {
+        "ce": 3.1946927309036255
+      },
+      "pubmed": {
+        "ce": 2.8792199790477753
+      },
+      "web": {
+        "ce": 3.430823653936386
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 304,
+    "decomposition_seconds": 5.363365952158347,
+    "training_seconds": 84.26046773907728,
+    "merge_seconds": 0.12581598293036222,
+    "evaluation_seconds": 4.099852430168539,
+    "implementation": {
+      "peft_version": "0.22.0",
+      "converted_layers": 96,
+      "trainable_parameters": 201375744,
+      "max_conversion_logit_error": 8.296966552734375e-05,
+      "max_adapter_logit_error": 6.4849853515625e-05
+    },
+    "projection_check": {
+      "U": {
+        "displacement_norm": 0.027605097740888596,
+        "protected_fraction": 0.00015298607113529153
+      },
+      "V": {
+        "displacement_norm": 0.010174544528126717,
+        "protected_fraction": 0.0009110093550677749
+      }
+    },
+    "max_merge_logit_error": 0.0001220703125
+  },
+  {
+    "night": 22,
+    "domain": "pubmed",
+    "eval": {
+      "c4": {
+        "ce": 3.4098763167858124
+      },
+      "code": {
+        "ce": 1.8786907643079758
+      },
+      "dutch": {
+        "ce": 4.094011962413788
+      },
+      "french": {
+        "ce": 3.8195807337760925
+      },
+      "german": {
+        "ce": 3.5582780241966248
+      },
+      "pile": {
+        "ce": 3.207087755203247
+      },
+      "pubmed": {
+        "ce": 2.8691073060035706
+      },
+      "web": {
+        "ce": 3.430038422346115
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 304,
+    "decomposition_seconds": 5.351481445133686,
+    "training_seconds": 84.16893367213197,
+    "merge_seconds": 0.12509378092363477,
+    "evaluation_seconds": 4.264294214779511,
+    "implementation": {
+      "peft_version": "0.22.0",
+      "converted_layers": 96,
+      "trainable_parameters": 201375744,
+      "max_conversion_logit_error": 9.822845458984375e-05,
+      "max_adapter_logit_error": 6.4849853515625e-05
+    },
+    "projection_check": {
+      "U": {
+        "displacement_norm": 0.019925910979509354,
+        "protected_fraction": 0.00020427793679468102
+      },
+      "V": {
+        "displacement_norm": 0.007697310298681259,
+        "protected_fraction": 0.0010834913464192169
+      }
+    },
+    "max_merge_logit_error": 0.00010585784912109375
+  },
+  {
+    "night": 23,
+    "domain": "pubmed",
+    "eval": {
+      "c4": {
+        "ce": 3.413227081298828
+      },
+      "code": {
+        "ce": 1.8832410126924515
+      },
+      "dutch": {
+        "ce": 4.109892785549164
+      },
+      "french": {
+        "ce": 3.8194677531719208
+      },
+      "german": {
+        "ce": 3.5614815056324005
+      },
+      "pile": {
+        "ce": 3.213993936777115
+      },
+      "pubmed": {
+        "ce": 2.8643869757652283
+      },
+      "web": {
+        "ce": 3.439341813325882
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 303,
+    "decomposition_seconds": 5.357050471007824,
+    "training_seconds": 84.02536815591156,
+    "merge_seconds": 0.1252262310590595,
+    "evaluation_seconds": 4.1058454408776015,
+    "implementation": {
+      "peft_version": "0.22.0",
+      "converted_layers": 96,
+      "trainable_parameters": 201375744,
+      "max_conversion_logit_error": 6.103515625e-05,
+      "max_adapter_logit_error": 8.392333984375e-05
+    },
+    "projection_check": {
+      "U": {
+        "displacement_norm": 0.017831098288297653,
+        "protected_fraction": 0.00022513185185854263
+      },
+      "V": {
+        "displacement_norm": 0.007158831227570772,
+        "protected_fraction": 0.0011502959005261855
+      }
+    },
+    "max_merge_logit_error": 0.0002269744873046875
+  },
+  {
+    "night": 24,
+    "domain": "pubmed",
+    "eval": {
+      "c4": {
+        "ce": 3.4163050949573517
+      },
+      "code": {
+        "ce": 1.8695763051509857
+      },
+      "dutch": {
+        "ce": 4.113828778266907
+      },
+      "french": {
+        "ce": 3.8137058913707733
+      },
+      "german": {
+        "ce": 3.5521931052207947
+      },
+      "pile": {
+        "ce": 3.214977353811264
+      },
+      "pubmed": {
+        "ce": 2.8625824749469757
+      },
+      "web": {
+        "ce": 3.435479462146759
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 304,
+    "decomposition_seconds": 5.350659478921443,
+    "training_seconds": 84.22566324309446,
+    "merge_seconds": 0.12609373591840267,
+    "evaluation_seconds": 4.163593992823735,
+    "implementation": {
+      "peft_version": "0.22.0",
+      "converted_layers": 96,
+      "trainable_parameters": 201375744,
+      "max_conversion_logit_error": 7.62939453125e-05,
+      "max_adapter_logit_error": 4.1961669921875e-05
+    },
+    "projection_check": {
+      "U": {
+        "displacement_norm": 0.018150854855775833,
+        "protected_fraction": 0.00022388021708010566
+      },
+      "V": {
+        "displacement_norm": 0.007399389054626226,
+        "protected_fraction": 0.0011258164504986039
+      }
+    },
+    "max_merge_logit_error": 9.1552734375e-05
+  },
+  {
+    "night": 25,
+    "domain": "pubmed",
+    "eval": {
+      "c4": {
+        "ce": 3.4234964847564697
+      },
+      "code": {
+        "ce": 1.8798004388809204
+      },
+      "dutch": {
+        "ce": 4.1213230192661285
+      },
+      "french": {
+        "ce": 3.8217658400535583
+      },
+      "german": {
+        "ce": 3.5520424842834473
+      },
+      "pile": {
+        "ce": 3.218882828950882
+      },
+      "pubmed": {
+        "ce": 2.8583726286888123
+      },
+      "web": {
+        "ce": 3.4255898892879486
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 302,
+    "decomposition_seconds": 5.466901297913864,
+    "training_seconds": 84.00310085201636,
+    "merge_seconds": 0.1255104758311063,
+    "evaluation_seconds": 4.201491652987897,
+    "implementation": {
+      "peft_version": "0.22.0",
+      "converted_layers": 96,
+      "trainable_parameters": 201375744,
+      "max_conversion_logit_error": 0.000579833984375,
+      "max_adapter_logit_error": 0.00042724609375
+    },
+    "projection_check": {
+      "U": {
+        "displacement_norm": 0.017385588958859444,
+        "protected_fraction": 0.00023042610830629367
+      },
+      "V": {
+        "displacement_norm": 0.007045883685350418,
+        "protected_fraction": 0.001162088541212299
+      }
+    },
+    "max_merge_logit_error": 0.00048828125
+  },
+  {
+    "night": 26,
+    "domain": "pubmed",
+    "eval": {
+      "c4": {
+        "ce": 3.428259313106537
+      },
+      "code": {
+        "ce": 1.886468768119812
+      },
+      "dutch": {
+        "ce": 4.11714106798172
+      },
+      "french": {
+        "ce": 3.82521989941597
+      },
+      "german": {
+        "ce": 3.5523805618286133
+      },
+      "pile": {
+        "ce": 3.2238247096538544
+      },
+      "pubmed": {
+        "ce": 2.8576349020004272
+      },
+      "web": {
+        "ce": 3.4327144622802734
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 304,
+    "decomposition_seconds": 5.351732152979821,
+    "training_seconds": 84.27658713096753,
+    "merge_seconds": 0.12513965601101518,
+    "evaluation_seconds": 4.16759801004082,
+    "implementation": {
+      "peft_version": "0.22.0",
+      "converted_layers": 96,
+      "trainable_parameters": 201375744,
+      "max_conversion_logit_error": 0.0001201629638671875,
+      "max_adapter_logit_error": 8.7738037109375e-05
+    },
+    "projection_check": {
+      "U": {
+        "displacement_norm": 0.016600893810391426,
+        "protected_fraction": 0.0002415576621519215
+      },
+      "V": {
+        "displacement_norm": 0.0069737304002046585,
+        "protected_fraction": 0.0011705312850478085
+      }
+    },
+    "max_merge_logit_error": 6.866455078125e-05
+  },
+  {
+    "night": 27,
+    "domain": "french",
+    "eval": {
+      "c4": {
+        "ce": 3.4135935306549072
+      },
+      "code": {
+        "ce": 1.8554625660181046
+      },
+      "dutch": {
+        "ce": 4.09499853849411
+      },
+      "french": {
+        "ce": 3.474523276090622
+      },
+      "german": {
+        "ce": 3.432877838611603
+      },
+      "pile": {
+        "ce": 3.1560039818286896
+      },
+      "pubmed": {
+        "ce": 2.9096552431583405
+      },
+      "web": {
+        "ce": 3.41194149851799
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 296,
+    "decomposition_seconds": 5.992199328960851,
+    "training_seconds": 82.08281309017912,
+    "merge_seconds": 0.20058957301080227,
+    "evaluation_seconds": 4.130861639045179,
+    "implementation": {
+      "peft_version": "0.22.0",
+      "converted_layers": 96,
+      "trainable_parameters": 201375744,
+      "max_conversion_logit_error": 0.00057220458984375,
+      "checked_conversion_logit_error": 0.00057220458984375,
+      "max_conversion_tv": 3.053585970207991e-06,
+      "max_adapter_logit_error": 0.00164031982421875,
+      "checked_adapter_logit_error": 9.663381206337363e-13,
+      "max_adapter_tv": 2.8731783151320585e-06
+    },
+    "projection_check": {
+      "U": {
+        "displacement_norm": 0.016210857778787613,
+        "protected_fraction": 0.0002425833450101561
+      },
+      "V": {
+        "displacement_norm": 0.006700495257973671,
+        "protected_fraction": 0.0011994843495164848
+      }
+    },
+    "max_merge_logit_error": 6.103515625e-05,
+    "checked_merge_logit_error": 6.103515625e-05,
+    "max_merge_tv": 2.9673648948714754e-06
+  },
+  {
+    "night": 28,
+    "domain": "code50+pubmed50",
+    "eval": {
+      "c4": {
+        "ce": 3.3988108336925507
+      },
+      "code": {
+        "ce": 1.742993876338005
+      },
+      "dutch": {
+        "ce": 4.076561659574509
+      },
+      "french": {
+        "ce": 3.5252170860767365
+      },
+      "german": {
+        "ce": 3.41705122590065
+      },
+      "pile": {
+        "ce": 3.1321087181568146
+      },
+      "pubmed": {
+        "ce": 2.8633677065372467
+      },
+      "web": {
+        "ce": 3.4057293832302094
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 297,
+    "decomposition_seconds": 5.427799915894866,
+    "training_seconds": 82.45624075899832,
+    "merge_seconds": 0.19854861102066934,
+    "evaluation_seconds": 4.138846513116732,
+    "implementation": {
+      "peft_version": "0.22.0",
+      "converted_layers": 96,
+      "trainable_parameters": 201375744,
+      "max_conversion_logit_error": 0.0001220703125,
+      "checked_conversion_logit_error": 0.0001220703125,
+      "max_conversion_tv": 2.015847818901786e-06,
+      "max_adapter_logit_error": 8.7738037109375e-05,
+      "checked_adapter_logit_error": 8.7738037109375e-05,
+      "max_adapter_tv": 2.0024108404361136e-06
+    },
+    "projection_check": {
+      "U": {
+        "displacement_norm": 0.021306252107024193,
+        "protected_fraction": 0.00019011172540906503
+      },
+      "V": {
+        "displacement_norm": 0.008528288453817368,
+        "protected_fraction": 0.0010010486008315332
+      }
+    },
+    "max_merge_logit_error": 0.0001220703125,
+    "checked_merge_logit_error": 0.0001220703125,
+    "max_merge_tv": 2.2423503266561366e-06
+  },
+  {
+    "night": 29,
+    "domain": "code50+pubmed50",
+    "eval": {
+      "c4": {
+        "ce": 3.400427222251892
+      },
+      "code": {
+        "ce": 1.7338335514068604
+      },
+      "dutch": {
+        "ce": 4.076778888702393
+      },
+      "french": {
+        "ce": 3.5412754118442535
+      },
+      "german": {
+        "ce": 3.4305687844753265
+      },
+      "pile": {
+        "ce": 3.1327571868896484
+      },
+      "pubmed": {
+        "ce": 2.860589325428009
+      },
+      "web": {
+        "ce": 3.415198653936386
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 298,
+    "decomposition_seconds": 5.419164595892653,
+    "training_seconds": 82.42942199390382,
+    "merge_seconds": 0.19887262489646673,
+    "evaluation_seconds": 4.114229447906837,
+    "implementation": {
+      "peft_version": "0.22.0",
+      "converted_layers": 96,
+      "trainable_parameters": 201375744,
+      "max_conversion_logit_error": 0.00017547607421875,
+      "checked_conversion_logit_error": 0.00017547607421875,
+      "max_conversion_tv": 1.6669062143391744e-06,
+      "max_adapter_logit_error": 0.00022125244140625,
+      "checked_adapter_logit_error": 0.00022125244140625,
+      "max_adapter_tv": 2.0312809906320435e-06
+    },
+    "projection_check": {
+      "U": {
+        "displacement_norm": 0.018414806574583054,
+        "protected_fraction": 0.00021763681163747446
+      },
+      "V": {
+        "displacement_norm": 0.00765312509611249,
+        "protected_fraction": 0.001084599922194826
+      }
+    },
+    "max_merge_logit_error": 0.0002288818359375,
+    "checked_merge_logit_error": 0.0002288818359375,
+    "max_merge_tv": 1.1739648237090247e-06
+  },
+  {
+    "night": 30,
+    "domain": "code",
+    "eval": {
+      "c4": {
+        "ce": 3.3919723331928253
+      },
+      "code": {
+        "ce": 1.7246275693178177
+      },
+      "dutch": {
+        "ce": 4.0559515953063965
+      },
+      "french": {
+        "ce": 3.5359567403793335
+      },
+      "german": {
+        "ce": 3.4143092930316925
+      },
+      "pile": {
+        "ce": 3.1236467957496643
+      },
+      "pubmed": {
+        "ce": 2.874083995819092
+      },
+      "web": {
+        "ce": 3.409983605146408
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 298,
+    "decomposition_seconds": 5.421873695915565,
+    "training_seconds": 82.5404762760736,
+    "merge_seconds": 0.19905015896074474,
+    "evaluation_seconds": 4.164082349045202,
+    "implementation": {
+      "peft_version": "0.22.0",
+      "converted_layers": 96,
+      "trainable_parameters": 201375744,
+      "max_conversion_logit_error": 6.103515625e-05,
+      "checked_conversion_logit_error": 6.103515625e-05,
+      "max_conversion_tv": 3.2114297235890553e-06,
+      "max_adapter_logit_error": 6.103515625e-05,
+      "checked_adapter_logit_error": 6.103515625e-05,
+      "max_adapter_tv": 3.545846870888678e-06
+    },
+    "projection_check": {
+      "U": {
+        "displacement_norm": 0.015839265659451485,
+        "protected_fraction": 0.0002497490337429432
+      },
+      "V": {
+        "displacement_norm": 0.006880716420710087,
+        "protected_fraction": 0.0011694065870151823
+      }
+    },
+    "max_merge_logit_error": 0.00016021728515625,
+    "checked_merge_logit_error": 0.00016021728515625,
+    "max_merge_tv": 4.7353385347708496e-06
+  },
+  {
+    "night": 31,
+    "domain": "code",
+    "eval": {
+      "c4": {
+        "ce": 3.392551153898239
+      },
+      "code": {
+        "ce": 1.714319184422493
+      },
+      "dutch": {
+        "ce": 4.065335333347321
+      },
+      "french": {
+        "ce": 3.537803500890732
+      },
+      "german": {
+        "ce": 3.416807681322098
+      },
+      "pile": {
+        "ce": 3.1218312680721283
+      },
+      "pubmed": {
+        "ce": 2.883024573326111
+      },
+      "web": {
+        "ce": 3.407296270132065
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 296,
+    "decomposition_seconds": 5.571132766082883,
+    "training_seconds": 82.2350338739343,
+    "merge_seconds": 0.19938507000915706,
+    "evaluation_seconds": 4.234176300931722,
+    "implementation": {
+      "peft_version": "0.22.0",
+      "converted_layers": 96,
+      "trainable_parameters": 201375744,
+      "max_conversion_logit_error": 0.0001678466796875,
+      "checked_conversion_logit_error": 0.0001678466796875,
+      "max_conversion_tv": 6.326507899880619e-06,
+      "max_adapter_logit_error": 0.0001678466796875,
+      "checked_adapter_logit_error": 0.0001678466796875,
+      "max_adapter_tv": 3.332302226155635e-06
+    },
+    "projection_check": {
+      "U": {
+        "displacement_norm": 0.013884865678846836,
+        "protected_fraction": 0.00028136812292156604
+      },
+      "V": {
+        "displacement_norm": 0.006017711944878101,
+        "protected_fraction": 0.0012957865417774967
+      }
+    },
+    "max_merge_logit_error": 0.00014495849609375,
+    "checked_merge_logit_error": 0.00014495849609375,
+    "max_merge_tv": 3.3417614946972028e-06
+  },
+  {
+    "night": 32,
+    "domain": "code",
+    "eval": {
+      "c4": {
+        "ce": 3.3994422554969788
+      },
+      "code": {
+        "ce": 1.7104874402284622
+      },
+      "dutch": {
+        "ce": 4.064712107181549
+      },
+      "french": {
+        "ce": 3.5483201444149017
+      },
+      "german": {
+        "ce": 3.409409910440445
+      },
+      "pile": {
+        "ce": 3.1272206604480743
+      },
+      "pubmed": {
+        "ce": 2.894802361726761
+      },
+      "web": {
+        "ce": 3.413236290216446
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 297,
+    "decomposition_seconds": 5.421176356030628,
+    "training_seconds": 82.32653222396038,
+    "merge_seconds": 0.19889019592665136,
+    "evaluation_seconds": 4.194660019828007,
+    "implementation": {
+      "peft_version": "0.22.0",
+      "converted_layers": 96,
+      "trainable_parameters": 201375744,
+      "max_conversion_logit_error": 9.1552734375e-05,
+      "checked_conversion_logit_error": 9.1552734375e-05,
+      "max_conversion_tv": 5.219898492827899e-06,
+      "max_adapter_logit_error": 0.000133514404296875,
+      "checked_adapter_logit_error": 0.000133514404296875,
+      "max_adapter_tv": 5.0294664083841015e-06
+    },
+    "projection_check": {
+      "U": {
+        "displacement_norm": 0.014388496056199074,
+        "protected_fraction": 0.00027239928450695586
+      },
+      "V": {
+        "displacement_norm": 0.006135992240160704,
+        "protected_fraction": 0.0012815682927178177
+      }
+    },
+    "max_merge_logit_error": 0.00016021728515625,
+    "checked_merge_logit_error": 0.00016021728515625,
+    "max_merge_tv": 4.520115023005357e-06
+  },
+  {
+    "night": 33,
+    "domain": "code",
+    "eval": {
+      "c4": {
+        "ce": 3.3986756205558777
+      },
+      "code": {
+        "ce": 1.7049351930618286
+      },
+      "dutch": {
+        "ce": 4.063528299331665
+      },
+      "french": {
+        "ce": 3.5579447746276855
+      },
+      "german": {
+        "ce": 3.411809593439102
+      },
+      "pile": {
+        "ce": 3.1235347986221313
+      },
+      "pubmed": {
+        "ce": 2.8996084332466125
+      },
+      "web": {
+        "ce": 3.42057666182518
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 296,
+    "decomposition_seconds": 5.431890853215009,
+    "training_seconds": 82.13914923998527,
+    "merge_seconds": 0.1993771290872246,
+    "evaluation_seconds": 4.096276096068323,
+    "implementation": {
+      "peft_version": "0.22.0",
+      "converted_layers": 96,
+      "trainable_parameters": 201375744,
+      "max_conversion_logit_error": 0.0001678466796875,
+      "checked_conversion_logit_error": 0.0001678466796875,
+      "max_conversion_tv": 2.3682075930401802e-06,
+      "max_adapter_logit_error": 0.000457763671875,
+      "checked_adapter_logit_error": 0.000457763671875,
+      "max_adapter_tv": 2.4268384305330036e-06
+    },
+    "projection_check": {
+      "U": {
+        "displacement_norm": 0.015339975245296955,
+        "protected_fraction": 0.0002569473715912643
+      },
+      "V": {
+        "displacement_norm": 0.006599188316613436,
+        "protected_fraction": 0.0012002543941340208
+      }
+    },
+    "max_merge_logit_error": 0.000274658203125,
+    "checked_merge_logit_error": 0.000274658203125,
+    "max_merge_tv": 5.302607978519223e-06
+  },
+  {
+    "night": 34,
+    "domain": "code",
+    "eval": {
+      "c4": {
+        "ce": 3.4023872017860413
+      },
+      "code": {
+        "ce": 1.7005694508552551
+      },
+      "dutch": {
+        "ce": 4.062091588973999
+      },
+      "french": {
+        "ce": 3.556464821100235
+      },
+      "german": {
+        "ce": 3.4076695144176483
+      },
+      "pile": {
+        "ce": 3.1223410069942474
+      },
+      "pubmed": {
+        "ce": 2.9035424292087555
+      },
+      "web": {
+        "ce": 3.416307806968689
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 298,
+    "decomposition_seconds": 5.422736495966092,
+    "training_seconds": 82.64347261888906,
+    "merge_seconds": 0.19811022514477372,
+    "evaluation_seconds": 4.109306752914563,
+    "implementation": {
+      "peft_version": "0.22.0",
+      "converted_layers": 96,
+      "trainable_parameters": 201375744,
+      "max_conversion_logit_error": 0.0001678466796875,
+      "checked_conversion_logit_error": 0.0001678466796875,
+      "max_conversion_tv": 3.2480545066102324e-06,
+      "max_adapter_logit_error": 0.0001983642578125,
+      "checked_adapter_logit_error": 0.0001983642578125,
+      "max_adapter_tv": 2.738476547074459e-06
+    },
+    "projection_check": {
+      "U": {
+        "displacement_norm": 0.014229870401322842,
+        "protected_fraction": 0.0002762491322868556
+      },
+      "V": {
+        "displacement_norm": 0.006036479491740465,
+        "protected_fraction": 0.0012958548341132437
+      }
+    },
+    "max_merge_logit_error": 0.00018310546875,
+    "checked_merge_logit_error": 0.00018310546875,
+    "max_merge_tv": 3.3444700332663613e-06
+  },
+  {
+    "night": 35,
+    "domain": "code",
+    "eval": {
+      "c4": {
+        "ce": 3.409285306930542
+      },
+      "code": {
+        "ce": 1.7013562470674515
+      },
+      "dutch": {
+        "ce": 4.059245139360428
+      },
+      "french": {
+        "ce": 3.5617050230503082
+      },
+      "german": {
+        "ce": 3.4089823365211487
+      },
+      "pile": {
+        "ce": 3.133092910051346
+      },
+      "pubmed": {
+        "ce": 2.9048196971416473
+      },
+      "web": {
+        "ce": 3.4243378937244415
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 298,
+    "decomposition_seconds": 5.41884156409651,
+    "training_seconds": 82.45562682813033,
+    "merge_seconds": 0.2328493359964341,
+    "evaluation_seconds": 4.149742180947214,
+    "implementation": {
+      "peft_version": "0.22.0",
+      "converted_layers": 96,
+      "trainable_parameters": 201375744,
+      "max_conversion_logit_error": 0.00031280517578125,
+      "checked_conversion_logit_error": 0.00031280517578125,
+      "max_conversion_tv": 3.4103116462114045e-06,
+      "max_adapter_logit_error": 0.0002288818359375,
+      "checked_adapter_logit_error": 0.0002288818359375,
+      "max_adapter_tv": 3.1259937048217404e-06
+    },
+    "projection_check": {
+      "U": {
+        "displacement_norm": 0.014119957573711872,
+        "protected_fraction": 0.00027787442912829925
+      },
+      "V": {
+        "displacement_norm": 0.005845633801072836,
+        "protected_fraction": 0.001331497149617518
+      }
+    },
+    "max_merge_logit_error": 0.004638671875,
+    "checked_merge_logit_error": 0.0009809265415583468,
+    "max_merge_tv": 3.918034021883795e-06
+  },
+  {
+    "night": 36,
+    "domain": "german",
+    "eval": {
+      "c4": {
+        "ce": 3.431892454624176
+      },
+      "code": {
+        "ce": 1.7338008731603622
+      },
+      "dutch": {
+        "ce": 4.198076695203781
+      },
+      "french": {
+        "ce": 3.5667625963687897
+      },
+      "german": {
+        "ce": 3.2200182378292084
+      },
+      "pile": {
+        "ce": 3.148990720510483
+      },
+      "pubmed": {
+        "ce": 2.9234905540943146
+      },
+      "web": {
+        "ce": 3.4315296411514282
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 296,
+    "decomposition_seconds": 5.562864498002455,
+    "training_seconds": 82.37924410915002,
+    "merge_seconds": 0.1988881640136242,
+    "evaluation_seconds": 4.149431329919025,
+    "implementation": {
+      "peft_version": "0.22.0",
+      "converted_layers": 96,
+      "trainable_parameters": 201375744,
+      "max_conversion_logit_error": 0.00012969970703125,
+      "checked_conversion_logit_error": 0.00012969970703125,
+      "max_conversion_tv": 7.381184330491039e-06,
+      "max_adapter_logit_error": 0.00011444091796875,
+      "checked_adapter_logit_error": 0.00011444091796875,
+      "max_adapter_tv": 5.268717912052559e-06
+    },
+    "projection_check": {
+      "U": {
+        "displacement_norm": 0.012930911034345627,
+        "protected_fraction": 0.00030002309714646807
+      },
+      "V": {
+        "displacement_norm": 0.005455889273434877,
+        "protected_fraction": 0.00139198138551426
+      }
+    },
+    "max_merge_logit_error": 0.000152587890625,
+    "checked_merge_logit_error": 0.000152587890625,
+    "max_merge_tv": 5.494588570837946e-06
+  },
+  {
+    "night": 37,
+    "domain": "german",
+    "eval": {
+      "c4": {
+        "ce": 3.4453929364681244
+      },
+      "code": {
+        "ce": 1.75055992603302
+      },
+      "dutch": {
+        "ce": 4.234854847192764
+      },
+      "french": {
+        "ce": 3.5837850868701935
+      },
+      "german": {
+        "ce": 3.1983741521835327
+      },
+      "pile": {
+        "ce": 3.1648768186569214
+      },
+      "pubmed": {
+        "ce": 2.9352704882621765
+      },
+      "web": {
+        "ce": 3.452200174331665
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 297,
+    "decomposition_seconds": 5.4216548160184175,
+    "training_seconds": 82.42448927205987,
+    "merge_seconds": 0.19830984598957002,
+    "evaluation_seconds": 4.134942507836968,
+    "implementation": {
+      "peft_version": "0.22.0",
+      "converted_layers": 96,
+      "trainable_parameters": 201375744,
+      "max_conversion_logit_error": 0.00012969970703125,
+      "checked_conversion_logit_error": 0.00012969970703125,
+      "max_conversion_tv": 4.130444668264285e-06,
+      "max_adapter_logit_error": 0.0001373291015625,
+      "checked_adapter_logit_error": 0.0001373291015625,
+      "max_adapter_tv": 3.0009920835884362e-06
+    },
+    "projection_check": {
+      "U": {
+        "displacement_norm": 0.010887986980378628,
+        "protected_fraction": 0.00035386173175151297
+      },
+      "V": {
+        "displacement_norm": 0.004327802453190088,
+        "protected_fraction": 0.0017108086224167827
+      }
+    },
+    "max_merge_logit_error": 0.0001678466796875,
+    "checked_merge_logit_error": 0.0001678466796875,
+    "max_merge_tv": 4.941346624166548e-06
+  },
+  {
+    "night": 38,
+    "domain": "german",
+    "eval": {
+      "c4": {
+        "ce": 3.4540961384773254
+      },
+      "code": {
+        "ce": 1.7590930610895157
+      },
+      "dutch": {
+        "ce": 4.30440491437912
+      },
+      "french": {
+        "ce": 3.5961609184741974
+      },
+      "german": {
+        "ce": 3.1742627024650574
+      },
+      "pile": {
+        "ce": 3.171163022518158
+      },
+      "pubmed": {
+        "ce": 2.948633909225464
+      },
+      "web": {
+        "ce": 3.458537369966507
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 297,
+    "decomposition_seconds": 5.42840011883527,
+    "training_seconds": 82.61227372800931,
+    "merge_seconds": 0.20005927607417107,
+    "evaluation_seconds": 4.205900066066533,
+    "implementation": {
+      "peft_version": "0.22.0",
+      "converted_layers": 96,
+      "trainable_parameters": 201375744,
+      "max_conversion_logit_error": 9.918212890625e-05,
+      "checked_conversion_logit_error": 9.918212890625e-05,
+      "max_conversion_tv": 5.44913529080959e-06,
+      "max_adapter_logit_error": 9.918212890625e-05,
+      "checked_adapter_logit_error": 9.918212890625e-05,
+      "max_adapter_tv": 5.691199978769743e-06
+    },
+    "projection_check": {
+      "U": {
+        "displacement_norm": 0.01043438259512186,
+        "protected_fraction": 0.00036980163849115297
+      },
+      "V": {
+        "displacement_norm": 0.004299589898437262,
+        "protected_fraction": 0.001722386502409648
+      }
+    },
+    "max_merge_logit_error": 9.1552734375e-05,
+    "checked_merge_logit_error": 9.1552734375e-05,
+    "max_merge_tv": 3.79813820767113e-06
+  }
+]

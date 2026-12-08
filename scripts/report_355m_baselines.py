@@ -1,4 +1,4 @@
-"""Audit the 355M arrival traces and publish the final losses, learning curves and OSFT diagnostic."""
+"""Audit the four 355M training histories and publish their losses, learning curves and GPU times."""
 
 from collections import Counter
 import csv
@@ -17,7 +17,7 @@ STUDY = REPO / "runs/experiment1-355m"
 DREAM = REPO / "runs/phase0-evidence/colab/gpt2-medium/finetune_free"
 ORDER = REPO / "runs/experiment2-355m/tau-776/seed-0/batches"
 OUTPUT = REPO / "docs/experiment1-355m"
-METHODS = ("Nightly dreaming", "Uniform replay", "Streaming RoD")
+METHODS = ("Nightly dreaming", "Uniform replay", "Streaming RoD", "Fixed-rank OSFT")
 
 
 def archive_calendar() -> list:
@@ -74,13 +74,56 @@ def verify_demand(path: Path, records: list) -> dict:
             "traces_sha256": digest.hexdigest()}
 
 
+def verify_osft(path: Path, records: list, expected_trainable: int) -> dict:
+    """Check every current-day pass, measured subspace displacement and dense-model merge."""
+    digest = sha256()
+    updates = 0
+    for day in records[1:]:
+        number = day["night"]
+        trace = (path / "batches" / f"day-{number:02d}.jsonl").read_bytes()
+        digest.update(trace)
+        batches = [json.loads(line) for line in trace.splitlines()]
+        count = len(batches)
+        if count != day["learner_updates"] or count < 38 or day["fresh_available"] != 608:
+            raise ValueError(f"Incomplete OSFT training on day {number}")
+        if any(len(b["rows"]) != 16 or not math.isfinite(b["loss"]) for b in batches):
+            raise ValueError(f"Invalid OSFT batch on day {number}")
+        indices = [i for batch in batches for i in batch["rows"]]
+        if indices[:608] != list(range(608)):
+            raise ValueError(f"OSFT changed first-pass admissions on day {number}")
+        for offset in range(608, len(indices), 608):
+            order = indices[offset:offset + 608]
+            if len(set(order)) != len(order) or any(not 0 <= i < 608 for i in order):
+                raise ValueError(f"OSFT reread outside the current-day shuffle on day {number}")
+        installed = day["implementation"]
+        # The first 26 checkpoints recorded the FP32 gate. Recovery also recorded FP64 on an FP32 discrepancy.
+        checked = [installed.get(f"checked_{stage}_logit_error", installed[f"max_{stage}_logit_error"])
+                   for stage in ("adapter", "conversion")]
+        checked.append(day.get("checked_merge_logit_error", day["max_merge_logit_error"]))
+        variations = [installed[key] for key in ("max_adapter_tv", "max_conversion_tv") if key in installed]
+        if "max_merge_tv" in day:
+            variations.append(day["max_merge_tv"])
+        if (installed["converted_layers"] != 96 or installed["trainable_parameters"] != expected_trainable
+                or set(day["projection_check"]) != {"U", "V"}
+                or any(not 0 <= v <= .001 for v in checked) or any(not 0 <= v <= .0001 for v in variations)
+                or any(axis["protected_fraction"] > .02 or axis["displacement_norm"] <= 0
+                       for axis in day["projection_check"].values())):
+            raise ValueError(f"OSFT projection or merge differs on day {number}")
+        updates += count
+    admitted = sum(r["fresh_available"] for r in records[1:])
+    return {"updates": updates, "new_passages": admitted, "passage_exposures": 16 * updates,
+            "readings_per_new_passage": 16 * updates / admitted, "traces_sha256": digest.hexdigest(),
+            "max_merge_logit_error": max(r["max_merge_logit_error"] for r in records[1:])}
+
+
 def verify() -> tuple:
     """Reconcile common starting predictions, input fingerprints, compute ledgers and all daily updates."""
-    uniform, demand = STUDY / "uniform_replay", STUDY / "demand_replay"
+    uniform, demand, osft = (STUDY / folder for folder in ("uniform_replay", "demand_replay", "osft"))
+    sources = (DREAM, uniform, demand, osft)
     calendar = archive_calendar()
     budget = read(STUDY / "uniform-budget.json")
-    rows = tuple(read(p / "records.json") for p in (DREAM, uniform, demand))
-    manifests = tuple(read(p / "manifest.json") for p in (DREAM, uniform, demand))
+    rows = tuple(read(p / "records.json") for p in sources)
+    manifests = tuple(read(p / "manifest.json") for p in sources)
     for model in manifests[1:]:
         if any(model[k] != manifests[0][k] for k in ("model", "revision", "data_hashes")):
             raise ValueError("Mismatched weights or inputs")
@@ -88,7 +131,7 @@ def verify() -> tuple:
         if manifests[1][key] != manifests[0][key]:
             raise ValueError(f"The uniform worker differs from the archived setting on {key}")
     if not (manifests[1]["replay"]["arrivals_sha256"] == manifests[2]["arrival_sha256"] ==
-            budget["arrival_sha256"] == ARRIVAL_HASH):
+            manifests[3]["arrival_sha256"] == budget["arrival_sha256"] == ARRIVAL_HASH):
         raise ValueError("Mismatched arrival order")
     if any([r["night"] for r in rr] != list(range(39)) or rr[0]["eval"] != rows[0][0]["eval"] for rr in rows):
         raise ValueError("Incomplete run or changed starting predictions")
@@ -102,7 +145,7 @@ def verify() -> tuple:
     rod = verify_demand(demand, rows[2])
     if rod["admitted"] != 23_104 or manifests[2]["target_seconds"] != budget["target_seconds"]:
         raise ValueError("The demand worker differs in stream coverage or time target")
-    ledgers = [read(p / "usage.json") for p in (uniform, demand, STUDY / "osft-probe")]
+    ledgers = [read(p / "usage.json") for p in (uniform, demand, osft, STUDY / "osft-probe")]
     if any(attempts[-1]["exit_code"] != 0 or any(a["exit_code"] is None for a in attempts) for attempts in ledgers):
         raise ValueError("Missing final worker usage")
     endpoint = task_endpoints(rows)
@@ -110,6 +153,11 @@ def verify() -> tuple:
     probe = read(STUDY / "osft-probe/probe.json")
     if not probe.get("complete") or len(probe["following_lesson"]) != 2:
         raise ValueError("OSFT diagnostic incomplete")
+    if (manifests[3]["seed"] != 0 or manifests[3]["target_seconds"] != budget["target_seconds"]
+            or manifests[3]["preserved_rank_fraction"] != probe["preserved_rank_fraction"]
+            or manifests[3]["learning_rate"] != probe["german_learning_rate"]):
+        raise ValueError("OSFT differs from the frozen stream, method settings or budget")
+    osft_audit = verify_osft(osft, rows[3], probe["implementation"]["trainable_parameters"])
     input_audit = read(STUDY / "osft-probe/input-audit.json")
     if input_audit != {"input_hashes": 14, "dev_unique": 64, "training_unique": 1824,
                        "development_training_overlap": 0, "development_official_overlap": 0,
@@ -117,7 +165,7 @@ def verify() -> tuple:
         raise ValueError("Development passages overlap or the source audit differs")
     summary = {"model": manifests[0]["model"], "revision": manifests[0]["revision"], "seed": 0,
                "archive_sha256": ARRIVAL_HASH, "uniform": budget, "demand": rod,
-               "total_seconds_on_one_l40s": dict(zip(METHODS, (budget["target_seconds"], *timed[:2]), strict=True)),
+               "total_seconds_on_one_l40s": dict(zip(METHODS, (budget["target_seconds"], *timed[:3]), strict=True)),
                "day38_loss": {s: dict(zip(METHODS, v, strict=True)) for s, *v in endpoint},
                "pretrained_loss": {name: rows[0][0]["eval"][key]["ce"] for key, name in SUBJECTS.items()},
                "daily_training": [{"day": d, "new_passages_by_subject": calendar[d-1]["sources"],
@@ -125,10 +173,12 @@ def verify() -> tuple:
                                    "dreaming_generated_updates": rows[0][d]["dream_batches"] + rows[0][d]["rem_batches"],
                                    "uniform_old_updates": rows[1][d]["replay_batches"],
                                    "rod_learner_updates": rows[2][d]["learner_updates"],
-                                   "rod_old_passages_selected": rows[2][d]["old_selected"]} for d in range(1, 39)],
-               "osft_development": {**probe, "total_worker_seconds": timed[2], "input_audit": input_audit},
+                                   "rod_old_passages_selected": rows[2][d]["old_selected"],
+                                   "osft_current_day_updates": rows[3][d]["learner_updates"]} for d in range(1, 39)],
+               "osft": {**manifests[3], **osft_audit, "worker_attempts": ledgers[2]},
+               "osft_development": {**probe, "total_worker_seconds": timed[3], "input_audit": input_audit},
                "records_sha256": {n: sha256((p / "records.json").read_bytes()).hexdigest()
-                                  for n, p in zip(METHODS, (DREAM, uniform, demand), strict=True)}}
+                                  for n, p in zip(METHODS, sources, strict=True)}}
     text_audit = STUDY / "stream-input-audit.json"
     if text_audit.exists():
         summary["passage_overlap_audit"] = read(text_audit)
@@ -137,16 +187,18 @@ def verify() -> tuple:
 
 def report() -> None:
     """Write a self-contained scientific report and the two requested plots from the verified measurements."""
+    from reportlab import rl_config
     from reportlab.lib import colors
     from reportlab.lib.pagesizes import letter
     from reportlab.lib.styles import ParagraphStyle
     from reportlab.platypus import Image, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
+    rl_config.useA85 = False
     rows, calendar, endpoint, summary = verify()
     OUTPUT.mkdir(parents=True, exist_ok=True)
     (OUTPUT / "results.json").write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n")
     with (OUTPUT / "daily-losses.csv").open("w", newline="") as file:
-        writer = csv.writer(file)
+        writer = csv.writer(file, lineterminator="\n")
         writer.writerow(("day", "subject", *METHODS))
         writer.writerows((d, name, *(rr[d]["eval"][s]["ce"] for rr in rows))
                          for d in range(39) for s, name in SUBJECTS.items())
@@ -173,99 +225,114 @@ def report() -> None:
         canvas.setFont("Helvetica", 8)
         canvas.drawString(46, 20, "GPT-2 medium   /   38-day continual learning study   /   Seed 0   /   7 December 2026")
         canvas.drawRightString(566, 20, str(page.page))
-    _, *means = endpoint[-1]
-    order = sorted(range(3), key=means.__getitem__)
-    winner = METHODS[order[0]]
-    wins = sum(scores[order[0]] == min(scores) for _, *scores in endpoint[:-1])
+    means = endpoint[-1][1:]
+    steps = summary["osft"]["updates"]
+    readings = summary["osft"]["readings_per_new_passage"]
+    dutch_full_passes, dutch_extra_batches = divmod(rows[3][20]["learner_updates"], 38)
     clocks = summary["total_seconds_on_one_l40s"]
-    seven = read(REPO / "docs/experiment1-uniform-replay/results.json")["day38_loss"]["Five-subject mean"]
-    large_gap = seven["Uniform replay"] - seven["Nightly dreaming"]
-    small_gap = means[1] - means[0]
-    direction = "higher" if small_gap > 0 else "lower"
-    baseline = summary["pretrained_loss"]
-    improved = [sum(values[i] < baseline[subject] for subject, *values in endpoint[:-1]) for i in range(3)]
-    demand = summary["demand"]
-    counts = ("none", "one", "two", "three", "four", "all five")
-    replay_note = (f" RoD selected older passages for just {demand['old_selections']:,} of its "
-                   f"{demand['selected_passages']:,} learner training slots. Almost all its updates practised the "
-                   "latest text.") if demand["old_selections"] < .01 * demand["selected_passages"] else ""
+    clock_range = min(clocks.values()) / 60, max(clocks.values()) / 60
+    dream_wins = sum(scores[0] < scores[3] for _, *scores in endpoint[:-1])
+    paired = "all five subjects" if dream_wins == 5 else f"{dream_wins} of five subjects"
+    base = mean(summary["pretrained_loss"].values())
+    first_end = {"code": 6, "german": 12, "dutch": 20, "pubmed": 26, "french": 27}
+    initial = [mean(rr[n]["eval"][subject]["ce"] for subject, n in first_end.items()) for rr in rows]
+    dutch = [[rr[d]["eval"]["dutch"]["ce"] for d in (0, 20, 38)] for rr in rows]
+    retained = [(base_loss - final) / (base_loss - learned) for base_loss, learned, final in dutch]
+    study_subjects = "Python, German, Dutch, biomedical abstracts and French"
+    clock_difference = clocks[METHODS[3]] - clocks[METHODS[0]]
     story = [p(title, heading),
-             p("A language model can learn German today and lose some of its Python tomorrow. In our OLMo 2 7B "
-               "study, practising on generated text beat random rereading on all five subjects. We repeated the "
-               "comparison in GPT-2 medium, with 355 million parameters, and added streaming Replay on Demand "
-               "(RoD), which chooses passages by prediction error."),
-             p(f"After 38 days, <b>{winner.lower()}</b> had the lowest loss on {wins} of five subjects. Streaming "
-               f"RoD led on German, the last subject taught. Mean loss was <b>{means[0]:.3f}</b> with nightly dreaming, "
-               f"<b>{means[1]:.3f}</b> with uniform replay and <b>{means[2]:.3f}</b> with streaming RoD. "
-               "Lower loss means better next-token predictions on unseen text. Uniform replay's loss was "
-               f"{abs(small_gap):.3f} {direction} than dreaming's at 355M and {large_gap:.3f} higher at 7B."),
-             p(f"Pretrained GPT-2 averaged {mean(baseline.values()):.3f}. Dreaming improved on {counts[improved[0]]} "
-               f"subjects, uniform replay on {counts[improved[1]]}, and RoD on {counts[improved[2]]}.{replay_note}"),
-             p(f"All three started with the same weights and received the same 23,104 passages. The replay methods "
-               "followed the archived batch order. Dreaming shuffled its readings within each day. One L40S GPU "
-               f"ran the three methods for {clocks[METHODS[0]]/60:.2f}, {clocks[METHODS[1]]/60:.2f} and "
-               f"{clocks[METHODS[2]]/60:.2f} minutes, including training, scoring and checkpoints. Each method used "
-               "one seed. The 7B study used the same subject calendar with a different tokenizer and Dutch corpus."),
-             Image(str(endpoints), width=450, height=202),
+             p(f"We taught a 355-million-parameter language model {study_subjects} in a sequence. "
+               "Could it retain an earlier subject by restricting which parts of its weights can change? "
+               "Orthogonal Subspace Fine-Tuning (OSFT) protected the strongest weight directions at the start "
+               "of each day. We compared it with a model that practised on dreams and two that could reread old text."),
+             p(f"On day 38, <b>OSFT scored {means[3]:.3f} and nightly dreaming scored {means[0]:.3f}</b> "
+               f"in mean loss across the five subjects. Lower loss means better predictions on unseen text. "
+               f"Dreaming finished below OSFT on {paired}. Streaming Replay on Demand (RoD) "
+               f"scored {means[2]:.3f} and uniform replay scored {means[1]:.3f}. Before seeing any lessons, "
+               f"all four models scored {base:.3f}."),
+             p(f"The 38 days are lessons simulated in one run. All four methods began with the same GPT-2 "
+               "medium weights and received the same 23,104 new passages in the same days. They occupied one "
+               f"L40S GPU for {clock_range[0]:.2f} to {clock_range[1]:.2f} minutes each. We used "
+               "one seed and one subject order. The 7B experiment also favoured dreaming over uniform replay. "
+               "It used a different Dutch corpus and tokenizer."),
+             Image(str(endpoints), width=470, height=211),
              table([["Held-out subject", *METHODS],
                     *[[label, *(f"{v:.4f}" for v in values)] for label, *values in endpoint]],
-                   [139, 110, 105, 112]),
-             Spacer(1, 7),
-             p("<b>Glossary for the figures.</b> A <b>passage</b> contains 257 tokens. An <b>arrival</b> releases "
-               "16 fresh passages. A <b>day</b> comprises 38 arrivals. <b>Held-out loss</b> averages the "
-               "surprise of 256 next-token predictions on each of 128 unseen passages per subject, in natural "
-               "logarithmic units (nats). Each subject contributes equally to the <b>five-subject mean</b>.", small),
-             PageBreak(), p("What happened when new text stopped", heading)]
-    dutch = [[rr[d]["eval"]["dutch"]["ce"] for d in (20,38)] for rr in rows]
-    french = [[rr[d]["eval"]["french"]["ce"] for d in (27,28)] for rr in rows]
-    story += [p(f"Dreaming and streaming RoD finished the last Dutch lesson on day 20 at the same loss to three "
-                f"decimal places, {dutch[0][0]:.3f}. "
-                f"Eighteen days later, their losses were {dutch[0][1]:.3f} and {dutch[2][1]:.3f}. Uniform replay "
-                f"went from {dutch[1][0]:.3f} to {dutch[1][1]:.3f} over the same gap. Shading marks new text "
-                "from each subject. The curves align by data received. GPU time is matched at day 38, and earlier "
-                "days can use different amounts of compute. Each panel has its own vertical scale."),
-              Image(str(curves), width=470, height=493), Spacer(1, 5),
-              p(f"Streaming RoD had the best French loss ({french[2][0]:.3f}) just after the sole French lesson, "
-                f"on day 27. After one day of Python and biomedical text, French loss had risen by "
-                f"{french[0][1]-french[0][0]:.3f} nats per token with dreaming, {french[1][1]-french[1][0]:.3f} "
-                f"with uniform replay and {french[2][1]-french[2][0]:.3f} with streaming RoD.", small),
-              PageBreak(), p("How the models used the hour", heading)]
+                   [122, 95, 85, 87, 94]),
+             Spacer(1, 8),
+             p("<b>Reading the results.</b> Each subject contributes equally to the five-subject mean. "
+               "Loss averages the surprise of next-token predictions on 128 unseen passages per subject, "
+               "measured in nats per token. A passage contains 257 tokens. An arrival releases 16 fresh "
+               "passages, and 38 arrivals make up one day.", small),
+             PageBreak(), p("Learning a subject and keeping it", heading),
+             p(f"Dutch supplies the longest clean interval after a final lesson. Dreaming and OSFT ended Dutch "
+               f"day 20 at {dutch[0][1]:.3f} and {dutch[3][1]:.3f}. After 18 days without new Dutch, "
+               f"their losses were {dutch[0][2]:.3f} and {dutch[3][2]:.3f}. The pretrained model scored "
+               f"{dutch[0][0]:.3f}. Dreaming kept {retained[0]:.0%} of its day-20 improvement over pretrained "
+               f"and OSFT kept {retained[3]:.0%}. Shading marks days with new text from each subject."),
+             Image(str(curves), width=455, height=477),
+             p(f"Just after each subject's first teaching period, OSFT averaged {initial[3]:.3f} and dreaming "
+               f"averaged {initial[0]:.3f}. The change through day 38 includes relearning when subjects returned. "
+               "A smaller loss increase can reflect weaker initial learning.", small),
+             table([["Training method", "After first lessons", "Day 38", "Change"],
+                    *[[method, f"{learned:.3f}", f"{end:.3f}", f"{end-learned:+.3f}"]
+                      for method, learned, end in zip(METHODS, initial, means, strict=True)]],
+                   [147, 112, 87, 87]),
+             PageBreak(), p("How the models used the hour", heading)]
     budget, rod, osft = summary["uniform"], summary["demand"], summary["osft_development"]
     final_old = 16 * ((1443 * budget["replay_ppm"] + 500_000) // 1_000_000)
-    story += [p("<b>Nightly dreaming.</b> The model read each day's 608 passages three times and practised reproducing "
-                "its own earlier predictions on text it had generated. The comparison uses the original "
-                "small-model run, including its daily evaluations."),
-              p(f"<b>Uniform replay.</b> The model trained once on each fresh batch of 16. Before that batch arrived, "
-                f"it reread a random {budget['replay_ppm']/10000:.4f}% of the earlier passages, rounded to whole "
-                f"batches. Its first batch contained only new text. Before the final 16 arrived it reread {final_old} "
-                f"old passages. Altogether it made {budget['replay_updates']:,} replay updates. "
-                f"A separate {budget['calibration_seconds']/60:.1f}-minute timing run set the fraction beforehand."),
-              p(f"<b>Streaming Replay on Demand.</b> At each step the newest 16 passages competed against 16 drawn "
-                "uniformly from the past. The model trained on the 16 for which it was furthest behind a reference, "
-                "drawing a new set of old candidates at each step before the next arrival. A fresh passage could "
-                "be skipped entirely. "
-                "For old text the reference was the pretrained GPT-2. For new text a separate GPT-2 trained "
-                "continuously on arriving text and supplied its loss after three readings of the latest batch. "
-                "An old passage can become harder after a switch and still score below zero if the "
-                "learner continues to predict it better than the pretrained model. The published method fits its "
-                "specialist on the whole adaptation corpus. Here "
-                f"{rod['old_selections']:,} of {rod['selected_passages']:,} selected passage slots "
-                f"({rod['old_selections']/rod['selected_passages']:.3%}) went to earlier arrivals. "
-                "RoD spread its time across arrivals. Its comparison with uniform replay therefore includes both "
-                "the choice of passages and when GPU time was spent."),
-              p("Can OSFT make use of extra training?", heading),
-              p("Orthogonal Subspace Fine-Tuning (OSFT) protects some directions in a model's weights as it learns "
-                "new text. We tried the fixed-rank version that protects half of the singular directions in the "
-                "attention and feed-forward projections and uses projected gradient descent with a 0.01 step size. "
-                "The original algorithm can also choose ranks from data. "
-                "A fresh copy of pretrained GPT-2 read one Dutch lesson "
-                "three times, then learned from two German lessons. These were original days 20, 36 and 37. "
-                "Only those three lessons entered the probe. Its scores used 32 held-out passages per language."),
-              p(f"The average dreaming day allowed <b>{osft['day_budget_seconds']:.1f} seconds</b>. Installing the "
-                f"constraint took {osft['decomposition_and_install_seconds']:.1f} seconds. After reserving the cost "
-                f"of a normal evaluation and common overhead, <b>{osft['affordable_whole_passes']} complete German "
-                "passes</b> fit on the day of the switch. The final column pair shows retention and learning after "
-                "the same additional German lesson. Those follow-up branches shared the same protected directions.")]
+    dutch_extra = f" and {16*dutch_extra_batches} passages from a final shuffle" if dutch_extra_batches else ""
+    french_check = rows[3][27]["implementation"]
+    recovery_note = ""
+    if len(summary["osft"]["worker_attempts"]) > 1 and "checked_adapter_logit_error" in french_check:
+        recovery_note = (f" Both attempts count. A diagnostic interrupted the run before training on French. "
+                         f"The day-26 checkpoint reproduced all eight losses. On the same French prefix the "
+                         f"FP32 logit difference of {french_check['max_adapter_logit_error']:.5f} fell below "
+                         f"0.000001 in FP64, and the largest shift in next-token probability mass was "
+                         f"{100*french_check['max_adapter_tv']:.5f}%.")
+    story += [p(f"<b>Fixed-rank OSFT.</b> Before each day's training, a singular value decomposition ranked "
+                "the weight directions in all 96 attention and feed-forward projection matrices. The model "
+                "kept the leading half fixed and trained the remaining directions with projected gradient descent "
+                "at a step size of 0.01. It folded the updates into a standard GPT-2 at the end of the day. The "
+                "next day therefore began with the weights learned so far. The paper also describes an adaptive "
+                "variant that chooses the protected fraction independently for each layer."),
+              p(f"OSFT saw each new batch in its original order, then shuffled the current day's 608 passages for "
+                f"further readings. It completed {steps:,} updates of 16 passages, an average of {readings:.2f} "
+                f"readings per new passage. On Dutch day 20 this amounted to {dutch_full_passes} complete readings "
+                f"of the day's 608 Dutch passages{dutch_extra}. All gradient updates used current-day text. The rule used day boundaries "
+                f"and never consulted subject identities or test losses. Subspace setup, evaluation, merges "
+                f"and daily checkpoints counted toward the budget. Its end-to-end time differed from dreaming's "
+                f"by {abs(clock_difference):.2f} seconds.{recovery_note}"),
+              p("<b>Nightly dreaming.</b> The model read each day's 608 passages three times in shuffled order. "
+                "It also trained on its earlier predictions on text it generated. The measurements come from "
+                "the archived GPT-2 run, including the daily evaluations."),
+              p(f"<b>Uniform replay.</b> Before a batch of 16 new passages arrived, the model reread a random "
+                f"{budget['replay_ppm']/10000:.4f}% of its available history, rounded to whole batches. It "
+                f"then trained once on the new batch. Altogether it made {budget['replay_updates']:,} historical "
+                f"updates. The final 16 new passages were preceded by {final_old:,} old passage exposures. "
+                f"A separate {budget['calibration_seconds']/60:.2f}-minute timing run set the fraction in advance."),
+              p(f"<b>Streaming Replay on Demand.</b> The latest 16 passages competed with 16 sampled from the "
+                "past. The 16 with the largest excess loss relative to their reference received a training update. "
+                "For new text the reference model had just read the new batch three times. For old text the reference "
+                f"was pretrained GPT-2. Older passages won {rod['old_selections']} of "
+                f"{rod['selected_passages']:,} slots. Most learner updates therefore repeated the current batch. "
+                "The published method trains the new-text specialist on its full adaptation corpus."),
+              p("What ordinary training tells us", heading),
+              p(f"The historical 355M comparison included ordinary fine-tuning on three shuffled passes of each "
+                f"day's text. Its two-seed mean rose from 2.949 after the first lessons to about 3.156 on day 38, "
+                f"close to OSFT's {means[3]:.3f}. Its schedule, number of updates and seed count differ from "
+                "OSFT's. Isolating the effect of the OSFT constraint would "
+                "require giving ordinary training the same updates. The historical values come from "
+                "<i>Dreaming Transformers at 7-8B</i>, Appendix A, Table 6."),
+              PageBreak(), p("What the preliminary OSFT switch measured", heading),
+              p("Before running the whole sequence, we tested whether extra training on a new lesson helped it "
+                "survive a later lesson. A fresh GPT-2 read one Dutch lesson three times using ordinary fine-tuning, "
+                "then learned two German lessons with fixed-rank OSFT. We used original days 20, 36 and 37 in "
+                "isolation and separate 32-passage development sets for Dutch and German."),
+              p(f"A dreaming day averaged {osft['day_budget_seconds']:.2f} GPU seconds. Installing the constraint "
+                f"took {osft['decomposition_and_install_seconds']:.2f} seconds. With time reserved for ordinary "
+                f"evaluation and overhead, {osft['affordable_whole_passes']} full passes fit on the first German day. "
+                "The final two columns below follow one additional German lesson identical in both branches.")]
     follow = osft["following_lesson"]
     compare = sorted({1, 3, osft["affordable_whole_passes"]} - {0})
     measured = {r["count"]: r["heldout"] for r in osft["passes"]}

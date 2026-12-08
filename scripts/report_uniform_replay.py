@@ -110,10 +110,10 @@ def figures(output: Path, rows: tuple[list, ...], calendar: list, endpoint: list
     from matplotlib.lines import Line2D
     from matplotlib.patches import Patch
     last = rows[0][-1]["night"]
-    colors = (*COLORS, "#177865")[:len(methods)]
-    markers = ("o", "s", "^")[:len(methods)]
-    styles = ("-", "--", "-.")[:len(methods)]
-    offsets = (-.10, 0., .10) if len(methods) == 3 else (0., 0.)
+    colors = (*COLORS, "#177865", "#793a86")[:len(methods)]
+    markers = ("o", "s", "^", "D")[:len(methods)]
+    styles = ("-", "--", "-.", ":")[:len(methods)]
+    offsets = [(i - (len(methods) - 1) / 2) * .10 for i in range(len(methods))] if len(methods) > 2 else (0., 0.)
 
     plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False,
                          "axes.labelcolor": "#262e36", "text.color": "#262e36"})
@@ -149,7 +149,7 @@ def figures(output: Path, rows: tuple[list, ...], calendar: list, endpoint: list
     fig.supylabel("Held-out loss (nats per token)", fontsize=10)
     lines = [Line2D([], [], color=c, ls=ls, label=m) for c, ls, m in zip(colors, styles, methods, strict=True)]
     fig.legend(handles=[*lines, Patch(color="#e4eee0", label="New text in subject")],
-               loc="outside upper center", ncol=len(methods)+1, frameon=False, fontsize=9,
+               loc="outside upper center", ncol=3 if len(methods) == 4 else len(methods)+1, frameon=False, fontsize=9,
                columnspacing=1.1, handletextpad=.5)
     curve_file = output / "learning-curves.png"
     fig.savefig(curve_file, dpi=185)
