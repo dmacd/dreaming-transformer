@@ -81,6 +81,14 @@ def summarize(study: Path, reference: Path, reference_seconds: float):
     endpoints = task_endpoints(records)
     subject_results, resources = {}, {}
     teacher = read(study / "teacher-audit.json")
+    device_trace = study / "official-device-memory.csv"
+    sampled = {}
+    if device_trace.exists():
+        with device_trace.open(newline="") as handle:
+            for row in csv.DictReader(handle):
+                values = sampled.setdefault(row["arm"], {"samples": 0, "peak_mib": 0})
+                values["samples"] += 1
+                values["peak_mib"] = max(values["peak_mib"], int(row["device_memory_mib"]))
     times = [reference_seconds, *(seconds(x) for x in official)]
     for label, rows, wall in zip(METHODS, records, times, strict=True):
         per_subject = {}
@@ -109,7 +117,7 @@ def summarize(study: Path, reference: Path, reference_seconds: float):
                                          "held_diagnostics": {name: run[1]["held_hash"]
                                                               for name, run in zip(METHODS, records, strict=True)}},
                 "data_audit": {k: v for k, v in audit.items() if not k.endswith("_orders")},
-                "calendar": calendar, "records_sha256": hashes}
+                "calendar": calendar, "records_sha256": hashes, "whole_process_device_samples": sampled}
     return records, endpoints, evidence
 
 
@@ -166,17 +174,17 @@ def report(study: Path = STUDY, reference: Path = REFERENCE, output: Path = OUTP
     first = [mean(s["first_phase_end"] for s in data["subjects"][m].values()) for m in METHODS]
     title = "Can GPT-2 dream with a rank-eight adapter?"
     story = [p(title, head),
-             p("As GPT-2 went from writing Python to reading German, Dutch, biomedical abstracts and French, "
-               "we asked how much of what it learned could fit in one small set of trainable weights. Each night "
-               "one model wrote text in its own voice before its lesson. While learning the new material, it "
-               "also practised making the predictions its bedtime self had made on that text."),
+             p("An earlier experiment found that dreaming helped full-weight GPT-2 remember Dutch after it switched "
+               "subjects. Could it do the same while changing less than 1% of the model? We taught GPT-2 Python, "
+               "German, Dutch, biomedical text and French. The dreaming learners wrote text before each lesson and "
+               "practised their bedtime predictions on it. The text-only learner read the same real passages three times."),
              p(f"After 38 days, the rank-eight model that dreamed scored <b>{dream:.4f}</b> on unseen passages. "
                f"Its text-only counterpart scored <b>{text:.4f}</b> and the original full-weight dreamer scored "
                f"<b>{dense:.4f}</b>. Lower is better. With a learning rate chosen separately for each adapter, "
                f"dreaming {'lowered' if benefit >= 0 else 'raised'} the mean loss by <b>{abs(benefit):.4f} nats</b> "
                f"and finished ahead of text-only learning on {wins} of the five subjects."),
              p(f"The adapter updated 0.89% of GPT-2. Its dreaming loss ended {abs(gap):.4f} nats "
-               f"{'above' if gap >= 0 else 'below'} the full-weight reference. The corresponding peaks were "
+               f"{'above' if gap >= 0 else 'below'} the full-weight reference. Peak live memory during the nights was "
                f"{resources[1]['peak_allocated_gb']:.1f} and {resources[0]['peak_allocated_gb']:.1f} GB on one L40S. "
                "This is one matched ordering of the data and one official seed."),
              Image(str(endpoint), width=490, height=220),
@@ -223,18 +231,26 @@ def report(study: Path = STUDY, reference: Path = REFERENCE, output: Path = OUTP
               ("Dream updates with teacher scoring (min)", "dream_update_minutes"), ("Pool scoring (min)", "pool_scoring_minutes"),
               ("Whole worker (min)", "gpu_minutes"), ("Peak allocated GPU memory (GB)", "peak_allocated_gb"),
               ("Peak reserved GPU memory (GB)", "peak_reserved_gb"))
+    device_samples = data["whole_process_device_samples"]
+    device_note = (" Once-per-second device samples across the entire worker reached "
+                   f"{device_samples[ARMS[0]]['peak_mib'] * 2**20 / 1e9:.1f} GB with adapter dreams and "
+                   f"{device_samples[ARMS[1]]['peak_mib'] * 2**20 / 1e9:.1f} GB with text only."
+                   if all(arm in device_samples for arm in ARMS) else "")
     story += [table([["One L40S", *METHODS], *[[label, *(f"{r[field]:.2f}" for r in resources)] for label, field in fields]],
                     [204, 102, 89, 99]),
               Spacer(1, 6), p("The whole-worker clocks also include setup, evaluation and checkpointing. The archived "
                               "dense clock includes container startup and exit. The new clocks cover each training "
                               "process inside an already running container. The adapters checkpoint every night. "
-                              "The archived full-weight run checkpointed every sixth night. Allocated memory measures "
-                              "live tensors. Reserved memory also includes blocks held by the PyTorch allocator.", small),
+                              "The archived full-weight run checkpointed every sixth night. The nightly memory peaks "
+                              "cover training and evaluation. Allocated memory counts live tensors. Reserved memory "
+                              "also counts blocks kept by PyTorch for reuse." + device_note, small),
               PageBreak(), p("Choosing a learning rate before the official run", head),
               p("We first rebuilt the beginning of each pinned source and verified the archived passages. We then "
                 "continued at fresh documents to construct a separate 38-day development stream, with its own "
                 "128 held-out passages per subject. We picked each condition's lowest day-38 five-subject loss, then "
-                "restarted both official runs from pretrained GPT-2. Both used the original Adam settings."),
+                "restarted both official runs from pretrained GPT-2. Development used seed 1 and the official runs "
+                "used seed 0. Both kept the original BF16 model arithmetic, FP32 parameters and Adam state, and global "
+                "gradient clipping at 1.0. The adapter scale was one and adapter dropout was zero."),
               p(f"The selected rates were <b>{selected[0]:g}</b> for dreams and <b>{selected[1]:g}</b> for text only. "
                 + ("The official gap includes this difference in step size. " if selected[0] != selected[1] else
                    "Both official adapters consequently used the same step size. ")
@@ -264,7 +280,7 @@ def report(study: Path = STUDY, reference: Path = REFERENCE, output: Path = OUTP
                 "output, and both feed-forward transformations.", small),
               p("<b>Bedtime teacher and dreaming.</b> The teacher freezes the learner at the start of the night. "
                 "Dreaming means generating text with that teacher and training the learner to reproduce its next-token "
-                "probabilities. <b>Adam</b> is the optimizer; its saved state tracks recent gradients.", small)]
+                "probabilities. <b>Adam</b> uses its saved state to track recent gradients.", small)]
     doc.build(story, onFirstPage=footer, onLaterPages=footer)
 
 
