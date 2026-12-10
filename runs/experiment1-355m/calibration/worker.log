@@ -1,0 +1,9 @@
+uniform_replay seed 0 beginning after night 0
+night 01 code web CE 3.40898 elapsed 16.55s
+night 02 code web CE 3.44863 elapsed 24.83s
+night 03 code web CE 3.48710 elapsed 25.74s
+night 04 code web CE 3.53342 elapsed 33.43s
+night 05 code web CE 3.56464 elapsed 35.01s
+/opt/conda/lib/python3.11/site-packages/torch/distributed/checkpoint/state_dict_saver.py:184: UserWarning: torch.distributed is disabled, unavailable or uninitialized, assuming the intent is to save in a single process.
+  warnings.warn(
+night 06 code web CE 3.60769 elapsed 42.00s

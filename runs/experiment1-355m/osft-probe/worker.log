@@ -1,0 +1,12 @@
+Live development scores in /result/probe.json. Teaching one Dutch lesson (three passes).
+Decomposing 96 projection matrices before the German switch
+/addons/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+[##                  ] German pass 1, 70.8s of training budget left, held-out {'Dutch': 4.041521072387695, 'German': 3.7379965782165527}
+[#####               ] German pass 2, 60.3s of training budget left, held-out {'Dutch': 4.121635913848877, 'German': 3.67546010017395}
+[#######             ] German pass 3, 49.7s of training budget left, held-out {'Dutch': 4.154481887817383, 'German': 3.644425392150879}
+[##########          ] German pass 4, 39.2s of training budget left, held-out {'Dutch': 4.1742777824401855, 'German': 3.6232831478118896}
+[############        ] German pass 5, 28.6s of training budget left, held-out {'Dutch': 4.191973686218262, 'German': 3.6065568923950195}
+[###############     ] German pass 6, 18.1s of training budget left, held-out {'Dutch': 4.20876932144165, 'German': 3.593302607536316}
+[##################  ] German pass 7, 7.5s of training budget left, held-out {'Dutch': 4.218844890594482, 'German': 3.5827476978302}
+Complete. Both follow-up branches have held-out Dutch and German scores.

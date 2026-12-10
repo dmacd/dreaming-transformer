@@ -1,0 +1,1 @@
+{"created_epoch":1796429192.6793668,"prior_task_order_pairs":114,"projected_gpu_hours":0.8315949142608599,"prior_measured_gpu_hours":0.2818851181444997,"basis":"Scale each specialist's training seconds by its task's change in incoming tokens; hold the other observed time and the original epoch counts fixed. Development early stopping can change actual epochs."}

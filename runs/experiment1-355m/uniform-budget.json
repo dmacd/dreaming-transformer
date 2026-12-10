@@ -1,0 +1,16 @@
+{
+  "target_clock": {
+    "container": "b217143d1626b776130a8f3f5e98c9f420e62f79defe0e54ae2cade6777d3bc7",
+    "launch_log_created_utc": "2026-11-18T01:04:05.684795+00:00",
+    "container_deleted_utc": "2026-11-18T02:04:50.265081+00:00"
+  },
+  "target_seconds": 3644.580286,
+  "calibration_seconds": 216.77359113306738,
+  "update_seconds": 0.22576340952531285,
+  "projected_overhead_seconds": 368.7206473191269,
+  "replay_ppm": 12541,
+  "fresh_updates": 1444,
+  "replay_updates": 13066,
+  "predicted_seconds": 3644.547719531416,
+  "arrival_sha256": "374d866d41d8d655060dab1a5eb3f2cac643a48a6a6a87e0fd7a0382665dd772"
+}

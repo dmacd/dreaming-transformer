@@ -1,0 +1,16 @@
+{
+  "model": "EleutherAI/pythia-1.4b",
+  "world_size": 1,
+  "reference_partitions": 2,
+  "results": {
+    "text": {
+      "loss": 12.397869110107422,
+      "gradient_norm": 24.66681480407715
+    },
+    "dream": {
+      "loss": 10.410274505615234,
+      "gradient_norm": 13.498774528503418
+    }
+  },
+  "passed": true
+}

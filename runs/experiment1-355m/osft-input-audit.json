@@ -1,0 +1,8 @@
+{
+  "input_hashes": 14,
+  "dev_unique": 64,
+  "training_unique": 1824,
+  "development_training_overlap": 0,
+  "development_official_overlap": 0,
+  "training_official_overlap": 0
+}

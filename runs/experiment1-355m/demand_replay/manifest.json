@@ -1,0 +1,34 @@
+{
+  "method": "streaming Replay on Demand",
+  "model": "openai-community/gpt2-medium",
+  "revision": "6dcaa7a952f72f9298047fd5137cd6e4f05f41da",
+  "seed": 0,
+  "data_hashes": {
+    "train/code": "d6b3e55e1232b7346151c07d5aa7901254c0b4ee5241b6e4ce5cd805737cc645",
+    "train/dutch": "152929f4e5befac84933562458f1f729a6087045fb832743d067742860ea8866",
+    "train/french": "62667bd674ec6c9d245af961daa143f505553183906401ce2b15955b4b023d17",
+    "train/german": "6cfab1d92281e069606f3ae82f9f1acc1762de5e1dcf9b9335284d353bbc530f",
+    "train/pubmed": "fa5b489100f889c8a72ba3206e3b33f643a502795c1d8e8386a229f2e05aefdd",
+    "eval/c4": "0fc5946f3fb8cc70ef8f1cf8be80525c5daecbd118110fcc5fcc685d7948c9b3",
+    "eval/code": "f7244377c65bf7ae7ec74aeea537181faa518a565b4ac437934f507f5f5599cd",
+    "eval/dutch": "168e7781e8473b32f05c03d4db6d1783d3bbeb713c1bcf9638c8b02da3673b00",
+    "eval/french": "758f88601d1875fe549c22aecfa891eaf7df3c9a19c88619f49f9b85b1974540",
+    "eval/german": "acde42412f80ebacd35c6739d826829e09e894107245c4b0582bada296c3bac1",
+    "eval/pile": "a5ad1bf4ee9b195364005dab5e0fb4af258a43802558578493ebb64b676f4310",
+    "eval/pubmed": "61eae4baad364a3de6a00bba13dc5f5283e9432febfd399a79ef526dc2e9b8aa",
+    "eval/web": "ca4464ab1ba7b9341f66867b4d824e771073c3868b68da07dacb2d2906226aec",
+    "general": "1105c65ad2a79c1b83347cd7bd050df7bf92057cc1a1093de3bf9c44e297db78"
+  },
+  "arrival_sha256": "374d866d41d8d655060dab1a5eb3f2cac643a48a6a6a87e0fd7a0382665dd772",
+  "target_seconds": 3644.580286,
+  "learning_rate": 3e-05,
+  "batch_size": 16,
+  "candidate_counts": [
+    16,
+    16
+  ],
+  "specialist_passes_per_arrival": 3,
+  "replay_reference": "original pretrained model",
+  "time_schedule": "equal time per arrival; no padding",
+  "calibration_teardown_seconds": 1.8479589230846614
+}

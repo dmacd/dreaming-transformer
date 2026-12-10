@@ -1,5 +1,9 @@
 # Research roadmap
 
+## Measurement archive
+
+The [experiment data guide](docs/experiment-data/README.md) maps the scaling, CITB and economics measurements to their branches and the six cluster directories. The archive now includes all daily 355M replay and OSFT decisions, the rank-8 development batch histories, the ten full 7B step logs and the CITB training records paired with 2,350,626 published answers. The economics branch contains the original TRACE stage archives and OAKS-BABI predictions. A shared remote for both research branches and distribution of the frozen inputs and checkpoints remain open.
+
 ## Rank-8 GPT-2 medium on the original 38-day nightly schedule is complete
 
 Rank-8 dreaming beat independently tuned rank-8 text-only training on all five subjects. Day-38 mean held-out loss was **3.1353 with rank-8 dreams, 3.2623 with rank-8 text only and 2.9033 with full-weight dreams**. The official seed-0 learners saw the same 23,104 real passages in the same 4,332 minibatches. Nine full development fits cost 5.37 L40S GPU-hours and selected 0.0001 for dreams and 0.00001 for text only. At each of the four common rates, dreaming lowered development loss. [Scientific report](docs/lora-r8-355m/report.pdf) · [Final losses](docs/lora-r8-355m/endpoint.png) · [Daily trajectories](docs/lora-r8-355m/learning-curves.png) · [Daily measurements](docs/lora-r8-355m/daily-losses.csv)

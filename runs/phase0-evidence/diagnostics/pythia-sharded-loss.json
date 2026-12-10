@@ -1,0 +1,21 @@
+{
+  "model": "EleutherAI/pythia-1.4b",
+  "world_size": 2,
+  "results": {
+    "text": {
+      "loss": 12.397869110107422,
+      "gradient_norm": 24.666818618774414,
+      "relative_gradient_l2": 0.08398321571832126,
+      "max_gradient_delta": 0.100830078125,
+      "loss_delta": 0.000728607177734375
+    },
+    "dream": {
+      "loss": 10.410274505615234,
+      "gradient_norm": 13.498773574829102,
+      "relative_gradient_l2": 0.055289769056375435,
+      "max_gradient_delta": 0.03173828125,
+      "loss_delta": 0.002597808837890625
+    }
+  },
+  "passed": false
+}

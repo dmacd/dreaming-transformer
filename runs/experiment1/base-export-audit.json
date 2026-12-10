@@ -1,0 +1,11 @@
+{
+  "tensors": 355,
+  "identical_dtype_and_bytes": 0,
+  "base_dtypes": [
+    "F32"
+  ],
+  "export_dtypes": [
+    "BF16"
+  ],
+  "export": "night-0000-11540d8a82034454a0a26917697b2fa3"
+}

@@ -1,0 +1,4 @@
+{"utc": "2026-11-24T02:51:18.020227+00:00", "container": "024c5ccd64bf", "processes": 10, "threads": 240, "minimum_nice": 8}
+{"observed_utc": "2026-11-24T17:35:25.491017+00:00", "container": "80128a76574f", "run": "/pilot/seed-0/finetune_nodream", "host_pids": 10, "verified_threads": 152, "priority_lowered_threads": 152, "min_nice": 8}
+{"observed_utc": "2026-11-24T22:31:49.607124+00:00", "container": "f0744867f0ab", "run": "/pilot/seed-0/day_whole_morning_evening_dawn", "host_pids": 10, "verified_threads": 152, "priority_lowered_threads": 152, "min_nice": 8}
+{"observed_utc": "2026-11-25T14:15:51.096568+00:00", "container": "49fadd4485c6", "run": "/pilot/seed-0/day_whole_morning_evening_once", "host_pids": 10, "verified_threads": 151, "priority_lowered_threads": 151, "min_nice": 8}

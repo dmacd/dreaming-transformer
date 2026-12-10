@@ -1,0 +1,136 @@
+{
+  "method": "fixed-rank OSFT",
+  "days_in_original_stream": [
+    20,
+    36,
+    37
+  ],
+  "german_learning_rate": 0.01,
+  "optimizer": "SGD",
+  "preserved_rank_fraction": 0.5,
+  "day_budget_seconds": 95.91000752631578,
+  "fixed_daily_seconds_estimate": 2.002987855420399,
+  "holdout_count_per_subject": 32,
+  "original": {
+    "Dutch": 4.673797607421875,
+    "German": 3.813504934310913
+  },
+  "passes": [
+    {
+      "count": 1,
+      "train_seconds": 10.509426560951397,
+      "cumulative_train_seconds": 10.509426560951397,
+      "affordable": true,
+      "heldout": {
+        "Dutch": 4.041521072387695,
+        "German": 3.7379965782165527
+      }
+    },
+    {
+      "count": 2,
+      "train_seconds": 10.514696142170578,
+      "cumulative_train_seconds": 21.024122703121975,
+      "affordable": true,
+      "heldout": {
+        "Dutch": 4.121635913848877,
+        "German": 3.67546010017395
+      }
+    },
+    {
+      "count": 3,
+      "train_seconds": 10.533025451004505,
+      "cumulative_train_seconds": 31.55714815412648,
+      "affordable": true,
+      "heldout": {
+        "Dutch": 4.154481887817383,
+        "German": 3.644425392150879
+      }
+    },
+    {
+      "count": 4,
+      "train_seconds": 10.548695454141125,
+      "cumulative_train_seconds": 42.105843608267605,
+      "affordable": true,
+      "heldout": {
+        "Dutch": 4.1742777824401855,
+        "German": 3.6232831478118896
+      }
+    },
+    {
+      "count": 5,
+      "train_seconds": 10.558993408922106,
+      "cumulative_train_seconds": 52.66483701718971,
+      "affordable": true,
+      "heldout": {
+        "Dutch": 4.191973686218262,
+        "German": 3.6065568923950195
+      }
+    },
+    {
+      "count": 6,
+      "train_seconds": 10.554821881931275,
+      "cumulative_train_seconds": 63.21965889912099,
+      "affordable": true,
+      "heldout": {
+        "Dutch": 4.20876932144165,
+        "German": 3.593302607536316
+      }
+    },
+    {
+      "count": 7,
+      "train_seconds": 10.564937036950141,
+      "cumulative_train_seconds": 73.78459593607113,
+      "affordable": true,
+      "heldout": {
+        "Dutch": 4.218844890594482,
+        "German": 3.5827476978302
+      }
+    }
+  ],
+  "following_lesson": {
+    "3": {
+      "heldout": {
+        "Dutch": 4.155987501144409,
+        "German": 3.6192771196365356
+      },
+      "train_seconds": 10.56446448317729
+    },
+    "7": {
+      "heldout": {
+        "Dutch": 4.209547281265259,
+        "German": 3.5659523010253906
+      },
+      "train_seconds": 10.55742032197304
+    }
+  },
+  "after_dutch": {
+    "Dutch": 3.724819540977478,
+    "German": 4.2677106857299805
+  },
+  "implementation": {
+    "peft_version": "0.22.0",
+    "converted_layers": 96,
+    "trainable_parameters": 201375744,
+    "max_conversion_logit_error": 8.392333984375e-05,
+    "max_adapter_logit_error": 6.866455078125e-05
+  },
+  "decomposition_and_install_seconds": 5.767855447018519,
+  "before_german": {
+    "Dutch": 3.7247118949890137,
+    "German": 4.268216371536255
+  },
+  "evaluation_seconds": 6.863239787053317,
+  "available_training_seconds": 81.27592443682354,
+  "projection_check": {
+    "U": {
+      "displacement_norm": 0.005767437629401684,
+      "protected_fraction": 0.0002394471163880393
+    },
+    "V": {
+      "displacement_norm": 0.0015636748867109418,
+      "protected_fraction": 0.0017018159801338087
+    }
+  },
+  "affordable_whole_passes": 7,
+  "complete": true
+}

@@ -1,0 +1,1399 @@
+[
+  {
+    "night": 0,
+    "eval": {
+      "c4": {
+        "ce": 3.3961042165756226
+      },
+      "code": {
+        "ce": 2.703824818134308
+      },
+      "dutch": {
+        "ce": 4.662443935871124
+      },
+      "french": {
+        "ce": 3.778254449367523
+      },
+      "german": {
+        "ce": 3.656212419271469
+      },
+      "pile": {
+        "ce": 3.227233588695526
+      },
+      "pubmed": {
+        "ce": 2.9877471923828125
+      },
+      "web": {
+        "ce": 3.3699871301651
+      }
+    }
+  },
+  {
+    "night": 1,
+    "domain": "code",
+    "eval": {
+      "c4": {
+        "ce": 3.4519766867160797
+      },
+      "code": {
+        "ce": 1.7839816361665726
+      },
+      "dutch": {
+        "ce": 4.731612980365753
+      },
+      "french": {
+        "ce": 3.8205865025520325
+      },
+      "german": {
+        "ce": 3.653109133243561
+      },
+      "pile": {
+        "ce": 3.193389892578125
+      },
+      "pubmed": {
+        "ce": 3.042912930250168
+      },
+      "web": {
+        "ce": 3.4475077688694
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 175,
+    "old_selected": 3,
+    "reference_seconds": 27.041885595070198,
+    "specialist_updates": 114,
+    "elapsed_seconds": 103.85893845558167
+  },
+  {
+    "night": 2,
+    "domain": "code",
+    "eval": {
+      "c4": {
+        "ce": 3.467729836702347
+      },
+      "code": {
+        "ce": 1.7659275382757187
+      },
+      "dutch": {
+        "ce": 4.743663012981415
+      },
+      "french": {
+        "ce": 3.808637857437134
+      },
+      "german": {
+        "ce": 3.6592385172843933
+      },
+      "pile": {
+        "ce": 3.2127055525779724
+      },
+      "pubmed": {
+        "ce": 3.0766497254371643
+      },
+      "web": {
+        "ce": 3.474257379770279
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 174,
+    "old_selected": 0,
+    "reference_seconds": 26.92612538090907,
+    "specialist_updates": 114,
+    "elapsed_seconds": 199.45735573768616
+  },
+  {
+    "night": 3,
+    "domain": "code",
+    "eval": {
+      "c4": {
+        "ce": 3.5159299671649933
+      },
+      "code": {
+        "ce": 1.7639105468988419
+      },
+      "dutch": {
+        "ce": 4.794273197650909
+      },
+      "french": {
+        "ce": 3.875905454158783
+      },
+      "german": {
+        "ce": 3.694413721561432
+      },
+      "pile": {
+        "ce": 3.235868275165558
+      },
+      "pubmed": {
+        "ce": 3.109356105327606
+      },
+      "web": {
+        "ce": 3.494796007871628
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 174,
+    "old_selected": 0,
+    "reference_seconds": 27.07264151284471,
+    "specialist_updates": 114,
+    "elapsed_seconds": 295.0884850025177
+  },
+  {
+    "night": 4,
+    "domain": "code",
+    "eval": {
+      "c4": {
+        "ce": 3.5301666855812073
+      },
+      "code": {
+        "ce": 1.762053057551384
+      },
+      "dutch": {
+        "ce": 4.794268071651459
+      },
+      "french": {
+        "ce": 3.910833030939102
+      },
+      "german": {
+        "ce": 3.706537753343582
+      },
+      "pile": {
+        "ce": 3.2532784938812256
+      },
+      "pubmed": {
+        "ce": 3.1304803490638733
+      },
+      "web": {
+        "ce": 3.5276499688625336
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 174,
+    "old_selected": 0,
+    "reference_seconds": 26.93846566742286,
+    "specialist_updates": 114,
+    "elapsed_seconds": 390.6246337890625
+  },
+  {
+    "night": 5,
+    "domain": "code",
+    "eval": {
+      "c4": {
+        "ce": 3.528924971818924
+      },
+      "code": {
+        "ce": 1.7253622561693192
+      },
+      "dutch": {
+        "ce": 4.825840175151825
+      },
+      "french": {
+        "ce": 3.939846098423004
+      },
+      "german": {
+        "ce": 3.7218001186847687
+      },
+      "pile": {
+        "ce": 3.252146542072296
+      },
+      "pubmed": {
+        "ce": 3.148807942867279
+      },
+      "web": {
+        "ce": 3.5437873899936676
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 174,
+    "old_selected": 1,
+    "reference_seconds": 26.929301718249917,
+    "specialist_updates": 114,
+    "elapsed_seconds": 486.19325399398804
+  },
+  {
+    "night": 6,
+    "domain": "code",
+    "eval": {
+      "c4": {
+        "ce": 3.569539785385132
+      },
+      "code": {
+        "ce": 1.7386158257722855
+      },
+      "dutch": {
+        "ce": 4.8494866490364075
+      },
+      "french": {
+        "ce": 3.9302991330623627
+      },
+      "german": {
+        "ce": 3.7679590582847595
+      },
+      "pile": {
+        "ce": 3.2871809899806976
+      },
+      "pubmed": {
+        "ce": 3.1747096180915833
+      },
+      "web": {
+        "ce": 3.5846073627471924
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 160,
+    "old_selected": 0,
+    "reference_seconds": 26.938506276346743,
+    "specialist_updates": 114,
+    "elapsed_seconds": 576.8599264621735
+  },
+  {
+    "night": 7,
+    "domain": "german",
+    "eval": {
+      "c4": {
+        "ce": 3.590839385986328
+      },
+      "code": {
+        "ce": 1.8894988745450974
+      },
+      "dutch": {
+        "ce": 5.244195580482483
+      },
+      "french": {
+        "ce": 3.9636349081993103
+      },
+      "german": {
+        "ce": 3.2781572341918945
+      },
+      "pile": {
+        "ce": 3.292707920074463
+      },
+      "pubmed": {
+        "ce": 3.2223116159439087
+      },
+      "web": {
+        "ce": 3.6370626389980316
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 174,
+    "old_selected": 3,
+    "reference_seconds": 26.947616489138454,
+    "specialist_updates": 114,
+    "elapsed_seconds": 679.6539807319641
+  },
+  {
+    "night": 8,
+    "domain": "german",
+    "eval": {
+      "c4": {
+        "ce": 3.6059894263744354
+      },
+      "code": {
+        "ce": 1.8737989664077759
+      },
+      "dutch": {
+        "ce": 5.507361948490143
+      },
+      "french": {
+        "ce": 4.024704217910767
+      },
+      "german": {
+        "ce": 3.157913625240326
+      },
+      "pile": {
+        "ce": 3.3031462132930756
+      },
+      "pubmed": {
+        "ce": 3.2307723462581635
+      },
+      "web": {
+        "ce": 3.6550471782684326
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 174,
+    "old_selected": 4,
+    "reference_seconds": 26.951257966691628,
+    "specialist_updates": 114,
+    "elapsed_seconds": 775.2047924995422
+  },
+  {
+    "night": 9,
+    "domain": "german",
+    "eval": {
+      "c4": {
+        "ce": 3.629714608192444
+      },
+      "code": {
+        "ce": 1.8690876513719559
+      },
+      "dutch": {
+        "ce": 5.80554473400116
+      },
+      "french": {
+        "ce": 4.076542884111404
+      },
+      "german": {
+        "ce": 3.076996773481369
+      },
+      "pile": {
+        "ce": 3.3261333107948303
+      },
+      "pubmed": {
+        "ce": 3.2842139303684235
+      },
+      "web": {
+        "ce": 3.70993509888649
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 174,
+    "old_selected": 1,
+    "reference_seconds": 27.061453530332074,
+    "specialist_updates": 114,
+    "elapsed_seconds": 870.8243517875671
+  },
+  {
+    "night": 10,
+    "domain": "german",
+    "eval": {
+      "c4": {
+        "ce": 3.6628772914409637
+      },
+      "code": {
+        "ce": 1.9086276441812515
+      },
+      "dutch": {
+        "ce": 5.861009001731873
+      },
+      "french": {
+        "ce": 4.112401127815247
+      },
+      "german": {
+        "ce": 3.007967531681061
+      },
+      "pile": {
+        "ce": 3.351916640996933
+      },
+      "pubmed": {
+        "ce": 3.3231911957263947
+      },
+      "web": {
+        "ce": 3.726887434720993
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 174,
+    "old_selected": 0,
+    "reference_seconds": 27.06813118699938,
+    "specialist_updates": 114,
+    "elapsed_seconds": 966.4257397651672
+  },
+  {
+    "night": 11,
+    "domain": "german",
+    "eval": {
+      "c4": {
+        "ce": 3.671593278646469
+      },
+      "code": {
+        "ce": 1.9195915460586548
+      },
+      "dutch": {
+        "ce": 5.760252296924591
+      },
+      "french": {
+        "ce": 4.11310338973999
+      },
+      "german": {
+        "ce": 2.963079184293747
+      },
+      "pile": {
+        "ce": 3.3624978959560394
+      },
+      "pubmed": {
+        "ce": 3.3249396979808807
+      },
+      "web": {
+        "ce": 3.7398327589035034
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 174,
+    "old_selected": 0,
+    "reference_seconds": 26.94761922908947,
+    "specialist_updates": 114,
+    "elapsed_seconds": 1061.9730513095856
+  },
+  {
+    "night": 12,
+    "domain": "german",
+    "eval": {
+      "c4": {
+        "ce": 3.6795660257339478
+      },
+      "code": {
+        "ce": 1.9022298902273178
+      },
+      "dutch": {
+        "ce": 5.801335692405701
+      },
+      "french": {
+        "ce": 4.0996968150138855
+      },
+      "german": {
+        "ce": 2.894702732563019
+      },
+      "pile": {
+        "ce": 3.372410148382187
+      },
+      "pubmed": {
+        "ce": 3.349426716566086
+      },
+      "web": {
+        "ce": 3.7287628948688507
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 154,
+    "old_selected": 0,
+    "reference_seconds": 26.953717137454078,
+    "specialist_updates": 114,
+    "elapsed_seconds": 1150.5835013389587
+  },
+  {
+    "night": 13,
+    "domain": "code",
+    "eval": {
+      "c4": {
+        "ce": 3.597661554813385
+      },
+      "code": {
+        "ce": 1.7453895062208176
+      },
+      "dutch": {
+        "ce": 5.449156284332275
+      },
+      "french": {
+        "ce": 4.001039087772369
+      },
+      "german": {
+        "ce": 2.9688654243946075
+      },
+      "pile": {
+        "ce": 3.2889539301395416
+      },
+      "pubmed": {
+        "ce": 3.2628170251846313
+      },
+      "web": {
+        "ce": 3.656203329563141
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 173,
+    "old_selected": 1,
+    "reference_seconds": 26.948900481918827,
+    "specialist_updates": 114,
+    "elapsed_seconds": 1257.7597720623016
+  },
+  {
+    "night": 14,
+    "domain": "code",
+    "eval": {
+      "c4": {
+        "ce": 3.603250354528427
+      },
+      "code": {
+        "ce": 1.7445692420005798
+      },
+      "dutch": {
+        "ce": 5.306145131587982
+      },
+      "french": {
+        "ce": 3.990646779537201
+      },
+      "german": {
+        "ce": 2.9934185445308685
+      },
+      "pile": {
+        "ce": 3.305715799331665
+      },
+      "pubmed": {
+        "ce": 3.2659439146518707
+      },
+      "web": {
+        "ce": 3.6652000546455383
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 174,
+    "old_selected": 1,
+    "reference_seconds": 26.95696850703098,
+    "specialist_updates": 114,
+    "elapsed_seconds": 1353.292266368866
+  },
+  {
+    "night": 15,
+    "domain": "german75+dutch25",
+    "eval": {
+      "c4": {
+        "ce": 3.6412039399147034
+      },
+      "code": {
+        "ce": 1.8425045013427734
+      },
+      "dutch": {
+        "ce": 4.122793197631836
+      },
+      "french": {
+        "ce": 4.01887646317482
+      },
+      "german": {
+        "ce": 2.9274365603923798
+      },
+      "pile": {
+        "ce": 3.3439695239067078
+      },
+      "pubmed": {
+        "ce": 3.314073830842972
+      },
+      "web": {
+        "ce": 3.706612378358841
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 173,
+    "old_selected": 2,
+    "reference_seconds": 27.08829530281946,
+    "specialist_updates": 114,
+    "elapsed_seconds": 1448.7270231246948
+  },
+  {
+    "night": 16,
+    "domain": "german50+dutch50",
+    "eval": {
+      "c4": {
+        "ce": 3.6651397049427032
+      },
+      "code": {
+        "ce": 1.8326019495725632
+      },
+      "dutch": {
+        "ce": 3.8136885464191437
+      },
+      "french": {
+        "ce": 4.06680166721344
+      },
+      "german": {
+        "ce": 2.923504739999771
+      },
+      "pile": {
+        "ce": 3.3610655665397644
+      },
+      "pubmed": {
+        "ce": 3.361185848712921
+      },
+      "web": {
+        "ce": 3.7084590792655945
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 173,
+    "old_selected": 1,
+    "reference_seconds": 26.96023614308797,
+    "specialist_updates": 114,
+    "elapsed_seconds": 1544.0685064792633
+  },
+  {
+    "night": 17,
+    "domain": "german25+dutch75",
+    "eval": {
+      "c4": {
+        "ce": 3.718848407268524
+      },
+      "code": {
+        "ce": 1.8353628367185593
+      },
+      "dutch": {
+        "ce": 3.6078150272369385
+      },
+      "french": {
+        "ce": 4.158373653888702
+      },
+      "german": {
+        "ce": 2.913096100091934
+      },
+      "pile": {
+        "ce": 3.4036636352539062
+      },
+      "pubmed": {
+        "ce": 3.3995929062366486
+      },
+      "web": {
+        "ce": 3.769845813512802
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 173,
+    "old_selected": 1,
+    "reference_seconds": 26.956093430053443,
+    "specialist_updates": 114,
+    "elapsed_seconds": 1639.2898399829865
+  },
+  {
+    "night": 18,
+    "domain": "dutch",
+    "eval": {
+      "c4": {
+        "ce": 3.797066628932953
+      },
+      "code": {
+        "ce": 1.8566585034132004
+      },
+      "dutch": {
+        "ce": 3.464314252138138
+      },
+      "french": {
+        "ce": 4.1528379917144775
+      },
+      "german": {
+        "ce": 2.9911042749881744
+      },
+      "pile": {
+        "ce": 3.471009135246277
+      },
+      "pubmed": {
+        "ce": 3.4938709139823914
+      },
+      "web": {
+        "ce": 3.8265469074249268
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 139,
+    "old_selected": 1,
+    "reference_seconds": 26.96285953768529,
+    "specialist_updates": 114,
+    "elapsed_seconds": 1722.6433644294739
+  },
+  {
+    "night": 19,
+    "domain": "dutch",
+    "eval": {
+      "c4": {
+        "ce": 3.842374861240387
+      },
+      "code": {
+        "ce": 1.8693610429763794
+      },
+      "dutch": {
+        "ce": 3.3914126455783844
+      },
+      "french": {
+        "ce": 4.146555542945862
+      },
+      "german": {
+        "ce": 3.0687331557273865
+      },
+      "pile": {
+        "ce": 3.5220491886138916
+      },
+      "pubmed": {
+        "ce": 3.5205627381801605
+      },
+      "web": {
+        "ce": 3.8920344412326813
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 173,
+    "old_selected": 0,
+    "reference_seconds": 26.951521198265254,
+    "specialist_updates": 114,
+    "elapsed_seconds": 1829.7287786006927
+  },
+  {
+    "night": 20,
+    "domain": "dutch",
+    "eval": {
+      "c4": {
+        "ce": 3.883761554956436
+      },
+      "code": {
+        "ce": 1.8917059153318405
+      },
+      "dutch": {
+        "ce": 3.3118304312229156
+      },
+      "french": {
+        "ce": 4.2307374477386475
+      },
+      "german": {
+        "ce": 3.172317147254944
+      },
+      "pile": {
+        "ce": 3.5570298433303833
+      },
+      "pubmed": {
+        "ce": 3.5884015560150146
+      },
+      "web": {
+        "ce": 3.934752196073532
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 173,
+    "old_selected": 2,
+    "reference_seconds": 26.968446652870625,
+    "specialist_updates": 114,
+    "elapsed_seconds": 1924.9745736122131
+  },
+  {
+    "night": 21,
+    "domain": "pubmed",
+    "eval": {
+      "c4": {
+        "ce": 3.589496523141861
+      },
+      "code": {
+        "ce": 1.884132906794548
+      },
+      "dutch": {
+        "ce": 3.6454253792762756
+      },
+      "french": {
+        "ce": 4.163189351558685
+      },
+      "german": {
+        "ce": 3.214730888605118
+      },
+      "pile": {
+        "ce": 3.329070746898651
+      },
+      "pubmed": {
+        "ce": 3.0290712416172028
+      },
+      "web": {
+        "ce": 3.642315775156021
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 173,
+    "old_selected": 2,
+    "reference_seconds": 26.967419248074293,
+    "specialist_updates": 114,
+    "elapsed_seconds": 2020.2521178722382
+  },
+  {
+    "night": 22,
+    "domain": "pubmed",
+    "eval": {
+      "c4": {
+        "ce": 3.5944865942001343
+      },
+      "code": {
+        "ce": 1.8894684463739395
+      },
+      "dutch": {
+        "ce": 3.7078608572483063
+      },
+      "french": {
+        "ce": 4.203888893127441
+      },
+      "german": {
+        "ce": 3.2608470916748047
+      },
+      "pile": {
+        "ce": 3.3419854640960693
+      },
+      "pubmed": {
+        "ce": 2.98844975233078
+      },
+      "web": {
+        "ce": 3.640920639038086
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 173,
+    "old_selected": 1,
+    "reference_seconds": 26.976364497561008,
+    "specialist_updates": 114,
+    "elapsed_seconds": 2115.6322877407074
+  },
+  {
+    "night": 23,
+    "domain": "pubmed",
+    "eval": {
+      "c4": {
+        "ce": 3.6078790724277496
+      },
+      "code": {
+        "ce": 1.8863518685102463
+      },
+      "dutch": {
+        "ce": 3.727922022342682
+      },
+      "french": {
+        "ce": 4.2000404596328735
+      },
+      "german": {
+        "ce": 3.2835274040699005
+      },
+      "pile": {
+        "ce": 3.3799936175346375
+      },
+      "pubmed": {
+        "ce": 2.9772792160511017
+      },
+      "web": {
+        "ce": 3.6479590833187103
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 173,
+    "old_selected": 0,
+    "reference_seconds": 26.961339694680646,
+    "specialist_updates": 114,
+    "elapsed_seconds": 2210.9229447841644
+  },
+  {
+    "night": 24,
+    "domain": "pubmed",
+    "eval": {
+      "c4": {
+        "ce": 3.585385888814926
+      },
+      "code": {
+        "ce": 1.8889761120080948
+      },
+      "dutch": {
+        "ce": 3.6776792109012604
+      },
+      "french": {
+        "ce": 4.141403943300247
+      },
+      "german": {
+        "ce": 3.2302392423152924
+      },
+      "pile": {
+        "ce": 3.34943950176239
+      },
+      "pubmed": {
+        "ce": 2.9490350484848022
+      },
+      "web": {
+        "ce": 3.6291047632694244
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 140,
+    "old_selected": 0,
+    "reference_seconds": 27.078122462378815,
+    "specialist_updates": 114,
+    "elapsed_seconds": 2294.6751775741577
+  },
+  {
+    "night": 25,
+    "domain": "pubmed",
+    "eval": {
+      "c4": {
+        "ce": 3.59033739566803
+      },
+      "code": {
+        "ce": 1.8928035497665405
+      },
+      "dutch": {
+        "ce": 3.7456080615520477
+      },
+      "french": {
+        "ce": 4.192598760128021
+      },
+      "german": {
+        "ce": 3.287438213825226
+      },
+      "pile": {
+        "ce": 3.3732482492923737
+      },
+      "pubmed": {
+        "ce": 2.946131408214569
+      },
+      "web": {
+        "ce": 3.630025953054428
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 174,
+    "old_selected": 0,
+    "reference_seconds": 26.969518676400185,
+    "specialist_updates": 114,
+    "elapsed_seconds": 2402.113816022873
+  },
+  {
+    "night": 26,
+    "domain": "pubmed",
+    "eval": {
+      "c4": {
+        "ce": 3.621890425682068
+      },
+      "code": {
+        "ce": 1.9017575532197952
+      },
+      "dutch": {
+        "ce": 3.7261051535606384
+      },
+      "french": {
+        "ce": 4.167058944702148
+      },
+      "german": {
+        "ce": 3.2576013803482056
+      },
+      "pile": {
+        "ce": 3.3787480890750885
+      },
+      "pubmed": {
+        "ce": 2.9420997202396393
+      },
+      "web": {
+        "ce": 3.6317326724529266
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 173,
+    "old_selected": 0,
+    "reference_seconds": 26.97302930080332,
+    "specialist_updates": 114,
+    "elapsed_seconds": 2497.3633091449738
+  },
+  {
+    "night": 27,
+    "domain": "french",
+    "eval": {
+      "c4": {
+        "ce": 3.641099900007248
+      },
+      "code": {
+        "ce": 1.8881642818450928
+      },
+      "dutch": {
+        "ce": 4.008082687854767
+      },
+      "french": {
+        "ce": 3.3846582174301147
+      },
+      "german": {
+        "ce": 3.228564202785492
+      },
+      "pile": {
+        "ce": 3.3290199637413025
+      },
+      "pubmed": {
+        "ce": 3.0666665732860565
+      },
+      "web": {
+        "ce": 3.7421420514583588
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 173,
+    "old_selected": 1,
+    "reference_seconds": 26.977513530524448,
+    "specialist_updates": 114,
+    "elapsed_seconds": 2592.7473373413086
+  },
+  {
+    "night": 28,
+    "domain": "code50+pubmed50",
+    "eval": {
+      "c4": {
+        "ce": 3.5983300507068634
+      },
+      "code": {
+        "ce": 1.7868907302618027
+      },
+      "dutch": {
+        "ce": 3.7792632281780243
+      },
+      "french": {
+        "ce": 3.5372248589992523
+      },
+      "german": {
+        "ce": 3.15977281332016
+      },
+      "pile": {
+        "ce": 3.269668012857437
+      },
+      "pubmed": {
+        "ce": 2.937981218099594
+      },
+      "web": {
+        "ce": 3.7063672244548798
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 174,
+    "old_selected": 4,
+    "reference_seconds": 26.966397197684273,
+    "specialist_updates": 114,
+    "elapsed_seconds": 2688.3060340881348
+  },
+  {
+    "night": 29,
+    "domain": "code50+pubmed50",
+    "eval": {
+      "c4": {
+        "ce": 3.577844947576523
+      },
+      "code": {
+        "ce": 1.7536315619945526
+      },
+      "dutch": {
+        "ce": 3.7555032074451447
+      },
+      "french": {
+        "ce": 3.5102692246437073
+      },
+      "german": {
+        "ce": 3.1601919531822205
+      },
+      "pile": {
+        "ce": 3.2573800086975098
+      },
+      "pubmed": {
+        "ce": 2.938200831413269
+      },
+      "web": {
+        "ce": 3.680125117301941
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 173,
+    "old_selected": 5,
+    "reference_seconds": 26.968248429475352,
+    "specialist_updates": 114,
+    "elapsed_seconds": 2783.6481482982635
+  },
+  {
+    "night": 30,
+    "domain": "code",
+    "eval": {
+      "c4": {
+        "ce": 3.561151385307312
+      },
+      "code": {
+        "ce": 1.7153205871582031
+      },
+      "dutch": {
+        "ce": 3.713642716407776
+      },
+      "french": {
+        "ce": 3.501576840877533
+      },
+      "german": {
+        "ce": 3.1268078088760376
+      },
+      "pile": {
+        "ce": 3.2394005358219147
+      },
+      "pubmed": {
+        "ce": 2.9544190168380737
+      },
+      "web": {
+        "ce": 3.6446084082126617
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 140,
+    "old_selected": 0,
+    "reference_seconds": 26.970994554227218,
+    "specialist_updates": 114,
+    "elapsed_seconds": 2867.3447341918945
+  },
+  {
+    "night": 31,
+    "domain": "code",
+    "eval": {
+      "c4": {
+        "ce": 3.5810615718364716
+      },
+      "code": {
+        "ce": 1.710406631231308
+      },
+      "dutch": {
+        "ce": 3.740659087896347
+      },
+      "french": {
+        "ce": 3.5169078707695007
+      },
+      "german": {
+        "ce": 3.146041214466095
+      },
+      "pile": {
+        "ce": 3.2553174197673798
+      },
+      "pubmed": {
+        "ce": 2.9749167561531067
+      },
+      "web": {
+        "ce": 3.6684398651123047
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 174,
+    "old_selected": 4,
+    "reference_seconds": 26.968745349673554,
+    "specialist_updates": 114,
+    "elapsed_seconds": 2974.7166192531586
+  },
+  {
+    "night": 32,
+    "domain": "code",
+    "eval": {
+      "c4": {
+        "ce": 3.6053229570388794
+      },
+      "code": {
+        "ce": 1.7273821532726288
+      },
+      "dutch": {
+        "ce": 3.7284660935401917
+      },
+      "french": {
+        "ce": 3.530894160270691
+      },
+      "german": {
+        "ce": 3.1148237586021423
+      },
+      "pile": {
+        "ce": 3.2733263075351715
+      },
+      "pubmed": {
+        "ce": 2.9824425876140594
+      },
+      "web": {
+        "ce": 3.682082325220108
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 173,
+    "old_selected": 9,
+    "reference_seconds": 26.967085706768557,
+    "specialist_updates": 114,
+    "elapsed_seconds": 3070.115202188492
+  },
+  {
+    "night": 33,
+    "domain": "code",
+    "eval": {
+      "c4": {
+        "ce": 3.5904039442539215
+      },
+      "code": {
+        "ce": 1.7487844228744507
+      },
+      "dutch": {
+        "ce": 3.7069708704948425
+      },
+      "french": {
+        "ce": 3.5317151844501495
+      },
+      "german": {
+        "ce": 3.1129665970802307
+      },
+      "pile": {
+        "ce": 3.2644632756710052
+      },
+      "pubmed": {
+        "ce": 2.9861837923526764
+      },
+      "web": {
+        "ce": 3.6773785054683685
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 174,
+    "old_selected": 4,
+    "reference_seconds": 26.965909894788638,
+    "specialist_updates": 114,
+    "elapsed_seconds": 3165.766196489334
+  },
+  {
+    "night": 34,
+    "domain": "code",
+    "eval": {
+      "c4": {
+        "ce": 3.6004423797130585
+      },
+      "code": {
+        "ce": 1.7229325622320175
+      },
+      "dutch": {
+        "ce": 3.737187623977661
+      },
+      "french": {
+        "ce": 3.5422070622444153
+      },
+      "german": {
+        "ce": 3.1164478063583374
+      },
+      "pile": {
+        "ce": 3.278355598449707
+      },
+      "pubmed": {
+        "ce": 3.0038654804229736
+      },
+      "web": {
+        "ce": 3.6811186373233795
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 173,
+    "old_selected": 1,
+    "reference_seconds": 26.97095500002615,
+    "specialist_updates": 114,
+    "elapsed_seconds": 3261.0478100776672
+  },
+  {
+    "night": 35,
+    "domain": "code",
+    "eval": {
+      "c4": {
+        "ce": 3.6019515693187714
+      },
+      "code": {
+        "ce": 1.7194558382034302
+      },
+      "dutch": {
+        "ce": 3.7149840593338013
+      },
+      "french": {
+        "ce": 3.558324873447418
+      },
+      "german": {
+        "ce": 3.1280148923397064
+      },
+      "pile": {
+        "ce": 3.2750989198684692
+      },
+      "pubmed": {
+        "ce": 3.013219177722931
+      },
+      "web": {
+        "ce": 3.6735189259052277
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 173,
+    "old_selected": 1,
+    "reference_seconds": 26.97975327912718,
+    "specialist_updates": 114,
+    "elapsed_seconds": 3356.4367249011993
+  },
+  {
+    "night": 36,
+    "domain": "german",
+    "eval": {
+      "c4": {
+        "ce": 3.6243289411067963
+      },
+      "code": {
+        "ce": 1.7634327858686447
+      },
+      "dutch": {
+        "ce": 3.8610455095767975
+      },
+      "french": {
+        "ce": 3.562576651573181
+      },
+      "german": {
+        "ce": 2.8812265396118164
+      },
+      "pile": {
+        "ce": 3.309484541416168
+      },
+      "pubmed": {
+        "ce": 3.038300961256027
+      },
+      "web": {
+        "ce": 3.7031773924827576
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 140,
+    "old_selected": 0,
+    "reference_seconds": 26.974846569122747,
+    "specialist_updates": 114,
+    "elapsed_seconds": 3440.20920419693
+  },
+  {
+    "night": 37,
+    "domain": "german",
+    "eval": {
+      "c4": {
+        "ce": 3.658871680498123
+      },
+      "code": {
+        "ce": 1.7860008627176285
+      },
+      "dutch": {
+        "ce": 4.080861687660217
+      },
+      "french": {
+        "ce": 3.638493537902832
+      },
+      "german": {
+        "ce": 2.879128187894821
+      },
+      "pile": {
+        "ce": 3.3421237766742706
+      },
+      "pubmed": {
+        "ce": 3.0668546855449677
+      },
+      "web": {
+        "ce": 3.755248576402664
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 174,
+    "old_selected": 0,
+    "reference_seconds": 26.979753389954567,
+    "specialist_updates": 114,
+    "elapsed_seconds": 3547.275375843048
+  },
+  {
+    "night": 38,
+    "domain": "german",
+    "eval": {
+      "c4": {
+        "ce": 3.6787229180336
+      },
+      "code": {
+        "ce": 1.781539499759674
+      },
+      "dutch": {
+        "ce": 4.273292779922485
+      },
+      "french": {
+        "ce": 3.649439662694931
+      },
+      "german": {
+        "ce": 2.8431882560253143
+      },
+      "pile": {
+        "ce": 3.346788167953491
+      },
+      "pubmed": {
+        "ce": 3.0951302647590637
+      },
+      "web": {
+        "ce": 3.777677059173584
+      }
+    },
+    "fresh_available": 608,
+    "learner_updates": 173,
+    "old_selected": 0,
+    "reference_seconds": 27.117444286122918,
+    "specialist_updates": 114,
+    "elapsed_seconds": 3642.7055089473724
+  }
+]

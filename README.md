@@ -61,3 +61,7 @@ The manifest-driven runner is `python -m economics.citb`. The protocol describes
 ## Experiment 1
 
 Both repeats of the 38-day OLMo 2 7B study are complete. After the Dutch lessons stopped, nightly dreaming preserved 86% and 89% of the model's improvement through 18 days of other subjects. Ordinary training lost the entire gain in both repeats. The full report compares five schedules with the earlier GPT-2 experiments and gives their measured GPU costs. [Final Experiment 1 report](docs/experiment1-final-report.pdf) · [Daily training schedule and results](docs/experiment1.md) · [Research roadmap](PLAN.md)
+
+## Experiment data
+
+The [experiment data guide](docs/experiment-data/README.md) locates the raw measurements by study and branch, explains how to join CITB training traces to individual answers, and inventories the files on the cluster by size.
