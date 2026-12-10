@@ -1,0 +1,15 @@
+[
+  {
+    "start_utc": "2026-12-10T20:20:15.069612+00:00",
+    "until": 38,
+    "seconds": 5.401619,
+    "exit_code": "interrupted at controller handoff"
+  },
+  {
+    "start_utc": "2026-12-10T20:20:23.295769+00:00",
+    "until": 38,
+    "seconds": 1247.9598231138662,
+    "exit_code": 0,
+    "gpu": "GPU-707f2d8f-f832-9038-0efe-d297766f5894"
+  }
+]

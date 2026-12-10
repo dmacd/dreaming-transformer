@@ -1,0 +1,13 @@
+{
+  "base_parameters": 354823168,
+  "trainable_parameters": 3145728,
+  "student_adapter_bytes": 12582912,
+  "bedtime_adapter_bytes": 12582912,
+  "adam_state_bytes": 25166592,
+  "zero_max_logit_change": 0,
+  "frozen_base_parameter_version_changes": 0,
+  "frozen_teacher_max_logit_change_after_update": 0,
+  "adapted_max_logit_change": 11.9140625,
+  "adapted_cached_logit_change": 0.5,
+  "adapted_top32_probability_change": 0.20757657289505005
+}

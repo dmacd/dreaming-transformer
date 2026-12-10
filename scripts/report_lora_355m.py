@@ -44,6 +44,9 @@ def summarize(study: Path, reference: Path, reference_seconds: float):
             raise ValueError("Official conditions differ from the dense anchor")
         if run[0]["eval"] != records[0][0]["eval"] or manifest["options"]["seed"] != 0:
             raise ValueError("Day zero or official seed differs")
+    if (records[0][1]["dream_hashes"] != records[1][1]["dream_hashes"]
+            or len({run[1]["held_hash"] for run in records}) != 1):
+        raise ValueError("The initial bedtime teachers produced different samples")
 
     tuning = {}
     for arm, folder, manifest in zip(ARMS, official, manifests[1:], strict=True):
@@ -174,6 +177,7 @@ def report(study: Path = STUDY, reference: Path = REFERENCE, output: Path = OUTP
     benefit, gap = text - dream, dream - dense
     time_difference = resources[0]["gpu_minutes"] - resources[1]["gpu_minutes"]
     wins = sum(v[2] < v[3] for v in endpoints[:-1])
+    comparison = "all five subjects" if wins == 5 else f"{wins} of the five subjects"
     first = [mean(s["first_phase_end"] for s in data["subjects"][m].values()) for m in METHODS]
     title = "Can GPT-2 dream with a rank-eight adapter?"
     story = [p(title, head),
@@ -185,12 +189,14 @@ def report(study: Path = STUDY, reference: Path = REFERENCE, output: Path = OUTP
                f"Its text-only counterpart scored <b>{text:.4f}</b> and the original full-weight dreamer scored "
                f"<b>{dense:.4f}</b>. Lower is better. With a learning rate chosen separately for each adapter, "
                f"dreaming {'lowered' if benefit >= 0 else 'raised'} the mean loss by <b>{abs(benefit):.4f} nats</b> "
-               f"and finished ahead of text-only learning on {wins} of the five subjects."),
+               f"and finished ahead of text-only learning on {comparison}. Dream practice cost an additional "
+               f"{resources[1]['gpu_minutes']-resources[2]['gpu_minutes']:.1f} GPU-minutes over text alone."),
              p(f"The adapter updated 0.89% of GPT-2. Its dreaming loss ended {abs(gap):.4f} nats "
                f"{'above' if gap >= 0 else 'below'} the full-weight reference and used {abs(time_difference):.1f} "
                f"{'fewer' if time_difference >= 0 else 'more'} L40S minutes. Peak live memory during the nights was "
                f"{resources[1]['peak_allocated_gb']:.1f} GB with adapters and {resources[0]['peak_allocated_gb']:.1f} GB "
-               "with full weights. These results cover one official seed and one ordering of the data."),
+               f"with full weights. The allocator reserved {resources[1]['peak_reserved_gb']:.1f} and "
+               f"{resources[0]['peak_reserved_gb']:.1f} GB respectively. These results cover one official seed and one ordering of the data."),
              Image(str(endpoint), width=490, height=220),
              table([["Day-38 loss", *METHODS], *[[s, *(f"{v:.4f}" for v in values)] for s, *values in endpoints]],
                    [152, 112, 106, 120]),
@@ -198,20 +204,23 @@ def report(study: Path = STUDY, reference: Path = REFERENCE, output: Path = OUTP
                               "Each subject contributes one fifth of the overall score.", small),
              PageBreak(), p("What happened after each subject switch?", head)]
     dutch = list(zip(*(tuple(r[n]["eval"]["dutch"]["ce"] for n in (20, 38)) for r in rows)))
-    story += [p(f"Dutch last appeared on day 20. Its loss went from {dutch[0][1]:.3f} to {dutch[1][1]:.3f} "
-                f"with rank-eight dreams, from {dutch[0][2]:.3f} to {dutch[1][2]:.3f} with rank-eight text only, "
-                f"and from {dutch[0][0]:.3f} to {dutch[1][0]:.3f} with full-weight dreams."),
-              Image(str(curves), width=427, height=448),
-              p("Green shading marks days when the subject supplied new passages, including mixed days. "
-                "Day zero is pretrained GPT-2. Each panel uses its own vertical scale.", small),
+    pretrained_dutch = rows[0][0]["eval"]["dutch"]["ce"]
+    retained = [(pretrained_dutch - end) / (pretrained_dutch - start) for start, end in zip(*dutch)]
+    remaining_gain = [pretrained_dutch - end for end in dutch[1]]
+    story += [p(f"At the end of each subject's first lessons, loss averaged {first[1]:.3f} with rank-eight dreams "
+                f"and {first[2]:.3f} with text only. Dutch received no more lessons after day 20. By day 38, "
+                f"rank-eight dreams kept {remaining_gain[1]:.3f} nats of improvement over pretrained GPT-2 "
+                f"({retained[1]:.0%} of their original gain). Text only kept {remaining_gain[2]:.3f} nats "
+                f"({retained[2]:.0%}). Full weights kept {remaining_gain[0]:.3f} nats ({retained[0]:.0%})."),
+              Image(str(curves), width=415, height=435),
+              p("Green shading marks days with new text in the subject. Each panel uses its own vertical scale. "
+                "The table gives first-teaching-period loss and its change to day 38. Positive change means higher loss. "
+                "Only Dutch and French had no further lessons.", small),
               table([["First loss / change to day 38", *METHODS],
                      *[[f"{label} (day {ENDS[s]})", *[f"{score['first_phase_end']:.3f} / {score['change_since_first']:+.3f}"
                         for score in (data["subjects"][m][s] for m in METHODS)]] for s, label in SUBJECTS.items()],
                      ["Five-subject mean", *(f"{f:.3f} / {e-f:+.3f}" for e, f in zip((dense,dream,text), first))]],
                     [162, 114, 106, 111]),
-              p("Each cell gives loss after the first teaching period and its change to day 38. Positive change "
-                "means a higher final loss. Python, German and biomedical text returned later. Dutch and French "
-                "had no further lessons.", small),
               PageBreak(), p("What each learner saw", head),
               p("Each simulated day brought 640 passages of 257 tokens and set aside 32. The remaining 608 "
                 "entered training in groups of 16. Every learner read precisely the same three shuffled passes. "
@@ -254,11 +263,12 @@ def report(study: Path = STUDY, reference: Path = REFERENCE, output: Path = OUTP
                 "day-38 five-subject loss, we locked its rate and restarted it from pretrained GPT-2. Development used seed 1 and the official runs "
                 "used seed 0. Both kept the original BF16 model arithmetic, FP32 parameters and Adam state, and global "
                 "gradient clipping at 1.0. The adapter scale was one and adapter dropout was zero."),
-              p(f"The selected rates were <b>{selected[0]:g}</b> for dreams and <b>{selected[1]:g}</b> for text only. "
+              p(f"The selected rates were <b>{format(selected[0], '.5f').rstrip('0')}</b> for dreams and "
+                f"<b>{format(selected[1], '.5f').rstrip('0')}</b> for text only. "
                 + ("The official gap includes this difference in step size. " if selected[0] != selected[1] else
                    "Both official adapters consequently used the same step size. ")
-                + "The table gives every completed development endpoint. An outer rate was tested when an initial "
-                  "endpoint won. The original full-weight learner used 0.00003.")]
+                + "The table gives every completed development endpoint. Text-only training selected the smallest "
+                  "rate tested after the planned extension. The original full-weight learner used 0.00003.")]
     tuning = [{r["rate"]: r for r in data["development"][a]} for a in ARMS]
     grid = sorted(set(tuning[0]) | set(tuning[1]))
     shared_gaps = [tuning[1][rate]["day38"] - tuning[0][rate]["day38"] for rate in sorted(tuning[0].keys() & tuning[1].keys())]
@@ -266,7 +276,7 @@ def report(study: Path = STUDY, reference: Path = REFERENCE, output: Path = OUTP
                  f"{min(shared_gaps):.3f} to {max(shared_gaps):.3f} nats at the same rate. "
                  if min(shared_gaps) > 0 else "")
     story += [table([["Adam rate", "Dreams loss", "Text-only loss", "Dreams min", "Text-only min"],
-                     *[[f"{rate:g}", *(f"{t[rate][field]:.{digits}f}" if rate in t else "—"
+                     *[[f"{rate:.5f}".rstrip("0"), *(f"{t[rate][field]:.{digits}f}" if rate in t else "—"
                         for field, digits in (("day38",4), ("gpu_minutes",1)) for t in tuning)] for rate in grid]],
                     [98, 95, 100, 94, 100]),
               Spacer(1, 9), p(same_rate + f"Summed across the individual fits, calibration cost {data['calibration_gpu_minutes']/60:.2f} L40S GPU-hours. "
@@ -275,8 +285,9 @@ def report(study: Path = STUDY, reference: Path = REFERENCE, output: Path = OUTP
                 "checkpoint reproduced day-two losses, generated passages, adapter weights and Adam tensors."),
               p("<b>Scaling the method.</b> The full learner's FP32 weights occupy 1.32 GiB and its two Adam moment "
                 "arrays occupy 2.64 GiB. Rank eight brings those figures to 12 MiB and 24 MiB. The extra bedtime "
-                "weights also fall from 1.32 GiB to 12 MiB. These sizes stay fixed as subjects arrive. The pretrained "
-                "backbone, activations, attention cache and vocabulary predictions still consume memory and GPU time."),
+                "weights also fall from 1.32 GiB to 12 MiB. These sizes stay fixed as subjects arrive. A measured 7B "
+                "pilot is warranted for the savings in trainable state. The loss gap and the near-full L40S memory "
+                "reservation make retention and peak device memory the important questions at the next scale."),
               p("Terms", head),
               p("<b>Token and loss.</b> A token is one vocabulary item. Nats measure next-token surprise using natural "
                 "logarithms. <b>Acquisition</b> is held-out loss on the last day of a subject's first teaching period. "
@@ -287,7 +298,11 @@ def report(study: Path = STUDY, reference: Path = REFERENCE, output: Path = OUTP
                 "output, and both feed-forward transformations.", small),
               p("<b>Bedtime teacher and dreaming.</b> The teacher freezes the learner at the start of the night. "
                 "Dreaming means generating text with that teacher and training the learner to reproduce its next-token "
-                "probabilities. <b>Adam</b> uses its saved state to track recent gradients.", small)]
+                "probabilities. <b>Adam</b> uses its saved state to track recent gradients. Gradient clipping limits the "
+                "size of the gradient before an update.", small),
+              p("<b>Precision and storage.</b> BF16 is a 16-bit number format used in model calculations. FP32 stores "
+                "weights and optimizer state in 32 bits per value. Device memory uses decimal GB. A MiB is 1,048,576 "
+                "bytes and a GiB is 1,024 MiB.", small)]
     doc.build(story, onFirstPage=footer, onLaterPages=footer)
 
 

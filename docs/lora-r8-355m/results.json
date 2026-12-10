@@ -1,0 +1,571 @@
+{
+  "model": "openai-community/gpt2-medium",
+  "revision": "6dcaa7a952f72f9298047fd5137cd6e4f05f41da",
+  "seed": 0,
+  "endpoint": {
+    "Python": {
+      "Full-weight dreams": 1.740937501192093,
+      "Rank-8 dreams": 1.7231812626123428,
+      "Rank-8 text only": 1.9216651767492294
+    },
+    "German": {
+      "Full-weight dreams": 2.8780715465545654,
+      "Rank-8 dreams": 3.2366230487823486,
+      "Rank-8 text only": 3.4066713452339172
+    },
+    "Dutch": {
+      "Full-weight dreams": 3.515968471765518,
+      "Rank-8 dreams": 4.244482576847076,
+      "Rank-8 text only": 4.457488238811493
+    },
+    "Biomedical abstracts": {
+      "Full-weight dreams": 2.9434955716133118,
+      "Rank-8 dreams": 2.8865959346294403,
+      "Rank-8 text only": 2.909851610660553
+    },
+    "French": {
+      "Full-weight dreams": 3.4379119873046875,
+      "Rank-8 dreams": 3.585851639509201,
+      "Rank-8 text only": 3.6157509982585907
+    },
+    "Five-subject mean": {
+      "Full-weight dreams": 2.9032770156860352,
+      "Rank-8 dreams": 3.1353468924760817,
+      "Rank-8 text only": 3.2622854739427565
+    }
+  },
+  "subjects": {
+    "Full-weight dreams": {
+      "code": {
+        "pretrained": 2.703824818134308,
+        "first_phase_day": 6,
+        "first_phase_end": 1.7263523489236832,
+        "day38": 1.740937501192093,
+        "change_since_first": 0.014585152268409729
+      },
+      "german": {
+        "pretrained": 3.656212419271469,
+        "first_phase_day": 12,
+        "first_phase_end": 2.9285131990909576,
+        "day38": 2.8780715465545654,
+        "change_since_first": -0.05044165253639221
+      },
+      "dutch": {
+        "pretrained": 4.662443935871124,
+        "first_phase_day": 20,
+        "first_phase_end": 3.31179416179657,
+        "day38": 3.515968471765518,
+        "change_since_first": 0.20417430996894836
+      },
+      "pubmed": {
+        "pretrained": 2.9877471923828125,
+        "first_phase_day": 26,
+        "first_phase_end": 2.9489360451698303,
+        "day38": 2.9434955716133118,
+        "change_since_first": -0.005440473556518555
+      },
+      "french": {
+        "pretrained": 3.778254449367523,
+        "first_phase_day": 27,
+        "first_phase_end": 3.394416719675064,
+        "day38": 3.4379119873046875,
+        "change_since_first": 0.04349526762962341
+      }
+    },
+    "Rank-8 dreams": {
+      "code": {
+        "pretrained": 2.703824818134308,
+        "first_phase_day": 6,
+        "first_phase_end": 1.7248196601867676,
+        "day38": 1.7231812626123428,
+        "change_since_first": -0.0016383975744247437
+      },
+      "german": {
+        "pretrained": 3.656212419271469,
+        "first_phase_day": 12,
+        "first_phase_end": 3.2599204182624817,
+        "day38": 3.2366230487823486,
+        "change_since_first": -0.023297369480133057
+      },
+      "dutch": {
+        "pretrained": 4.662443935871124,
+        "first_phase_day": 20,
+        "first_phase_end": 3.8400550484657288,
+        "day38": 4.244482576847076,
+        "change_since_first": 0.40442752838134766
+      },
+      "pubmed": {
+        "pretrained": 2.9877471923828125,
+        "first_phase_day": 26,
+        "first_phase_end": 2.8717692494392395,
+        "day38": 2.8865959346294403,
+        "change_since_first": 0.014826685190200806
+      },
+      "french": {
+        "pretrained": 3.778254449367523,
+        "first_phase_day": 27,
+        "first_phase_end": 3.4948503375053406,
+        "day38": 3.585851639509201,
+        "change_since_first": 0.09100130200386047
+      }
+    },
+    "Rank-8 text only": {
+      "code": {
+        "pretrained": 2.703824818134308,
+        "first_phase_day": 6,
+        "first_phase_end": 2.2616433650255203,
+        "day38": 1.9216651767492294,
+        "change_since_first": -0.3399781882762909
+      },
+      "german": {
+        "pretrained": 3.656212419271469,
+        "first_phase_day": 12,
+        "first_phase_end": 3.4468860924243927,
+        "day38": 3.4066713452339172,
+        "change_since_first": -0.040214747190475464
+      },
+      "dutch": {
+        "pretrained": 4.662443935871124,
+        "first_phase_day": 20,
+        "first_phase_end": 4.3342742919921875,
+        "day38": 4.457488238811493,
+        "change_since_first": 0.12321394681930542
+      },
+      "pubmed": {
+        "pretrained": 2.9877471923828125,
+        "first_phase_day": 26,
+        "first_phase_end": 2.875944823026657,
+        "day38": 2.909851610660553,
+        "change_since_first": 0.033906787633895874
+      },
+      "french": {
+        "pretrained": 3.778254449367523,
+        "first_phase_day": 27,
+        "first_phase_end": 3.580298274755478,
+        "day38": 3.6157509982585907,
+        "change_since_first": 0.03545272350311279
+      }
+    }
+  },
+  "resources": {
+    "Full-weight dreams": {
+      "gpu_minutes": 60.743004766666665,
+      "peak_allocated_gb": 23.465025536,
+      "peak_reserved_gb": 30.658265088,
+      "real_update_minutes": 16.266524312275337,
+      "dream_update_minutes": 27.01391180032127,
+      "generation_minutes": 10.436747254316773,
+      "pool_scoring_minutes": 2.057616424099251,
+      "trainable_parameters": 354823168,
+      "trainable_weight_bytes": 1419292672,
+      "adam_moments_bytes": 2838585344,
+      "additional_bedtime_weight_bytes": 1419292672
+    },
+    "Rank-8 dreams": {
+      "gpu_minutes": 54.461554960134286,
+      "peak_allocated_gb": 18.206326784,
+      "peak_reserved_gb": 45.42431232,
+      "real_update_minutes": 13.437150947233507,
+      "dream_update_minutes": 20.099564226157963,
+      "generation_minutes": 13.514978550584056,
+      "pool_scoring_minutes": 2.3774441852117887,
+      "trainable_parameters": 3145728,
+      "trainable_weight_bytes": 12582912,
+      "adam_moments_bytes": 25165824,
+      "additional_bedtime_weight_bytes": 12582912
+    },
+    "Rank-8 text only": {
+      "gpu_minutes": 20.534667300766646,
+      "peak_allocated_gb": 18.192203776,
+      "peak_reserved_gb": 45.422215168,
+      "real_update_minutes": 13.451317813297889,
+      "dream_update_minutes": 0.0,
+      "generation_minutes": 2.0914024645695464,
+      "pool_scoring_minutes": 0.0,
+      "trainable_parameters": 3145728,
+      "trainable_weight_bytes": 12582912,
+      "adam_moments_bytes": 25165824,
+      "additional_bedtime_weight_bytes": 0
+    }
+  },
+  "selection": {
+    "lora8_free": {
+      "rate": 0.0001,
+      "scores": {
+        "3e-05": 3.225927549600601,
+        "0.0001": 3.19865505695343,
+        "0.0004": 3.2107168048620225,
+        "0.001": 3.397310358285904
+      }
+    },
+    "lora8_nodream": {
+      "rate": 1e-05,
+      "scores": {
+        "3e-05": 3.3081299126148225,
+        "0.0001": 3.3425477653741837,
+        "0.0004": 3.377749478816986,
+        "0.001": 3.6445885717868807,
+        "1e-05": 3.286545938253403
+      }
+    }
+  },
+  "development": {
+    "lora8_free": [
+      {
+        "rate": 3e-05,
+        "day38": 3.225927549600601,
+        "gpu_minutes": 54.7061994219354
+      },
+      {
+        "rate": 0.0001,
+        "day38": 3.19865505695343,
+        "gpu_minutes": 54.76296368988309
+      },
+      {
+        "rate": 0.0004,
+        "day38": 3.2107168048620225,
+        "gpu_minutes": 54.81037197998182
+      },
+      {
+        "rate": 0.001,
+        "day38": 3.397310358285904,
+        "gpu_minutes": 54.79481225071552
+      }
+    ],
+    "lora8_nodream": [
+      {
+        "rate": 1e-05,
+        "day38": 3.286545938253403,
+        "gpu_minutes": 20.544149766666667
+      },
+      {
+        "rate": 3e-05,
+        "day38": 3.3081299126148225,
+        "gpu_minutes": 20.889357368564436
+      },
+      {
+        "rate": 0.0001,
+        "day38": 3.3425477653741837,
+        "gpu_minutes": 20.534594995097724
+      },
+      {
+        "rate": 0.0004,
+        "day38": 3.377749478816986,
+        "gpu_minutes": 20.634463544166646
+      },
+      {
+        "rate": 0.001,
+        "day38": 3.6445885717868807,
+        "gpu_minutes": 20.59685317023347
+      }
+    ]
+  },
+  "calibration_gpu_minutes": 322.2737661872448,
+  "recovery_check_gpu_minutes": 8.404113914747722,
+  "teacher_audit": {
+    "base_parameters": 354823168,
+    "trainable_parameters": 3145728,
+    "student_adapter_bytes": 12582912,
+    "bedtime_adapter_bytes": 12582912,
+    "adam_state_bytes": 25166592,
+    "zero_max_logit_change": 0,
+    "frozen_base_parameter_version_changes": 0,
+    "frozen_teacher_max_logit_change_after_update": 0,
+    "adapted_max_logit_change": 11.9140625,
+    "adapted_cached_logit_change": 0.5,
+    "adapted_top32_probability_change": 0.20757657289505005
+  },
+  "recovery_audit": {
+    "continuous_and_resumed_night": 2,
+    "identical_science": [
+      "eval",
+      "drift",
+      "kl_bed",
+      "losses",
+      "dream_hashes",
+      "held_hash",
+      "grad_norm_mean"
+    ],
+    "identical_adapter_and_adam_tensors": true,
+    "real_order_verified": true
+  },
+  "first_night_sampling": {
+    "dense_training_pool": "599a32a5978d52246e914bb2b92c882ee9464e1c72f83105e9f04bb9cb146647",
+    "adapter_training_pool": "599a32a5978d52246e914bb2b92c882ee9464e1c72f83105e9f04bb9cb146647",
+    "held_diagnostics": {
+      "Full-weight dreams": "afc3bfe931c6293b123582a10dd53f6e232b673b58e0785fd54277c474bfc3e8",
+      "Rank-8 dreams": "afc3bfe931c6293b123582a10dd53f6e232b673b58e0785fd54277c474bfc3e8",
+      "Rank-8 text only": "afc3bfe931c6293b123582a10dd53f6e232b673b58e0785fd54277c474bfc3e8"
+    }
+  },
+  "data_audit": {
+    "development_unique_training_pool": 24320,
+    "development_unique_evaluation": 1024,
+    "development_official_exact_overlap": 0,
+    "development_internal_exact_overlap": 0,
+    "archived": {
+      "admitted_rows": 23104,
+      "unique_full_token_sequences": 23104,
+      "exact_train_eval_overlap_by_set": {
+        "c4": 0,
+        "code": 0,
+        "dutch": 0,
+        "french": 0,
+        "german": 0,
+        "pile": 0,
+        "pubmed": 0,
+        "web": 0
+      }
+    }
+  },
+  "calendar": [
+    {
+      "day": 1,
+      "sources": {
+        "code": 608
+      }
+    },
+    {
+      "day": 2,
+      "sources": {
+        "code": 608
+      }
+    },
+    {
+      "day": 3,
+      "sources": {
+        "code": 608
+      }
+    },
+    {
+      "day": 4,
+      "sources": {
+        "code": 608
+      }
+    },
+    {
+      "day": 5,
+      "sources": {
+        "code": 608
+      }
+    },
+    {
+      "day": 6,
+      "sources": {
+        "code": 608
+      }
+    },
+    {
+      "day": 7,
+      "sources": {
+        "german": 608
+      }
+    },
+    {
+      "day": 8,
+      "sources": {
+        "german": 608
+      }
+    },
+    {
+      "day": 9,
+      "sources": {
+        "german": 608
+      }
+    },
+    {
+      "day": 10,
+      "sources": {
+        "german": 608
+      }
+    },
+    {
+      "day": 11,
+      "sources": {
+        "german": 608
+      }
+    },
+    {
+      "day": 12,
+      "sources": {
+        "german": 608
+      }
+    },
+    {
+      "day": 13,
+      "sources": {
+        "code": 608
+      }
+    },
+    {
+      "day": 14,
+      "sources": {
+        "code": 608
+      }
+    },
+    {
+      "day": 15,
+      "sources": {
+        "german": 458,
+        "dutch": 150
+      }
+    },
+    {
+      "day": 16,
+      "sources": {
+        "dutch": 305,
+        "german": 303
+      }
+    },
+    {
+      "day": 17,
+      "sources": {
+        "dutch": 459,
+        "german": 149
+      }
+    },
+    {
+      "day": 18,
+      "sources": {
+        "dutch": 608
+      }
+    },
+    {
+      "day": 19,
+      "sources": {
+        "dutch": 608
+      }
+    },
+    {
+      "day": 20,
+      "sources": {
+        "dutch": 608
+      }
+    },
+    {
+      "day": 21,
+      "sources": {
+        "pubmed": 608
+      }
+    },
+    {
+      "day": 22,
+      "sources": {
+        "pubmed": 608
+      }
+    },
+    {
+      "day": 23,
+      "sources": {
+        "pubmed": 608
+      }
+    },
+    {
+      "day": 24,
+      "sources": {
+        "pubmed": 608
+      }
+    },
+    {
+      "day": 25,
+      "sources": {
+        "pubmed": 608
+      }
+    },
+    {
+      "day": 26,
+      "sources": {
+        "pubmed": 608
+      }
+    },
+    {
+      "day": 27,
+      "sources": {
+        "french": 608
+      }
+    },
+    {
+      "day": 28,
+      "sources": {
+        "pubmed": 308,
+        "code": 300
+      }
+    },
+    {
+      "day": 29,
+      "sources": {
+        "code": 303,
+        "pubmed": 305
+      }
+    },
+    {
+      "day": 30,
+      "sources": {
+        "code": 608
+      }
+    },
+    {
+      "day": 31,
+      "sources": {
+        "code": 608
+      }
+    },
+    {
+      "day": 32,
+      "sources": {
+        "code": 608
+      }
+    },
+    {
+      "day": 33,
+      "sources": {
+        "code": 608
+      }
+    },
+    {
+      "day": 34,
+      "sources": {
+        "code": 608
+      }
+    },
+    {
+      "day": 35,
+      "sources": {
+        "code": 608
+      }
+    },
+    {
+      "day": 36,
+      "sources": {
+        "german": 608
+      }
+    },
+    {
+      "day": 37,
+      "sources": {
+        "german": 608
+      }
+    },
+    {
+      "day": 38,
+      "sources": {
+        "german": 608
+      }
+    }
+  ],
+  "records_sha256": {
+    "Full-weight dreams": "abe2584f8b01c1c58aed4a90b0662800d2c5cc32cb24436c856168978d0bc900",
+    "Rank-8 dreams": "72bb3234a85295d054a93b0e798d9458d79008b77403f689a015f60ae6c407b1",
+    "Rank-8 text only": "99ca1e99430987e4496c6c790e6ab0778aa0e14e394bf80317c2fe600f5281fc"
+  },
+  "whole_process_device_samples": {
+    "lora8_free": {
+      "samples": 3000,
+      "peak_mib": 45388
+    },
+    "lora8_nodream": {
+      "samples": 1127,
+      "peak_mib": 44976
+    }
+  }
+}
