@@ -104,6 +104,10 @@ def summarize(study: Path, reference: Path, reference_seconds: float):
                 "calibration_gpu_minutes": sum(x["gpu_minutes"] for fit in tuning.values() for x in fit),
                 "recovery_check_gpu_minutes": sum(seconds(study / "checks" / x) / 60 for x in ("continuous", "resumed", "text")),
                 "teacher_audit": teacher, "recovery_audit": read(study / "checks/recovery-audit.json"),
+                "first_night_sampling": {"dense_training_pool": records[0][1]["dream_hashes"]["0"],
+                                         "adapter_training_pool": records[1][1]["dream_hashes"]["0"],
+                                         "held_diagnostics": {name: run[1]["held_hash"]
+                                                              for name, run in zip(METHODS, records, strict=True)}},
                 "data_audit": {k: v for k, v in audit.items() if not k.endswith("_orders")},
                 "calendar": calendar, "records_sha256": hashes}
     return records, endpoints, evidence
@@ -185,14 +189,17 @@ def report(study: Path = STUDY, reference: Path = REFERENCE, output: Path = OUTP
     story += [p(f"Dutch last appeared on day 20. Its loss went from {dutch[0][1]:.3f} to {dutch[1][1]:.3f} "
                 f"with rank-eight dreams, from {dutch[0][2]:.3f} to {dutch[1][2]:.3f} with rank-eight text only, "
                 f"and from {dutch[0][0]:.3f} to {dutch[1][0]:.3f} with full-weight dreams."),
-              Image(str(curves), width=476, height=499),
+              Image(str(curves), width=427, height=448),
               p("Green shading marks days when the subject supplied new passages, including mixed days. "
                 "Day zero is pretrained GPT-2. Each panel uses its own vertical scale.", small),
-              table([["Five-subject mean", *METHODS], ["End of first teaching period", *(f"{v:.4f}" for v in first)],
-                     ["Change from first period to day 38", *(f"{e-f:+.4f}" for e, f in zip((dense,dream,text), first))]],
-                    [169, 111, 101, 112]),
-              p("Positive change means higher loss by day 38. Python, German and biomedical text returned later, "
-                "so their changes also include relearning. Dutch and French had no further lessons.", small),
+              table([["First loss / change to day 38", *METHODS],
+                     *[[f"{label} (day {ENDS[s]})", *[f"{score['first_phase_end']:.3f} / {score['change_since_first']:+.3f}"
+                        for score in (data["subjects"][m][s] for m in METHODS)]] for s, label in SUBJECTS.items()],
+                     ["Five-subject mean", *(f"{f:.3f} / {e-f:+.3f}" for e, f in zip((dense,dream,text), first))]],
+                    [162, 114, 106, 111]),
+              p("Each cell gives loss after the first teaching period and its change to day 38. Positive change "
+                "means a higher final loss. Python, German and biomedical text returned later. Dutch and French "
+                "had no further lessons.", small),
               PageBreak(), p("What each learner saw", head),
               p("Each simulated day brought 640 passages of 257 tokens and set aside 32. The remaining 608 "
                 "entered training in groups of 16. Every learner read precisely the same three shuffled passes. "
@@ -229,8 +236,10 @@ def report(study: Path = STUDY, reference: Path = REFERENCE, output: Path = OUTP
                 "128 held-out passages per subject. We picked each condition's lowest day-38 five-subject loss, then "
                 "restarted both official runs from pretrained GPT-2. Both used the original Adam settings."),
               p(f"The selected rates were <b>{selected[0]:g}</b> for dreams and <b>{selected[1]:g}</b> for text only. "
-                "The table gives every completed development endpoint. An outer rate was tested when an initial "
-                "endpoint won. The original full-weight learner used 0.00003.")]
+                + ("The official gap includes this difference in step size. " if selected[0] != selected[1] else
+                   "Both official adapters consequently used the same step size. ")
+                + "The table gives every completed development endpoint. An outer rate was tested when an initial "
+                  "endpoint won. The original full-weight learner used 0.00003.")]
     tuning = [{r["rate"]: r for r in data["development"][a]} for a in ARMS]
     grid = sorted(set(tuning[0]) | set(tuning[1]))
     story += [table([["Adam rate", "Dreams loss", "Text-only loss", "Dreams min", "Text-only min"],
