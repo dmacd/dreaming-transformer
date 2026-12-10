@@ -211,8 +211,9 @@ def _take_windows(documents: Iterator[list[int]], width: int, count: int) -> Ten
 
 def build_bundle(
     config: dict, model: str, revision: str, protocol: Protocol, *, colab: bool = False,
+    after: DataBundle | None = None,
 ) -> DataBundle:
-    """Stream only the required pinned source documents."""
+    """Pack pinned documents, optionally starting after the verified original corpus."""
     from datasets import load_dataset
     from transformers import AutoTokenizer
 
@@ -224,7 +225,19 @@ def build_bundle(
     sources = config["sources"]
     general = None
     overlap_counts = {}
+    skipped = {}
+    seen: set[bytes] = set()
+    if after is not None:
+        if not colab or after.provenance["sources"] != sources:
+            raise ValueError("Development requires the original Colab source revisions")
+        seen.update(row.tobytes() for rows in (*after.train.values(), *after.evaluation.values())
+                    for row in rows.numpy())
     for name in (*EVAL_SETS, "general"):
+        if after is not None:
+            print(f"Preparing development passages from {name}", flush=True)
+            if name == "general":
+                general = after.general  # Fixed classifier background, never presented to the learner.
+                continue
         source = sources[name]
         if not re.fullmatch(r"[0-9a-f]{40}", source.get("revision", "")):
             raise ValueError(f"A pinned dataset revision is required for {name}")
@@ -250,7 +263,28 @@ def build_bundle(
                 if general.size(0) != 1024:
                     raise ValueError("Too few WikiText training windows for the classifier")
                 continue
-            evaluation[name] = _take_windows(ids, width, 128)
+            if after is not None:
+                prior = _take_windows(ids, width, 128)
+                if not torch.equal(prior, after.evaluation[name]):
+                    raise ValueError(f"{name} did not reproduce the archived evaluation passages")
+                if name in quotas:
+                    prior_candidates = _training_candidates(ids, width, quotas[name], prior, name, colab)
+                    prior_rows = {row.tobytes() for row in prior_candidates.numpy()}
+                    if any(row.tobytes() not in prior_rows for row in after.train[name].numpy()):
+                        raise ValueError(f"{name} did not reproduce the archived training source")
+                    skipped[name] = len(prior_candidates)
+                # Finishing each token_windows iterator discards the final document's tail.
+                fresh = []
+                for row in token_windows(ids, width):
+                    key = torch.tensor(row, dtype=torch.int32).numpy().tobytes()
+                    if key not in seen:
+                        seen.add(key)
+                        fresh.append(row)
+                    if len(fresh) == 128:
+                        break
+                evaluation[name] = torch.tensor(fresh, dtype=torch.int32)
+            else:
+                evaluation[name] = _take_windows(ids, width, 128)
             if evaluation[name].size(0) != 128:
                 raise ValueError(f"Too few evaluation windows for {name}")
             if name in quotas:
@@ -259,9 +293,17 @@ def build_bundle(
     held = torch.cat(tuple(evaluation.values()))
     train = {}
     for name, need in quotas.items():
-        reference = evaluation[name] if colab else held
+        reference = evaluation[name] if colab and after is None else held
         strided = deduplicate(candidates[name], reference)
         filtered = strided if colab else deduplicate(strided, reference, stride=1)
+        if after is not None:
+            unique = []
+            for index, row in enumerate(filtered.numpy()):
+                key = row.tobytes()
+                if key not in seen:
+                    unique.append(index)
+                    seen.add(key)
+            filtered = filtered[unique]
         if len(filtered) < need:
             raise ValueError(f"Too few deduplicated training windows for {name}")
         order = torch.randperm(len(filtered), generator=torch.Generator().manual_seed(23))
@@ -270,7 +312,8 @@ def build_bundle(
     assert general is not None
     return DataBundle(
         train, evaluation, general,
-        {"model": model, "revision": revision, "sources": sources, "colab": colab, "overlap_filter": overlap_counts},
+        {"model": model, "revision": revision, "sources": sources, "colab": colab, "overlap_filter": overlap_counts,
+         **({"development_after_original": skipped, "shared_classifier_background": True} if after is not None else {})},
     )
 
 

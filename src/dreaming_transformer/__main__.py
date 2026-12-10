@@ -199,6 +199,13 @@ def _run(args: argparse.Namespace) -> None:
             "source_sha256": code_hash.hexdigest(),
         }
         archive = None
+        if ARMS[args.arm].adapter_rank:
+            from .lora import PROJECTIONS
+            rank = ARMS[args.arm].adapter_rank
+            identity["adapter"] = {"rank": rank, "alpha": rank, "dropout": 0, "projections": list(PROJECTIONS),
+                                   "initialization": "A normal std=1/sqrt(fan_in), B zero",
+                                   "teacher": "frozen bedtime factors on shared base" if ARMS[args.arm].anchor == "fixed" else None,
+                                   "real_order": "Colab nightly dreaming"}
         if args.reference_batches is not None:
             ppm = EXPERIMENT1_REPLAY_PPM if args.replay_ppm is None else args.replay_ppm
             archive = ReplayArchive.load(stream, args.seed, days, args.reference_batches, colab=colab, ppm=ppm)

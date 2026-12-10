@@ -16,6 +16,7 @@ from .checkpoints import Checkpoints, write_json
 from .data import DOMAINS, Day, Stream, tensor_sha256
 from .dreams import DreamPool, cache_distance, fp16_writer_for, live_targets, score_pool, write_dreams
 from .evaluation import DreamClassifier, KLReference, cross_entropy
+from .lora import bedtime_snapshot, install_adapter
 from .models import CausalModel, FrozenTeacher, writer_for
 from .objectives import Targets, dream_cross_entropy, text_cross_entropy
 from .randomness import DayRandomness, generator
@@ -50,6 +51,8 @@ class RunOptions:
             raise ValueError("Live fixed targets require a fixed-anchor arm")
         if self.fp16_dreams and self.colab:
             raise ValueError("FP16 dream generation is incompatible with the Colab profile")
+        if ARMS[self.arm].adapter_rank and (not self.colab or self.snapshot_nights):
+            raise ValueError("Nightly GPT-2 adapters use the Colab profile and adapter-only recovery checkpoints")
 
 
 @dataclass
@@ -112,7 +115,9 @@ class Trainer:
             raise ValueError("Colab validation uses one eager process")
         if options.fp16_dreams and (not learner.bfloat16 or self.parallel.device.type != "cuda"):
             raise ValueError("FP16 dream generation requires a BF16 CUDA learner")
-        self.params = list(learner.network.parameters())
+        self.checkpoint_model = (install_adapter(learner, self.arm.adapter_rank, options.seed)
+                                 if self.arm.adapter_rank else learner.network)
+        self.params = [p for p in self.checkpoint_model.parameters() if p.requires_grad]
         self.optimizer = torch.optim.Adam(self.params, lr=options.learning_rate)
         self.ema = FrozenTeacher(learner, tau=options.ema_tau) if self.arm.anchor == "ema" else None
         self.checkpoints = Checkpoints(output, self.parallel)
@@ -288,7 +293,7 @@ class Trainer:
 
     def _update(
         self, training_tokens: Tensor, event: Event, rng: DayRandomness, record: DayRecord,
-        teacher: FrozenTeacher | None, night: int,
+        teacher: CausalModel | None, night: int,
     ) -> tuple[float, float]:
         if event.kind in ("text", "replay"):
             if self.options.record_batches and self.parallel.primary:
@@ -297,6 +302,9 @@ class Trainer:
                 training_tokens = training_tokens[:event.stretch * self.protocol.batch_size]
             rows = self.parallel.local(torch.tensor(event.windows))
             batch = training_tokens[rows].to(self.parallel.device)
+            if self.arm.adapter_rank and self.arm.anchor == "none":
+                # Colab shuffles the next real pass with the same RNG used for dream minibatches.
+                torch.randperm(self.protocol.dreams, generator=rng.text)
             return self._optimize_batch(batch, None, event.kind, night)
         pool = record.pools[event.stretch]
         order = torch.randperm(len(pool.tokens), generator=rng.text)[:self.protocol.batch_size]
@@ -308,7 +316,7 @@ class Trainer:
             targets = pool.targets.select(rows)
         else:
             assert teacher is not None
-            targets = live_targets(teacher.model, batch, self.protocol.top_k)
+            targets = live_targets(teacher, batch, self.protocol.top_k)
         return self._optimize_batch(batch, targets, "dream", night)
 
     def _probe(self, record: DayRecord, day: Day, mark: str) -> None:
@@ -354,13 +362,19 @@ class Trainer:
                 recent_days=len(self.recent_days),
             )
         record = DayRecord()
-        teacher = FrozenTeacher(self.learner, tau=None) if self.live_fixed else self.ema
+        teacher = self.ema.model if self.ema is not None else None
+        writer = self.learner
+        if self.live_fixed:
+            if self.arm.adapter_rank:
+                teacher = writer = bedtime_snapshot(self.learner)
+            else:
+                teacher = FrozenTeacher(self.learner, tau=None).model
         pending = []
         for first_update in plan:
             if first_update.kind not in ("held", "pool"):
                 break
             pending.append(first_update)
-        self._write_events(self.learner, pending, rng, record, classifier, samples, night)
+        self._write_events(writer, pending, rng, record, classifier, samples, night)
         for event in chain((first_update,), plan):
             if event.kind == "probe":
                 self._probe(record, day, event.mark)
@@ -460,7 +474,7 @@ class Trainer:
         ema = self.ema.model.network if self.ema is not None else None
         records = [{"night": 0, "domain": None, "kind": None, "K": 1, "eval": self._evaluate(), "drift": 0.0}]
         if resume_existing:
-            metadata = self.checkpoints.restore(self.learner.network, self.optimizer, ema)
+            metadata = self.checkpoints.restore(self.checkpoint_model, self.optimizer, ema)
             if metadata.get("output", str(self.output)) != str(self.output):
                 raise ValueError("The recovery checkpoint belongs to a different run")
             records = metadata["records"]
@@ -489,7 +503,7 @@ class Trainer:
                         if self.arm.schedule == "rolling":
                             metadata["recent_days"] = [d.checkpoint() for d in self.recent_days]
                         self.checkpoints.save(
-                            self.learner.network, self.optimizer, ema,
+                            self.checkpoint_model, self.optimizer, ema,
                             metadata,
                         )
                     if self.parallel.primary:
@@ -497,8 +511,9 @@ class Trainer:
                         samples.flush()
                         write_json(self.output / "records.json", records)
                         web = record["eval"]["web"]["ce"]
+                        eta = sum(row["seconds_total"] for row in records[start:]) / (night - start + 1) * (end - night)
                         print(
                             f"night {night:02d} {record['domain']} web CE {web:.5f} "
-                            f"elapsed {record['seconds_total']:.2f}s", flush=True,
+                            f"elapsed {record['seconds_total']:.2f}s [{night}/{end}, ETA {eta/60:.1f} min]", flush=True,
                         )
         return records

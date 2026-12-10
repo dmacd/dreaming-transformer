@@ -64,9 +64,12 @@ TINY = Protocol(
 class Arm:
     schedule: Literal["night", "bunched", "once", "spread", "rolling", "uniform_replay"]
     anchor: Literal["none", "fixed", "ema"]
+    adapter_rank: int = 0
 
 
 ARMS = {
+    "lora8_free": Arm("night", "fixed", 8),
+    "lora8_nodream": Arm("night", "none", 8),
     "uniform_replay": Arm("uniform_replay", "none"),
     "finetune_nodream": Arm("night", "none"),
     "finetune_free": Arm("night", "fixed"),
