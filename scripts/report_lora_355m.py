@@ -47,6 +47,8 @@ def summarize(study: Path, reference: Path, reference_seconds: float):
 
     tuning = {}
     for arm, folder, manifest in zip(ARMS, official, manifests[1:], strict=True):
+        if read(study / "development" / arm / "selection.json") != rates[arm]:
+            raise ValueError(f"Combined and independent rate locks differ for {arm}")
         scores = {float(rate): value for rate, value in rates[arm]["scores"].items()}
         initial = (0.00003, 0.0001, 0.0004, 0.001)
         winner = min(initial, key=lambda r: (scores[r], r))
@@ -170,6 +172,7 @@ def report(study: Path = STUDY, reference: Path = REFERENCE, output: Path = OUTP
     resources = [data["resources"][m] for m in METHODS]
     selected = [data["selection"][arm]["rate"] for arm in ARMS]
     benefit, gap = text - dream, dream - dense
+    time_difference = resources[0]["gpu_minutes"] - resources[1]["gpu_minutes"]
     wins = sum(v[2] < v[3] for v in endpoints[:-1])
     first = [mean(s["first_phase_end"] for s in data["subjects"][m].values()) for m in METHODS]
     title = "Can GPT-2 dream with a rank-eight adapter?"
@@ -184,9 +187,10 @@ def report(study: Path = STUDY, reference: Path = REFERENCE, output: Path = OUTP
                f"dreaming {'lowered' if benefit >= 0 else 'raised'} the mean loss by <b>{abs(benefit):.4f} nats</b> "
                f"and finished ahead of text-only learning on {wins} of the five subjects."),
              p(f"The adapter updated 0.89% of GPT-2. Its dreaming loss ended {abs(gap):.4f} nats "
-               f"{'above' if gap >= 0 else 'below'} the full-weight reference. Peak live memory during the nights was "
-               f"{resources[1]['peak_allocated_gb']:.1f} and {resources[0]['peak_allocated_gb']:.1f} GB on one L40S. "
-               "This is one matched ordering of the data and one official seed."),
+               f"{'above' if gap >= 0 else 'below'} the full-weight reference and used {abs(time_difference):.1f} "
+               f"{'fewer' if time_difference >= 0 else 'more'} L40S minutes. Peak live memory during the nights was "
+               f"{resources[1]['peak_allocated_gb']:.1f} GB with adapters and {resources[0]['peak_allocated_gb']:.1f} GB "
+               "with full weights. These results cover one official seed and one ordering of the data."),
              Image(str(endpoint), width=490, height=220),
              table([["Day-38 loss", *METHODS], *[[s, *(f"{v:.4f}" for v in values)] for s, *values in endpoints]],
                    [152, 112, 106, 120]),
@@ -246,8 +250,8 @@ def report(study: Path = STUDY, reference: Path = REFERENCE, output: Path = OUTP
               PageBreak(), p("Choosing a learning rate before the official run", head),
               p("We first rebuilt the beginning of each pinned source and verified the archived passages. We then "
                 "continued at fresh documents to construct a separate 38-day development stream, with its own "
-                "128 held-out passages per subject. We picked each condition's lowest day-38 five-subject loss, then "
-                "restarted both official runs from pretrained GPT-2. Development used seed 1 and the official runs "
+                "128 held-out passages per subject. As soon as a method's development results identified its lowest "
+                "day-38 five-subject loss, we locked its rate and restarted it from pretrained GPT-2. Development used seed 1 and the official runs "
                 "used seed 0. Both kept the original BF16 model arithmetic, FP32 parameters and Adam state, and global "
                 "gradient clipping at 1.0. The adapter scale was one and adapter dropout was zero."),
               p(f"The selected rates were <b>{selected[0]:g}</b> for dreams and <b>{selected[1]:g}</b> for text only. "
@@ -257,11 +261,15 @@ def report(study: Path = STUDY, reference: Path = REFERENCE, output: Path = OUTP
                   "endpoint won. The original full-weight learner used 0.00003.")]
     tuning = [{r["rate"]: r for r in data["development"][a]} for a in ARMS]
     grid = sorted(set(tuning[0]) | set(tuning[1]))
+    shared_gaps = [tuning[1][rate]["day38"] - tuning[0][rate]["day38"] for rate in sorted(tuning[0].keys() & tuning[1].keys())]
+    same_rate = (f"At all {len(shared_gaps)} shared rates, dreaming lowered development loss. Its advantage ranged from "
+                 f"{min(shared_gaps):.3f} to {max(shared_gaps):.3f} nats at the same rate. "
+                 if min(shared_gaps) > 0 else "")
     story += [table([["Adam rate", "Dreams loss", "Text-only loss", "Dreams min", "Text-only min"],
                      *[[f"{rate:g}", *(f"{t[rate][field]:.{digits}f}" if rate in t else "—"
                         for field, digits in (("day38",4), ("gpu_minutes",1)) for t in tuning)] for rate in grid]],
                     [98, 95, 100, 94, 100]),
-              Spacer(1, 9), p(f"Summed across the individual fits, calibration cost {data['calibration_gpu_minutes']/60:.2f} L40S GPU-hours. "
+              Spacer(1, 9), p(same_rate + f"Summed across the individual fits, calibration cost {data['calibration_gpu_minutes']/60:.2f} L40S GPU-hours. "
                 f"The paired full-size restart and text-order runs used {data['recovery_check_gpu_minutes']:.1f} further "
                 "GPU-minutes. The zero-effect adapter reproduced pretrained predictions exactly. Reloading the day-one "
                 "checkpoint reproduced day-two losses, generated passages, adapter weights and Adam tensors."),

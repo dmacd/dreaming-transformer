@@ -34,8 +34,7 @@ Before you propose any design or experiment, you must ask: is this in keeping wi
 
 ## Test Discipline
 
-- Check host and accelerator memory before a real experiment, do not overlap
-  heavy jobs, and keep resumable phase boundaries intact.
+- Check host and accelerator memory before a real experiment. Assign concurrent heavy jobs to distinct devices with sufficient memory and preserve resumable phase boundaries.
 - Ensure tests are parallelized in such a way that they remain niced and preemptively stop 
   before triggering host OOM.
 
@@ -52,6 +51,7 @@ Before you propose any design or experiment, you must ask: is this in keeping wi
 ## GPUs
 
 - This project can and should use the remote host snet-cluster which has multiple GPUs for most experiments.
+- Use all available GPUs for ready, independent study work. A single-GPU fit occupies one card. Launch independent rates, methods and approved seeds on other free cards. Advance each method from calibration to its official run as soon as its own rate is locked. Wait across methods only when a scientific comparison actually depends on both results. Preserve single-fit resource measurements and account for GPU time across concurrent jobs.
 - There is a GPU on this machine, but requires you to run outside your 
   sandbox to access it. Please do so when appropriate
 - Idle CUDA allocations and minor, lightweight CUDA jobs are not blockers for

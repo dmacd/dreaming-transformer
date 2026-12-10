@@ -54,14 +54,29 @@ def audit_run(folder: Path, arm: str, until: int, orders: list[dict]) -> list[di
 
 
 def fit(folder: Path, arm: str, rate: float, *, official: bool = False, until: int = DAYS,
-        device: str | None = None) -> list[dict]:
-    """Run or resume one fit, recording wall time including setup and nightly checkpoint writes."""
+        available: Queue | None = None) -> list[dict]:
+    """Join an existing fit or own its worker and ledger through a successful audit."""
     folder.mkdir(exist_ok=True, parents=True)
+    with (folder / ".fit-owner.lock").open("a") as owner:
+        fcntl.flock(owner, fcntl.LOCK_EX)
+        ledger = folder / "usage.json"
+        attempts = read(ledger) if ledger.exists() else []
+        if attempts and attempts[-1]["exit_code"] == 0 and attempts[-1]["until"] == until:
+            orders = read(STUDY / "input-audit.json")["official_orders" if official else "development_orders"]
+            return audit_run(folder, arm, until, orders)
+        device = available.get() if available is not None else None
+        try:
+            return run_worker(folder, arm, rate, official=official, until=until, device=device, attempts=attempts)
+        finally:
+            if available is not None:
+                available.put(device)
+
+
+def run_worker(folder: Path, arm: str, rate: float, *, official: bool, until: int, device: str | None,
+               attempts: list[dict]) -> list[dict]:
+    """Run or resume one fit, recording wall time including setup and nightly checkpoint writes."""
     orders = read(STUDY / "input-audit.json")["official_orders" if official else "development_orders"]
     ledger = folder / "usage.json"
-    attempts = read(ledger) if ledger.exists() else []
-    if attempts and attempts[-1]["exit_code"] == 0 and attempts[-1]["until"] == until:
-        return audit_run(folder, arm, until, orders)
     reference = read(Path("/dream/manifest.json"))
     cmd = [sys.executable, "-u", "-m", "dreaming_transformer", "run", "--profile", "colab",
            "--model", reference["model"], "--revision", reference["revision"], "--arm", arm,
@@ -75,7 +90,7 @@ def fit(folder: Path, arm: str, rate: float, *, official: bool = False, until: i
         old = folder / f"interrupted-before-night-one-{time.time_ns()}"
         old.mkdir()
         for path in list(folder.iterdir()):
-            if path != old and path.name not in ("usage.json", "worker.log") and not path.name.startswith("interrupted-"):
+            if path != old and path.name not in ("usage.json", "worker.log", ".fit-owner.lock") and not path.name.startswith("interrupted-"):
                 path.rename(old / path.name)
     if attempts and attempts[-1]["exit_code"] is None:
         attempts[-1]["exit_code"] = "interrupted"
@@ -153,35 +168,49 @@ def recovery_check() -> None:
                         "identical_adapter_and_adam_tensors": True, "real_order_verified": True})
 
 
-def fit_grid(jobs: list[tuple[str, float]], devices: list[str], *, official: bool = False) -> dict:
+def fit_grid(jobs: list[tuple[str, float]], available: Queue, *, official: bool = False) -> dict:
     """Audit finished jobs and give each pending training process a separate visible physical GPU."""
     if not jobs:
         return {}
-    available = Queue()
-    for device in devices:
-        available.put(device)
-
     def evaluate(job):
         arm, rate = job
         folder = STUDY / "official" / arm if official else STUDY / "development" / arm / f"{rate:g}"
-        device = available.get()
-        try:
-            rows = fit(folder, arm, rate, official=official, device=device)
-            if official and rows[0]["eval"] != read(Path("/dream/records.json"))[0]["eval"]:
-                raise ValueError("Official run did not reproduce the archived pretrained evaluation")
-            result = endpoint(rows[-1])
-            if not math.isfinite(result):
-                raise ValueError(f"Nonfinite endpoint in {folder}")
-            return job, result
-        finally:
-            available.put(device)
+        rows = fit(folder, arm, rate, official=official, available=available)
+        if official and rows[0]["eval"] != read(Path("/dream/records.json"))[0]["eval"]:
+            raise ValueError("Official run did not reproduce the archived pretrained evaluation")
+        result = endpoint(rows[-1])
+        if not math.isfinite(result):
+            raise ValueError(f"Nonfinite endpoint in {folder}")
+        return job, result
 
-    with ThreadPoolExecutor(max_workers=min(len(devices), len(jobs))) as workers:
+    with ThreadPoolExecutor(max_workers=len(jobs)) as workers:
         return dict(workers.map(evaluate, jobs))
 
 
+def run_arm(arm: str, available: Queue) -> dict:
+    """Lock one method's rate from its own development data and immediately run its official fit."""
+    scores = fit_grid([(arm, rate) for rate in RATES], available)
+    tested = {rate: loss for (_, rate), loss in scores.items()}
+    winner = min(tested, key=lambda r: (tested[r], r))
+    edge = {RATES[0]: 0.00001, RATES[-1]: 0.003}.get(winner)
+    if edge is not None:
+        tested[edge] = fit_grid([(arm, edge)], available)[arm, edge]
+    selected = {"rate": min(tested, key=lambda r: (tested[r], r)), "scores": tested}
+    path = STUDY / "development" / arm / "selection.json"
+    if path.is_file():
+        if read(path) != json.loads(json.dumps(selected)):
+            raise ValueError(f"Previously locked selection differs for {arm}")
+    else:
+        write_json(path, selected)
+    paths = {a: STUDY / "development" / a / "selection.json" for a in ARMS}
+    if all(p.is_file() for p in paths.values()):
+        write_json(STUDY / "rates.json", {a: read(p) for a, p in paths.items()})
+    fit_grid([(arm, selected["rate"])], available, official=True)
+    return selected
+
+
 def run() -> None:
-    """Calibrate each method independently before opening the two official fits."""
+    """Give each arm its own dependency chain on a shared pool of exclusive GPU slots."""
     with (STUDY / ".campaign.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         if not all((STUDY / f).is_file() for f in ("input-audit.json", "teacher-audit.json")):
@@ -192,19 +221,14 @@ def run() -> None:
         if not devices or len(set(devices)) != len(devices):
             raise ValueError("Expose a distinct physical GPU per parallel worker")
         recovery_check()
-        selection_path = STUDY / "rates.json"
-        if not selection_path.exists():
-            scores = fit_grid([(arm, rate) for arm in ARMS for rate in RATES], devices)
-            edges = {RATES[0]: 0.00001, RATES[-1]: 0.003}
-            winners = {arm: min(RATES, key=lambda rate: (scores[arm, rate], rate)) for arm in ARMS}
-            scores.update(fit_grid([(arm, edges[rate]) for arm, rate in winners.items() if rate in edges], devices))
-            selections = {}
-            for arm in ARMS:
-                tested = {rate: loss for (name, rate), loss in scores.items() if name == arm}
-                selections[arm] = {"rate": min(tested, key=lambda r: (tested[r], r)), "scores": tested}
-            write_json(selection_path, selections)
-        selections = read(selection_path)
-        fit_grid([(arm, selections[arm]["rate"]) for arm in ARMS], devices, official=True)
+        available = Queue()
+        for device in devices:
+            available.put(device)
+        with ThreadPoolExecutor(max_workers=len(ARMS)) as pipelines:
+            results = [pipelines.submit(run_arm, arm, available) for arm in ARMS]
+            for outcome in results:
+                outcome.result()
+        selections = read(STUDY / "rates.json")
         write_json(STUDY / "complete.json", {"rates": selections, "official_nights": DAYS, "official_seed": 0})
         print("Completed and audited both official 38-day runs.", flush=True)
 
