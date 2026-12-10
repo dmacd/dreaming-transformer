@@ -1,10 +1,13 @@
-"""Run the verified rank-eight development sweep and locked seed-zero trials serially on one L40S."""
+"""Run the verified rank-eight sweep and locked seed-zero fits, with one exclusive GPU per fit."""
 
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import fcntl
 import json
 import math
+import os
 from pathlib import Path
+from queue import Queue
 from statistics import mean
 import subprocess
 import sys
@@ -50,7 +53,8 @@ def audit_run(folder: Path, arm: str, until: int, orders: list[dict]) -> list[di
     return records
 
 
-def fit(folder: Path, arm: str, rate: float, *, official: bool = False, until: int = DAYS) -> list[dict]:
+def fit(folder: Path, arm: str, rate: float, *, official: bool = False, until: int = DAYS,
+        device: str | None = None) -> list[dict]:
     """Run or resume one fit, recording wall time including setup and nightly checkpoint writes."""
     folder.mkdir(exist_ok=True, parents=True)
     orders = read(STUDY / "input-audit.json")["official_orders" if official else "development_orders"]
@@ -76,13 +80,16 @@ def fit(folder: Path, arm: str, rate: float, *, official: bool = False, until: i
     if attempts and attempts[-1]["exit_code"] is None:
         attempts[-1]["exit_code"] = "interrupted"
     attempt = {"start_utc": datetime.now(timezone.utc).isoformat(), "until": until, "seconds": 0.0, "exit_code": None}
+    if device is not None:
+        attempt["gpu"] = device
     attempts.append(attempt)
     write_json(ledger, attempts)
     label = str(folder.relative_to(STUDY))
     print(f"Starting {label}. Nightly results and logs are in {folder}", flush=True)
     start = time.monotonic()
     last = -1
-    with (folder / "worker.log").open("a") as log, subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT) as process:
+    environment = os.environ if device is None else {**os.environ, "CUDA_VISIBLE_DEVICES": device}
+    with (folder / "worker.log").open("a") as log, subprocess.Popen(cmd, env=environment, stdout=log, stderr=subprocess.STDOUT) as process:
         while True:
             try:
                 process.wait(timeout=18)
@@ -101,6 +108,7 @@ def fit(folder: Path, arm: str, rate: float, *, official: bool = False, until: i
                     status = {"phase": label, "arm": arm, "rate": rate, "night": night, "until": until,
                               "phase_eta_seconds": eta, "loss": latest["eval"],
                               "utc": datetime.now(timezone.utc).isoformat()}
+                    write_json(folder / "progress.json", status)
                     write_json(STUDY / "progress.json", status)
                     print(f"{label} [{night}/{until}] mean {endpoint(latest):.5f} nats"
                           + (f", phase ETA {eta/60:.1f} min" if eta is not None else ""), flush=True)
@@ -145,39 +153,58 @@ def recovery_check() -> None:
                         "identical_adapter_and_adam_tensors": True, "real_order_verified": True})
 
 
+def fit_grid(jobs: list[tuple[str, float]], devices: list[str], *, official: bool = False) -> dict:
+    """Audit finished jobs and give each pending training process a separate visible physical GPU."""
+    if not jobs:
+        return {}
+    available = Queue()
+    for device in devices:
+        available.put(device)
+
+    def evaluate(job):
+        arm, rate = job
+        folder = STUDY / "official" / arm if official else STUDY / "development" / arm / f"{rate:g}"
+        device = available.get()
+        try:
+            rows = fit(folder, arm, rate, official=official, device=device)
+            if official and rows[0]["eval"] != read(Path("/dream/records.json"))[0]["eval"]:
+                raise ValueError("Official run did not reproduce the archived pretrained evaluation")
+            result = endpoint(rows[-1])
+            if not math.isfinite(result):
+                raise ValueError(f"Nonfinite endpoint in {folder}")
+            return job, result
+        finally:
+            available.put(device)
+
+    with ThreadPoolExecutor(max_workers=min(len(devices), len(jobs))) as workers:
+        return dict(workers.map(evaluate, jobs))
+
+
 def run() -> None:
     """Calibrate each method independently before opening the two official fits."""
     with (STUDY / ".campaign.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         if not all((STUDY / f).is_file() for f in ("input-audit.json", "teacher-audit.json")):
             raise ValueError("Complete the pinned-data and real-teacher verification first")
+        visible = os.environ.get("CUDA_VISIBLE_DEVICES")
+        devices = (visible.split(",") if visible else subprocess.check_output(
+            ["nvidia-smi", "--query-gpu=uuid", "--format=csv,noheader"], text=True).splitlines())
+        if not devices or len(set(devices)) != len(devices):
+            raise ValueError("Expose a distinct physical GPU per parallel worker")
         recovery_check()
         selection_path = STUDY / "rates.json"
         if not selection_path.exists():
+            scores = fit_grid([(arm, rate) for arm in ARMS for rate in RATES], devices)
+            edges = {RATES[0]: 0.00001, RATES[-1]: 0.003}
+            winners = {arm: min(RATES, key=lambda rate: (scores[arm, rate], rate)) for arm in ARMS}
+            scores.update(fit_grid([(arm, edges[rate]) for arm, rate in winners.items() if rate in edges], devices))
             selections = {}
             for arm in ARMS:
-                scores = {}
-
-                def evaluate(rate):
-                    folder = STUDY / "development" / arm / f"{rate:g}"
-                    score = endpoint(fit(folder, arm, rate)[-1])
-                    if not math.isfinite(score):
-                        raise ValueError(f"Nonfinite development endpoint in {folder}")
-                    scores[rate] = score
-
-                for rate in RATES:
-                    evaluate(rate)
-                winner = min(scores, key=lambda r: (scores[r], r))
-                extra = {RATES[0]: 0.00001, RATES[-1]: 0.003}.get(winner)
-                if extra is not None:
-                    evaluate(extra)
-                selections[arm] = {"rate": min(scores, key=lambda r: (scores[r], r)), "scores": scores}
+                tested = {rate: loss for (name, rate), loss in scores.items() if name == arm}
+                selections[arm] = {"rate": min(tested, key=lambda r: (tested[r], r)), "scores": tested}
             write_json(selection_path, selections)
         selections = read(selection_path)
-        for arm in ARMS:
-            rows = fit(STUDY / "official" / arm, arm, selections[arm]["rate"], official=True)
-            if rows[0]["eval"] != read(Path("/dream/records.json"))[0]["eval"]:
-                raise ValueError("Official run did not reproduce the archived pretrained evaluation")
+        fit_grid([(arm, selections[arm]["rate"]) for arm in ARMS], devices, official=True)
         write_json(STUDY / "complete.json", {"rates": selections, "official_nights": DAYS, "official_seed": 0})
         print("Completed and audited both official 38-day runs.", flush=True)
 

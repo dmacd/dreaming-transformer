@@ -238,10 +238,9 @@ def report(study: Path = STUDY, reference: Path = REFERENCE, output: Path = OUTP
                    if all(arm in device_samples for arm in ARMS) else "")
     story += [table([["One L40S", *METHODS], *[[label, *(f"{r[field]:.2f}" for r in resources)] for label, field in fields]],
                     [204, 102, 89, 99]),
-              Spacer(1, 6), p("The whole-worker clocks also include setup, evaluation and checkpointing. The archived "
-                              "dense clock includes container startup and exit. The new clocks cover each training "
-                              "process inside an already running container. The adapters checkpoint every night. "
-                              "The archived full-weight run checkpointed every sixth night. The nightly memory peaks "
+              Spacer(1, 6), p("Each fit uses one L40S. The two official adapter fits run concurrently on separate cards. "
+                              "Their clocks include process setup, evaluation and nightly checkpoints. The archived "
+                              "dense clock also includes container startup and exit, with checkpoints every sixth night. The nightly memory peaks "
                               "cover training and evaluation. Allocated memory counts live tensors. Reserved memory "
                               "also counts blocks kept by PyTorch for reuse." + device_note, small),
               PageBreak(), p("Choosing a learning rate before the official run", head),
@@ -262,7 +261,7 @@ def report(study: Path = STUDY, reference: Path = REFERENCE, output: Path = OUTP
                      *[[f"{rate:g}", *(f"{t[rate][field]:.{digits}f}" if rate in t else "—"
                         for field, digits in (("day38",4), ("gpu_minutes",1)) for t in tuning)] for rate in grid]],
                     [98, 95, 100, 94, 100]),
-              Spacer(1, 9), p(f"The complete calibration cost {data['calibration_gpu_minutes']/60:.2f} L40S GPU-hours. "
+              Spacer(1, 9), p(f"Summed across the individual fits, calibration cost {data['calibration_gpu_minutes']/60:.2f} L40S GPU-hours. "
                 f"The paired full-size restart and text-order runs used {data['recovery_check_gpu_minutes']:.1f} further "
                 "GPU-minutes. The zero-effect adapter reproduced pretrained predictions exactly. Reloading the day-one "
                 "checkpoint reproduced day-two losses, generated passages, adapter weights and Adam tensors."),
