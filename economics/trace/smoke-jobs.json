@@ -1,0 +1,22 @@
+[
+  [
+    "smoke-dt",
+    "economics.trace.preflight",
+    "dt"
+  ],
+  [
+    "smoke-osft",
+    "economics.trace.preflight",
+    "osft"
+  ],
+  [
+    "smoke-replay",
+    "economics.trace.preflight",
+    "replay"
+  ],
+  [
+    "smoke-retrieval",
+    "economics.trace.preflight",
+    "retrieval"
+  ]
+]

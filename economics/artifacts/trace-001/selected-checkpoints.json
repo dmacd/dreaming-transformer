@@ -1,0 +1,180 @@
+{
+  "dt/101": {
+    "files": [
+      {
+        "bytes": 65,
+        "file": "/home/ubuntu/dreaming-transformer-economics/runs/trace-001/trajectories/confirmation/dt-5/101/checkpoints/latest.json",
+        "sha256": "da5458696ed0404f7208631af8952cbeee687274675fb2fd87fae85dd27180ce"
+      },
+      {
+        "bytes": 319585,
+        "file": "/home/ubuntu/dreaming-transformer-economics/runs/trace-001/trajectories/confirmation/dt-5/101/checkpoints/night-0050-0b3f8b38052549a5bd8c0ae2a7efdbc4/.metadata",
+        "sha256": "9fc2fc2e9395187e89d95d5cabe36f8a63d6a052a916cf0b1d28e6d200a86b04"
+      },
+      {
+        "bytes": 6474790925,
+        "file": "/home/ubuntu/dreaming-transformer-economics/runs/trace-001/trajectories/confirmation/dt-5/101/checkpoints/night-0050-0b3f8b38052549a5bd8c0ae2a7efdbc4/__0_0.distcp",
+        "sha256": "a472eec6099456adee1cc37dc966c79bee6121f99cd6386ba2018dc6c639434d"
+      },
+      {
+        "bytes": 1356,
+        "file": "/home/ubuntu/dreaming-transformer-economics/runs/trace-001/trajectories/confirmation/dt-5/101/checkpoints/night-0050-0b3f8b38052549a5bd8c0ae2a7efdbc4/run.json",
+        "sha256": "f0a7820c13970d3e04537814f40bae59bdc5b743922b032d75c8ef7093559070"
+      }
+    ],
+    "host": "snet-cluster",
+    "stage": 50
+  },
+  "dt/202": {
+    "files": [
+      {
+        "bytes": 65,
+        "file": "/home/ubuntu/dreaming-transformer-economics/runs/trace-001/trajectories/confirmation/dt-5/202/checkpoints/latest.json",
+        "sha256": "bcd6902ef7749ce11cebf5c1d4c98102fa684feea76e889677276cb833361003"
+      },
+      {
+        "bytes": 319585,
+        "file": "/home/ubuntu/dreaming-transformer-economics/runs/trace-001/trajectories/confirmation/dt-5/202/checkpoints/night-0050-8f6bb277909a4f70bbd62e71930b0e4c/.metadata",
+        "sha256": "21a9c983b0ae7ad222009642ceb9296f93cef1b0231153ebd5928ac602fa201d"
+      },
+      {
+        "bytes": 6474790925,
+        "file": "/home/ubuntu/dreaming-transformer-economics/runs/trace-001/trajectories/confirmation/dt-5/202/checkpoints/night-0050-8f6bb277909a4f70bbd62e71930b0e4c/__0_0.distcp",
+        "sha256": "ba8d7ebca71b389af51f011a8e7ac1daa03a81cf319948f32221d3072c7184d9"
+      },
+      {
+        "bytes": 1356,
+        "file": "/home/ubuntu/dreaming-transformer-economics/runs/trace-001/trajectories/confirmation/dt-5/202/checkpoints/night-0050-8f6bb277909a4f70bbd62e71930b0e4c/run.json",
+        "sha256": "6f29e054d342507bf678c3418392ca95d4d5e33a5c0020441ead3c3bb9e057f1"
+      }
+    ],
+    "host": "snet-cluster",
+    "stage": 50
+  },
+  "osft/101": {
+    "files": [
+      {
+        "bytes": 65,
+        "file": "/home/ubuntu/dreaming-transformer-economics/runs/trace-001/trajectories/confirmation/osft-5/101/checkpoints/latest.json",
+        "sha256": "fa93cd0c865e67f70117eeeb1e8823aa6960b8d7db0814979ba9ddb0e248a1be"
+      },
+      {
+        "bytes": 275489,
+        "file": "/home/ubuntu/dreaming-transformer-economics/runs/trace-001/trajectories/confirmation/osft-5/101/checkpoints/night-0050-7a4b27c23a684058b6cc9c4aa7392085/.metadata",
+        "sha256": "12841c361b02c4062a223b554f252114b6661434a19bdb8b3cbcce2b30d26cba"
+      },
+      {
+        "bytes": 3432107733,
+        "file": "/home/ubuntu/dreaming-transformer-economics/runs/trace-001/trajectories/confirmation/osft-5/101/checkpoints/night-0050-7a4b27c23a684058b6cc9c4aa7392085/__0_0.distcp",
+        "sha256": "38cb3b490801bae095b2a7accd7e449704c81ce215844f25be5f69b0a7b3600b"
+      },
+      {
+        "bytes": 1325,
+        "file": "/home/ubuntu/dreaming-transformer-economics/runs/trace-001/trajectories/confirmation/osft-5/101/checkpoints/night-0050-7a4b27c23a684058b6cc9c4aa7392085/run.json",
+        "sha256": "ea868104cf228e903198f64b5d4309e04565770c22c1c5d282152e49060529d3"
+      }
+    ],
+    "host": "snet-cluster",
+    "stage": 50
+  },
+  "osft/202": {
+    "files": [
+      {
+        "bytes": 65,
+        "file": "/home/ubuntu/dreaming-transformer-economics/runs/trace-001/trajectories/confirmation/osft-5/202/checkpoints/latest.json",
+        "sha256": "8837cd8d09729e20ca008dd9d7f8348481175b606d2322673d755a9e40fca34c"
+      },
+      {
+        "bytes": 275489,
+        "file": "/home/ubuntu/dreaming-transformer-economics/runs/trace-001/trajectories/confirmation/osft-5/202/checkpoints/night-0050-05c33866bd1d48a98d8dfe5fb95248e3/.metadata",
+        "sha256": "0c276d174057080ba04d3f62703c6a71029c5a566f6ca34f3d65496c580badf0"
+      },
+      {
+        "bytes": 3432107733,
+        "file": "/home/ubuntu/dreaming-transformer-economics/runs/trace-001/trajectories/confirmation/osft-5/202/checkpoints/night-0050-05c33866bd1d48a98d8dfe5fb95248e3/__0_0.distcp",
+        "sha256": "108a052e3d4fb94f21f5eb464b7959e2118be8160480d80c526560a2bdde96b5"
+      },
+      {
+        "bytes": 1325,
+        "file": "/home/ubuntu/dreaming-transformer-economics/runs/trace-001/trajectories/confirmation/osft-5/202/checkpoints/night-0050-05c33866bd1d48a98d8dfe5fb95248e3/run.json",
+        "sha256": "714f4d15cecc0a00fccf977bc02863211e8d7222b70aaf89c5a57db5dbe99932"
+      }
+    ],
+    "host": "snet-cluster",
+    "stage": 50
+  },
+  "replay/101": {
+    "files": [
+      {
+        "bytes": 65,
+        "file": "/home/ubuntu/dreaming-transformer-economics/runs/trace-001/trajectories/confirmation/replay-6/101/checkpoints/latest.json",
+        "sha256": "3edab9b6be3033572bf5b2921cd3610f98e406d1f9087df80fe4dcb1cf6262ea"
+      },
+      {
+        "bytes": 319589,
+        "file": "/home/ubuntu/dreaming-transformer-economics/runs/trace-001/trajectories/confirmation/replay-6/101/checkpoints/night-0050-0cb7bae65f574889a342bc88e8d7e95f/.metadata",
+        "sha256": "29813c14de0199daf0add5d53931fe77c030cd4c51217003116b5b7349db8ebf"
+      },
+      {
+        "bytes": 6474790925,
+        "file": "/home/ubuntu/dreaming-transformer-economics/runs/trace-001/trajectories/confirmation/replay-6/101/checkpoints/night-0050-0cb7bae65f574889a342bc88e8d7e95f/__0_0.distcp",
+        "sha256": "5f76574b9eecf21e91915bc1ed188a2b968e8e7c6b029a73647bf49142fe9c76"
+      },
+      {
+        "bytes": 13329992,
+        "file": "/home/ubuntu/dreaming-transformer-economics/runs/trace-001/trajectories/confirmation/replay-6/101/checkpoints/night-0050-0cb7bae65f574889a342bc88e8d7e95f/run.json",
+        "sha256": "a08167ae259110f9cc0b92b6daefe71cac157c86d207d584d0b6f8682639c1a1"
+      }
+    ],
+    "host": "snet-cluster",
+    "stage": 50
+  },
+  "replay/202": {
+    "files": [
+      {
+        "bytes": 65,
+        "file": "/home/ubuntu/dreaming-transformer-economics/runs/trace-001/trajectories/confirmation/replay-6/202/checkpoints/latest.json",
+        "sha256": "95594f00fe115f5f4d06c39385f0d0b41400b915c2cc326a1d97738da5c2c82f"
+      },
+      {
+        "bytes": 319589,
+        "file": "/home/ubuntu/dreaming-transformer-economics/runs/trace-001/trajectories/confirmation/replay-6/202/checkpoints/night-0050-b7f48bf419b847ea8fff1ea664e20800/.metadata",
+        "sha256": "075cf8dd2bfa1213f7b8b99fb7ca8a216ebb6719732da21ebe1f4d80ca298f57"
+      },
+      {
+        "bytes": 6474790925,
+        "file": "/home/ubuntu/dreaming-transformer-economics/runs/trace-001/trajectories/confirmation/replay-6/202/checkpoints/night-0050-b7f48bf419b847ea8fff1ea664e20800/__0_0.distcp",
+        "sha256": "fd5054d50ca9769b278575b19f4090115fde48fa51e8b5e26a07fc45021927ad"
+      },
+      {
+        "bytes": 13260306,
+        "file": "/home/ubuntu/dreaming-transformer-economics/runs/trace-001/trajectories/confirmation/replay-6/202/checkpoints/night-0050-b7f48bf419b847ea8fff1ea664e20800/run.json",
+        "sha256": "e7f22bbecff037dbee7bcf2781e11205a46a22df128f28e58c6caf95f365c141"
+      }
+    ],
+    "host": "snet-cluster",
+    "stage": 50
+  },
+  "retrieval/101": {
+    "files": [
+      {
+        "bytes": 5537297,
+        "file": "/home/ubuntu/dreaming-transformer-economics/runs/trace-001/trajectories/confirmation/retrieval-1/101/retrieval-state.json",
+        "sha256": "f106daa20a5353050e45b618eeb5c40cfc11b2d0ea50f2818cdce5facdfeaac7"
+      }
+    ],
+    "host": "snet-cluster",
+    "stage": 50
+  },
+  "retrieval/202": {
+    "files": [
+      {
+        "bytes": 5497868,
+        "file": "/home/ubuntu/dreaming-transformer-economics/runs/trace-001/trajectories/confirmation/retrieval-1/202/retrieval-state.json",
+        "sha256": "21a7aee61f4b4b1c25802894ab6522bd0fa166df559088c941bd659269a11bc3"
+      }
+    ],
+    "host": "snet-cluster",
+    "stage": 50
+  }
+}

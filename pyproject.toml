@@ -25,9 +25,16 @@ citb-report = ["matplotlib>=3.6", "reportlab>=3.6"]
 [project.scripts]
 dreaming-transformer = "dreaming_transformer.__main__:main"
 
-[tool.setuptools.packages.find]
-where = ["src"]
+[tool.setuptools]
+packages = ["dreaming_transformer", "economics", "economics.citb", "economics.trace", "economics.trace.vendor"]
+include-package-data = false
+
+[tool.setuptools.package-dir]
+dreaming_transformer = "src/dreaming_transformer"
 
 [tool.setuptools.package-data]
+economics = ["campaign.json", "references/*.json"]
+"economics.trace" = ["*.json"]
+"economics.trace.vendor" = ["sources.json", "LICENSE-*"]
 "economics.citb" = ["pilot.json", "continuation.json"]
 

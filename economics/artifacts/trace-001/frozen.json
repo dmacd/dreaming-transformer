@@ -1,0 +1,650 @@
+{
+  "campaign": {
+    "acquisition": "Immediately after visits 1,3,6,7 where exposed and positively qualified on development. Full held-out prompt group panels.",
+    "acquisition_floor": 0.9,
+    "adaptation": "Empty outputs keep their denominator; a Py150 group with multiple acceptable responses receives its best native similarity. No training on eval/test data.",
+    "analysis_and_recovery_start_local": "2026-12-03T05:10:00-08:00",
+    "arrivals": 50,
+    "audit_batch": 32,
+    "budgets": "Equal residual worker-hour allowance per family. Eight confirmation trajectories and up to sixteen reference trajectories are reserved before additional tuning. No alternate horizon.",
+    "capacity_gpu_hours": 103.88888888888889,
+    "confirmation_seeds": [
+      101,
+      202
+    ],
+    "counts": {
+      "20Minuten": {
+        "dev": 100,
+        "test": 100,
+        "train": 500,
+        "unique_train": 500
+      },
+      "C-STANCE": {
+        "dev": 100,
+        "test": 100,
+        "train": 500,
+        "unique_train": 500
+      },
+      "FOMC": {
+        "dev": 84,
+        "test": 99,
+        "train": 500,
+        "unique_train": 496
+      },
+      "MeetingBank": {
+        "dev": 100,
+        "test": 100,
+        "train": 500,
+        "unique_train": 500
+      },
+      "NumGLUE-cm": {
+        "dev": 41,
+        "test": 81,
+        "train": 500,
+        "unique_train": 256
+      },
+      "NumGLUE-ds": {
+        "dev": 94,
+        "test": 94,
+        "train": 500,
+        "unique_train": 490
+      },
+      "Py150": {
+        "dev": 98,
+        "test": 93,
+        "train": 500,
+        "unique_train": 482
+      },
+      "ScienceQA": {
+        "dev": 100,
+        "test": 100,
+        "train": 500,
+        "unique_train": 500
+      }
+    },
+    "cpus_per_worker": 4,
+    "data_sha256": "11152d50f8a093b1fc9c6c924ec207915d173b9e2d715396ec8f8a837e2668a8",
+    "deadline_epoch": 1796306400,
+    "deadline_local": "2026-12-03T06:00:00-08:00",
+    "development_seed": 17,
+    "devices": 8,
+    "format": "Qwen single user turn with default system template; symmetric head/tail input clipping; first 511 response tokens + chat EOS for training; greedy multiline generation to EOS or cap",
+    "full_audits": [
+      0,
+      8,
+      24,
+      48,
+      50
+    ],
+    "id": "trace-001",
+    "image": "sha256:1c00ab0a587ae528d0258a6664952876249f29dfe4c06d45810d21951ea90111",
+    "input_cap": 2048,
+    "model": [
+      "Qwen/Qwen2.5-0.5B-Instruct",
+      "7ae557604adf67be50417f59c2c2f167def9a775"
+    ],
+    "native_member_sha256": {
+      "20Minuten": {
+        "eval": "16e12c727a03247162a816fbc55ed4dbcba76471b71357c3c057232db53aa4ae",
+        "test": "c9ec851c744e3ae872c24023971ce3d97b96210a17eb8fae1346af8a064e5861",
+        "train": "f83be5bd734942d55f5f26c75b58173d4de56040140ac4e04a691173ede30031"
+      },
+      "C-STANCE": {
+        "eval": "175efa6b3ace29e9a1b8d30482c8e5e762e11a46f2cb6f4d02c12eefb9fc5a66",
+        "test": "fb29ad754a99f811016e2d797d285c9aac9af954c5d4003f24a43a8c007f8531",
+        "train": "646ccbb96141b50fc8d888a7da51c1f3ba448ef75f35552f7e2b235073835dc9"
+      },
+      "FOMC": {
+        "eval": "bc258307c34bb277b5158713e9ec13fc20547b53c306413fddca7da7fc10c255",
+        "test": "8b257fcda84600ceb000235d3af87b5ef754694d04d81c9e60bda2a632e608ba",
+        "train": "ad55548875b28afb37d5e6af0ed241887600b6a5ae5272e04ba687d8d5d0ca5f"
+      },
+      "MeetingBank": {
+        "eval": "2aa60d6d97043f52a9ab56f0b4bad3cc1c6b581a6b24bc3ee33ff543a8496c90",
+        "test": "11715340354cecc0be52dee54b6261cac2bc87f314f39e46a7db506d4f53f7d2",
+        "train": "807d84a23285ee412d6367c81661bc72de8fc5dbaa3508e1f5b306d83153a701"
+      },
+      "NumGLUE-cm": {
+        "eval": "87edcff354115a4c96d6eabb09f2b9c669ad895f9c5b91ff88c48bf985ca929f",
+        "test": "52a3fd70e14995309cc74696f82329f2991fffe5456c805f1a76ed3c0005da7c",
+        "train": "722bbb05819949ff1496a6558f451289e64e52a3f6c34ed81c8a8889e2ce5c08"
+      },
+      "NumGLUE-ds": {
+        "eval": "c787627006e4f615f738df3b7d210752b6fe826f1cb1cbcda30a58587959b36e",
+        "test": "8d74f9d2406df7905b85ea20e2ccce357d6399898273e3a594a800fb82180fe1",
+        "train": "4eaff949885eef27ec9621db708452663cb24bddb478cd12b8fd66031b804b80"
+      },
+      "Py150": {
+        "eval": "029302d12cda5332a850e2216e3a388aca61e28aa3e6a7b401ab09ca43838c70",
+        "test": "418a4767caad60dd824ea20545246ddb7b597bed1529561abe7b1ae7fa65e9b4",
+        "train": "8a5439ee66d957f984a3518b3e8aff6a008075c00c9ca21017acf60727bba06c"
+      },
+      "ScienceQA": {
+        "eval": "e4cf69626f1163bed5825b34cae12542b1782698b60b0f67ba6e9cb5b4067195",
+        "test": "ed1314220ee5f3700fc4b7e93efd5810ad09ee2ce44c9b68a12c648a5ac3e3f9",
+        "train": "8f796547542ffdf89397d4750486d95c9e8fdbe16d6402b9ba6e3d44900d0599"
+      }
+    },
+    "optional": "Cached-output replay, SEEKR and dense retrieval were not preflighted for this release.",
+    "output_cap": 512,
+    "panel_hashes": {
+      "eval": {
+        "20Minuten": "c652d2a4243461cdb319ce11aa2c6dc405318b3f37b1a757199140406f4bbb62",
+        "C-STANCE": "3a18a67002865ba48f8abb99577d4bc91587f36356dbb2d851d25bcfb350eb81",
+        "FOMC": "ba4589236cd748660e9412bf4a735d1336b58c2759f730e56b28e05511ac86ce",
+        "MeetingBank": "9d5a323eafa0c4684c692abf40ec63fb996602f444b738e2ec4d69cd1494747d",
+        "NumGLUE-cm": "d7ba8eaa9205ab6ba9ff0d0d4d0cd864a33bc57242fbdad223b0d51bc943aed6",
+        "NumGLUE-ds": "11c42ffb820d2a089d147f14e82080c76b22c3568f6268d5c6fdc8928c17e71a",
+        "Py150": "ba71080c44347d3bbeb5bef94ad7c8fb6a240641ce82a17211804eddcdaae934",
+        "ScienceQA": "5c0ff238780f3c5b2f651bbec982df43df3f92947621d22531b4cb6b9ae3415e"
+      },
+      "test": {
+        "20Minuten": "22e6bf569ceac55cd59876083196026d77aba8da22060ad8534911c99080be1f",
+        "C-STANCE": "0daf652604b524fa0e5cdce9b9b0f776e2114ca97fa1c979c64530e88b217317",
+        "FOMC": "95c23b14cf0eb1f6fe748f19b388aad0a028cc66c2cff10cde4e9cbf600941a0",
+        "MeetingBank": "38f09982ebefdd3b5ab667e70a213b7b203550d9135f64ebc940bcde41156648",
+        "NumGLUE-cm": "6f4c5c98f7090d65f019c462aeaf4611ee904989ed3b0f668a14a36789ff00d5",
+        "NumGLUE-ds": "66132c1b48560ec31e5cfe69a04917421e7d1729aeed765f690347923141f8f7",
+        "Py150": "445ab3bad0c2212f9f90ed5907f425128211ca6075992786bb5b0d4dbe5d7a89",
+        "ScienceQA": "6894a185a0eb33d1d18c0586af4532fe4ef119e0a6642178fbcfb1b2e167b333"
+      }
+    },
+    "queries_per_arrival": 32,
+    "reference_qualification": "One-sided paired prompt bootstrap 95% lower bound on source-only gain strictly above zero, cellwise on development. Apply the frozen set where the visit occurs. Recheck required denominators independently in confirmation.",
+    "reference_rates": [
+      3e-05,
+      1e-05
+    ],
+    "reference_selection": "Highest source-balanced mean of visit scores on disjoint development data; ties favor the smaller learning rate.",
+    "retention": "For every source, compare later score to its best score since first visit on the same fixed 32-prompt panel. Also check full against prior full measurements after first visit. Whole 50-arrival trajectory must pass.",
+    "retention_points": 5,
+    "rows_per_arrival": 20,
+    "schedules": {
+      "101": {
+        "examples": 1000,
+        "ordered_rows": "505b8892406ea8e38754d98173b15f4f0b45855a510ff41793039119939025d2",
+        "queries": 1600,
+        "service": "75b084ba63216eba49f59debab21b5df4cbe436415c49f9e6e546f6a7b08d31a",
+        "seventh": [
+          "NumGLUE-cm",
+          "Py150"
+        ]
+      },
+      "17": {
+        "examples": 1000,
+        "ordered_rows": "6e23f789f3e7371991d2180ff5e7a6938265de817d83448a07bb6a39fa3a1bb7",
+        "queries": 1600,
+        "service": "e505de98c382fd4e1c98eb7c2036aee24adb8b59dff8e091d448f382e3fa6474",
+        "seventh": [
+          "C-STANCE",
+          "MeetingBank"
+        ]
+      },
+      "202": {
+        "examples": 1000,
+        "ordered_rows": "238d3d7429a4f303d1796993afb5a4a51cc80b738d0410285569ab2352e47a69",
+        "queries": 1600,
+        "service": "550f430bb7dcae5e02bd170228b8a6dfb099ec7864539005710f599a05c0d7a9",
+        "seventh": [
+          "C-STANCE",
+          "NumGLUE-cm"
+        ]
+      }
+    },
+    "scoring": "Native tasks on a 0\u2013100 display scale. Bootstrap the same prompt groups across states and methods separately within each source and seed.",
+    "selection": "Prefer complete feasible candidates by cumulative deployment seconds; otherwise minimize the largest bound violation in score points, then deployment cost. Rank incomplete stages only against candidates measured through that same stage.",
+    "service_batch": 8,
+    "small_panel": 32,
+    "started_epoch": 1796259650,
+    "target_delivery_local": "2026-12-03T05:45:00-08:00",
+    "trace_revision": "462e39f616134f4f819efeb3baea8638c03c7db4",
+    "visit_audits": [
+      1,
+      3,
+      6,
+      7
+    ]
+  },
+  "development": {
+    "dt": {
+      "candidate": 5,
+      "feasible": false,
+      "first_violation": {
+        "arrival": 3,
+        "reason": "acquisition",
+        "source": "NumGLUE-cm"
+      },
+      "seconds": 923.2081565007102,
+      "through": 50,
+      "violation_points": 41.875
+    },
+    "osft": {
+      "candidate": 5,
+      "feasible": false,
+      "first_violation": {
+        "arrival": 3,
+        "reason": "acquisition",
+        "source": "NumGLUE-cm"
+      },
+      "seconds": 948.9670690263156,
+      "through": 50,
+      "violation_points": 20.0
+    },
+    "replay": {
+      "candidate": 6,
+      "feasible": false,
+      "first_violation": {
+        "arrival": 3,
+        "reason": "acquisition",
+        "source": "NumGLUE-cm"
+      },
+      "seconds": 1179.8058372521773,
+      "through": 50,
+      "violation_points": 27.677551020408167
+    },
+    "retrieval": {
+      "candidate": 1,
+      "feasible": false,
+      "first_violation": {
+        "arrival": 3,
+        "reason": "acquisition",
+        "source": "NumGLUE-cm"
+      },
+      "seconds": 1385.036263305461,
+      "through": 50,
+      "violation_points": 38.34183673469388
+    }
+  },
+  "epoch": 1796283240.7773829,
+  "reference": {
+    "cells": {
+      "20Minuten/1": {
+        "base": 36.27661971471387,
+        "gain": 0.13684704449428864,
+        "lower95": -0.5142645170437458,
+        "ref": 36.413466759208156,
+        "required": false
+      },
+      "20Minuten/3": {
+        "base": 36.27661971471387,
+        "gain": 1.808693268916926,
+        "lower95": 1.034894376172759,
+        "ref": 38.08531298363079,
+        "required": true
+      },
+      "20Minuten/6": {
+        "base": 36.27661971471387,
+        "gain": 1.4490375215429694,
+        "lower95": 0.6735969140745695,
+        "ref": 37.725657236256836,
+        "required": true
+      },
+      "C-STANCE/1": {
+        "base": 36.0,
+        "gain": 1.0,
+        "lower95": -10.0,
+        "ref": 37.0,
+        "required": false
+      },
+      "C-STANCE/3": {
+        "base": 36.0,
+        "gain": -10.0,
+        "lower95": -22.0,
+        "ref": 26.0,
+        "required": false
+      },
+      "C-STANCE/6": {
+        "base": 36.0,
+        "gain": 1.0,
+        "lower95": -9.0,
+        "ref": 37.0,
+        "required": false
+      },
+      "C-STANCE/7": {
+        "base": 36.0,
+        "gain": 1.0,
+        "lower95": -10.049999999999997,
+        "ref": 37.0,
+        "required": false
+      },
+      "FOMC/1": {
+        "base": 0.0,
+        "gain": 26.19047619047619,
+        "lower95": 17.857142857142858,
+        "ref": 26.19047619047619,
+        "required": true
+      },
+      "FOMC/3": {
+        "base": 0.0,
+        "gain": 26.19047619047619,
+        "lower95": 19.047619047619047,
+        "ref": 26.19047619047619,
+        "required": true
+      },
+      "FOMC/6": {
+        "base": 0.0,
+        "gain": 26.19047619047619,
+        "lower95": 19.047619047619047,
+        "ref": 26.19047619047619,
+        "required": true
+      },
+      "MeetingBank/1": {
+        "base": 21.404606147886895,
+        "gain": 12.527247089812235,
+        "lower95": 8.867915717144918,
+        "ref": 33.93185323769913,
+        "required": true
+      },
+      "MeetingBank/3": {
+        "base": 21.404606147886895,
+        "gain": 20.751028997238038,
+        "lower95": 17.713727511663187,
+        "ref": 42.15563514512493,
+        "required": true
+      },
+      "MeetingBank/6": {
+        "base": 21.404606147886895,
+        "gain": 23.263108730796958,
+        "lower95": 19.853873246581674,
+        "ref": 44.66771487868385,
+        "required": true
+      },
+      "MeetingBank/7": {
+        "base": 21.404606147886895,
+        "gain": 25.264553255678976,
+        "lower95": 21.966573743889978,
+        "ref": 46.66915940356587,
+        "required": true
+      },
+      "NumGLUE-cm/1": {
+        "base": 0.0,
+        "gain": 9.75609756097561,
+        "lower95": 2.4390243902439024,
+        "ref": 9.75609756097561,
+        "required": true
+      },
+      "NumGLUE-cm/3": {
+        "base": 0.0,
+        "gain": 9.75609756097561,
+        "lower95": 2.4390243902439024,
+        "ref": 9.75609756097561,
+        "required": true
+      },
+      "NumGLUE-cm/6": {
+        "base": 0.0,
+        "gain": 4.878048780487805,
+        "lower95": 0.0,
+        "ref": 4.878048780487805,
+        "required": false
+      },
+      "NumGLUE-ds/1": {
+        "base": 0.0,
+        "gain": 23.404255319148938,
+        "lower95": 17.02127659574468,
+        "ref": 23.404255319148938,
+        "required": true
+      },
+      "NumGLUE-ds/3": {
+        "base": 0.0,
+        "gain": 25.53191489361702,
+        "lower95": 18.085106382978722,
+        "ref": 25.53191489361702,
+        "required": true
+      },
+      "NumGLUE-ds/6": {
+        "base": 0.0,
+        "gain": 23.404255319148938,
+        "lower95": 17.02127659574468,
+        "ref": 23.404255319148938,
+        "required": true
+      },
+      "Py150/1": {
+        "base": 4.857142857142857,
+        "gain": 43.3265306122449,
+        "lower95": 38.63265306122449,
+        "ref": 48.183673469387756,
+        "required": true
+      },
+      "Py150/3": {
+        "base": 4.857142857142857,
+        "gain": 44.03061224489796,
+        "lower95": 38.76479591836734,
+        "ref": 48.88775510204081,
+        "required": true
+      },
+      "Py150/6": {
+        "base": 4.857142857142857,
+        "gain": 41.43877551020408,
+        "lower95": 35.81581632653061,
+        "ref": 46.295918367346935,
+        "required": true
+      },
+      "ScienceQA/1": {
+        "base": 4.0,
+        "gain": 55.0,
+        "lower95": 47.0,
+        "ref": 59.0,
+        "required": true
+      },
+      "ScienceQA/3": {
+        "base": 4.0,
+        "gain": 52.0,
+        "lower95": 43.0,
+        "ref": 56.0,
+        "required": true
+      },
+      "ScienceQA/6": {
+        "base": 4.0,
+        "gain": 60.0,
+        "lower95": 51.0,
+        "ref": 64.0,
+        "required": true
+      }
+    },
+    "draws": 2000,
+    "rate": 1e-05,
+    "rate_scores": {
+      "1e-05": 34.9255064134358,
+      "3e-05": 32.753280265099875
+    },
+    "required": [
+      "FOMC/1",
+      "FOMC/3",
+      "FOMC/6",
+      "MeetingBank/1",
+      "MeetingBank/3",
+      "MeetingBank/6",
+      "MeetingBank/7",
+      "Py150/1",
+      "Py150/3",
+      "Py150/6",
+      "ScienceQA/1",
+      "ScienceQA/3",
+      "ScienceQA/6",
+      "NumGLUE-cm/1",
+      "NumGLUE-cm/3",
+      "NumGLUE-ds/1",
+      "NumGLUE-ds/3",
+      "NumGLUE-ds/6",
+      "20Minuten/3",
+      "20Minuten/6"
+    ]
+  },
+  "search_budget": {
+    "analysis_reserve_seconds": 3000,
+    "confirmation_reserve_seconds": 19049.600000000002,
+    "deadline": 1796306400.0,
+    "family_worker_seconds_cap": 43733.35428214073,
+    "measured_at": 1796262427.9353511,
+    "pilot_worker_seconds": {
+      "dt": 2663.5575919151306,
+      "osft": 2119.197444677353,
+      "replay": 2354.5196661949158,
+      "retrieval": 2820.3011696338654
+    },
+    "profiles": {
+      "dt-0": {
+        "per_seed_seconds": {
+          "101": 11688,
+          "202": 11536
+        },
+        "pilot_seconds": 1161.707573890686,
+        "query_seconds": 36.32747531705536,
+        "source_batch_seconds": {
+          "20Minuten": 28.321818584110588,
+          "C-STANCE": 9.080922678112984,
+          "FOMC": 8.517937431111932,
+          "MeetingBank": 38.00437501817942,
+          "NumGLUE-cm": 8.262022732989863,
+          "NumGLUE-ds": 8.207594688981771,
+          "Py150": 37.95519757200964,
+          "ScienceQA": 9.344181031920016
+        }
+      },
+      "dt-1": {
+        "per_seed_seconds": {
+          "101": 11782,
+          "202": 11632
+        },
+        "pilot_seconds": 1501.8500180244446,
+        "query_seconds": 36.02219480276108,
+        "source_batch_seconds": {
+          "20Minuten": 28.3337212249171,
+          "C-STANCE": 9.021948446985334,
+          "FOMC": 8.593521317001432,
+          "MeetingBank": 37.97912279609591,
+          "NumGLUE-cm": 8.203873031074181,
+          "NumGLUE-ds": 8.13096750807017,
+          "Py150": 38.07200806797482,
+          "ScienceQA": 9.187556721037254
+        }
+      },
+      "osft-0": {
+        "per_seed_seconds": {
+          "101": 9913,
+          "202": 9696
+        },
+        "pilot_seconds": 1072.5363340377808,
+        "query_seconds": 30.75236311694607,
+        "source_batch_seconds": {
+          "20Minuten": 28.48562606004998,
+          "C-STANCE": 0.08228981401771307,
+          "FOMC": 0.06505829701200128,
+          "MeetingBank": 38.1530073590111,
+          "NumGLUE-cm": 4.517635160824284,
+          "NumGLUE-ds": 8.194911309052259,
+          "Py150": 38.15121738798916,
+          "ScienceQA": 9.23683361010626
+        }
+      },
+      "osft-1": {
+        "per_seed_seconds": {
+          "101": 10430,
+          "202": 10233
+        },
+        "pilot_seconds": 1046.6611106395721,
+        "query_seconds": 35.807775870896876,
+        "source_batch_seconds": {
+          "20Minuten": 28.403838047059253,
+          "C-STANCE": 0.08091414207592607,
+          "FOMC": 0.06347602210007608,
+          "MeetingBank": 37.980765069136396,
+          "NumGLUE-cm": 8.104937697993591,
+          "NumGLUE-ds": 8.01839493913576,
+          "Py150": 37.97428504494019,
+          "ScienceQA": 9.287062690127641
+        }
+      },
+      "replay-0": {
+        "per_seed_seconds": {
+          "101": 11626,
+          "202": 11477
+        },
+        "pilot_seconds": 1325.745824098587,
+        "query_seconds": 36.06951386388391,
+        "source_batch_seconds": {
+          "20Minuten": 28.45725652296096,
+          "C-STANCE": 9.14977867086418,
+          "FOMC": 8.597720469813794,
+          "MeetingBank": 38.117383351083845,
+          "NumGLUE-cm": 8.231153483036906,
+          "NumGLUE-ds": 8.165321584092453,
+          "Py150": 38.103792631067336,
+          "ScienceQA": 9.212285795016214
+        }
+      },
+      "replay-1": {
+        "per_seed_seconds": {
+          "101": 9172,
+          "202": 8942
+        },
+        "pilot_seconds": 1028.7738420963287,
+        "query_seconds": 27.68756275298074,
+        "source_batch_seconds": {
+          "20Minuten": 28.44539247895591,
+          "C-STANCE": 0.11299194092862308,
+          "FOMC": 0.06517361686564982,
+          "MeetingBank": 38.13046036590822,
+          "NumGLUE-cm": 0.17489742883481085,
+          "NumGLUE-ds": 0.18404648499563336,
+          "Py150": 38.24683697987348,
+          "ScienceQA": 9.328655636869371
+        }
+      },
+      "retrieval-0": {
+        "per_seed_seconds": {
+          "101": 10978,
+          "202": 10781
+        },
+        "pilot_seconds": 1185.569051027298,
+        "query_seconds": 33.749737811041996,
+        "source_batch_seconds": {
+          "20Minuten": 32.09271056998987,
+          "C-STANCE": 1.404291824221478,
+          "FOMC": 1.931813917139412,
+          "MeetingBank": 38.02943270811811,
+          "NumGLUE-cm": 8.195459397293494,
+          "NumGLUE-ds": 10.411068853240327,
+          "Py150": 37.99527354347943,
+          "ScienceQA": 12.63427284012349
+        }
+      },
+      "retrieval-1": {
+        "per_seed_seconds": {
+          "101": 14192,
+          "202": 14008
+        },
+        "pilot_seconds": 1634.7321186065674,
+        "query_seconds": 39.79753375612199,
+        "source_batch_seconds": {
+          "20Minuten": 38.10581885557622,
+          "C-STANCE": 0.5628136144950986,
+          "FOMC": 0.5373207444790751,
+          "MeetingBank": 38.135867649747524,
+          "NumGLUE-cm": 23.666858681215672,
+          "NumGLUE-ds": 23.61889858241193,
+          "Py150": 38.22940867099013,
+          "ScienceQA": 25.772710489183996
+        }
+      }
+    },
+    "reference_worker_seconds": {
+      "20Minuten": 360.39991211891174,
+      "C-STANCE": 13.22122836112976,
+      "FOMC": 16.25333046913147,
+      "MeetingBank": 612.5453724861145,
+      "NumGLUE-cm": 39.127198457717896,
+      "NumGLUE-ds": 53.26038575172424,
+      "Py150": 492.4366669654846,
+      "ScienceQA": 132.3089542388916
+    },
+    "references_reserve_seconds": 1115.386230289936,
+    "search_end_epoch": 1796283235.0137699
+  },
+  "selected": {
+    "dt": 5,
+    "osft": 5,
+    "replay": 6,
+    "retrieval": 1
+  }
+}

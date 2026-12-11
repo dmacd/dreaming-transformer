@@ -1,0 +1,25 @@
+--- corrected-greedy-pilot/methods.py
++++ release/methods.py
+@@ -142,7 +142,7 @@
+     def __init__(self, setting: Setting, name: str, seed: int, checkpoint, ledger: Ledger, writer_precision="bf16"):
+         self.cfg, self.name, self.seed, self.ledger = setting, name, seed, ledger
+         self.writer_precision = writer_precision
+-        self.credit = dict(write=0., practice=0., replay=0.)
++        self.credit = dict(write=0., practice=0., consolidation=0., replay=0.)
+         self.archive = []
+         self.index = Retrieval(setting) if setting.family == "retrieval" else None
+         self.exposures = Counter()
+@@ -251,10 +251,10 @@
+                 dream_count = self._due("write",cfg.written_ratio*raw_tokens,128)
+                 pool = self._dreams(stage,dream_count)
+                 if pool:
+-                    practice = self._due("practice",cfg.practice_ratio*cfg.passes*raw_tokens,128)
++                    practice = self._due("practice",cfg.practice_ratio*raw_tokens,128)
+                 else:
+-                    self.credit["practice"] += cfg.practice_ratio*cfg.passes*raw_tokens
+-                tail = round(practice*cfg.final_fraction)
++                    self.credit["practice"] += cfg.practice_ratio*raw_tokens
++                tail = self._due("consolidation",practice*cfg.final_fraction,1)
+             order = list(range(len(rows)))
+             updates = []
+             for epoch in range(cfg.passes):

@@ -1,0 +1,108 @@
+{
+  "campaign_run": "oaks-babi-001",
+  "campaign_start": 1796252697,
+  "elapsed_seconds_from_start": 2501.740613937378,
+  "files": {
+    "batch-traces.jsonl.gz": {
+      "bytes": 12861,
+      "sha256": "1987b22a356e72427e519f3f4b0d6928b93c5bdeffc4665690c498db086da310"
+    },
+    "cost-events.jsonl.gz": {
+      "bytes": 1057430,
+      "sha256": "b61e1d6ddb85ef883930abe82c53ce2c62a2d593170086e5a529a017f95ae2be"
+    },
+    "figures/preparation-components.png": {
+      "bytes": 59295,
+      "sha256": "bcf1ac6b09358caa2f2de465b2b6182e8c05f03531b486fdd1b4d8c5ae0b5e86"
+    },
+    "figures/preparation-components.svg": {
+      "bytes": 18150,
+      "sha256": "d59314bf927d02ca1a77af1fede2ff994ecd35d707a48d2751831b4ae43f3fb2"
+    },
+    "figures/preparation-cost.png": {
+      "bytes": 159566,
+      "sha256": "47f451905f7eef5a4e44b4eae615a4b7dca5aa0e97d0dc31ee85742a3ad3f474"
+    },
+    "figures/preparation-cost.svg": {
+      "bytes": 46067,
+      "sha256": "38f82d08fccd9ad3d9a92219fc9766214acea4af91a0d1c14ddd1a7c035d8860"
+    },
+    "figures/preparation-native.png": {
+      "bytes": 101244,
+      "sha256": "b1c406f5acaf93582fcb8613fb5eec725f63616f4bd1b18667d84036e129c690"
+    },
+    "figures/preparation-native.svg": {
+      "bytes": 27014,
+      "sha256": "9c0e93a4caddef6302e7544713582f6162fc76e948dbbb665129932399764fbb"
+    },
+    "figures/qualification-gains.png": {
+      "bytes": 111717,
+      "sha256": "d9623aebff0017753fc6be5541f7fbf78689d8959815b033fd29716474fa624a"
+    },
+    "figures/qualification-gains.svg": {
+      "bytes": 58958,
+      "sha256": "8efd05bde344179782ed91ec73b48dbbf92cab5aa93f3e15d84c2caa131222c5"
+    },
+    "historical-diagnostics.csv": {
+      "bytes": 45065,
+      "sha256": "4936b45e35ee23e5db7d64e0ae4ee8358e76a122f337c3bf8837437c722c813c"
+    },
+    "manifest.json": {
+      "bytes": 624633,
+      "sha256": "7d7d3828c74d73cde3946e901e3c900321bfc7b75b251d7a2f175ce9b5f5944c"
+    },
+    "paired-bootstrap.csv": {
+      "bytes": 7757,
+      "sha256": "ebf966dfdda34c7087348e5a4a0cb8124c8d2777d357d36329e551a9cec2342f"
+    },
+    "prefix-fits.csv": {
+      "bytes": 6327,
+      "sha256": "ed7f10813b8e1954e28e898fa5fd8a9273b08022c2d8298b66f54e5cb62d1bc1"
+    },
+    "preparation-cost-curves.csv": {
+      "bytes": 25700,
+      "sha256": "67eaaf34999633a56d422b6455d09ec8d837b8e50d6facc7a9941a89fa6776ea"
+    },
+    "preparation-native-scores.csv": {
+      "bytes": 1899,
+      "sha256": "78eb2558c2534ee33c769714ad2d47522ce8aaeae428b3559a0f865794b155fb"
+    },
+    "qualification-cohorts.csv": {
+      "bytes": 67008,
+      "sha256": "77d0c9ff93b57224ae05b4b5b71c6c68e92f13038c4e8867463883f0223b493c"
+    },
+    "qualification-sensitivity.csv": {
+      "bytes": 4787,
+      "sha256": "ec52d1f95e38ab4023d103719e76991500718276d5988ad8479614bc2358147a"
+    },
+    "raw-predictions.jsonl.gz": {
+      "bytes": 1699579,
+      "sha256": "45ea793861a07a3291436df25d0d101a158e04c636a476dd7e66d6c1755e796a"
+    },
+    "record-checks.json": {
+      "bytes": 280,
+      "sha256": "48cfd3f8e495873bad5f90221616ed5d97b73fc78d424ea83e3291d54ae2294a"
+    },
+    "reference-recipes.csv": {
+      "bytes": 1078,
+      "sha256": "05d54926af8a1b8223446d6507fbad12d382d124e52d8eeee3b1ecf6512ae995"
+    },
+    "report.pdf": {
+      "bytes": 468774,
+      "sha256": "a2f12b6c89aa03a25b14147bba9433d78bfd8ddd9bdc6db54ef8721c0ecf0c31"
+    },
+    "scorer-parity.json": {
+      "bytes": 279,
+      "sha256": "dc503e5132e2671cd9acdcaf03d2b8e43d44fccc356185779a69f8137885d79c"
+    },
+    "training-steps.jsonl.gz": {
+      "bytes": 271129,
+      "sha256": "4cd5cec0e021f0c1979a360c5768b88394acbc1dadae27d0d12471c794d97acc"
+    },
+    "trial-attempts.jsonl": {
+      "bytes": 139397,
+      "sha256": "3af35ebab6c1a2508f937b62ff8019f1026c0e185f4d1a039320e85a0ec864fd"
+    }
+  },
+  "release_epoch": 1796255198.7406137
+}

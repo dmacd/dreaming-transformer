@@ -10,7 +10,7 @@ import time
 import uuid
 
 RELEASE = Path(__file__).resolve().parents[1]
-SETTINGS = json.loads((RELEASE / "src/economics/citb/pilot.json").read_text())
+SETTINGS = json.loads((RELEASE / "economics/citb/pilot.json").read_text())
 RESULTS = Path(os.environ.get("CITB_ROOT", RELEASE.parent / "run"))
 CACHE = Path.home() / "dreaming-transformer-phase0/cache"
 FLOOR_KIB = 2 * 1024 * 1024

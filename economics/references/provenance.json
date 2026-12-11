@@ -1,0 +1,105 @@
+{
+  "base_git": "0ef7ce0eb5f1cf905f2b6470373a0429583953d5",
+  "local_reference_files": {
+    "docs/dreaming_transformer_economics_codex.md": {
+      "sha256": "471650413fb6cf07688eae7d74ed190e1789e9b9ede12ee0e35b47d697d64e7a",
+      "bytes": 53541
+    },
+    "data/reference/colab31/gpt2cap31.py": {
+      "sha256": "bce7f5d4c009367ff57e8a248bbd601cbd91180dae8491cc652cbecd973c01e1",
+      "bytes": 172513,
+      "release_copy": "economics/references/scaling/gpt2cap31.py"
+    },
+    "data/reference/colab31/pct_sleep_colab31.ipynb": {
+      "sha256": "cdc3fca4d938e2e0a7a61696652b5c6e2a10763afd1127f37e3ea9e87674b168",
+      "bytes": 261078,
+      "release_copy": "economics/references/scaling/pct_sleep_colab31.ipynb"
+    },
+    "docs/Dreaming_Transformers_8B_Specification.pdf": {
+      "sha256": "687bcae65701cd14da20419d7a0aeb1186b5f7408dd61a96e69b47cdae71ff60",
+      "bytes": 274862
+    },
+    "docs/phase0_validation.md": {
+      "sha256": "837e3fc6869ad119a283df1e7485e7112dbb6b50fb00a8e5d74175057b1026f7",
+      "bytes": 8509,
+      "release_copy": "economics/references/scaling/phase0_validation.md"
+    },
+    "docs/phase1_pilot.md": {
+      "sha256": "97e8503b2261aa814adb1ea97e83ef3daca82d7be0ef54365325e99dc2047f25",
+      "bytes": 13809,
+      "release_copy": "economics/references/scaling/phase1_pilot.md"
+    },
+    "docs/experiment1-final-measurements.csv": {
+      "sha256": "95c134fc314151a90ac656ca4dc36b67e6432217945ddd9c971338a91732f253",
+      "bytes": 114205
+    },
+    "docs/experiment1-final-tables.txt": {
+      "sha256": "41d4d38a3a2d419137a79e7f071699dbec91c6375c4b3c4389167d819a54377f",
+      "bytes": 12082,
+      "release_copy": "economics/references/scaling/experiment1-final-tables.txt"
+    },
+    "docs/retention_comparison.md": {
+      "sha256": "d5b39fe67e5065d429d139257cb4d54f3d0cd81897ac6379dc87b2facb1300cb",
+      "bytes": 8329,
+      "release_copy": "economics/references/scaling/retention_comparison.md"
+    },
+    "docs/experiment2-355m-report.pdf": {
+      "sha256": "feb4448d65521d4b42d0ad158459040736caa28342b43140c03b2a7c08c3c70e",
+      "bytes": 181035
+    },
+    "runs/retention-switch/summary_with_interleaved.json": {
+      "sha256": "06d57fc36f319848c66ee298c75df4ef514aec36710534aea9c12e7693760630",
+      "bytes": 10014
+    },
+    "runs/experiment2-355m/summary.json": {
+      "sha256": "a9eca28b3b4a35256d043668131c4671479966fbad42c993a20755fbe2ad690d",
+      "bytes": 4858,
+      "release_copy": "economics/references/scaling/summary.json"
+    },
+    "src/dreaming_transformer/dreams.py": {
+      "sha256": "fc7842732bb89dfb2fff30fb720dfa7c47d59da0878a506a07a0d028ad5c8037",
+      "bytes": 5919
+    },
+    "src/dreaming_transformer/models.py": {
+      "sha256": "b85abc987074a6551bb1502285d33d065234944da69babe13eb6b08d8db3f73a",
+      "bytes": 9650
+    },
+    "src/dreaming_transformer/objectives.py": {
+      "sha256": "d210c7c6d7f7fc6f54ec625d3af64534142068f377c9bae68fd3ce4b2fb5b7fc",
+      "bytes": 1480
+    },
+    "src/dreaming_transformer/checkpoints.py": {
+      "sha256": "774e15415fbfd8a2aaa9caf8db7d59599c36f66a1933adc3c8388ae34f45f2eb",
+      "bytes": 4474
+    },
+    "src/dreaming_transformer/randomness.py": {
+      "sha256": "a43dbd7678e4207012d6e303f8c8301cd64161223d4209d2688577f4ea1c2d74",
+      "bytes": 1991
+    },
+    "scripts/run_experiment2_355m.py": {
+      "sha256": "77ddc1c900989d694039383681b577dabfff19b1f4bbff451ef2623c7ef43465",
+      "bytes": 10443
+    },
+    "Continual_Learning_via_Dreaming_Transformers.pdf": {
+      "sha256": "761c4a4d1adf5b5711d226920950772ef988ab8cdb5af3e84bd4fdf80319179b",
+      "bytes": 312213
+    },
+    "docs/experiment1.md": {
+      "sha256": "5c6d0a41737d8252ab738354f4b6bd2eea52fc8de564418fbf3d6e92ece8ec0f",
+      "bytes": 24815,
+      "release_copy": "economics/references/scaling/experiment1.md"
+    }
+  },
+  "verified_image": "sha256:1c00ab0a587ae528d0258a6664952876249f29dfe4c06d45810d21951ea90111",
+  "public_sources": {
+    "oaks_paper": "https://aclanthology.org/2026.acl-long.1956/",
+    "oaks_code": "https://github.com/kaistAI/OAKS/tree/c1a76e66b5b2276973ee8ee3de7063721e22a88f",
+    "oaks_data": "https://github.com/adobe-research/OAKS/tree/0bbc4b3877eae5f9335f07c5e485aabf1d9136e9",
+    "osft_paper": "https://proceedings.iclr.cc/paper_files/paper/2026/file/22620cccae29bbb3f18d226ea0320ff5-Paper-Conference.pdf",
+    "osft_code": "PEFT 0.22.0 PyPI wheel sha256 397f09710e3e1b6ad730211468839aa271732b51a50e99d4f44f2a6e8d9a9f0b",
+    "gpt2": "https://huggingface.co/openai-community/gpt2/tree/607a30d783dfa663caf39e06633721c8d4cfcd7e",
+    "qwen": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/tree/7ae557604adf67be50417f59c2c2f167def9a775",
+    "pytorch_flops": "https://github.com/pytorch/pytorch/blob/v2.9.1/torch/utils/flop_counter.py"
+  },
+  "upstream_scorer_sha256": "b3eac540056df231babf22a048841ebbd82081fa7e89b9aa1cd6f73a5ce3893b"
+}

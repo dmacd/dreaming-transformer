@@ -4,5 +4,6 @@ ENV PYTHONDONTWRITEBYTECODE=1
 WORKDIR /opt/dreaming-transformer
 COPY pyproject.toml constraints-phase0.txt ./
 COPY src/ src/
+COPY economics/ economics/
 RUN python -m pip install --no-cache-dir --constraint constraints-phase0.txt '.[test]'
 
