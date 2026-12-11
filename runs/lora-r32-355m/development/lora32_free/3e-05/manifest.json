@@ -1,0 +1,181 @@
+{
+  "arm": "lora32_free",
+  "profile": "colab",
+  "model": "openai-community/gpt2-medium",
+  "revision": "6dcaa7a952f72f9298047fd5137cd6e4f05f41da",
+  "days": 38,
+  "world_size": 1,
+  "fsdp2": false,
+  "first_day_domain": null,
+  "device": "NVIDIA L40S",
+  "precision": "bf16",
+  "checkpoint_activations": false,
+  "reshard_after_forward": "full",
+  "protocol": {
+    "text_length": 256,
+    "batch_size": 16,
+    "windows": 640,
+    "holdout": 32,
+    "dreams": 2048,
+    "dream_length": 128,
+    "burn": 16,
+    "top_k": 32,
+    "held_dreams": 64,
+    "block_steps": 160,
+    "stretch_size": 4,
+    "repeat_gap": 2,
+    "base_dreams": 512
+  },
+  "options": {
+    "arm": "lora32_free",
+    "seed": 1,
+    "learning_rate": 3e-05,
+    "generation_batch": 512,
+    "checkpoint_every": 1,
+    "colab": true,
+    "live_fixed_targets": false,
+    "ema_tau": 776,
+    "validate_cache": false,
+    "snapshot_nights": [],
+    "fp16_dreams": false,
+    "record_batches": true
+  },
+  "data": {
+    "model": "openai-community/gpt2-medium",
+    "revision": "6dcaa7a952f72f9298047fd5137cd6e4f05f41da",
+    "sources": {
+      "code": {
+        "dataset": "codeparrot/codeparrot-clean-valid",
+        "revision": "4db92d2ec0c1b4c41eeb439cfae16854511d9dcd",
+        "split": "train",
+        "field": "content"
+      },
+      "german": {
+        "dataset": "wikimedia/wikipedia",
+        "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa",
+        "config": "20231101.de",
+        "split": "train"
+      },
+      "dutch": {
+        "dataset": "wikimedia/wikipedia",
+        "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa",
+        "config": "20231101.nl",
+        "split": "train"
+      },
+      "french": {
+        "dataset": "wikimedia/wikipedia",
+        "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa",
+        "config": "20231101.fr",
+        "split": "train"
+      },
+      "pubmed": {
+        "dataset": "timaeus/pile-pubmed_abstracts",
+        "revision": "2d733e1624c384e4a97acfd4b93c8e739420b32e",
+        "split": "train"
+      },
+      "web": {
+        "dataset": "Salesforce/wikitext",
+        "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+        "config": "wikitext-103-raw-v1",
+        "split": "validation"
+      },
+      "general": {
+        "dataset": "Salesforce/wikitext",
+        "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+        "config": "wikitext-103-raw-v1",
+        "split": "train"
+      },
+      "c4": {
+        "dataset": "allenai/c4",
+        "revision": "1588ec454efa1a09f29cd18ddd04fe05fc8653a2",
+        "config": "en",
+        "split": "validation"
+      },
+      "pile": {
+        "dataset": "NeelNanda/pile-10k",
+        "revision": "127bfedcd5047750df5ccf3a12979a47bfa0bafa",
+        "split": "train"
+      }
+    },
+    "colab": true,
+    "overlap_filter": {
+      "code": {
+        "stride_8": 967,
+        "additional": 1
+      },
+      "german": {
+        "stride_8": 0,
+        "additional": 0
+      },
+      "dutch": {
+        "stride_8": 0,
+        "additional": 0
+      },
+      "pubmed": {
+        "stride_8": 0,
+        "additional": 0
+      },
+      "french": {
+        "stride_8": 5,
+        "additional": 0
+      }
+    },
+    "development_after_original": {
+      "code": 12256,
+      "german": 8656,
+      "dutch": 3856,
+      "pubmed": 5856,
+      "french": 1056
+    },
+    "shared_classifier_background": true
+  },
+  "data_hashes": {
+    "train/code": "66048dfea5122cfa808fdeec47aeacab851414e713c4101d966710d3b7434c3c",
+    "train/dutch": "ebc961fca3f4ac1fd4db3effe68fd4b38373e14ebe97adbe634f189ea11b10c3",
+    "train/french": "08f1549b306efcec1b696fcc520a5ff1735415aa3e974f1ddf221dbb7e050d7c",
+    "train/german": "98c92093ba8d64b42b631d1ecec49da41e6b68a07697e0495fdcf0cab608b577",
+    "train/pubmed": "149094359c3f00311929cb0dfd0c417c1a9777c1c3bce8451d700ba4f1d1a35b",
+    "eval/c4": "e45e9ec71ca6869a287312d0eaafcffbb58d8aeacd3bde3ea459e1170cea4cc8",
+    "eval/code": "5c3d27e388cbb8a10f9417c8d61298190a23a56e634417027097cfc2c24270c0",
+    "eval/dutch": "80f173225fa317ca9afc1d82ab35cc73f94c8777fe300a338b4547f0e3d6ee02",
+    "eval/french": "143bd4b84546eab4064974bdce0ac942d8728e241a206728f13df1b3cb5a28a1",
+    "eval/german": "5e0deb1d2406b8a9bc99cf7b4cd955d121e32d86199e7112544b2d52b77ca56b",
+    "eval/pile": "d98e1ac98602a1f52aca4fab1292ce2c1ed9bd3fb27f036ba2399b0365650074",
+    "eval/pubmed": "c11c9a195c7d34168c66138247a93a6ec12be89a9dab9894fd5dd0df0909141a",
+    "eval/web": "9cb92f23c36910d94f255729994afcb856d1906b8bb4eb040a6a77719984f45d",
+    "general": "1105c65ad2a79c1b83347cd7bd050df7bf92057cc1a1093de3bf9c44e297db78"
+  },
+  "tokenizer": {
+    "vocab": 50257,
+    "bos": null,
+    "special": [
+      50256
+    ]
+  },
+  "packages": {
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.6",
+    "datasets": "4.4.2",
+    "accelerate": "1.12.0"
+  },
+  "image_id": "sha256:b9ba720e217af25cfa1c9b7a140d4ed46176e7a4552e11f14bf81e439ca24559",
+  "distributed_environment": {
+    "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8"
+  },
+  "source_sha256": "b43e77ec3548360276c48bff6f778acd51a433dfb5a087822602acd38c48f5d3",
+  "adapter": {
+    "rank": 32,
+    "alpha": 32,
+    "dropout": 0,
+    "projections": [
+      "attn.c_attn",
+      "attn.c_proj",
+      "mlp.c_fc",
+      "mlp.c_proj"
+    ],
+    "initialization": "A normal std=1/sqrt(fan_in), B zero",
+    "teacher": "frozen bedtime factors on shared base",
+    "real_order": "Colab nightly dreaming"
+  }
+}

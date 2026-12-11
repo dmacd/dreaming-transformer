@@ -1,0 +1,14 @@
+{
+  "rank": 64,
+  "base_parameters": 354823168,
+  "trainable_parameters": 25165824,
+  "student_adapter_bytes": 100663296,
+  "bedtime_adapter_bytes": 100663296,
+  "adam_state_bytes": 201327360,
+  "zero_max_logit_change": 0,
+  "frozen_base_parameter_version_changes": 0,
+  "frozen_teacher_max_logit_change_after_update": 0,
+  "adapted_max_logit_change": 96.0,
+  "adapted_cached_logit_change": 13.5,
+  "adapted_top32_probability_change": 0.7042942047119141
+}
