@@ -1,5 +1,9 @@
 # Research roadmap
 
+## Rank-32 and rank-64 GPT-2 medium comparison
+
+Extend the same 38-day adapter report with rank-32 and rank-64 dreaming and text only, using the archived development and seed-0 streams. Each of the four learners independently tests the four original rates, extends once at a winning boundary, then restarts from pretrained GPT-2. The two ranks share the eight-card pool, with one L40S per fit and a nightly checkpoint. Report the day-38 losses, first acquisition, forgetting and measured resources alongside ranks 8 and 16 and full-weight dreaming. [Study driver](scripts/run_lora_355m.py) · [Existing comparison](docs/lora-r8-355m/report.pdf)
+
 ## Rank-16 GPT-2 medium comparison is complete
 
 Rank-16 dreaming finished at **3.1031 nats per token**, ahead of rank-16 text only at **3.2406** on all five subjects. Doubling the rank improved the dreamer's day-38 mean by 0.0323 nats and closed 13.9% of the rank-8 gap to the full-weight dreamer (2.9033). Both ranks independently selected 0.0001 for dreaming and 0.00001 for text only. All five learners received the same 23,104 distinct passages in the same 4,332 real minibatches. [Five-way report](docs/lora-r8-355m/report.pdf) · [Final losses](docs/lora-r8-355m/endpoint.png) · [Daily trajectories](docs/lora-r8-355m/learning-curves.png)

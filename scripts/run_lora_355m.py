@@ -1,13 +1,18 @@
-"""Run one adapter rank's development sweep and seed-zero comparison, with one exclusive GPU per fit."""
+"""Run independent adapter ranks, rate sweeps and seed-zero comparisons, with one exclusive GPU per fit."""
 
+from collections import deque
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
+from dataclasses import dataclass
 from datetime import datetime, timezone
 import fcntl
 import json
 import math
 import os
 from pathlib import Path
-from queue import Queue
+from heapq import heappop, heappush
+from itertools import count
+from threading import Condition
 from statistics import mean
 import subprocess
 import sys
@@ -18,11 +23,50 @@ from torch.distributed.checkpoint.format_utils import dcp_to_torch_save
 
 from dreaming_transformer.checkpoints import write_json
 from dreaming_transformer.data import DOMAINS
-from verify_lora_355m import ARMS, RANK, STUDY, digest
+from dreaming_transformer.schedule import ARMS, lora_arm_names
+from verify_lora_355m import digest
 
 
 RATES = (0.00003, 0.0001, 0.0004, 0.001)
 DAYS = 38
+
+
+@dataclass(frozen=True)
+class Study:
+    rank: int
+    root: Path
+
+    @property
+    def arms(self) -> tuple[str, str]:
+        return lora_arm_names(self.rank)
+
+
+class GpuPool:
+    """Lease one exclusive GPU per fit and admit newly eligible official fits before queued calibration."""
+
+    def __init__(self, devices: list[str]):
+        if not devices or len(set(devices)) != len(devices):
+            raise ValueError("Expose distinct physical GPUs")
+        self.free = deque(devices)
+        self.waiters = []
+        self.sequence = count()
+        self.condition = Condition()
+
+    @contextmanager
+    def claim(self, priority: int):
+        with self.condition:
+            ticket = (priority, next(self.sequence))
+            heappush(self.waiters, ticket)
+            self.condition.wait_for(lambda: self.free and self.waiters[0] == ticket)
+            heappop(self.waiters)
+            device = self.free.popleft()
+            self.condition.notify_all()
+        try:
+            yield device
+        finally:
+            with self.condition:
+                self.free.append(device)
+                self.condition.notify_all()
 
 
 def read(path: Path):
@@ -46,14 +90,14 @@ def audit_run(folder: Path, arm: str, until: int, orders: list[dict]) -> list[di
                 or digest(observed) != expected["real_minibatches"]):
             raise ValueError(f"Real passages or minibatch order changed at {folder} on night {night}")
         kinds = [u[0] for u in trace["updates"]]
-        required = (["text", "dream"] * 114 + ["block_dream"] * 160 if arm == ARMS[0] else ["text"] * 114)
-        if kinds != required or record["day"]["pools"] != ([2048] if arm == ARMS[0] else []):
+        required = (["text", "dream"] * 114 + ["block_dream"] * 160 if ARMS[arm].anchor == "fixed" else ["text"] * 114)
+        if kinds != required or record["day"]["pools"] != ([2048] if ARMS[arm].anchor == "fixed" else []):
             raise ValueError(f"Dream or text budget changed at {folder} on night {night}")
     return records
 
 
-def fit(folder: Path, arm: str, rate: float, *, official: bool = False, until: int = DAYS,
-        available: Queue | None = None) -> list[dict]:
+def fit(study: Study, folder: Path, arm: str, rate: float, *, available: GpuPool, priority: int = 0,
+        official: bool = False, until: int = DAYS) -> list[dict]:
     """Join an existing fit or own its worker and ledger through a successful audit."""
     folder.mkdir(exist_ok=True, parents=True)
     with (folder / ".fit-owner.lock").open("a") as owner:
@@ -61,26 +105,22 @@ def fit(folder: Path, arm: str, rate: float, *, official: bool = False, until: i
         ledger = folder / "usage.json"
         attempts = read(ledger) if ledger.exists() else []
         if attempts and attempts[-1]["exit_code"] == 0 and attempts[-1]["until"] == until:
-            orders = read(STUDY / "input-audit.json")["official_orders" if official else "development_orders"]
+            orders = read(study.root / "input-audit.json")["official_orders" if official else "development_orders"]
             return audit_run(folder, arm, until, orders)
-        device = available.get() if available is not None else None
-        try:
-            return run_worker(folder, arm, rate, official=official, until=until, device=device, attempts=attempts)
-        finally:
-            if available is not None:
-                available.put(device)
+        with available.claim(priority) as device:
+            return run_worker(study, folder, arm, rate, official=official, until=until, device=device, attempts=attempts)
 
 
-def run_worker(folder: Path, arm: str, rate: float, *, official: bool, until: int, device: str | None,
+def run_worker(study: Study, folder: Path, arm: str, rate: float, *, official: bool, until: int, device: str,
                attempts: list[dict]) -> list[dict]:
     """Run or resume one fit, recording wall time including setup and nightly checkpoint writes."""
-    orders = read(STUDY / "input-audit.json")["official_orders" if official else "development_orders"]
+    orders = read(study.root / "input-audit.json")["official_orders" if official else "development_orders"]
     ledger = folder / "usage.json"
     reference = read(Path("/dream/manifest.json"))
     cmd = [sys.executable, "-u", "-m", "dreaming_transformer", "run", "--profile", "colab",
            "--model", reference["model"], "--revision", reference["revision"], "--arm", arm,
            "--seed", "0" if official else "1", "--lr", str(rate), "--days", str(DAYS), "--until-night", str(until),
-           "--data", "/data" if official else str(STUDY / "development-data"), "--output", str(folder),
+           "--data", "/data" if official else str(study.root / "development-data"), "--output", str(folder),
            "--record-batches", "--checkpoint-every", "1"]
     if (folder / "checkpoints/latest.json").is_file():
         cmd.append("--resume")
@@ -94,15 +134,14 @@ def run_worker(folder: Path, arm: str, rate: float, *, official: bool, until: in
     if attempts and attempts[-1]["exit_code"] is None:
         attempts[-1]["exit_code"] = "interrupted"
     attempt = {"start_utc": datetime.now(timezone.utc).isoformat(), "until": until, "seconds": 0.0, "exit_code": None}
-    if device is not None:
-        attempt["gpu"] = device
+    attempt["gpu"] = device
     attempts.append(attempt)
     write_json(ledger, attempts)
-    label = str(folder.relative_to(STUDY))
+    label = str(folder.relative_to(study.root))
     print(f"Starting {label}. Nightly results and logs are in {folder}", flush=True)
     start = time.monotonic()
     last = -1
-    environment = os.environ if device is None else {**os.environ, "CUDA_VISIBLE_DEVICES": device}
+    environment = {**os.environ, "CUDA_VISIBLE_DEVICES": device}
     with (folder / "worker.log").open("a") as log, subprocess.Popen(cmd, env=environment, stdout=log, stderr=subprocess.STDOUT) as process:
         while True:
             try:
@@ -123,7 +162,7 @@ def run_worker(folder: Path, arm: str, rate: float, *, official: bool, until: in
                               "phase_eta_seconds": eta, "loss": latest["eval"],
                               "utc": datetime.now(timezone.utc).isoformat()}
                     write_json(folder / "progress.json", status)
-                    write_json(STUDY / "progress.json", status)
+                    write_json(study.root / "progress.json", status)
                     print(f"{label} [{night}/{until}] mean {endpoint(latest):.5f} nats"
                           + (f", phase ETA {eta/60:.1f} min" if eta is not None else ""), flush=True)
                     last = night
@@ -134,9 +173,9 @@ def run_worker(folder: Path, arm: str, rate: float, *, official: bool, until: in
     return audit_run(folder, arm, until, orders)
 
 
-def recovery_check(available: Queue) -> None:
+def recovery_check(study: Study, available: GpuPool) -> None:
     """Compare a real interrupted and continuous 355M night, including generated passages and Adam state."""
-    root = STUDY / "checks"
+    root = study.root / "checks"
     target = root / "recovery-audit.json"
     if target.exists():
         return
@@ -144,13 +183,13 @@ def recovery_check(available: Queue) -> None:
         split = root / "resumed"
         prior = read(split / "usage.json") if (split / "usage.json").is_file() else []
         if not any(attempt["until"] == 2 for attempt in prior):
-            fit(split, ARMS[0], 0.0004, until=1, available=available)
-        return fit(split, ARMS[0], 0.0004, until=2, available=available)
+            fit(study, split, study.arms[0], 0.0004, until=1, available=available)
+        return fit(study, split, study.arms[0], 0.0004, until=2, available=available)
 
     with ThreadPoolExecutor(max_workers=3) as workers:
-        full = workers.submit(fit, root / "continuous", ARMS[0], 0.0004, until=2, available=available)
+        full = workers.submit(fit, study, root / "continuous", study.arms[0], 0.0004, until=2, available=available)
         recovered = workers.submit(resume_after_one)
-        paired_text = workers.submit(fit, root / "text", ARMS[1], 0.0004, until=1, available=available)
+        paired_text = workers.submit(fit, study, root / "text", study.arms[1], 0.0004, until=1, available=available)
         continuous, resumed = full.result(), recovered.result()
         paired_text.result()
     science = ("eval", "drift", "kl_bed", "losses", "dream_hashes", "held_hash", "grad_norm_mean")
@@ -172,14 +211,21 @@ def recovery_check(available: Queue) -> None:
                         "identical_adapter_and_adam_tensors": True, "real_order_verified": True})
 
 
-def fit_grid(jobs: list[tuple[str, float]], available: Queue, *, official: bool = False) -> dict:
+def fit_grid(study: Study, jobs: list[tuple[str, float]], available: GpuPool, *, official: bool = False) -> dict:
     """Audit finished jobs and give each pending training process a separate visible physical GPU."""
     if not jobs:
         return {}
     def evaluate(job):
         arm, rate = job
-        folder = STUDY / "official" / arm if official else STUDY / "development" / arm / f"{rate:g}"
-        rows = fit(folder, arm, rate, official=official, available=available)
+        folder = study.root / "official" / arm if official else study.root / "development" / arm / f"{rate:g}"
+        # Newly locked fits and boundary trials can unblock an entire method.
+        if official or rate not in RATES:
+            priority = 1
+        elif (arm == study.arms[0] and rate != RATES[-1]) or (arm == study.arms[1] and rate == RATES[0]):
+            priority = 2
+        else:
+            priority = 3
+        rows = fit(study, folder, arm, rate, official=official, available=available, priority=priority)
         if official and rows[0]["eval"] != read(Path("/dream/records.json"))[0]["eval"]:
             raise ValueError("Official run did not reproduce the archived pretrained evaluation")
         result = endpoint(rows[-1])
@@ -191,53 +237,69 @@ def fit_grid(jobs: list[tuple[str, float]], available: Queue, *, official: bool 
         return dict(workers.map(evaluate, jobs))
 
 
-def run_arm(arm: str, available: Queue) -> dict:
+def run_arm(study: Study, arm: str, available: GpuPool) -> dict:
     """Lock one method's rate from its own development data and immediately run its official fit."""
-    scores = fit_grid([(arm, rate) for rate in RATES], available)
+    scores = fit_grid(study, [(arm, rate) for rate in RATES], available)
     tested = {rate: loss for (_, rate), loss in scores.items()}
     winner = min(tested, key=lambda r: (tested[r], r))
     edge = {RATES[0]: 0.00001, RATES[-1]: 0.003}.get(winner)
     if edge is not None:
-        tested[edge] = fit_grid([(arm, edge)], available)[arm, edge]
+        tested[edge] = fit_grid(study, [(arm, edge)], available)[arm, edge]
     selected = {"rate": min(tested, key=lambda r: (tested[r], r)), "scores": tested}
-    path = STUDY / "development" / arm / "selection.json"
+    path = study.root / "development" / arm / "selection.json"
     if path.is_file():
         if read(path) != json.loads(json.dumps(selected)):
             raise ValueError(f"Previously locked selection differs for {arm}")
     else:
         write_json(path, selected)
-    paths = {a: STUDY / "development" / a / "selection.json" for a in ARMS}
+    paths = {a: study.root / "development" / a / "selection.json" for a in study.arms}
     if all(p.is_file() for p in paths.values()):
-        write_json(STUDY / "rates.json", {a: read(p) for a, p in paths.items()})
-    fit_grid([(arm, selected["rate"])], available, official=True)
+        write_json(study.root / "rates.json", {a: read(p) for a, p in paths.items()})
+    fit_grid(study, [(arm, selected["rate"])], available, official=True)
     return selected
 
 
-def run() -> None:
-    """Give each arm its own dependency chain on a shared pool of exclusive GPU slots."""
-    with (STUDY / ".campaign.lock").open("a") as lock:
+def verify(study: Study, available: GpuPool) -> None:
+    """Audit the shared inputs and real teacher before using the rank for training."""
+    path = study.root / "teacher-audit.json"
+    if not path.is_file():
+        with available.claim(0) as device:
+            env = {**os.environ, "LORA_RANK": str(study.rank), "CUDA_VISIBLE_DEVICES": device}
+            subprocess.run([sys.executable, "-u", str(Path(__file__).with_name("verify_lora_355m.py"))], env=env, check=True)
+    if ((study.root / "input-audit.json").read_bytes() != Path("/r8-input-audit.json").read_bytes()
+            or read(path)["trainable_parameters"] != 393_216 * study.rank):
+        raise ValueError(f"Data, order or teacher differs for rank {study.rank}")
+
+
+def run_study(study: Study, available: GpuPool) -> None:
+    """Advance each arm of one rank independently on the shared pool."""
+    with (study.root / ".campaign.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        if not all((STUDY / f).is_file() for f in ("input-audit.json", "teacher-audit.json")):
-            raise ValueError("Complete the pinned-data and real-teacher verification first")
-        visible = os.environ.get("CUDA_VISIBLE_DEVICES")
-        devices = (visible.split(",") if visible else subprocess.check_output(
-            ["nvidia-smi", "--query-gpu=uuid", "--format=csv,noheader"], text=True).splitlines())
-        if not devices or len(set(devices)) != len(devices):
-            raise ValueError("Expose a distinct physical GPU per parallel worker")
-        available = Queue()
-        for device in devices:
-            available.put(device)
-        if read(STUDY / "teacher-audit.json")["trainable_parameters"] != 393_216 * RANK:
-            raise ValueError("The teacher audit belongs to another adapter rank")
-        recovery_check(available)
-        with ThreadPoolExecutor(max_workers=len(ARMS)) as pipelines:
-            results = [pipelines.submit(run_arm, arm, available) for arm in ARMS]
+        verify(study, available)
+        recovery_check(study, available)
+        with ThreadPoolExecutor(max_workers=len(study.arms)) as pipelines:
+            results = [pipelines.submit(run_arm, study, arm, available) for arm in study.arms]
             for outcome in results:
                 outcome.result()
-        selections = read(STUDY / "rates.json")
-        write_json(STUDY / "complete.json", {"rates": selections, "official_nights": DAYS, "official_seed": 0})
-        print("Completed and audited both official 38-day runs.", flush=True)
+        selections = read(study.root / "rates.json")
+        write_json(study.root / "complete.json", {"rates": selections, "official_nights": DAYS, "official_seed": 0})
+        print(f"Rank {study.rank} completed and audited both official 38-day runs.", flush=True)
+
+
+def run(studies: list[Study], devices: list[str]) -> None:
+    """Give all ready ranks, methods and learning rates access to the same exclusive physical GPUs."""
+    if not studies or len({s.rank for s in studies}) != len(studies):
+        raise ValueError("Choose distinct adapter ranks")
+    pool = GpuPool(devices)
+    with ThreadPoolExecutor(max_workers=len(studies)) as workers:
+        futures = [workers.submit(run_study, study, pool) for study in studies]
+        for future in futures:
+            future.result()
 
 
 if __name__ == "__main__":
-    run()
+    visible = os.environ.get("CUDA_VISIBLE_DEVICES")
+    devices = visible.split(",") if visible else subprocess.check_output(
+        ["nvidia-smi", "--query-gpu=uuid", "--format=csv,noheader"], text=True).splitlines()
+    ranks = [int(r) for r in os.environ["LORA_RANKS"].split(",")]
+    run([Study(rank, Path("/studies") / f"lora-r{rank}-355m") for rank in ranks], devices)

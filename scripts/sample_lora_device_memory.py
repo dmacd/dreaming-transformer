@@ -31,7 +31,7 @@ def sample(study: Path, controller: int) -> None:
                 if "--output" not in args:
                     continue
                 output = Path(args[args.index("--output") + 1])
-                if output.parent == Path("/study/official"):
+                if output.parent == Path("/studies") / study.name / "official":
                     official[child] = output.name
             if official:
                 rows = subprocess.check_output(["nvidia-smi", "--query-compute-apps=pid,used_gpu_memory",

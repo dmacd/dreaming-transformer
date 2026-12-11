@@ -39,7 +39,8 @@ class LoRATests(unittest.TestCase):
             factors = install_adapter(model, rank, 1)
             counts[rank] = sum(p.numel() for p in factors.parameters())
             self.assertEqual(counts[rank], sum(p.numel() for p in model.network.parameters() if p.requires_grad))
-        self.assertEqual(counts[16], 2 * counts[8])
+        for narrow, wide in zip(LORA_RANKS, LORA_RANKS[1:]):
+            self.assertEqual(counts[wide], 2 * counts[narrow])
 
     def test_snapshot_equals_independently_merged_weights_and_shares_frozen_storage(self):
         model = self.model()

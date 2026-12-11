@@ -13,13 +13,11 @@ from dreaming_transformer.dreams import live_targets
 from dreaming_transformer.lora import bedtime_snapshot, install_adapter
 from dreaming_transformer.objectives import text_cross_entropy
 from dreaming_transformer.randomness import day_split_generator
-from dreaming_transformer.schedule import lora_arm_names
 from stream_355m import ArchivedStudy
 
 
-STUDY = Path("/study")
 RANK = int(os.environ.get("LORA_RANK", "8"))
-ARMS = lora_arm_names(RANK)
+STUDY = Path("/studies") / f"lora-r{RANK}-355m"
 
 
 def digest(value: list) -> str:

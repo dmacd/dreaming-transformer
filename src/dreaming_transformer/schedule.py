@@ -67,7 +67,7 @@ class Arm:
     adapter_rank: int = 0
 
 
-LORA_RANKS = (8, 16)
+LORA_RANKS = (8, 16, 32, 64)
 
 
 def lora_arm_names(rank: int) -> tuple[str, str]:
