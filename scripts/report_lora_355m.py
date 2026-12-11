@@ -1,4 +1,4 @@
-"""Publish the verified rank-eight learning, retention, and resource comparison."""
+"""Verify and report how rank eight and rank sixteen affect dreaming on the same GPT-2 stream."""
 
 from collections import Counter
 import csv
@@ -7,127 +7,252 @@ import json
 from pathlib import Path
 from statistics import mean
 
-from report_uniform_replay import SUBJECTS, figures, read, task_endpoints
+from experiment1_transfer import subject_phases
+from report_uniform_replay import SUBJECTS, read, task_endpoints
 
 
 REPO = Path(__file__).resolve().parents[1]
-STUDY = REPO / "runs/lora-r8-355m"
 REFERENCE = REPO / "runs/phase0-evidence/colab/gpt2-medium/finetune_free"
 OUTPUT = REPO / "docs/lora-r8-355m"
-METHODS = ("Full-weight dreams", "Rank-8 dreams", "Rank-8 text only")
-ARMS = ("lora8_free", "lora8_nodream")
-ENDS = dict(zip(SUBJECTS, (6, 12, 20, 26, 27)))
+RANKS = (8, 16)
+RATES = (0.00003, 0.0001, 0.0004, 0.001)
+DENSE = "Full-weight dreams"
+ARMS = {f"lora{rank}_{arm}": (rank, dreams, f"Rank-{rank} {label}")
+        for rank in RANKS for arm, dreams, label in (("free", True, "dreams"), ("nodream", False, "text only"))}
+METHODS = (DENSE, *(method for _, _, method in ARMS.values()))
+ENDS = dict(zip(SUBJECTS, (6, 12, 20, 26, 27), strict=True))
+MATCH = ("model", "revision", "tokenizer", "protocol", "world_size", "precision", "image_id", "device")
+SHORT = ("Full weights\ndreams", "Rank 8\ndreams", "Rank 8\ntext only", "Rank 16\ndreams", "Rank 16\ntext only")
+PROJECTED = ["attn.c_attn", "attn.c_proj", "mlp.c_fc", "mlp.c_proj"]
 
 
 def seconds(folder: Path) -> float:
+    """Sum the measured single-GPU wall time across worker attempts."""
     attempts = read(folder / "usage.json")
-    if attempts[-1]["exit_code"] != 0:
+    if attempts[-1]["exit_code"] != 0 or any(a["exit_code"] is None for a in attempts):
         raise ValueError(f"Unfinished worker at {folder}")
     return sum(a["seconds"] for a in attempts)
 
 
-def summarize(study: Path, reference: Path, reference_seconds: float):
-    """Verify the locked rate choice, paired data and checkpoints before deriving report values."""
-    completion = read(study / "complete.json")
-    rates = read(study / "rates.json")
-    if completion != {"official_seed": 0, "official_nights": 38, "rates": rates}:
-        raise ValueError("Campaign completion and locked choices differ")
-    official = [study / "official" / arm for arm in ARMS]
-    folders = [reference, *official]
-    records = tuple(read(folder / "records.json") for folder in folders)
-    manifests = [read(folder / "manifest.json") for folder in folders]
-    if any([r["night"] for r in run] != list(range(39)) for run in records):
-        raise ValueError("Missing official daily measurements")
-    for manifest, run in zip(manifests[1:], records[1:]):
-        if any(manifest[k] != manifests[0][k] for k in ("data_hashes", "model", "revision", "tokenizer", "protocol",
-                                                          "world_size", "precision", "image_id", "device")):
-            raise ValueError("Official conditions differ from the dense anchor")
-        if run[0]["eval"] != records[0][0]["eval"] or manifest["options"]["seed"] != 0:
-            raise ValueError("Day zero or official seed differs")
-    if (records[0][1]["dream_hashes"] != records[1][1]["dream_hashes"]
-            or len({run[1]["held_hash"] for run in records}) != 1):
-        raise ValueError("The initial bedtime teachers produced different samples")
+def development(study: Path, arm: str, selection: dict, official: dict, dev_anchor: dict) -> list[dict]:
+    """Recompute the independent rate decision from all 38-day development fits and their input fingerprints."""
+    if read(study / "development" / arm / "selection.json") != selection:
+        raise ValueError(f"Combined and independent rate locks differ for {arm}")
+    scores = {float(rate): value for rate, value in selection["scores"].items()}
+    best_initial = min(RATES, key=lambda rate: (scores[rate], rate))
+    edge = {RATES[0]: 0.00001, RATES[-1]: 0.003}.get(best_initial)
+    if set(scores) != set(RATES) | ({edge} if edge else set()):
+        raise ValueError(f"Unexpected learning-rate grid for {arm}")
+    best = min(scores, key=lambda rate: (scores[rate], rate))
+    if best != selection["rate"] or best != official["options"]["learning_rate"]:
+        raise ValueError(f"Incorrect official rate for {arm}")
+    fits = []
+    for rate, score in sorted(scores.items()):
+        folder = study / "development" / arm / f"{rate:g}"
+        history = read(folder / "records.json")
+        manifest = read(folder / "manifest.json")
+        if (manifest["arm"] != arm or manifest["adapter"] != official["adapter"] or
+                any(manifest[key] != dev_anchor[key] for key in (*MATCH, "data_hashes")) or
+                (manifest["options"]["seed"], manifest["options"]["learning_rate"]) != (1, rate) or
+                [row["night"] for row in history] != list(range(39)) or
+                score != mean(history[-1]["eval"][s]["ce"] for s in SUBJECTS)):
+            raise ValueError(f"Development fit disagrees with the recorded protocol or score at {folder}")
+        fits.append({"rate": rate, "day38": score, "gpu_minutes": seconds(folder) / 60})
+    return fits
 
-    tuning = {}
-    for arm, folder, manifest in zip(ARMS, official, manifests[1:], strict=True):
-        if read(study / "development" / arm / "selection.json") != rates[arm]:
-            raise ValueError(f"Combined and independent rate locks differ for {arm}")
-        scores = {float(rate): value for rate, value in rates[arm]["scores"].items()}
-        initial = (0.00003, 0.0001, 0.0004, 0.001)
-        winner = min(initial, key=lambda r: (scores[r], r))
-        edge = {initial[0]: 0.00001, initial[-1]: 0.003}.get(winner)
-        if set(scores) != set(initial) | ({edge} if edge else set()):
-            raise ValueError(f"Incomplete learning-rate grid for {arm}")
-        if min(scores, key=lambda r: (scores[r], r)) != rates[arm]["rate"] or rates[arm]["rate"] != manifest["options"]["learning_rate"]:
-            raise ValueError(f"Incorrect official rate for {arm}")
-        fits = []
-        for rate, score in sorted(scores.items()):
-            dev = study / "development" / arm / f"{rate:g}"
-            history = read(dev / "records.json")
-            if [r["night"] for r in history] != list(range(39)) or score != mean(history[-1]["eval"][s]["ce"] for s in SUBJECTS):
-                raise ValueError(f"Missing or different development score at {dev}")
-            fits.append({"rate": rate, "day38": score, "gpu_minutes": seconds(dev) / 60})
-        tuning[arm] = fits
-        if read(folder / "checkpoints/latest.json")["directory"].split("-")[1] != "0038":
-            raise ValueError(f"Missing endpoint checkpoint for {arm}")
 
-    audit = read(study / "input-audit.json")
-    hashes = {key: sha256((folder / "records.json").read_bytes()).hexdigest()
-              for key, folder in zip(METHODS, folders, strict=True)}
+def check_official(folder: Path, records: list, orders: list, dreams: bool) -> list[dict]:
+    """Check every admission, real batch, practice step and generated pool against the archived protocol."""
     calendar = []
-    for n, order in enumerate(audit["official_orders"], 1):
-        traces = [read(p / f"batches/night-{n:04d}.json") for p in official]
-        for trace in traces:
-            batches = [batch for kind, _, batch in trace["updates"] if kind == "text"]
-            for key, value in (("admissions", trace["current_windows"]), ("real_minibatches", batches)):
-                if sha256(json.dumps(value, separators=(",", ":")).encode()).hexdigest() != order[key]:
-                    raise ValueError(f"Day {n} changed the recorded {key}")
-        calendar.append({"day": n, "sources": dict(Counter(name for name, _ in traces[0]["current_windows"]))})
-    endpoints = task_endpoints(records)
-    subject_results, resources = {}, {}
-    teacher = read(study / "teacher-audit.json")
-    device_trace = study / "official-device-memory.csv"
-    sampled = {}
-    if device_trace.exists():
-        with device_trace.open(newline="") as handle:
-            for row in csv.DictReader(handle):
-                values = sampled.setdefault(row["arm"], {"samples": 0, "peak_mib": 0})
-                values["samples"] += 1
-                values["peak_mib"] = max(values["peak_mib"], int(row["device_memory_mib"]))
-    times = [reference_seconds, *(seconds(x) for x in official)]
-    for label, rows, wall in zip(METHODS, records, times, strict=True):
-        per_subject = {}
-        for subject, night in ENDS.items():
-            initial, first, final = (rows[n]["eval"][subject]["ce"] for n in (0, night, 38))
-            per_subject[subject] = {"pretrained": initial, "first_phase_day": night, "first_phase_end": first,
-                                    "day38": final, "change_since_first": final - first}
-        subject_results[label] = per_subject
-        resources[label] = {"gpu_minutes": wall / 60, "peak_allocated_gb": max(r["peak_mem_gb"] for r in rows[1:]),
-                            "peak_reserved_gb": max(r["peak_reserved_gb"] for r in rows[1:]),
-                            **{key: sum(r["day"][field] for r in rows[1:]) / 60
-                               for key, field in (("real_update_minutes", "t_text"), ("dream_update_minutes", "t_dreams"),
-                                                  ("generation_minutes", "t_gen"), ("pool_scoring_minutes", "t_targets"))}}
-        parameters = teacher["base_parameters"] if label == METHODS[0] else teacher["trainable_parameters"]
-        resources[label].update(trainable_parameters=parameters, trainable_weight_bytes=4 * parameters,
-                                adam_moments_bytes=8 * parameters,
-                                additional_bedtime_weight_bytes=0 if label == METHODS[2] else 4 * parameters)
-    evidence = {"model": manifests[0]["model"], "revision": manifests[0]["revision"], "seed": 0,
-                "endpoint": {label: dict(zip(METHODS, v, strict=True)) for label, *v in endpoints},
-                "subjects": subject_results, "resources": resources, "selection": rates, "development": tuning,
-                "calibration_gpu_minutes": sum(x["gpu_minutes"] for fit in tuning.values() for x in fit),
-                "recovery_check_gpu_minutes": sum(seconds(study / "checks" / x) / 60 for x in ("continuous", "resumed", "text")),
-                "teacher_audit": teacher, "recovery_audit": read(study / "checks/recovery-audit.json"),
-                "first_night_sampling": {"dense_training_pool": records[0][1]["dream_hashes"]["0"],
-                                         "adapter_training_pool": records[1][1]["dream_hashes"]["0"],
-                                         "held_diagnostics": {name: run[1]["held_hash"]
-                                                              for name, run in zip(METHODS, records, strict=True)}},
-                "data_audit": {k: v for k, v in audit.items() if not k.endswith("_orders")},
-                "calendar": calendar, "records_sha256": hashes, "whole_process_device_samples": sampled}
-    return records, endpoints, evidence
+    required = ["text", "dream"] * 114 + ["block_dream"] * 160 if dreams else ["text"] * 114
+    for day, order in enumerate(orders, 1):
+        trace = read(folder / f"batches/night-{day:04d}.json")
+        batches = [batch for kind, _, batch in trace["updates"] if kind == "text"]
+        for key, values in (("admissions", trace["current_windows"]), ("real_minibatches", batches)):
+            if sha256(json.dumps(values, separators=(",", ":")).encode()).hexdigest() != order[key]:
+                raise ValueError(f"{folder} changed the recorded {key} on day {day}")
+        if ([update[0] for update in trace["updates"]] != required or
+                records[day]["day"]["pools"] != ([2048] if dreams else [])):
+            raise ValueError(f"{folder} changed the dream schedule on day {day}")
+        calendar.append({"day": day, "sources": dict(Counter(name for name, _ in trace["current_windows"]))})
+    if (len(calendar) != 38 or any(sum(day["sources"].values()) != 608 for day in calendar) or
+            not read(folder / "checkpoints/latest.json")["directory"].startswith("night-0038-")):
+        raise ValueError(f"Incomplete calendar or checkpoint at {folder}")
+    return calendar
 
 
-def report(study: Path = STUDY, reference: Path = REFERENCE, output: Path = OUTPUT) -> None:
-    """Render the endpoint, five daily loss trajectories, and a self-contained scientific report."""
+def resources(rows: list, wall_seconds: float, parameters: int, dreams: bool) -> dict:
+    """Measure each component and distinguish active tensor memory, allocator reservation and trainable state."""
+    fields = (("real_update_minutes", "t_text"), ("dream_update_minutes", "t_dreams"),
+              ("generation_minutes", "t_gen"), ("pool_scoring_minutes", "t_targets"))
+    return {"gpu_minutes": wall_seconds / 60, "peak_allocated_gb": max(r["peak_mem_gb"] for r in rows[1:]),
+            "peak_reserved_gb": max(r["peak_reserved_gb"] for r in rows[1:]),
+            **{name: sum(r["day"][field] for r in rows[1:]) / 60 for name, field in fields},
+            "trainable_parameters": parameters, "trainable_weight_bytes": 4 * parameters,
+            "adam_moments_bytes": 8 * parameters, "additional_bedtime_weight_bytes": 4 * parameters if dreams else 0}
+
+
+def summarize(root: Path, reference: Path, reference_seconds: float):
+    """Verify the five learners and compute endpoint, acquisition, retention and resource evidence."""
+    studies = {rank: root / f"lora-r{rank}-355m" for rank in RANKS}
+    official = {DENSE: reference, **{name: studies[rank] / "official" / arm for arm, (rank, _, name) in ARMS.items()}}
+    records = {name: read(path / "records.json") for name, path in official.items()}
+    manifests = {name: read(path / "manifest.json") for name, path in official.items()}
+    dense = records[DENSE]
+    if any([r["night"] for r in run] != list(range(39)) or run[0]["eval"] != dense[0]["eval"] for run in records.values()):
+        raise ValueError("Missing official daily measurements or a different starting model")
+    audit = read(studies[8] / "input-audit.json")
+    dev_anchor = read(studies[8] / "development/lora8_free/0.0001/manifest.json")
+    selected, tuning, teacher, recovery, checks_minutes, device = {}, {}, {}, {}, {}, {}
+    for rank, study in studies.items():
+        rates = read(study / "rates.json")
+        if read(study / "complete.json") != {"official_seed": 0, "official_nights": 38, "rates": rates}:
+            raise ValueError(f"Incomplete campaign for rank {rank}")
+        if read(study / "input-audit.json") != audit:
+            raise ValueError(f"Official or development admissions, eval sets or real batch order differ for rank {rank}")
+        selected.update(rates)
+        teacher[rank] = read(study / "teacher-audit.json")
+        recovery[rank] = read(study / "checks/recovery-audit.json")
+        if (teacher[rank]["trainable_parameters"] != 393_216 * rank or
+                teacher[rank]["zero_max_logit_change"] != 0 or
+                teacher[rank]["frozen_base_parameter_version_changes"] != 0 or
+                teacher[rank]["frozen_teacher_max_logit_change_after_update"] != 0 or
+                min(teacher[rank][k] for k in ("adapted_cached_logit_change", "adapted_top32_probability_change")) <= 0 or
+                not recovery[rank]["identical_adapter_and_adam_tensors"] or not recovery[rank]["real_order_verified"]):
+            raise ValueError(f"Teacher or recovery checks failed for rank {rank}")
+        checks_minutes[rank] = sum(seconds(study / "checks" / s) / 60 for s in ("continuous", "resumed", "text"))
+        with (study / "official-device-memory.csv").open(newline="") as stream:
+            for row in csv.DictReader(stream):
+                counter = device.setdefault(row["arm"], {"samples": 0, "peak_mib": 0})
+                counter["samples"] += 1
+                counter["peak_mib"] = max(counter["peak_mib"], int(row["device_memory_mib"]))
+    if set(device) != set(ARMS):
+        raise ValueError("Missing per-process device-memory observations")
+    costs = {DENSE: resources(dense, reference_seconds, teacher[8]["base_parameters"], True)}
+    for arm, (rank, dreams, name) in ARMS.items():
+        manifest, rows, folder = manifests[name], records[name], official[name]
+        adapter = manifest["adapter"]
+        if (any(manifest[k] != manifests[DENSE][k] for k in (*MATCH, "data_hashes")) or
+                manifest["arm"] != arm or manifest["options"]["seed"] != 0 or
+                (adapter["rank"], adapter["alpha"], adapter["dropout"], adapter["projections"]) != (rank, rank, 0, PROJECTED) or
+                rows[1]["held_hash"] != dense[1]["held_hash"] or
+                (dreams and rows[1]["dream_hashes"] != dense[1]["dream_hashes"])):
+            raise ValueError(f"Model, data, adapter or first-night samples differ at {folder}")
+        costs[name] = resources(rows, seconds(folder), teacher[rank]["trainable_parameters"], dreams)
+        costs[name]["whole_process_sampled_peak_gb"] = device[arm]["peak_mib"] * 2**20 / 1e9
+        calendar = check_official(folder, rows, audit["official_orders"], dreams)
+        tuning[arm] = development(studies[rank], arm, selected[arm], manifest, dev_anchor)
+    endpoints = task_endpoints(tuple(records.values()))
+    scores = {label: dict(zip(METHODS, values, strict=True)) for label, *values in endpoints}
+    subjects = {}
+    for name, rows in records.items():
+        subjects[name] = {}
+        for subject, day in ENDS.items():
+            initial, first, final = (rows[n]["eval"][subject]["ce"] for n in (0, day, 38))
+            subjects[name][subject] = {"pretrained": initial, "first_phase_day": day, "first_phase_end": first,
+                                       "day38": final, "change_since_first": final - first,
+                                       "gain_kept_at_day38": initial - final}
+    by_rank = {rank: sum(x["gpu_minutes"] for arm, (r, _, _) in ARMS.items() if r == rank for x in tuning[arm])
+               for rank in RANKS}
+    comparisons = {label: {"dream_benefit_rank8": v[METHODS[2]] - v[METHODS[1]],
+                           "dream_benefit_rank16": v[METHODS[4]] - v[METHODS[3]],
+                           "rank16_gain_dreams": v[METHODS[1]] - v[METHODS[3]],
+                           "rank16_gain_text_only": v[METHODS[2]] - v[METHODS[4]],
+                           "rank16_dream_gap_to_full": v[METHODS[3]] - v[DENSE]} for label, v in scores.items()}
+    data = {"model": manifests[DENSE]["model"], "revision": manifests[DENSE]["revision"], "seed": 0, "endpoint": scores,
+            "subjects": subjects, "comparisons": comparisons, "resources": costs, "selection": selected,
+            "development": tuning, "calibration_gpu_minutes_by_rank": by_rank, "calibration_gpu_minutes": sum(by_rank.values()),
+            "recovery_check_gpu_minutes_by_rank": checks_minutes, "recovery_check_gpu_minutes": sum(checks_minutes.values()),
+            "teacher_audits": teacher, "recovery_audits": recovery, "whole_process_device_samples": device,
+            "first_night_sampling": {"dream_pools": {n: r[1]["dream_hashes"]["0"] for n, r in records.items() if r[1]["dream_hashes"]},
+                                     "held_diagnostics": {n: r[1]["held_hash"] for n, r in records.items()}},
+            "data_audit": {k: v for k, v in audit.items() if not k.endswith("_orders")}, "calendar": calendar,
+            "input_audit_sha256": {rank: sha256((folder / "input-audit.json").read_bytes()).hexdigest()
+                                   for rank, folder in studies.items()},
+            "records_sha256": {n: sha256((p / "records.json").read_bytes()).hexdigest() for n, p in official.items()}}
+    return tuple(records.values()), endpoints, data
+
+
+def figures(output: Path, rows: tuple, calendar: list, endpoints: list) -> tuple[Path, Path]:
+    """Show all endpoints together and give dreaming and text-only curves a shared scale for each subject."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+    from matplotlib.patches import Patch
+    from matplotlib.ticker import MaxNLocator
+
+    colors = ("#374e69", "#ad5424", "#ad5424", "#087469", "#087469")
+    markers = ("D", "o", "s", "o", "s")
+    faces = (colors[0], colors[1], "white", colors[3], "white")
+    styles = (":", "--", "--", "-", "-")
+    background = "#e2edda"
+    plt.rcParams.update({"font.size": 10.5, "axes.spines.top": False, "axes.spines.right": False,
+                         "axes.spines.left": False, "axes.edgecolor": "#a8b5ba", "axes.labelcolor": "#2c414c",
+                         "text.color": "#203844", "xtick.color": "#344852", "ytick.color": "#344852"})
+    fig, ax = plt.subplots(figsize=(8, 3.65))
+    fig.subplots_adjust(left=.218, right=.98, top=.79, bottom=.17)
+    for y, (_, *values) in enumerate(endpoints):
+        ax.plot((min(values), max(values)), (y, y), color="#c9d0d3", lw=1)
+        for x, color, face, marker, offset in zip(values, colors, faces, markers, (-.23, -.11, 0, .11, .23), strict=True):
+            ax.plot(x, y + offset, lw=0, marker=marker, ms=6.5, color=color, mfc=face, mew=1.5)
+    ax.set_yticks(range(len(endpoints)), [e[0] for e in endpoints])
+    ax.tick_params(axis="y", length=0)
+    ax.get_yticklabels()[-1].set_weight("bold")
+    ax.set_ylim(len(endpoints) - .48, -.5)
+    ax.axhline(4.52, color="#bdc9cb", lw=.8)
+    ax.grid(axis="x", color="#dce3e3", lw=.6)
+    ax.set_axisbelow(True)
+    ax.set_xlabel("Day-38 held-out loss (nats per token, lower is better)")
+    legend = [Line2D([], [], marker=marker, color=color, mfc=face, mew=1.5, lw=0, label=label)
+              for marker, color, face, label in zip(markers, colors, faces, METHODS, strict=True)]
+    fig.legend(handles=legend, loc="upper center", bbox_to_anchor=(.55, .99), frameon=False, ncol=3,
+               fontsize=10, handletextpad=.25, columnspacing=1.0)
+    endpoint = output / "endpoint.png"
+    fig.savefig(endpoint, dpi=190)
+    plt.close(fig)
+
+    phases = subject_phases(calendar)
+    fig, grid = plt.subplots(5, 2, figsize=(8, 7.9), sharex=True, sharey="row")
+    fig.subplots_adjust(left=.11, right=.98, bottom=.080, top=.883, wspace=.10, hspace=.52)
+    for (subject, label), axes in zip(SUBJECTS.items(), grid, strict=True):
+        for ax, indices in zip(axes, ((0, 1, 3), (2, 4)), strict=True):
+            for start, end in phases[subject]:
+                ax.axvspan(start - .5, end + .5, color=background, linewidth=0)
+            for i in indices:
+                series = [row["eval"][subject]["ce"] for row in rows[i]]
+                ax.plot(range(39), series, color=colors[i], ls=styles[i], lw=1.9)
+            ax.grid(axis="y", lw=.55, color="#c7d2d3")
+            ax.set_xlim(-.4, 38.5)
+            ax.tick_params(axis="both", length=2.5, labelsize=9.5)
+            ax.yaxis.set_major_locator(MaxNLocator(nbins=3, min_n_ticks=2))
+        axes[0].set_title(label, loc="left", pad=2, fontsize=10.5, weight="bold")
+    for ax in grid[-1]:
+        ax.set_xticks((0, 6, 12, 18, 24, 30, 38))
+    fig.text(.316, .929, "With dreaming", ha="center", weight="bold", fontsize=12)
+    fig.text(.773, .929, "Text only", ha="center", weight="bold", fontsize=12)
+    handles = [Line2D([], [], color=colors[i], ls=styles[i], label=label, lw=2)
+               for i, label in ((0, "Full weights"), (1, "Rank 8"), (3, "Rank 16"))]
+    fig.legend(handles=[*handles, Patch(color=background, label="New text in subject")], ncol=4,
+               loc="upper center", bbox_to_anchor=(.52, .998), frameon=False, fontsize=10, columnspacing=1.15)
+    fig.supxlabel("Day of training", fontsize=10.5, y=.015)
+    fig.supylabel("Held-out loss (nats per token)", fontsize=10.5, x=.01)
+    curves = output / "learning-curves.png"
+    fig.savefig(curves, dpi=190)
+    plt.close(fig)
+    return endpoint, curves
+
+
+def lower_or_higher(delta: float) -> str:
+    return "lower" if delta >= 0 else "higher"
+
+
+def decimal_rate(rate: float) -> str:
+    return f"{rate:.5f}".rstrip("0")
+
+
+def report(root: Path = REPO / "runs", reference: Path = REFERENCE, output: Path = OUTPUT) -> None:
+    """Build the combined report and publish its underlying daily and endpoint measurements."""
     from reportlab import rl_config
     from reportlab.lib import colors
     from reportlab.lib.pagesizes import letter
@@ -135,7 +260,7 @@ def report(study: Path = STUDY, reference: Path = REFERENCE, output: Path = OUTP
     from reportlab.platypus import Image, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
     clock = read(REPO / "docs/experiment1-355m/results.json")["total_seconds_on_one_l40s"]["Nightly dreaming"]
-    rows, endpoints, data = summarize(study, reference, clock)
+    rows, endpoints, data = summarize(root, reference, clock)
     output.mkdir(exist_ok=True, parents=True)
     (output / "results.json").write_text(json.dumps(data, indent=2, allow_nan=False) + "\n")
     with (output / "daily-losses.csv").open("w", newline="") as stream:
@@ -144,165 +269,191 @@ def report(study: Path = STUDY, reference: Path = REFERENCE, output: Path = OUTP
         writer.writerows((day, label, data["calendar"][day-1]["sources"].get(subject, 0) if day else 0,
                           *(r[day]["eval"][subject]["ce"] for r in rows))
                          for day in range(39) for subject, label in SUBJECTS.items())
-    endpoint, curves = figures(output, rows, data["calendar"], endpoints, METHODS)
+    endpoint, curves = figures(output, rows, data["calendar"], endpoints)
+    title = "Can a wider adapter help GPT-2 remember?"
     rl_config.useA85 = False
-    doc = SimpleDocTemplate(str(output / "report.pdf"), pagesize=letter, leftMargin=46, rightMargin=46,
-                            topMargin=36, bottomMargin=34, title="Can GPT-2 dream with a rank-eight adapter?")
-    ink = colors.HexColor("#243745")
-    body = ParagraphStyle("body", fontName="Helvetica", fontSize=10.2, leading=14, spaceAfter=7, textColor=ink)
-    head = ParagraphStyle("head", parent=body, fontName="Helvetica-Bold", fontSize=21, leading=25, spaceAfter=10)
-    small = ParagraphStyle("note", parent=body, fontSize=9.2, leading=12.5)
+    doc = SimpleDocTemplate(str(output / "report.pdf"), pagesize=letter, leftMargin=44, rightMargin=44,
+                            topMargin=36, bottomMargin=38, title=title, author="Dreaming Transformer project")
+    ink = colors.HexColor("#203741")
+    body = ParagraphStyle("body", fontName="Helvetica", fontSize=10.6, leading=14.7, spaceAfter=8, textColor=ink)
+    head = ParagraphStyle("head", parent=body, fontName="Helvetica-Bold", fontSize=23, leading=26.5, spaceAfter=12)
+    sub = ParagraphStyle("sub", parent=body, fontName="Helvetica-Bold", fontSize=13, leading=16, spaceAfter=6, spaceBefore=7)
+    note = ParagraphStyle("note", parent=body, fontSize=9.6, leading=13.2, spaceAfter=7)
 
     def p(text, style=body):
         return Paragraph(text, style)
 
-    def table(values, widths):
+    def table(values, widths, *, summary=False, align="RIGHT"):
         t = Table(values, colWidths=widths, hAlign="LEFT")
-        t.setStyle(TableStyle([("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
-                               ("FONTSIZE", (0, 0), (-1, -1), 9.2), ("TEXTCOLOR", (0, 0), (-1, -1), ink),
-                               ("ALIGN", (1, 0), (-1, -1), "RIGHT"),
-                               ("LINEBELOW", (0, 0), (-1, 0), .65, colors.HexColor("#899ba3")),
-                               ("TOPPADDING", (0, 0), (-1, -1), 3), ("BOTTOMPADDING", (0, 0), (-1, -1), 3)]))
+        rules = [("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"), ("FONTSIZE", (0, 0), (-1, -1), 9.4),
+                 ("LEADING", (0, 0), (-1, -1), 11.5), ("TEXTCOLOR", (0, 0), (-1, -1), ink),
+                 ("ALIGN", (1, 0), (-1, -1), align), ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+                 ("LINEBELOW", (0, 0), (-1, 0), .65, colors.HexColor("#93a3a7")),
+                 ("LEFTPADDING", (0, 0), (-1, -1), 4), ("RIGHTPADDING", (0, 0), (-1, -1), 4),
+                 ("TOPPADDING", (0, 0), (-1, -1), 3), ("BOTTOMPADDING", (0, 0), (-1, -1), 3)]
+        if summary:
+            rules.extend([("LINEABOVE", (0, -1), (-1, -1), .5, colors.HexColor("#b4c5c7")),
+                          ("FONTNAME", (0, -1), (-1, -1), "Helvetica-Bold")])
+        t.setStyle(TableStyle(rules))
         return t
 
-    def footer(canvas, doc):
-        canvas.setFont("Helvetica", 8)
+    def footer(canvas, document):
+        canvas.setFont("Helvetica", 8.3)
         canvas.setFillColor(ink)
-        canvas.drawString(46, 20, "GPT-2 medium   /   38 days of continual learning   /   Official seed 0")
-        canvas.drawRightString(565, 20, str(doc.page))
+        canvas.drawString(48, 22, "GPT-2 medium   /   Five subjects over 38 days   /   Official seed 0")
+        canvas.drawRightString(564, 22, str(document.page))
 
-    dense, dream, text = endpoints[-1][1:]
-    resources = [data["resources"][m] for m in METHODS]
-    selected = [data["selection"][arm]["rate"] for arm in ARMS]
-    benefit, gap = text - dream, dream - dense
-    time_difference = resources[0]["gpu_minutes"] - resources[1]["gpu_minutes"]
-    wins = sum(v[2] < v[3] for v in endpoints[:-1])
-    comparison = "all five subjects" if wins == 5 else f"{wins} of the five subjects"
+    dense, dream8, text8, dream16, text16 = endpoints[-1][1:]
+    differences = data["comparisons"]["Five-subject mean"]
+    benefit = differences["dream_benefit_rank16"]
+    change = differences["rank16_gain_dreams"]
+    text_change = differences["rank16_gain_text_only"]
+    gap = dream16 - dense
+    wins = sum(s["dream_benefit_rank16"] > 0 for k, s in data["comparisons"].items() if k != "Five-subject mean")
+    subject_wins = "all five subjects" if wins == 5 else f"{wins} of five subjects"
+    costs = [data["resources"][name] for name in METHODS]
     first = [mean(s["first_phase_end"] for s in data["subjects"][m].values()) for m in METHODS]
-    title = "Can GPT-2 dream with a rank-eight adapter?"
     story = [p(title, head),
-             p("An earlier experiment found that dreaming helped full-weight GPT-2 remember Dutch after it switched "
-               "subjects. Could it do the same while changing less than 1% of the model? We taught GPT-2 Python, "
-               "German, Dutch, biomedical text and French. The dreaming learners wrote text before each lesson and "
-               "practised their bedtime predictions on it. The text-only learner read the same real passages three times."),
-             p(f"After 38 days, the rank-eight model that dreamed scored <b>{dream:.4f}</b> on unseen passages. "
-               f"Its text-only counterpart scored <b>{text:.4f}</b> and the original full-weight dreamer scored "
-               f"<b>{dense:.4f}</b>. Lower is better. With a learning rate chosen separately for each adapter, "
-               f"dreaming {'lowered' if benefit >= 0 else 'raised'} the mean loss by <b>{abs(benefit):.4f} nats</b> "
-               f"and finished ahead of text-only learning on {comparison}. Dream practice cost an additional "
-               f"{resources[1]['gpu_minutes']-resources[2]['gpu_minutes']:.1f} GPU-minutes over text alone."),
-             p(f"The adapter updated 0.89% of GPT-2. Its dreaming loss ended {abs(gap):.4f} nats "
-               f"{'above' if gap >= 0 else 'below'} the full-weight reference and used {abs(time_difference):.1f} "
-               f"{'fewer' if time_difference >= 0 else 'more'} L40S minutes. Peak live memory during the nights was "
-               f"{resources[1]['peak_allocated_gb']:.1f} GB with adapters and {resources[0]['peak_allocated_gb']:.1f} GB "
-               f"with full weights. The allocator reserved {resources[1]['peak_reserved_gb']:.1f} and "
-               f"{resources[0]['peak_reserved_gb']:.1f} GB respectively. These results cover one official seed and one ordering of the data."),
-             Image(str(endpoint), width=490, height=220),
-             table([["Day-38 loss", *METHODS], *[[s, *(f"{v:.4f}" for v in values)] for s, *values in endpoints]],
-                   [152, 112, 106, 120]),
-             Spacer(1, 6), p("Loss is the mean surprise of the next-token prediction on 128 held-out passages per subject. "
-                              "Each subject contributes one fifth of the overall score.", small),
-             PageBreak(), p("What happened after each subject switch?", head)]
-    dutch = list(zip(*(tuple(r[n]["eval"]["dutch"]["ce"] for n in (20, 38)) for r in rows)))
-    pretrained_dutch = rows[0][0]["eval"]["dutch"]["ce"]
-    retained = [(pretrained_dutch - end) / (pretrained_dutch - start) for start, end in zip(*dutch)]
-    remaining_gain = [pretrained_dutch - end for end in dutch[1]]
-    story += [p(f"At the end of each subject's first lessons, loss averaged {first[1]:.3f} with rank-eight dreams "
-                f"and {first[2]:.3f} with text only. Dutch received no more lessons after day 20. By day 38, "
-                f"rank-eight dreams kept {remaining_gain[1]:.3f} nats of improvement over pretrained GPT-2 "
-                f"({retained[1]:.0%} of their original gain). Text only kept {remaining_gain[2]:.3f} nats "
-                f"({retained[2]:.0%}). Full weights kept {remaining_gain[0]:.3f} nats ({retained[0]:.0%})."),
-              Image(str(curves), width=415, height=435),
-              p("Green shading marks days with new text in the subject. Each panel uses its own vertical scale. "
-                "The table gives first-teaching-period loss and its change to day 38. Positive change means higher loss. "
-                "Only Dutch and French had no further lessons.", small),
-              table([["First loss / change to day 38", *METHODS],
-                     *[[f"{label} (day {ENDS[s]})", *[f"{score['first_phase_end']:.3f} / {score['change_since_first']:+.3f}"
-                        for score in (data["subjects"][m][s] for m in METHODS)]] for s, label in SUBJECTS.items()],
-                     ["Five-subject mean", *(f"{f:.3f} / {e-f:+.3f}" for e, f in zip((dense,dream,text), first))]],
-                    [162, 114, 106, 111]),
-              PageBreak(), p("What each learner saw", head),
-              p("Each simulated day brought 640 passages of 257 tokens and set aside 32. The remaining 608 "
-                "entered training in groups of 16. Every learner read precisely the same three shuffled passes. "
-                "By day 38 each had read 23,104 distinct passages and made 69,312 real-passage presentations."),
-              table([["Training days", "Source of new text"], ["1–6 / 7–12 / 13–14", "Python / German / Python"],
-                     ["15–17", "German and Dutch, with 25%, 50%, then 75% Dutch before holdout"],
-                     ["18–20 / 21–26 / 27", "Dutch / biomedical abstracts / French"],
-                     ["28–29 / 30–35 / 36–38", "Half Python and half biomedical / Python / German"]], [146, 346]),
-              Spacer(1, 8), p("<b>One dreaming night.</b> Freeze the bedtime learner and generate 2,048 passages. "
-                              "Read a real batch, then practise a batch of 16 dreams. Repeat the pair 38 times for each "
-                              "of three real passes. Finish with 160 additional dream batches. Each dream has 128 "
-                              "prediction positions. Real learning and dream practice each use a separate Adam update."),
-              p("<b>One text-only night.</b> Read the same 114 real batches in the same order. This learner receives "
-                "zero dream updates. The original evaluation protocol still generates a small diagnostic sample."),
-              p("<b>How the adapter works.</b> The two low-rank factors for each projection modify the model's "
-                "predictions. One set of factors learns every subject. A frozen copy of the factors shares the "
-                "pretrained backbone and both writes and labels the night's dreams. The learner matches the bedtime "
-                "probabilities for the 32 most likely next tokens and their remaining probability mass."),
-              Spacer(1, 5), p("GPU time and memory", head)]
-    fields = (("Real-text updates (min)", "real_update_minutes"), ("Writing dreams and diagnostic samples (min)", "generation_minutes"),
-              ("Dream updates with teacher scoring (min)", "dream_update_minutes"), ("Pool scoring (min)", "pool_scoring_minutes"),
-              ("Whole worker (min)", "gpu_minutes"), ("Peak allocated GPU memory (GB)", "peak_allocated_gb"),
-              ("Peak reserved GPU memory (GB)", "peak_reserved_gb"))
-    device_samples = data["whole_process_device_samples"]
-    device_note = (" Once-per-second device samples across the entire worker reached "
-                   f"{device_samples[ARMS[0]]['peak_mib'] * 2**20 / 1e9:.1f} GB with adapter dreams and "
-                   f"{device_samples[ARMS[1]]['peak_mib'] * 2**20 / 1e9:.1f} GB with text only."
-                   if all(arm in device_samples for arm in ARMS) else "")
-    story += [table([["One L40S", *METHODS], *[[label, *(f"{r[field]:.2f}" for r in resources)] for label, field in fields]],
-                    [204, 102, 89, 99]),
-              Spacer(1, 6), p("Each fit uses one L40S. The two official adapter fits run concurrently on separate cards. "
-                              "Their clocks include process setup, evaluation and nightly checkpoints. The archived "
-                              "dense clock also includes container startup and exit, with checkpoints every sixth night. The nightly memory peaks "
-                              "cover training and evaluation. Allocated memory counts live tensors. Reserved memory "
-                              "also counts blocks kept by PyTorch for reuse." + device_note, small),
-              PageBreak(), p("Choosing a learning rate before the official run", head),
-              p("We first rebuilt the beginning of each pinned source and verified the archived passages. We then "
-                "continued at fresh documents to construct a separate 38-day development stream, with its own "
-                "128 held-out passages per subject. As soon as a method's development results identified its lowest "
-                "day-38 five-subject loss, we locked its rate and restarted it from pretrained GPT-2. Development used seed 1 and the official runs "
-                "used seed 0. Both kept the original BF16 model arithmetic, FP32 parameters and Adam state, and global "
-                "gradient clipping at 1.0. The adapter scale was one and adapter dropout was zero."),
-              p(f"The selected rates were <b>{format(selected[0], '.5f').rstrip('0')}</b> for dreams and "
-                f"<b>{format(selected[1], '.5f').rstrip('0')}</b> for text only. "
-                + ("The official gap includes this difference in step size. " if selected[0] != selected[1] else
-                   "Both official adapters consequently used the same step size. ")
-                + "The table gives every completed development endpoint. Text-only training selected the smallest "
-                  "rate tested after the planned extension. The original full-weight learner used 0.00003.")]
-    tuning = [{r["rate"]: r for r in data["development"][a]} for a in ARMS]
-    grid = sorted(set(tuning[0]) | set(tuning[1]))
-    shared_gaps = [tuning[1][rate]["day38"] - tuning[0][rate]["day38"] for rate in sorted(tuning[0].keys() & tuning[1].keys())]
-    same_rate = (f"At all {len(shared_gaps)} shared rates, dreaming lowered development loss. Its advantage ranged from "
-                 f"{min(shared_gaps):.3f} to {max(shared_gaps):.3f} nats at the same rate. "
-                 if min(shared_gaps) > 0 else "")
-    story += [table([["Adam rate", "Dreams loss", "Text-only loss", "Dreams min", "Text-only min"],
-                     *[[f"{rate:.5f}".rstrip("0"), *(f"{t[rate][field]:.{digits}f}" if rate in t else "—"
-                        for field, digits in (("day38",4), ("gpu_minutes",1)) for t in tuning)] for rate in grid]],
-                    [98, 95, 100, 94, 100]),
-              Spacer(1, 9), p(same_rate + f"Summed across the individual fits, calibration cost {data['calibration_gpu_minutes']/60:.2f} L40S GPU-hours. "
-                f"The paired full-size restart and text-order runs used {data['recovery_check_gpu_minutes']:.1f} further "
-                "GPU-minutes. The zero-effect adapter reproduced pretrained predictions exactly. Reloading the day-one "
-                "checkpoint reproduced day-two losses, generated passages, adapter weights and Adam tensors."),
-              p("<b>Scaling the method.</b> The full learner's FP32 weights occupy 1.32 GiB and its two Adam moment "
-                "arrays occupy 2.64 GiB. Rank eight brings those figures to 12 MiB and 24 MiB. The extra bedtime "
-                "weights also fall from 1.32 GiB to 12 MiB. These sizes stay fixed as subjects arrive. A measured 7B "
-                "pilot is warranted for the savings in trainable state. The loss gap and the near-full L40S memory "
-                "reservation make retention and peak device memory the important questions at the next scale."),
-              p("Terms", head),
-              p("<b>Token and loss.</b> A token is one vocabulary item. Nats measure next-token surprise using natural "
-                "logarithms. <b>Acquisition</b> is held-out loss on the last day of a subject's first teaching period. "
-                "<b>Forgetting</b> is a rise in that loss while the model learns later subjects.", small),
-              p("<b>Backbone and LoRA.</b> The backbone is pretrained GPT-2. Low-rank adaptation (LoRA) trains two smaller "
-                "matrices per projection. Rank eight means their shared inner dimension has size eight. The four "
-                "projections in each of 24 blocks cover the combined attention queries, keys and values, the attention "
-                "output, and both feed-forward transformations.", small),
-              p("<b>Bedtime teacher and dreaming.</b> The teacher freezes the learner at the start of the night. "
-                "Dreaming means generating text with that teacher and training the learner to reproduce its next-token "
-                "probabilities. <b>Adam</b> uses its saved state to track recent gradients. Gradient clipping limits the "
-                "size of the gradient before an update.", small),
-              p("<b>Precision and storage.</b> BF16 is a 16-bit number format used in model calculations. FP32 stores "
-                "weights and optimizer state in 32 bits per value. Device memory uses decimal GB. A MiB is 1,048,576 "
-                "bytes and a GiB is 1,024 MiB.", small)]
+             p("A language model can practise old predictions using text it writes for itself before each new lesson. "
+               "In the original 38-day experiment, this helped GPT-2 remember earlier subjects even when it could change "
+               "only a small adapter. We doubled the adapter from rank 8 to rank 16, giving it 6.29 million trainable "
+               "weights. Could that extra capacity close the gap to a model that could change all 355 million?"),
+             p(f"On unseen passages after day 38, <b>rank-16 dreaming scored {dream16:.4f} and rank-16 text only "
+               f"scored {text16:.4f}</b>. Lower loss means better predictions. The dreamer finished ahead on {subject_wins}, "
+               f"and its average loss was <b>{abs(benefit):.4f} nats {lower_or_higher(benefit)}</b> than text only. "
+               f"At rank 8 the same comparison was {dream8:.4f} versus {text8:.4f}, a {text8-dream8:.4f}-nat benefit."),
+             p(f"Doubling the rank brought the dreamer's loss {abs(change):.4f} nats {lower_or_higher(change)} and the "
+               f"text-only learner's loss {abs(text_change):.4f} {lower_or_higher(text_change)}. The full-weight "
+               f"dreamer still provides the reference at <b>{dense:.4f}</b>. Rank-16 dreaming finished {abs(gap):.4f} "
+               f"nats {'above' if gap >= 0 else 'below'} it. These are separately tuned learners on one official "
+               "sequence, with the same real passages presented in exactly the same order."),
+             Image(str(endpoint), width=490, height=490 * 3.65 / 8),
+             table([["Day-38 loss", *SHORT], *[[s, *(f"{v:.4f}" for v in values)] for s, *values in endpoints]],
+                   [125, 77, 71, 71, 77, 77], summary=True),
+             Spacer(1, 8), p("Each subject contributes one fifth of the mean. Every daily score uses the same 128 unseen "
+                              "passages per subject. Loss is next-token surprise in nats.", note),
+             PageBreak(), p("Learning through the subject switches", head),
+             p("Day 0 is pretrained GPT-2. Green bands mark days when a learner received real passages in that subject. "
+               "Read across a row to compare dreaming with text alone on the same vertical scale. A falling line means "
+               "learning, and a rise after a subject disappears means the learner lost some of its earlier gain."),
+             Image(str(curves), width=487, height=487 * 7.9 / 8),
+             Spacer(1, 6), p("Dutch offers 18 uninterrupted days without a new Dutch passage after day 20. French offers "
+                             "11 days after its single lesson. Python, German and biomedical text all return later in the sequence.", note),
+             PageBreak(), p("What did each learner acquire and keep?", head)]
+    dutch = [data["subjects"][m]["dutch"] for m in METHODS]
+    story += [p(f"The last day of each subject's first teaching period gives each learner credit for what it learned "
+                f"before later subjects intervened. Rank-16 dreaming averaged <b>{first[3]:.4f}</b> at those five "
+                f"points, compared with <b>{first[4]:.4f}</b> for rank-16 text only. The corresponding rank-8 "
+                f"losses were {first[1]:.4f} and {first[2]:.4f}. The full-weight learner reached {first[0]:.4f}."),
+              table([["Loss at end of first lessons", *SHORT],
+                     *[[f"{label} (day {ENDS[s]})", *(f"{data['subjects'][m][s]['first_phase_end']:.3f}" for m in METHODS)]
+                       for s, label in SUBJECTS.items()], ["Five-subject mean", *(f"{x:.3f}" for x in first)]],
+                    [145, 74, 66, 66, 74, 74], summary=True),
+              Spacer(1, 9), p("The table below subtracts that first-period loss from day-38 loss. Positive numbers "
+                              "mean predictions got worse. Where a subject returned, the change also includes relearning.", note),
+              table([["Loss change to day 38", *SHORT],
+                     *[[label, *(f"{data['subjects'][m][s]['change_since_first']:+.3f}" for m in METHODS)]
+                       for s, label in SUBJECTS.items()],
+                     ["Five-subject mean", *(f"{e-f:+.3f}" for e, f in zip(endpoints[-1][1:], first, strict=True))]],
+                    [145, 74, 66, 66, 74, 74], summary=True),
+              Spacer(1, 9), p("Dutch after the last real lesson", sub),
+              p(f"Pretrained Dutch loss was {dutch[0]['pretrained']:.3f}. By day 20 the rank-16 dreamer had reduced it "
+                f"to {dutch[3]['first_phase_end']:.3f}, and text alone to {dutch[4]['first_phase_end']:.3f}. The table "
+                "shows how much of that improvement survived to day 38. A learner can retain a large percentage of a "
+                "small initial gain, so the absolute gain matters."),
+              table([["Dutch, relative to pretrained", *SHORT],
+                     ["Gain on day 20 (nats)", *(f"{d['pretrained']-d['first_phase_end']:.3f}" for d in dutch)],
+                     ["Gain left on day 38 (nats)", *(f"{d['gain_kept_at_day38']:.3f}" for d in dutch)],
+                     ["Fraction of initial gain left", *(f"{d['gain_kept_at_day38'] / (d['pretrained'] - d['first_phase_end']):.0%}"
+                                                         for d in dutch)]],
+                    [145, 74, 66, 66, 74, 74])]
+    cal = data["calendar"]
+    blend = lambda day: ", ".join(f"{n} {SUBJECTS[s]}" for s, n in cal[day-1]["sources"].items())
+    story += [PageBreak(), p("The same real lessons, with or without dreams", head),
+              p("Each day the stream supplied 640 passages of 257 tokens. After 32 were set aside, each learner read "
+                "the remaining 608 three times in shuffled batches of 16. All five learners therefore received 23,104 "
+                "distinct training passages, made 69,312 real-passage presentations and took 4,332 real-text updates."),
+              table([["Days", "New passages admitted per day before the three passes"],
+                     ["1-6 / 7-12 / 13-14", "608 Python / 608 German / 608 Python"],
+                     ["15 / 16 / 17", " / ".join(blend(day) for day in (15, 16, 17))],
+                     ["18-20 / 21-26 / 27", "608 Dutch / 608 biomedical abstracts / 608 French"],
+                     ["28 / 29", " / ".join(blend(day) for day in (28, 29))],
+                     ["30-35 / 36-38", "608 Python / 608 German"]], [120, 385], align="LEFT"),
+              Spacer(1, 6), p("<b>Dreaming.</b> Before seeing the new text, each learner froze its own bedtime teacher "
+                "and used it to write 2,048 passages. Each of the night's 114 real-text updates was followed by one "
+                "dream update. A final block of 160 dream updates brought the total to 274. Each update used 16 dreams "
+                "and 128 next-token predictions per dream. The teacher supplied the targets for every dream update."),
+              p("<b>Text only.</b> These learners made the same 114 real-text updates in the same order. All conditions "
+                "also generated 64 short diagnostic samples each night. Text-only learners made zero dream updates."),
+              p("What the official runs cost", sub)]
+    fields = (("Real-text updates (min)", "real_update_minutes"), ("Generation incl. diagnostics (min)", "generation_minutes"),
+              ("Dream updates incl. teacher (min)", "dream_update_minutes"), ("Dream pool scoring (min)", "pool_scoring_minutes"),
+              ("Whole worker (L40S min)", "gpu_minutes"), ("Peak live GPU tensors (GB)", "peak_allocated_gb"),
+              ("Peak PyTorch reservation (GB)", "peak_reserved_gb"), ("Sampled whole GPU (GB)", "whole_process_sampled_peak_gb"))
+    story += [table([["One L40S per fit", *SHORT],
+                     *[[label, *(f"{cost[key]:.2f}" if key in cost else "-" for cost in costs)] for label, key in fields]],
+                    [172, 69, 63, 63, 68, 68]),
+              Spacer(1, 7), p(f"Doubling the rank doubled each adapter from 12 to 24 MiB, its two Adam moments from "
+                "24 to 48 MiB, and the extra bedtime copy from 12 to 24 MiB in the dreaming arms. Full-weight dreaming "
+                "used 1.32 GiB for trainable weights, 2.64 GiB for the moments and 1.32 GiB for its bedtime copy. "
+                f"The rank-16 dreamer used {costs[3]['gpu_minutes']:.1f} GPU-minutes on the official run."),
+              p("Worker time includes evaluation and checkpoints as well as the timed components. Adapter fits saved "
+                "nightly. The older full-weight clock includes container startup and exit and saved every sixth night. "
+                "Live tensors and reserved blocks are PyTorch nightly peaks. The last row is once-per-second driver "
+                "sampling over the whole worker. That trace was unavailable for full weights.", note),
+              PageBreak(), p("Learning rates and what rank can tell us", head),
+              p("We tuned each adapter condition independently on the same separate 38-day development stream (seed 1). "
+                "It used new passages from the pinned sources and its own held-out sets. The winner had the lowest "
+                "mean day-38 loss across the five subjects. When the best of the four initial rates was an endpoint, "
+                "we tested one additional rate in that direction. We then restarted from pretrained GPT-2 at the "
+                "selected rates and ran once on the archived official sequence (seed 0).")]
+    fits = [{row["rate"]: row for row in data["development"][arm]} for arm in ARMS]
+    grid = sorted(set().union(*fits))
+    chosen = [data["selection"][arm]["rate"] for arm in ARMS]
+    grid_rows = [["Adam learning rate", *SHORT[1:]]]
+    for rate in grid:
+        cells = []
+        for fit, selected in zip(fits, chosen, strict=True):
+            if rate not in fit:
+                cells.append("-")
+            else:
+                cells.append(f"{fit[rate]['day38']:.4f}" + (" *" if rate == selected else ""))
+        grid_rows.append([decimal_rate(rate), *cells])
+    story += [table(grid_rows, [118, 96, 96, 96, 96]),
+              Spacer(1, 5), p("Cells give development loss. An asterisk marks the winner within a column. A dash "
+                               "means the planned selection rule did not call for that trial. Full-weight dreaming "
+                               "used the archived rate of 0.00003.", note),
+              p(f"The selected rank-16 rates were <b>{decimal_rate(chosen[2])}</b> for dreaming and "
+                f"<b>{decimal_rate(chosen[3])}</b> for text only. Rank 8 used {decimal_rate(chosen[0])} and "
+                f"{decimal_rate(chosen[1])}. The official results compare the best tested version of each learner. "
+                f"Calibration took {data['calibration_gpu_minutes_by_rank'][8]/60:.2f} GPU-hours at rank 8 and "
+                f"{data['calibration_gpu_minutes_by_rank'][16]/60:.2f} at rank 16, summed across fits. Restart and "
+                f"real-order checks took another {data['recovery_check_gpu_minutes_by_rank'][8]:.1f} and "
+                f"{data['recovery_check_gpu_minutes_by_rank'][16]:.1f} GPU-minutes, respectively."),
+              p("What this says about scaling", sub)]
+    fraction = abs(change / (dream8 - dense))
+    direction = "closed" if change >= 0 else "widened"
+    story += [p(f"Moving from 0.89% to 1.77% as many trainable weights as GPT-2 {direction} the observed rank-8 "
+                f"dreamer's gap to full-weight dreaming by {fraction:.1%} of that gap. Each learner used the same "
+                "persistent adapter across all subjects. The size of its trainable state stayed fixed as the stream "
+                "grew. These measurements describe one model, one official seed and one subject order. A frontier-scale "
+                "memory or retention claim would require measurements on a larger model."),
+              p("Terms and verification", sub),
+              p("<b>Token, passage and loss.</b> A token is one vocabulary item. A passage is a consecutive sequence "
+                "of tokens. Loss is the average surprise of the correct next token, measured with natural logarithms "
+                "in nats. Acquisition refers to the gain during the first lessons. Forgetting is a loss of that gain "
+                "as other subjects are learned.", note),
+              p("<b>LoRA and rank.</b> Low-rank adaptation freezes the pretrained backbone and trains two smaller "
+                "matrices per projection. Their shared dimension is the rank. Both ranks used all four attention and "
+                "feed-forward projections in all 24 blocks, a scale of one (alpha equal to rank) and zero adapter dropout.", note),
+              p("<b>Bedtime teacher and update.</b> The teacher shares the backbone with the learner and freezes a copy "
+                "of its adapter. Dream practice matches its 32 most likely next-token probabilities and the mass of the "
+                "remaining tokens. Adam updates the trainable weights, with the global gradient norm clipped to one. "
+                "Model calculations use BF16, a 16-bit format. Weights and optimizer state use 32-bit floats. "
+                "GB is decimal, while MiB and GiB use powers of two.", note),
+              p("At both ranks, zero adapters reproduced pretrained predictions. Changed teacher adapters affected both "
+                "cached generation and target scoring. A student update left the backbone and bedtime teacher fixed. "
+                "Restoring the first checkpoint reproduced the next night's samples, losses, adapter and Adam tensors.", note)]
     doc.build(story, onFirstPage=footer, onLaterPages=footer)
 
 

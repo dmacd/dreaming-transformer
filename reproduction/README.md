@@ -9,7 +9,7 @@ The nine archives occupy 219.99 MiB. Their 3,876 entries cover 3,871 distinct cl
 | Archive | MiB packed | Contents |
 | --- | ---: | --- |
 | [CITB inputs](citb-inputs.tar.gz) | 51.45 | Both prepared banks, their assignments and manifests, the 50 pinned upstream files, the five native scorer source files and the data used for the common warm-up. The 19-task pilot and 38-task extension use the same 100-example bank. The larger exposure has its own bank. |
-| [GPT-2 streams](gpt2-streams.tar.gz) | 17.51 | Separate manifests for the 124M and 355M studies, their byte-identical official stream, and the independent rank-8 development stream. |
+| [GPT-2 streams](gpt2-streams.tar.gz) | 17.51 | Separate manifests for the 124M and 355M studies, their byte-identical official stream, and the independent development stream shared by the rank-8 and rank-16 studies. |
 | [OLMo 2 streams](olmo2-streams.tar.gz) | 32.93 | The 7B pilot and official training windows, novelty and retention-switch windows, their manifests and frozen raw corpus selections. All 11 items in the [registered checksum list](../docs/scaling-inputs.sha256) are included. |
 | [Economics inputs](economics-inputs.tar.gz) | 79.16 | The exact TRACE benchmark ZIP, OAKS-BABI world data and the upstream OAKS scorer. TRACE validates the ZIP as a whole. |
 | [Validation inputs](validation-inputs.tar.gz) | 9.48 | The strict GPT-2 smoke-test data and the stored Pythia precision-check pools. |
@@ -57,7 +57,7 @@ For a fresh CITB campaign, create a separate training directory, for example wit
 | Source to obtain | Stored size | When it is needed |
 | --- | ---: | --- |
 | `openai-community/gpt2` at `607a30d783dfa663caf39e06633721c8d4cfcd7e` | 0.51 GiB | 124M scaling, CITB and OAKS |
-| `openai-community/gpt2-medium` at `6dcaa7a952f72f9298047fd5137cd6e4f05f41da` | 1.42 GiB | 355M scaling, replay, OSFT and rank-8 runs |
+| `openai-community/gpt2-medium` at `6dcaa7a952f72f9298047fd5137cd6e4f05f41da` | 1.42 GiB | 355M scaling, replay, OSFT and rank-8 and rank-16 adapters |
 | `allenai/OLMo-2-1124-7B` at `7df9a82518afdecae4e8c026b27adccc8c1f0032` | 27.20 GiB | 7B studies |
 | `Qwen/Qwen2.5-0.5B-Instruct` at `7ae557604adf67be50417f59c2c2f167def9a775` | 0.93 GiB | OAKS and TRACE |
 | `EleutherAI/pythia-1.4b` at `fedc38a16eea3bd36a96b906d78d11d2ce18ed79` | 2.73 GiB | Additional precision diagnostics |
