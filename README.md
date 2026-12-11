@@ -2,6 +2,8 @@
 
 This project implements the continual-learning schedules, dream targets, and validation checks in the [7–8B experiment specification](docs/Dreaming_Transformers_8B_Specification.pdf). The [implementation plan](docs/experiment_implementation_plan.md) records the cluster inventory and approval gates.
 
+The narrative report for Ben Goertzel compares all five 7B campaigns with the original GPT-2 experiments. Page 10 identifies the cluster directory and primary records for each campaign. [Dreaming at 7B (PDF)](output/pdf/dreaming-at-7b.pdf)
+
 ## Phase 0
 
 The `colab` profile follows Run 31 for GPT-2 validation. It uses the original generator seeds, first-token draw, data reconstruction, and frozen-teacher timing. The `pdf` profile implements the specified rank-aware generators, start-token exclusion, and exhaustive 32-token overlap filter. The `tiny` profile provides short synthetic runs for testing the pipeline.
