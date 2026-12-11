@@ -2,6 +2,8 @@
 
 This project implements the continual-learning schedules, dream targets, and validation checks in the [7–8B experiment specification](docs/Dreaming_Transformers_8B_Specification.pdf). The [implementation plan](docs/experiment_implementation_plan.md) records the cluster inventory and approval gates.
 
+The narrative report for Ben Goertzel compares all five 7B campaigns with the original GPT-2 experiments. Page 10 identifies the cluster directory and primary records for each campaign. [Dreaming at 7B (PDF)](output/pdf/dreaming-at-7b.pdf)
+
 ## Phase 0
 
 The `colab` profile follows Run 31 for GPT-2 validation. It uses the original generator seeds, first-token draw, data reconstruction, and frozen-teacher timing. The `pdf` profile implements the specified rank-aware generators, start-token exclusion, and exhaustive 32-token overlap filter. The `tiny` profile provides short synthetic runs for testing the pipeline.
@@ -64,4 +66,4 @@ Both repeats of the 38-day OLMo 2 7B study are complete. After the Dutch lessons
 
 ## Experiment data
 
-The [experiment data guide](docs/experiment-data/README.md) locates the raw measurements by study and branch, explains how to join CITB training traces to individual answers, and inventories the files on the cluster by size.
+Local `master` brings together the scaling experiments, CITB instruction learning and the TRACE and OAKS-BABI economics studies. The measurement guide locates the raw scores, training histories and cluster files. The reproduction guide gives archive sizes, restoration commands and the weights needed for retraining or checkpoint evaluation. [Measurement guide](docs/experiment-data/README.md) · [Reproduction guide](reproduction/README.md) · [TRACE and OAKS-BABI](economics/README.md)

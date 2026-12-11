@@ -95,7 +95,8 @@ def warm_arithmetic(root,name):
     return sum(math.train(r["shape"]) for r in lines(root/name/"warm/steps.jsonl"))
 
 
-QUERY_COMPONENTS={"query_overhead","archive_lookup","prompt_encoding","reader_inference"}
+# Preserve the published floating-point sum across Python hash seeds.
+QUERY_COMPONENTS=("archive_lookup","prompt_encoding","reader_inference","query_overhead")
 
 
 def costs(directory,root,name,family,tau,fref):
