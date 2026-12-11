@@ -66,4 +66,4 @@ Both repeats of the 38-day OLMo 2 7B study are complete. After the Dutch lessons
 
 ## Experiment data
 
-Local `master` brings together the scaling experiments, CITB instruction learning and the TRACE and OAKS-BABI economics studies. The measurement guide locates the raw scores, training histories and cluster files. The reproduction guide gives archive sizes, restoration commands and the weights needed for retraining or checkpoint evaluation. [Measurement guide](docs/experiment-data/README.md) · [Reproduction guide](reproduction/README.md) · [TRACE and OAKS-BABI](economics/README.md)
+The `master` branch brings together the scaling experiments, CITB instruction learning and the TRACE and OAKS-BABI economics studies. The measurement guide locates the raw scores, training histories and cluster files. The reproduction guide gives archive sizes, restoration commands and the weights needed for retraining or checkpoint evaluation. [Measurement guide](docs/experiment-data/README.md) · [Reproduction guide](reproduction/README.md) · [TRACE and OAKS-BABI](economics/README.md)

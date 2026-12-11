@@ -1,6 +1,6 @@
 # Experiment data
 
-Local `master` contains the scaling, CITB, TRACE and OAKS-BABI measurements. The reproduction guide lists the frozen inputs, release sources, external weights and instructions for restoring native records. [Reproduction guide](../../reproduction/README.md) · [December 10, 2026 cluster inventory](cluster-files.tsv.gz)
+The `master` branch contains the scaling, CITB, TRACE and OAKS-BABI measurements. The reproduction guide lists the frozen inputs, release sources, external weights and instructions for restoring native records. [Reproduction guide](../../reproduction/README.md) · [December 10, 2026 cluster inventory](cluster-files.tsv.gz)
 
 ## Measurements by study
 
@@ -15,6 +15,8 @@ Local `master` contains the scaling, CITB, TRACE and OAKS-BABI measurements. The
 | TRACE and OAKS-BABI | [TRACE](../../economics/artifacts/trace-001) and [OAKS-BABI](../../economics/artifacts/oaks-babi-001) | TRACE development and confirmation stages, OAKS-BABI predictions and batch traces, costs and failed attempts. The nine TRACE raw-data tarballs include the source references. All 1,524 cluster trajectory stages match the members of the committed tarballs. |
 
 The 355M replay rankings are JSON Lines, one arrival per line. For example, `runs/experiment1-355m/demand_replay/arrivals/day-01.jsonl` includes the specialist and pretrained losses for each arriving passage. Each update records the old candidates, loss gaps, selected IDs and learner loss. The [355M verifier](../../scripts/report_355m_baselines.py) reconstructs the comparisons from these files.
+
+The supplemental archive preserves 190 worker, controller and test logs, plus 18 progress records, checkpoint references and intermediate analysis files from the original worktree. They include the 355M numerical preflight output and the analysis snapshot made after the first 7B seed. The archive is 231.48 KiB compressed. Its index gives each file's original checkout-relative path, byte length and SHA-256. [Supplemental run records](supplemental-run-records.tar.gz) · [File index](supplemental-run-records.tsv)
 
 ## Joining CITB answers to training history
 
