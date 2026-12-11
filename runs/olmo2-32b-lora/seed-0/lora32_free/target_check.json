@@ -1,0 +1,7 @@
+{
+  "night": 1,
+  "rows": 16,
+  "top_k": 32,
+  "changed_indices": 0,
+  "max_probability_difference": 0.0
+}

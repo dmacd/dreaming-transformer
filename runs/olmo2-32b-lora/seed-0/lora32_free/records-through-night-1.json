@@ -1,0 +1,185 @@
+[
+  {
+    "night": 0,
+    "domain": null,
+    "kind": null,
+    "K": 1,
+    "eval": {
+      "c4": {
+        "ce": 2.5344010777771473
+      },
+      "code": {
+        "ce": 1.6798008307814598
+      },
+      "dutch": {
+        "ce": 2.314785849303007
+      },
+      "french": {
+        "ce": 2.021891560405493
+      },
+      "german": {
+        "ce": 1.9105143807828426
+      },
+      "pile": {
+        "ce": 2.429445505142212
+      },
+      "pubmed": {
+        "ce": 2.0153114572167397
+      },
+      "web": {
+        "ce": 2.0248181261122227
+      }
+    },
+    "drift": 0.0
+  },
+  {
+    "night": 1,
+    "domain": "code",
+    "kind": "new",
+    "K": 1,
+    "eval": {
+      "c4": {
+        "ce": 2.534363143146038
+      },
+      "code": {
+        "ce": 1.6868840865790844
+      },
+      "dutch": {
+        "ce": 2.314210008829832
+      },
+      "french": {
+        "ce": 2.0217853598296642
+      },
+      "german": {
+        "ce": 1.9115409068763256
+      },
+      "pile": {
+        "ce": 2.428898297250271
+      },
+      "pubmed": {
+        "ce": 2.015416979789734
+      },
+      "web": {
+        "ce": 2.0180092975497246
+      }
+    },
+    "drift": 0.0071981992559960635,
+    "kl_bed": {
+      "0": 0.007296594545359886
+    },
+    "sameday": {
+      "0": {
+        "code": 1.6798008307814598
+      }
+    },
+    "midday": {
+      "0": {
+        "web": 2.0248181261122227
+      }
+    },
+    "day": {
+      "text": 114,
+      "dreams": 114,
+      "rem": 160,
+      "pools": [
+        2048
+      ],
+      "rems": [
+        160
+      ],
+      "cycles": 1,
+      "arrivals": 38,
+      "t_text": 181.21392860636115,
+      "t_dreams": 318.1037231925875,
+      "t_gen": 196.78523560008034,
+      "t_probe": 7.097282928880304,
+      "t_targets": 32.10138798505068,
+      "t_held_ref": 0.9758754302747548,
+      "t_writer": 51.36144548142329
+    },
+    "text_batches": 114,
+    "dream_batches": 114,
+    "rem_batches": 160,
+    "dream_stats": {
+      "0": {
+        "entropy": 2.658057689666748,
+        "surprisal": 2.762606620788574,
+        "typicality": 1.4969549179077148,
+        "unique": 0.6920724511146545,
+        "degenerate": 0.0048828125,
+        "general_share": 0.67529296875
+      }
+    },
+    "dream_kinds": {
+      "0": {
+        "free": {
+          "general": 1383,
+          "code": 315,
+          "dutch": 13,
+          "french": 35,
+          "german": 28,
+          "pubmed": 274
+        }
+      }
+    },
+    "dream_hashes": {
+      "0": "f19e6a62b024d5b0f2e0cca184552cba32d377e1476b91491eb2e1d24a02c74b"
+    },
+    "held_hash": "2682b27340e30f46e150ad6ac91eb9878846bd833f5bb38af81373cb676188a9",
+    "seconds": 785.8506052796729,
+    "t_eval": 31.765138018410653,
+    "seconds_total": 817.6157432980835,
+    "peak_mem_gb": 37.90278912,
+    "peak_reserved_gb": 39.057358848,
+    "memory_by_rank": [
+      {
+        "rank": 0,
+        "allocated_bytes": 37053074432,
+        "reserved_bytes": 38216400896
+      },
+      {
+        "rank": 1,
+        "allocated_bytes": 37902789120,
+        "reserved_bytes": 39057358848
+      },
+      {
+        "rank": 2,
+        "allocated_bytes": 37053074432,
+        "reserved_bytes": 38216400896
+      },
+      {
+        "rank": 3,
+        "allocated_bytes": 37902789120,
+        "reserved_bytes": 39057358848
+      },
+      {
+        "rank": 4,
+        "allocated_bytes": 37053074432,
+        "reserved_bytes": 38216400896
+      },
+      {
+        "rank": 5,
+        "allocated_bytes": 37902789120,
+        "reserved_bytes": 39057358848
+      },
+      {
+        "rank": 6,
+        "allocated_bytes": 37053074432,
+        "reserved_bytes": 38216400896
+      },
+      {
+        "rank": 7,
+        "allocated_bytes": 37902789120,
+        "reserved_bytes": 39057358848
+      }
+    ],
+    "lr": {
+      "0": 0.0001
+    },
+    "losses": {
+      "text": 1.3097006349187148,
+      "dream": 2.662907361984253
+    },
+    "grad_norm_mean": 0.15391604071728993
+  }
+]

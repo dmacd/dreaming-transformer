@@ -1,0 +1,14 @@
+# Distribute only reviewed inputs and measurements. See ARTIFACTS.md.
+docs/experiment345-355m/inputs/*-probes.jsonl.gz filter=lfs diff=lfs merge=lfs -text
+docs/experiment345-355m/inputs/*-windows.tar.gz filter=lfs diff=lfs merge=lfs -text
+docs/experiment345-*/inputs/capability-requests.tar.gz filter=lfs diff=lfs merge=lfs -text
+docs/experiment345-7b/inputs/pilot/native-windows.tar.gz filter=lfs diff=lfs merge=lfs -text
+docs/experiment345-7b/inputs/pilot/probes.jsonl.gz filter=lfs diff=lfs merge=lfs -text
+docs/experiment345-7b/results/pilot/seed-0-base.jsonl.gz filter=lfs diff=lfs merge=lfs -text
+docs/experiment5-balanced/*/*/probes.jsonl.gz filter=lfs diff=lfs merge=lfs -text
+docs/*/evidence/capabilities*/seed-*.tar.gz filter=lfs diff=lfs merge=lfs -text
+docs/*/evidence/endpoint-holdout/seed-*.tar.gz filter=lfs diff=lfs merge=lfs -text
+docs/*/evidence/*/seed-*.parquet filter=lfs diff=lfs merge=lfs -text
+docs/*/evidence/*/seed-*.records.json.gz filter=lfs diff=lfs merge=lfs -text
+docs/lora-capacity/*probes.tar.gz filter=lfs diff=lfs merge=lfs -text
+docs/seven-day-comparison/measurements.tar.gz filter=lfs diff=lfs merge=lfs -text

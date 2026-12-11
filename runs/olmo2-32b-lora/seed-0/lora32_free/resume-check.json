@@ -1,0 +1,31 @@
+{
+    "observed_utc": "2026-12-11T20:47:39.067490+00:00",
+    "host": "snet-cluster",
+    "container": "dream-olmo2-32b-r32-s0",
+    "state": "running",
+    "planned_nights": 38,
+    "restored_night": 1,
+    "restore_log": "2026-12-11T20:42:34.948665862Z lora32_free seed 0 beginning after night 1",
+    "active_night": 2,
+    "observed_steps": {
+        "text": 6,
+        "dream": 5
+    },
+    "all_observed_losses_and_norms_finite": true,
+    "first_two_resumed_updates": [
+        {
+            "night": "2",
+            "step": "text",
+            "stretch": "0",
+            "loss": "1.57453465",
+            "gradient_norm": "0.468811138"
+        },
+        {
+            "night": "2",
+            "step": "dream",
+            "stretch": "0",
+            "loss": "2.58052111",
+            "gradient_norm": "0.00440731275"
+        }
+    ]
+}

@@ -13,7 +13,7 @@ from torch.distributed.algorithms._checkpoint.checkpoint_wrapper import checkpoi
 import torch
 from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer, GPT2Config
 
-from .parallel import Parallel
+from .parallel import PairedParallel, Parallel
 
 
 @dataclass
@@ -185,6 +185,12 @@ def _parameter_pairs(destination: nn.Module, source: nn.Module):
 @contextmanager
 def writer_for(source: CausalModel, *, dtype: torch.dtype | None = None):
     """Borrow an eager source or materialize a frozen replica."""
+    if isinstance(source.parallel, PairedParallel):
+        from .paired_lora import paired_writer
+
+        with paired_writer(source, dtype) as writer:
+            yield writer
+        return
     if dtype is None:
         if not source.parallel.sharded:
             yield source

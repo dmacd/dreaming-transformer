@@ -9,6 +9,7 @@ from torch import Tensor, nn
 from transformers.pytorch_utils import Conv1D
 
 from .models import CausalModel
+from .parallel import PairedParallel
 
 
 PROJECTIONS = ("attn.c_attn", "attn.c_proj", "mlp.c_fc", "mlp.c_proj")
@@ -35,7 +36,9 @@ class AdaptedProjection(nn.Module):
 
 
 def install_adapter(learner: CausalModel, rank: int, seed: int) -> nn.ModuleDict:
-    """Freeze one GPT-2 backbone; return exactly the factors optimized and checkpointed."""
+    """Return exactly the factors optimized and checkpointed."""
+    if isinstance(learner.parallel, PairedParallel):
+        return learner.network.install_adapter(rank, seed)
     if learner.family.config.model_type != "gpt2" or learner.parallel.sharded:
         raise ValueError("The shared-backbone adapter study uses one GPT-2 process")
     network = learner.network

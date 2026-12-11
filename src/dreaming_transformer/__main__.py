@@ -103,7 +103,7 @@ def _run(args: argparse.Namespace) -> None:
     from .checkpoints import Checkpoints, run_lock, write_json
     from .data import DOMAINS, DataBundle, DaySpec, Stream, core_stream, fixture_stream, tensor_sha256
     from .models import ModelFamily, load_learner
-    from .parallel import parallel_session
+    from .parallel import paired_session, parallel_session
     from .trainer import RunOptions, Trainer
     from .uniform_replay import ReplayArchive
 
@@ -156,10 +156,16 @@ def _run(args: argparse.Namespace) -> None:
     if args.arm == "uniform_replay" and colab and args.replay_ppm is None:
         raise ValueError("Use the replay fraction calibrated on the Colab model")
 
-    with parallel_session(args.device) as parallel, run_lock(args.output, parallel):
+    paired = bool(args.profile == "pdf" and ARMS[args.arm].adapter_rank)
+    if paired and family.config.model_type != "olmo2":
+        raise ValueError("The PDF adapter profile requires OLMo 2")
+    session = paired_session if paired else parallel_session
+    with session(args.device) as parallel, run_lock(args.output, parallel):
         path = args.output / "manifest.json"
         bf16 = parallel.device.type == "cuda" if args.precision is None else args.precision == "bf16"
-        checkpoint_activations = args.checkpoint_activations or parallel.sharded
+        checkpoint_activations = args.checkpoint_activations or parallel.sharded or paired
+        if paired and not bf16:
+            raise ValueError("Paired OLMo adapters require BF16 learning")
         reshard = {"full": True, "retain": False, "four": 4}[args.reshard_after_forward]
         if args.reshard_after_forward == "four" and (parallel.size <= 4 or parallel.size % 4):
             raise ValueError("Resharding to four ranks requires a larger world size divisible by four")
@@ -201,11 +207,15 @@ def _run(args: argparse.Namespace) -> None:
         archive = None
         if ARMS[args.arm].adapter_rank:
             from .lora import PROJECTIONS
+            if paired:
+                from .paired_lora import PROJECTIONS
+                identity["placement"] = {"data_replicas": parallel.size, "gpus_per_replica": 2,
+                                         "layers_per_gpu": family.config.num_hidden_layers // 2}
             rank = ARMS[args.arm].adapter_rank
             identity["adapter"] = {"rank": rank, "alpha": rank, "dropout": 0, "projections": list(PROJECTIONS),
                                    "initialization": "A normal std=1/sqrt(fan_in), B zero",
                                    "teacher": "frozen bedtime factors on shared base" if ARMS[args.arm].anchor == "fixed" else None,
-                                   "real_order": "Colab nightly dreaming"}
+                                   "real_order": "Colab nightly dreaming" if colab else "PDF nightly dreaming"}
         if args.reference_batches is not None:
             ppm = EXPERIMENT1_REPLAY_PPM if args.replay_ppm is None else args.replay_ppm
             archive = ReplayArchive.load(stream, args.seed, days, args.reference_batches, colab=colab, ppm=ppm)
@@ -219,10 +229,14 @@ def _run(args: argparse.Namespace) -> None:
                 raise FileExistsError(f"A run already exists at {args.output}. Use --resume or choose a new directory.")
             write_json(path, identity)
         parallel.barrier()
-        learner = load_learner(
-            family, parallel, bfloat16=bf16, initialization_seed=args.seed,
-            checkpoint_activations=checkpoint_activations, reshard_after_forward=reshard,
-        )
+        if paired:
+            from .paired_lora import load_paired_learner
+            learner = load_paired_learner(family, parallel)
+        else:
+            learner = load_learner(
+                family, parallel, bfloat16=bf16, initialization_seed=args.seed,
+                checkpoint_activations=checkpoint_activations, reshard_after_forward=reshard,
+            )
         trainer = Trainer(learner, stream, args.output, options, archive=archive)
         if args.checkpoint_workspace:
             trainer.checkpoints = Checkpoints(args.checkpoint_workspace, parallel)

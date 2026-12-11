@@ -1,0 +1,10 @@
+{
+  "night": 1,
+  "checkpoint": "night-0001-a709f505dac14878901a5478093603ab",
+  "file_bytes": 3222296727,
+  "trainable_parameters": 268435456,
+  "factor_tensors": 896,
+  "adam_steps_per_factor": 388,
+  "all_factors_and_moments_finite": true,
+  "combined_B_frobenius_norm": 28.24233055114746
+}

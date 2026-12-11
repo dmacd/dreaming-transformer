@@ -1,0 +1,503 @@
+{
+  "date": "2026-12-11",
+  "purpose": "Capacity and wall-time estimate for one 38-night seed with a dense, GPU-resident frozen BF16 backbone and FP32 LoRA. Random model weights and token IDs were used for all new measurements.",
+  "host": {
+    "name": "snet-cluster",
+    "gpus": 8,
+    "model": "NVIDIA L40S",
+    "reported_mib_per_card": 46068,
+    "interconnect": "PCIe across two NUMA sockets",
+    "host_available_tib_approx": 1.4,
+    "home_available_gib_approx": 78,
+    "data_volume_available_tib_approx": 2,
+    "writable_staging": "The /data mount root is owned by root. Large checkpoints need a writable project directory there or equivalent storage.",
+    "image": "dreaming-transformer:phase0-verified",
+    "image_id": "sha256:1c00ab0a587ae528d0258a6664952876249f29dfe4c06d45810d21951ea90111"
+  },
+  "source_models": {
+    "falcon": "https://huggingface.co/tiiuae/falcon-180B",
+    "mistral": "https://huggingface.co/mistralai/Mistral-Large-Instruct-2411/blob/main/config.json"
+  },
+  "reproduce": {
+    "archive": "probes.tar.gz",
+    "runtime": "Run the corresponding script with the pinned image on idle L40S devices, using nice -n 12. The probes require no pretrained files or network access.",
+    "commands": [
+      "python probe.py mistral123 16",
+      "python probe.py mistral123 32",
+      "python probe.py falcon180 16",
+      "python probe.py falcon180 32",
+      "python full.py 32 8",
+      "python audit.py 32 4"
+    ],
+    "devices": "Each probe.py invocation uses one distinct GPU. full.py and audit.py each use all eight GPUs in one process.",
+    "host_limits": "The stage probes had 16 GiB host RAM and 8 CPU cores in total. The eight-device probes had the same limits. GPU weights were allocated directly in BF16."
+  },
+  "output_stage": {
+    "method": "One card holds 11/88 Mistral layers or 10/80 Falcon layers plus an entire output vocabulary projection. One frozen base, active and bedtime factors, FP32 Adam, checkpointed activations. Each training step used two sequences (256 real or 128 dream positions). Mistral decoded 16 simultaneous sequences for 144 steps. This stage test excludes transport and pipeline scheduling.",
+    "records": [
+      {
+        "backbone": "Mistral-Large-Instruct-2411",
+        "rank": 16,
+        "frozen_parameters_in_output_stage": 15628259328,
+        "trainable_parameters_in_stage": 34963456,
+        "events": [
+          {
+            "event": "loaded",
+            "peak_allocated_gib": 29.375,
+            "peak_reserved_gib": 29.422
+          },
+          {
+            "event": "text_first",
+            "seconds": 0.696,
+            "peak_allocated_gib": 29.859,
+            "peak_reserved_gib": 30.254
+          },
+          {
+            "event": "text_steady",
+            "seconds": 0.296,
+            "peak_allocated_gib": 30.118,
+            "peak_reserved_gib": 30.406
+          },
+          {
+            "event": "dream",
+            "seconds": 0.293,
+            "peak_allocated_gib": 29.949,
+            "peak_reserved_gib": 30.406
+          },
+          {
+            "event": "decode",
+            "seconds": 7.469,
+            "peak_allocated_gib": 29.756,
+            "peak_reserved_gib": 30.406
+          }
+        ]
+      },
+      {
+        "backbone": "Mistral-Large-Instruct-2411",
+        "rank": 32,
+        "frozen_parameters_in_output_stage": 15628259328,
+        "trainable_parameters_in_stage": 69926912,
+        "events": [
+          {
+            "event": "loaded",
+            "peak_allocated_gib": 29.641,
+            "peak_reserved_gib": 29.645
+          },
+          {
+            "event": "text_first",
+            "seconds": 0.698,
+            "peak_allocated_gib": 30.53,
+            "peak_reserved_gib": 30.547
+          },
+          {
+            "event": "text_steady",
+            "seconds": 0.296,
+            "peak_allocated_gib": 30.799,
+            "peak_reserved_gib": 30.85
+          },
+          {
+            "event": "dream",
+            "seconds": 0.299,
+            "peak_allocated_gib": 30.629,
+            "peak_reserved_gib": 30.85
+          },
+          {
+            "event": "decode",
+            "seconds": 7.505,
+            "peak_allocated_gib": 30.294,
+            "peak_reserved_gib": 30.869
+          }
+        ]
+      },
+      {
+        "backbone": "falcon-180B",
+        "rank": 16,
+        "frozen_parameters_in_output_stage": 23164453888,
+        "trainable_parameters_in_stage": 33423360,
+        "events": [
+          {
+            "event": "loaded",
+            "peak_allocated_gib": 43.402,
+            "peak_reserved_gib": 43.441
+          },
+          {
+            "event": "text_first_oom",
+            "peak_allocated_gib": 43.764,
+            "peak_reserved_gib": 43.926
+          }
+        ],
+        "failed_allocation_mib": 128
+      },
+      {
+        "backbone": "falcon-180B",
+        "rank": 32,
+        "frozen_parameters_in_output_stage": 23164453888,
+        "trainable_parameters_in_stage": 66846720,
+        "events": [
+          {
+            "event": "loaded",
+            "peak_allocated_gib": 43.651,
+            "peak_reserved_gib": 43.695
+          },
+          {
+            "event": "text_first_oom",
+            "peak_allocated_gib": 43.833,
+            "peak_reserved_gib": 43.893
+          }
+        ],
+        "failed_allocation_mib": 58
+      }
+    ]
+  },
+  "full_falcon": {
+    "method": "80 decoder layers in order across eight GPUs, ten layers per card. Both input and output vocabularies are divided eight ways. All base weights, active factors, immutable bedtime factors, gradients and FP32 Adam state stay on the GPUs. The full probe runs stages serially and passes activations and logits through host memory. The audit stores predictive references on the host and scores them in slices.",
+    "full_node_rank_tested": 32,
+    "rank16_trainable_parameters_inferred": 267386880,
+    "rank16_peak_state_saving_gib_per_card_inferred": 0.623,
+    "records": [
+      {
+        "event": "loaded",
+        "rank": 32,
+        "sample_batch": 8,
+        "peak_allocated_gib": [
+          43.071,
+          43.071,
+          43.071,
+          43.071,
+          43.071,
+          43.071,
+          43.071,
+          43.071
+        ],
+        "peak_reserved_gib": [
+          43.17,
+          43.17,
+          43.17,
+          43.17,
+          43.17,
+          43.17,
+          43.17,
+          43.17
+        ],
+        "min_current_free_gib": 0.778,
+        "frozen": 179522565120,
+        "trainable": 534773760,
+        "seconds": 3.412
+      },
+      {
+        "event": "text",
+        "rank": 32,
+        "sample_batch": 8,
+        "peak_allocated_gib": [
+          43.364,
+          43.323,
+          43.323,
+          43.323,
+          43.323,
+          43.323,
+          43.323,
+          43.321
+        ],
+        "peak_reserved_gib": [
+          43.521,
+          43.441,
+          43.441,
+          43.441,
+          43.441,
+          43.441,
+          43.441,
+          43.441
+        ],
+        "min_current_free_gib": 0.403,
+        "seconds": 34.174,
+        "global_batch": 16,
+        "microbatch": 1,
+        "length": 256,
+        "mean_loss": 11.544934868812561
+      },
+      {
+        "event": "dream",
+        "rank": 32,
+        "sample_batch": 8,
+        "peak_allocated_gib": [
+          43.214,
+          43.194,
+          43.194,
+          43.194,
+          43.195,
+          43.194,
+          43.194,
+          43.192
+        ],
+        "peak_reserved_gib": [
+          43.365,
+          43.318,
+          43.318,
+          43.318,
+          43.318,
+          43.318,
+          43.318,
+          43.318
+        ],
+        "min_current_free_gib": 0.557,
+        "seconds": 40.535,
+        "global_batch": 16,
+        "microbatch": 1,
+        "length": 128,
+        "mean_loss": 10.583463788032532
+      },
+      {
+        "event": "decode",
+        "rank": 32,
+        "sample_batch": 8,
+        "peak_allocated_gib": [
+          43.488,
+          43.487,
+          43.487,
+          43.487,
+          43.487,
+          43.487,
+          43.487,
+          43.488
+        ],
+        "peak_reserved_gib": [
+          43.918,
+          43.92,
+          43.92,
+          43.92,
+          43.92,
+          43.92,
+          43.92,
+          43.918
+        ],
+        "min_current_free_gib": 0.024,
+        "seconds": 79.954,
+        "rows": 8,
+        "decode_steps": 144
+      }
+    ],
+    "audit_records": [
+      {
+        "event": "eval256",
+        "rank": 32,
+        "sample_batch": 4,
+        "peak_allocated_gib": [
+          43.121,
+          43.05,
+          43.05,
+          43.05,
+          43.05,
+          43.05,
+          43.05,
+          43.064
+        ],
+        "peak_reserved_gib": [
+          43.609,
+          43.297,
+          43.297,
+          43.297,
+          43.297,
+          43.297,
+          43.297,
+          43.316
+        ],
+        "min_current_free_gib": 0.323,
+        "seconds": 3.973,
+        "rows": 8,
+        "microbatch": 2
+      },
+      {
+        "event": "health128",
+        "rank": 32,
+        "sample_batch": 4,
+        "peak_allocated_gib": [
+          43.028,
+          42.933,
+          42.933,
+          42.933,
+          42.933,
+          42.933,
+          42.933,
+          42.939
+        ],
+        "peak_reserved_gib": [
+          43.299,
+          43.08,
+          43.08,
+          43.08,
+          43.08,
+          43.08,
+          43.08,
+          43.113
+        ],
+        "min_current_free_gib": 0.633,
+        "seconds": 2.868,
+        "rows": 8,
+        "microbatch": 2
+      },
+      {
+        "event": "ref128",
+        "rank": 32,
+        "sample_batch": 4,
+        "peak_allocated_gib": [
+          42.965,
+          42.933,
+          42.933,
+          42.933,
+          42.933,
+          42.933,
+          42.933,
+          42.939
+        ],
+        "peak_reserved_gib": [
+          43.236,
+          43.08,
+          43.08,
+          43.08,
+          43.08,
+          43.08,
+          43.08,
+          43.113
+        ],
+        "min_current_free_gib": 0.696,
+        "seconds": 2.868,
+        "rows": 8,
+        "microbatch": 2
+      },
+      {
+        "event": "drift128",
+        "rank": 32,
+        "sample_batch": 4,
+        "peak_allocated_gib": [
+          43.153,
+          42.933,
+          42.933,
+          42.933,
+          42.933,
+          42.933,
+          42.933,
+          42.939
+        ],
+        "peak_reserved_gib": [
+          43.549,
+          43.08,
+          43.08,
+          43.08,
+          43.08,
+          43.08,
+          43.08,
+          43.113
+        ],
+        "min_current_free_gib": 0.383,
+        "seconds": 2.978,
+        "rows": 8,
+        "microbatch": 2
+      },
+      {
+        "event": "drift256",
+        "rank": 32,
+        "sample_batch": 4,
+        "peak_allocated_gib": [
+          43.496,
+          43.05,
+          43.05,
+          43.05,
+          43.05,
+          43.05,
+          43.05,
+          43.064
+        ],
+        "peak_reserved_gib": [
+          43.859,
+          43.297,
+          43.297,
+          43.297,
+          43.297,
+          43.297,
+          43.297,
+          43.316
+        ],
+        "min_current_free_gib": 0.082,
+        "seconds": 4.208,
+        "rows": 8,
+        "microbatch": 2
+      },
+      {
+        "event": "startup_cache",
+        "rank": 32,
+        "sample_batch": 4,
+        "peak_allocated_gib": [
+          43.447,
+          43.447,
+          43.447,
+          43.447,
+          43.447,
+          43.447,
+          43.447,
+          43.448
+        ],
+        "peak_reserved_gib": [
+          43.93,
+          43.93,
+          43.93,
+          43.93,
+          43.93,
+          43.93,
+          43.93,
+          43.93
+        ],
+        "min_current_free_gib": 0.084,
+        "rows": 4,
+        "cache_length": 272,
+        "prefill_chunk": 8,
+        "seconds": 21.78
+      }
+    ],
+    "audit_note": "The 272-token startup cache test filled the cache in chunks of eight. Its duration is not an autoregressive generation measurement. The KL checks used representative reference shapes and finite outputs."
+  },
+  "curriculum": {
+    "nights": 38,
+    "real_updates_per_night": 114,
+    "dream_updates_per_night": 274,
+    "global_batch": 16,
+    "real_predictions_per_example": 256,
+    "dream_predictions_per_example": 128,
+    "training_dreams_per_night": 2048,
+    "held_dreams_per_night": 64,
+    "draws_per_dream": 144,
+    "predictions_in_optimization": 39067648,
+    "nightly_sampling_draws_all_nights": 11556864
+  },
+  "projection": {
+    "scope": "One rank-32 Falcon seed with the tested serial layer schedule. A time estimate from sampled operations. Each main phase was measured once.",
+    "node_hours_by_component": {
+      "real_updates": 41.123,
+      "dream_updates_including_live_teacher": 117.236,
+      "nightly_generation": 222.805,
+      "eval256": 6.94,
+      "health128": 7.75,
+      "ref128": 0.242,
+      "drift128": 0.251,
+      "drift256": 0.355,
+      "initial_512_samples": 5.37
+    },
+    "scoring_rows_over_campaign": {
+      "eval256": 50304,
+      "health128": 77824,
+      "ref128": 2432,
+      "drift128": 2432,
+      "drift256": 2432
+    },
+    "initial_sampling_assumption": "512 startup samples, four at a time, 272 token draws. Estimated seconds per decode step from the nightly eight-row draw. The smaller batch and longer context were not timed autoregressively.",
+    "core_node_hours": 381.164,
+    "accounted_node_hours": 402.072,
+    "accounted_wall_days": 16.753,
+    "accounted_l40s_gpu_hours": 3216.579,
+    "excluded": "Staging, precision and parity checks, data preparation, checkpoints, miscellaneous bookkeeping, rate calibration and restarts. The nightly allocation includes one text update and one dream update timing plus the measured short scoring operations scaled by their occurrence counts.",
+    "mistral_output_stage_projection": {
+      "core_wall_days": 6.742,
+      "assumptions": "A serial eight-stage approximation using rank-32 output-stage timings at every stage, eight two-row microbatches per update, and 132 sixteen-row draws per night. Communication, evaluation, setup and I/O are excluded. This uses the output head and optimizer timing in each stage as a proxy."
+    }
+  },
+  "qualification": "The production LoRA runner is single-GPU GPT-2. A full-data 38-night LoRA run and pretrained cache/target parity at 180B remain unmeasured."
+}

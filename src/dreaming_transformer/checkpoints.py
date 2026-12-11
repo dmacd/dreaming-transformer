@@ -10,6 +10,7 @@ import shutil
 from tempfile import NamedTemporaryFile
 from uuid import uuid4
 
+import torch
 import torch.distributed as dist
 import torch.distributed.checkpoint as dcp
 from torch.distributed.checkpoint.state_dict import (
@@ -19,7 +20,7 @@ from torch.distributed.checkpoint.state_dict import (
     set_state_dict,
 )
 
-from .parallel import Parallel
+from .parallel import PairedParallel, Parallel
 
 
 def write_json(path: Path, value) -> None:
@@ -68,7 +69,8 @@ class Checkpoints:
         if not name.startswith("night-") or Path(name).name != name:
             raise ValueError("Invalid checkpoint pointer")
         directory = self.root / name
-        if not (directory / ".metadata").is_file() or not (directory / "run.json").is_file():
+        state_file = "adapter.pt" if isinstance(self.parallel, PairedParallel) else ".metadata"
+        if not (directory / state_file).is_file() or not (directory / "run.json").is_file():
             raise ValueError(f"Unfinished checkpoint {directory}")
         return directory
 
@@ -76,7 +78,7 @@ class Checkpoints:
         records = metadata["records"]
         token = [uuid4().hex if self.parallel.primary else None]
         if self.parallel.size > 1:
-            dist.broadcast_object_list(token, src=0, device=self.parallel.device)
+            dist.broadcast_object_list(token, src=0, device=self.parallel.device, group=self.parallel.tensor_group)
         name = f"night-{records[-1]['night']:04d}-{token[0]}"
         staged = self.root / f".{name}"
         target = self.root / name
@@ -85,11 +87,19 @@ class Checkpoints:
             if target.exists():
                 raise FileExistsError(f"Checkpoint already published at {target}")
         self.parallel.barrier()
-        dcp.save(self._state(model, optimizer, teacher), checkpoint_id=staged)
+        if isinstance(self.parallel, PairedParallel):
+            if teacher is not None:
+                raise ValueError("Paired checkpoints require a nightly adapter teacher")
+            if self.parallel.primary:
+                staged.mkdir()
+                torch.save({"learner": model.state_dict(), "optimizer": optimizer.state_dict()}, staged / "adapter.pt")
+        else:
+            dcp.save(self._state(model, optimizer, teacher), checkpoint_id=staged)
+            if self.parallel.primary:
+                index = dcp.FileSystemReader(staged).read_metadata()
+                if any(not (staged / file.relative_path).is_file() for file in index.storage_data.values()):
+                    raise ValueError(f"Incomplete checkpoint files at {staged}")
         if self.parallel.primary:
-            index = dcp.FileSystemReader(staged).read_metadata()
-            if any(not (staged / file.relative_path).is_file() for file in index.storage_data.values()):
-                raise ValueError(f"Incomplete checkpoint files at {staged}")
             write_json(staged / "run.json", metadata)
             previous = self.latest() if (self.root / "latest.json").exists() else None
             staged.rename(target)
@@ -105,6 +115,11 @@ class Checkpoints:
     def restore(self, model, optimizer, teacher) -> dict:
         directory = self.latest()
         metadata = json.loads((directory / "run.json").read_text())
+        if isinstance(self.parallel, PairedParallel):
+            state = torch.load(directory / "adapter.pt", map_location="cpu", mmap=True, weights_only=True)
+            model.load_state_dict(state["learner"])
+            optimizer.load_state_dict(state["optimizer"])
+            return metadata
         state = self._state(model, optimizer, teacher)
         dcp.load(state, checkpoint_id=directory)
         set_state_dict(model, optimizer, model_state_dict=state["learner"], optim_state_dict=state["optimizer"])

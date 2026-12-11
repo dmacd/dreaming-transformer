@@ -1,0 +1,458 @@
+{
+  "date": "2026-12-11",
+  "host": "snet-cluster",
+  "hardware": {
+    "gpus": 8,
+    "gpu_model": "NVIDIA L40S",
+    "visible_mib_per_gpu": 46068,
+    "free_mib_per_gpu_before_start": 45509,
+    "host_MemAvailable_kib_during_check": 1549010964,
+    "node_visible_gpu_bytes": 386446393344
+  },
+  "source_archive": {
+    "file": "midscale-probes.tar.gz",
+    "sha256": "45aa94756ef01d767fb20769131a5bcbdde7a1c730e7b88f6fe145efc762ce2f",
+    "runtime": "dreaming-transformer:phase0-verified",
+    "image_id": "sha256:1c00ab0a587ae528d0258a6664952876249f29dfe4c06d45810d21951ea90111",
+    "launch": "Extract into /tmp inside the pinned eight-GPU container. Set PYTHONPATH=/tmp, NCCL_P2P_DISABLE=1, NCCL_CUMEM_HOST_ENABLE=0, NCCL_SOCKET_IFNAME=lo, GLOO_SOCKET_IFNAME=lo, OMP_NUM_THREADS=2, CUBLAS_WORKSPACE_CONFIG=:4096:8. Run nice -n 12 python -u /tmp/jobs.py olmo32 current codestral small24 olmo16.",
+    "host_limits": "The probe container used a 72 GiB memory limit, 12 GiB of shared memory, 24 CPU cores and a private /tmp. Each subjob used all eight cards in turn."
+  },
+  "curriculum": {
+    "nights": 38,
+    "realSteps": 4332,
+    "dreamSteps": 10412,
+    "globalBatch": 16,
+    "realLength": 256,
+    "dreamLength": 128,
+    "nightlyTrainingDreams": 2048,
+    "nightlyHeldDreams": 64,
+    "nightlyDrawsPerSequence": 144,
+    "evalRows": 50304,
+    "poolRows": 77824,
+    "heldRows": 2432,
+    "baselineSequences": 512,
+    "baselineDrawsPerSequence": 272
+  },
+  "olmo_layout": "Four simultaneous two-GPU replicas of all 64 OLMo 2 blocks. Each replica processed four rows per update. The FP32 adapter gradients were actually averaged across replicas with NCCL. Learner and fixed bedtime adapter shared one BF16 backbone per replica. Training used activation checkpointing, live top-32 targets and FP32 Adam. Generation used the FP16 math SDPA profile with 128 training dreams or 16 held dreams per replica at once. Each pair passed stage activations through host memory.",
+  "time_accounting": "Per rank, three consecutive coordinated updates or scoring calls were timed after optimizer initialization. Each decoding batch size was timed once. Times use the slowest of the four concurrent replicas. Each night costs 114 text steps, 274 dream steps, four 512-row sampling batches and one 64-row held draw. Two 256-row, 272-draw calls price the startup pool. Scoring uses 16 rows globally. The projection includes nightly evaluation, pool scoring and held-reference work. It excludes disk I/O, pretrained staging, data preparation, rate calibration, a real pretrained cache/target parity test, restoration of the canonical BF16 base across precision switches, and miscellaneous bookkeeping.",
+  "existing_adam": "The current fixed-night FSDP2 code used FP32 parameters and Adam states, cached fixed top-32 targets and one unsharded FP16/BF16 writer on each rank. Random weights were initialized directly in their target shards. After Adam state initialization the probe kept the baseline KL reference, generated 144 positions, captured targets, and exercised the real and dream losses. The failing 13B run exhausted memory during writer construction before any decoding.",
+  "partitioned_adam": "Eight layer stages, vocabularies split eight ways, FP32 master weights, dense FP32 gradients and fused FP32 Adam with both moments on GPU. The sharded FP16 writer generated 16 sequences of 144 draws; its separate BF16 pass cached top-32 targets before updating. BF16 matrix multiplies and block activation checkpointing were used in training. Each optimizer update accumulated a global batch of 16 from microbatches of two. The code checked finite loss/gradient norms, a dense FP32 gradient for every learned parameter, and a changed vocabulary weight sample. The 23.57B shape reached steady Adam-state allocation and failed while computing its first text update.",
+  "model_configs": {
+    "olmo32": "https://huggingface.co/allenai/OLMo-2-0325-32B/blob/main/config.json",
+    "pythia12": "https://huggingface.co/EleutherAI/pythia-12b/blob/main/config.json",
+    "llama13": "https://huggingface.co/meta-llama/Llama-2-13b-hf",
+    "codestral22": "https://huggingface.co/mistralai/Codestral-22B-v0.1/blob/main/config.json",
+    "small24": "https://huggingface.co/mistralai/Mistral-Small-24B-Base-2501/blob/main/config.json"
+  },
+  "bounds": {
+    "resident_full_state_bytes_per_parameter": 16,
+    "ideal_node_billion_parameters_before_runtime_and_activations": 24.152899584,
+    "per_card_bytes_per_parameter_at_existing_writer": 3.5,
+    "olmo32_full_state_bytes": 515748478976,
+    "olmo32_moments_bytes": 257874239488,
+    "host_offload": "Illustrative memory accounting only. 70B/90B dense FP32 master weights, gradients and two Adam moments total 1.12/1.44 decimal TB, respectively, compared with about 1.59 TB of available host RAM. CPU-offloaded training throughput and the largest host-assisted run were not measured."
+  },
+  "limitations": "All new GPU fits used full model shapes with synthetic weights and tokens. These diagnostics do not measure pretrained retention, trainer restart, or a whole night. The two-GPU LoRA replica and the layer-sharded full-weight writer are diagnostic implementations, not production trainer modes. The largest pretrained full-weight 38-night run on record remains OLMo 2 7B.",
+  "olmo_results": [
+    {
+      "rank": 16,
+      "component_node_hours": {
+        "real_updates": 1.77949,
+        "dream_updates_with_live_targets": 2.99952,
+        "nightly_sampling": 1.83438,
+        "initial_sampling": 0.03763,
+        "evaluation": 0.3854,
+        "pool_health": 0.33224,
+        "reference_capture_and_drift": 0.05932
+      },
+      "wall_hours": 7.428,
+      "gpu_hours": 59.424,
+      "records": [
+        {
+          "test": "olmo32",
+          "rank": 16,
+          "event": "warmup",
+          "repeats": 1,
+          "seconds": 2.2295,
+          "peak_allocated_gib": 32.724,
+          "base": 32234279936,
+          "trainable": 134217728
+        },
+        {
+          "test": "olmo32",
+          "rank": 16,
+          "event": "text",
+          "repeats": 3,
+          "seconds": 1.4788,
+          "peak_allocated_gib": 32.755,
+          "global_batch": 16
+        },
+        {
+          "test": "olmo32",
+          "rank": 16,
+          "event": "dream",
+          "repeats": 3,
+          "seconds": 1.0371,
+          "peak_allocated_gib": 31.919,
+          "global_batch": 16
+        },
+        {
+          "test": "olmo32",
+          "rank": 16,
+          "event": "eval256",
+          "repeats": 3,
+          "seconds": 0.4413,
+          "peak_allocated_gib": 32.04,
+          "global_rows": 16
+        },
+        {
+          "test": "olmo32",
+          "rank": 16,
+          "event": "health128",
+          "repeats": 3,
+          "seconds": 0.2459,
+          "peak_allocated_gib": 31.753,
+          "global_rows": 16
+        },
+        {
+          "test": "olmo32",
+          "rank": 16,
+          "event": "ref128",
+          "repeats": 3,
+          "seconds": 0.3041,
+          "peak_allocated_gib": 31.562,
+          "global_rows": 16
+        },
+        {
+          "test": "olmo32",
+          "rank": 16,
+          "event": "drift128",
+          "repeats": 3,
+          "seconds": 0.3841,
+          "peak_allocated_gib": 32.136,
+          "global_rows": 16
+        },
+        {
+          "test": "olmo32",
+          "rank": 16,
+          "event": "drift256",
+          "repeats": 3,
+          "seconds": 0.7168,
+          "peak_allocated_gib": 33.188,
+          "global_rows": 16
+        },
+        {
+          "test": "olmo32",
+          "rank": 16,
+          "event": "switch_to_fp16",
+          "repeats": 1,
+          "seconds": 0.107,
+          "peak_allocated_gib": 32.04
+        },
+        {
+          "test": "olmo32",
+          "rank": 16,
+          "event": "gen128",
+          "repeats": 1,
+          "seconds": 38.8492,
+          "peak_allocated_gib": 34.565,
+          "rows_per_replica": 128,
+          "global_rows": 512,
+          "draws": 144
+        },
+        {
+          "test": "olmo32",
+          "rank": 16,
+          "event": "gen16",
+          "repeats": 1,
+          "seconds": 18.3868,
+          "peak_allocated_gib": 31.521,
+          "rows_per_replica": 16,
+          "global_rows": 64,
+          "draws": 144
+        },
+        {
+          "test": "olmo32",
+          "rank": 16,
+          "event": "base_gen",
+          "repeats": 1,
+          "seconds": 67.7359,
+          "peak_allocated_gib": 34.357,
+          "rows_per_replica": 64,
+          "global_rows": 256,
+          "draws": 272
+        }
+      ]
+    },
+    {
+      "rank": 32,
+      "component_node_hours": {
+        "real_updates": 1.79537,
+        "dream_updates_with_live_targets": 3.03597,
+        "nightly_sampling": 1.83306,
+        "initial_sampling": 0.03782,
+        "evaluation": 0.38339,
+        "pool_health": 0.32737,
+        "reference_capture_and_drift": 0.05999
+      },
+      "wall_hours": 7.473,
+      "gpu_hours": 59.784,
+      "records": [
+        {
+          "test": "olmo32",
+          "rank": 32,
+          "event": "warmup",
+          "repeats": 1,
+          "seconds": 2.1864,
+          "peak_allocated_gib": 33.724,
+          "base": 32234279936,
+          "trainable": 268435456
+        },
+        {
+          "test": "olmo32",
+          "rank": 32,
+          "event": "text",
+          "repeats": 3,
+          "seconds": 1.492,
+          "peak_allocated_gib": 33.756,
+          "global_batch": 16
+        },
+        {
+          "test": "olmo32",
+          "rank": 32,
+          "event": "dream",
+          "repeats": 3,
+          "seconds": 1.0497,
+          "peak_allocated_gib": 32.919,
+          "global_batch": 16
+        },
+        {
+          "test": "olmo32",
+          "rank": 32,
+          "event": "eval256",
+          "repeats": 3,
+          "seconds": 0.439,
+          "peak_allocated_gib": 33.04,
+          "global_rows": 16
+        },
+        {
+          "test": "olmo32",
+          "rank": 32,
+          "event": "health128",
+          "repeats": 3,
+          "seconds": 0.2423,
+          "peak_allocated_gib": 32.753,
+          "global_rows": 16
+        },
+        {
+          "test": "olmo32",
+          "rank": 32,
+          "event": "ref128",
+          "repeats": 3,
+          "seconds": 0.298,
+          "peak_allocated_gib": 32.562,
+          "global_rows": 16
+        },
+        {
+          "test": "olmo32",
+          "rank": 32,
+          "event": "drift128",
+          "repeats": 3,
+          "seconds": 0.3817,
+          "peak_allocated_gib": 33.136,
+          "global_rows": 16
+        },
+        {
+          "test": "olmo32",
+          "rank": 32,
+          "event": "drift256",
+          "repeats": 3,
+          "seconds": 0.7411,
+          "peak_allocated_gib": 34.188,
+          "global_rows": 16
+        },
+        {
+          "test": "olmo32",
+          "rank": 32,
+          "event": "switch_to_fp16",
+          "repeats": 1,
+          "seconds": 0.1055,
+          "peak_allocated_gib": 33.04
+        },
+        {
+          "test": "olmo32",
+          "rank": 32,
+          "event": "gen128",
+          "repeats": 1,
+          "seconds": 38.9509,
+          "peak_allocated_gib": 35.566,
+          "rows_per_replica": 128,
+          "global_rows": 512,
+          "draws": 144
+        },
+        {
+          "test": "olmo32",
+          "rank": 32,
+          "event": "gen16",
+          "repeats": 1,
+          "seconds": 17.8546,
+          "peak_allocated_gib": 32.519,
+          "rows_per_replica": 16,
+          "global_rows": 64,
+          "draws": 144
+        },
+        {
+          "test": "olmo32",
+          "rank": 32,
+          "event": "base_gen",
+          "repeats": 1,
+          "seconds": 68.0685,
+          "peak_allocated_gib": 35.358,
+          "rows_per_replica": 64,
+          "global_rows": 256,
+          "draws": 272
+        }
+      ]
+    }
+  ],
+  "existing_full_rank_results": [
+    {
+      "test": "existing",
+      "name": "pythia12",
+      "gen_batch": 16,
+      "event": "adam_ready",
+      "peak_allocated_gib": 27.672,
+      "peak_reserved_gib": 28.129,
+      "parameters": 11846072320
+    },
+    {
+      "test": "existing",
+      "name": "pythia12",
+      "gen_batch": 16,
+      "event": "fp16_writer",
+      "peak_allocated_gib": 39.83,
+      "peak_reserved_gib": 43.801
+    },
+    {
+      "test": "existing",
+      "name": "pythia12",
+      "gen_batch": 16,
+      "event": "nightly_generation",
+      "peak_allocated_gib": 40.615,
+      "peak_reserved_gib": 41.551,
+      "rows_per_rank": 16,
+      "draws": 144
+    },
+    {
+      "test": "existing",
+      "name": "pythia12",
+      "gen_batch": 16,
+      "event": "fixed_targets",
+      "peak_allocated_gib": 39.862,
+      "peak_reserved_gib": 42.518
+    },
+    {
+      "test": "existing",
+      "name": "pythia12",
+      "gen_batch": 16,
+      "event": "text",
+      "peak_allocated_gib": 38.992,
+      "peak_reserved_gib": 43.607,
+      "seconds": 5.681,
+      "global_batch": 16
+    },
+    {
+      "test": "existing",
+      "name": "pythia12",
+      "gen_batch": 16,
+      "event": "dream",
+      "peak_allocated_gib": 28.077,
+      "peak_reserved_gib": 30.57,
+      "seconds": 5.287,
+      "global_batch": 16
+    },
+    {
+      "test": "existing",
+      "name": "llama13",
+      "gen_batch": 16,
+      "event": "adam_ready",
+      "peak_allocated_gib": 30.451,
+      "peak_reserved_gib": 31.766,
+      "parameters": 13015864320
+    },
+    {
+      "test": "existing",
+      "name": "llama13",
+      "gen_batch": 16,
+      "event": "oom",
+      "phase": "fp16_writer_materialize",
+      "worker": 4,
+      "reason": "CUDA out of memory. Tried to allocate 626.00 MiB"
+    }
+  ],
+  "sharded_full_rank_results": [
+    {
+      "test": "sharded_adam",
+      "model": "codestral22",
+      "event": "adam_ready",
+      "peak_allocated_gib": 41.439,
+      "peak_reserved_gib": 41.439,
+      "parameters": 22247282688
+    },
+    {
+      "test": "sharded_adam",
+      "model": "codestral22",
+      "event": "sharded_fp16_generation",
+      "peak_allocated_gib": 36.531,
+      "peak_reserved_gib": 38.348,
+      "rows": 16,
+      "draws": 144,
+      "seconds": 14.19
+    },
+    {
+      "test": "sharded_adam",
+      "model": "codestral22",
+      "event": "sharded_bf16_targets",
+      "peak_allocated_gib": 36.369,
+      "peak_reserved_gib": 36.416,
+      "rows": 16
+    },
+    {
+      "test": "sharded_adam",
+      "model": "codestral22",
+      "event": "text",
+      "peak_allocated_gib": 42.895,
+      "peak_reserved_gib": 43.561,
+      "seconds": 13.022,
+      "global_batch": 16,
+      "microbatch": 2
+    },
+    {
+      "test": "sharded_adam",
+      "model": "codestral22",
+      "event": "dream",
+      "peak_allocated_gib": 42.783,
+      "peak_reserved_gib": 43.424,
+      "seconds": 11.114,
+      "global_batch": 16,
+      "microbatch": 2
+    },
+    {
+      "test": "sharded_adam",
+      "model": "small24",
+      "event": "adam_ready",
+      "peak_allocated_gib": 43.907,
+      "peak_reserved_gib": 43.908,
+      "parameters": 23572403200
+    },
+    {
+      "test": "sharded_adam",
+      "model": "small24",
+      "event": "oom",
+      "peak_allocated_gib": 43.454,
+      "peak_reserved_gib": 43.705,
+      "phase": "text",
+      "reason": "CUDA out of memory. Tried to allocate 640.00 MiB"
+    }
+  ]
+}

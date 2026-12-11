@@ -19,6 +19,7 @@ from .evaluation import DreamClassifier, KLReference, cross_entropy
 from .lora import bedtime_snapshot, install_adapter
 from .models import CausalModel, FrozenTeacher, writer_for
 from .objectives import Targets, dream_cross_entropy, text_cross_entropy
+from .parallel import PairedParallel
 from .randomness import DayRandomness, generator
 from .schedule import ARMS, Event, events, replay_batch_count
 from .snapshots import snapshot
@@ -51,8 +52,8 @@ class RunOptions:
             raise ValueError("Live fixed targets require a fixed-anchor arm")
         if self.fp16_dreams and self.colab:
             raise ValueError("FP16 dream generation is incompatible with the Colab profile")
-        if ARMS[self.arm].adapter_rank and (not self.colab or self.snapshot_nights):
-            raise ValueError("Nightly GPT-2 adapters use the Colab profile and adapter-only recovery checkpoints")
+        if ARMS[self.arm].adapter_rank and self.snapshot_nights:
+            raise ValueError("Nightly adapters use adapter-only recovery checkpoints")
 
 
 @dataclass
@@ -98,6 +99,7 @@ class Trainer:
                  *, archive: ReplayArchive | None = None):
         self.learner = learner
         self.parallel = learner.parallel
+        self.paired = isinstance(self.parallel, PairedParallel)
         self.stream = stream
         self.protocol = stream.protocol
         self.options = options
@@ -113,12 +115,14 @@ class Trainer:
             raise ValueError("Teacher top-k exceeds the model vocabulary")
         if options.colab and self.parallel.sharded:
             raise ValueError("Colab validation uses one eager process")
+        if self.arm.adapter_rank and not (options.colab or self.paired):
+            raise ValueError("Adapter training requires a GPT-2 Colab run or paired OLMo 2 replicas")
         if options.fp16_dreams and (not learner.bfloat16 or self.parallel.device.type != "cuda"):
             raise ValueError("FP16 dream generation requires a BF16 CUDA learner")
         self.checkpoint_model = (install_adapter(learner, self.arm.adapter_rank, options.seed)
                                  if self.arm.adapter_rank else learner.network)
         self.params = [p for p in self.checkpoint_model.parameters() if p.requires_grad]
-        self.optimizer = torch.optim.Adam(self.params, lr=options.learning_rate)
+        self.optimizer = torch.optim.Adam(self.params, lr=options.learning_rate, foreach=False if self.paired else None)
         self.ema = FrozenTeacher(learner, tau=options.ema_tau) if self.arm.anchor == "ema" else None
         self.checkpoints = Checkpoints(output, self.parallel)
         self.loss_history = {"text": [0.0, 0], "dream": [0.0, 0]}
@@ -131,7 +135,7 @@ class Trainer:
     @property
     def live_fixed(self) -> bool:
         return self.arm.anchor == "fixed" and (
-            self.options.live_fixed_targets or self.options.colab and self.arm.schedule == "night"
+            self.options.live_fixed_targets or (self.options.colab or self.paired) and self.arm.schedule == "night"
         )
 
     @contextmanager
@@ -172,8 +176,9 @@ class Trainer:
                 torch.Generator(device=self.parallel.device).manual_seed(23) if self.options.colab
                 else generator(0, 0, "base", rank=self.parallel.rank, device=self.parallel.device)
             )
+            batch_size = min(64, self.options.generation_batch) if self.paired else self.options.generation_batch
             local = write_dreams(
-                writer, cfg.base_dreams, cfg.text_length, cfg.burn, rng, self.options.generation_batch,
+                writer, cfg.base_dreams, cfg.text_length, cfg.burn, rng, batch_size,
                 colab=self.options.colab,
             )
             samples = self.parallel.collect(local, cfg.base_dreams)
@@ -233,7 +238,7 @@ class Trainer:
         with self._timer(record, "t_targets"):
             top_k = self.protocol.top_k if self.arm.anchor == "fixed" and not self.live_fixed else None
             # Use the live teacher's per-rank shape when saving top-k targets.
-            scoring_batch = self.local_batch if top_k is not None else self.protocol.batch_size
+            scoring_batch = self.local_batch if top_k is not None or self.paired else self.protocol.batch_size
             health, targets = score_pool(writer, local, event.count, scoring_batch, top_k=top_k)
             key = str(event.stretch)
             record.pool_hashes[key] = tensor_sha256(tokens)
@@ -341,7 +346,8 @@ class Trainer:
     def run_day(self, night: int, base: KLReference, classifier: DreamClassifier, steps, samples) -> dict:
         start = perf_counter()
         if self.parallel.device.type == "cuda":
-            torch.cuda.reset_peak_memory_stats(self.parallel.device)
+            for device in self.parallel.devices:
+                torch.cuda.reset_peak_memory_stats(device)
         rng = DayRandomness.create(
             self.options.seed, night, self.parallel.device, self.parallel.rank,
             colab=self.options.colab, nightly=self.arm.schedule == "night",
@@ -375,6 +381,11 @@ class Trainer:
                 break
             pending.append(first_update)
         self._write_events(writer, pending, rng, record, classifier, samples, night)
+        check_targets = self.paired and teacher is not None and night == 1
+        if check_targets:
+            pool = next(iter(record.pools.values()))
+            check_rows = self.parallel.local(pool.tokens[:self.protocol.batch_size])
+            bedtime_targets = live_targets(self.learner, check_rows, self.protocol.top_k)
         for event in chain((first_update,), plan):
             if event.kind == "probe":
                 self._probe(record, day, event.mark)
@@ -386,6 +397,20 @@ class Trainer:
                 continue
             with self._timer(record, "t_text" if event.kind in ("text", "replay") else "t_dreams"):
                 loss, gradient = self._update(training_tokens, event, rng, record, teacher, night)
+            if check_targets and event.kind == "text":
+                fixed = live_targets(teacher, check_rows, self.protocol.top_k)
+                changed = (fixed.indices != bedtime_targets.indices).sum()
+                max_error = (fixed.values - bedtime_targets.values).abs().max()
+                changed_indices = self.parallel.reduce(changed).item()
+                max_error = self.parallel.reduce(max_error, dist.ReduceOp.MAX).item()
+                if changed_indices or max_error != 0:
+                    raise RuntimeError("The bedtime top-k targets changed after a learner update")
+                if self.parallel.primary:
+                    write_json(self.output / "target_check.json", {
+                        "night": night, "rows": self.protocol.batch_size, "top_k": self.protocol.top_k,
+                        "changed_indices": changed_indices, "max_probability_difference": max_error,
+                    })
+                check_targets = False
             key = "rem" if event.block else event.kind
             record.steps[key] += 1
             if event.block:
@@ -394,7 +419,7 @@ class Trainer:
             record.gradient_sum += gradient
             if self.parallel.primary:
                 steps.write(f"{night},{key},{event.stretch},{loss:.9g},{gradient:.9g}\n")
-                if self.archive is not None and key == "text":
+                if (self.archive is not None and key == "text") or self.paired:
                     steps.flush()
         self.optimizer.zero_grad(set_to_none=True)
         self._assert_budget(record, night)
@@ -412,14 +437,14 @@ class Trainer:
         self, night: int, day: Day, record: DayRecord, evaluation: dict, kl_bed: float, drift: float, elapsed: float,
     ) -> dict:
         cuda = self.parallel.device.type == "cuda"
-        allocated = torch.cuda.max_memory_allocated(self.parallel.device) if cuda else 0
-        reserved = torch.cuda.max_memory_reserved(self.parallel.device) if cuda else 0
         keys = ("t_text", "t_dreams", "t_gen", "t_probe", "t_targets", "t_held_ref", "t_writer", "t_eval")
         local = [*(record.timings[name] for name in keys), elapsed]
         maxima = self.parallel.reduce(torch.tensor(local, device=self.parallel.device, dtype=torch.float64), dist.ReduceOp.MAX)
         timing = dict(zip((*keys, "seconds"), maxima.tolist(), strict=True))
-        values = torch.tensor([[allocated, reserved]], device=self.parallel.device, dtype=torch.int64)
-        memory = self.parallel.collect(values, self.parallel.size).tolist()
+        peaks = [[torch.cuda.max_memory_allocated(d), torch.cuda.max_memory_reserved(d)] if cuda else [0, 0]
+                 for d in self.parallel.devices]
+        values = torch.tensor(peaks, device=self.parallel.device, dtype=torch.int64)
+        memory = self.parallel.collect(values, self.parallel.size * len(peaks)).tolist()
         counts = record.steps
         if self.options.record_batches and self.parallel.primary:
             directory = self.output / "batches"
