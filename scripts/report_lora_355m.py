@@ -34,7 +34,7 @@ def seconds(folder: Path) -> float:
     return sum(a["seconds"] for a in attempts)
 
 
-def development(study: Path, arm: str, selection: dict, official: dict, dev_anchor: dict) -> list[dict]:
+def development(study: Path, arm: str, selection: dict, official: dict, dev_anchor: dict, orders: list) -> list[dict]:
     """Recompute the independent rate decision from all 38-day development fits and their input fingerprints."""
     if read(study / "development" / arm / "selection.json") != selection:
         raise ValueError(f"Combined and independent rate locks differ for {arm}")
@@ -57,11 +57,12 @@ def development(study: Path, arm: str, selection: dict, official: dict, dev_anch
                 [row["night"] for row in history] != list(range(39)) or
                 score != mean(history[-1]["eval"][s]["ce"] for s in SUBJECTS)):
             raise ValueError(f"Development fit disagrees with the recorded protocol or score at {folder}")
+        check_schedule(folder, history, orders, ARMS[arm][1])
         fits.append({"rate": rate, "day38": score, "gpu_minutes": seconds(folder) / 60})
     return fits
 
 
-def check_official(folder: Path, records: list, orders: list, dreams: bool) -> list[dict]:
+def check_schedule(folder: Path, records: list, orders: list, dreams: bool) -> list[dict]:
     """Check every admission, real batch, practice step and generated pool against the archived protocol."""
     calendar = []
     required = ["text", "dream"] * 114 + ["block_dream"] * 160 if dreams else ["text"] * 114
@@ -75,9 +76,8 @@ def check_official(folder: Path, records: list, orders: list, dreams: bool) -> l
                 records[day]["day"]["pools"] != ([2048] if dreams else [])):
             raise ValueError(f"{folder} changed the dream schedule on day {day}")
         calendar.append({"day": day, "sources": dict(Counter(name for name, _ in trace["current_windows"]))})
-    if (len(calendar) != 38 or any(sum(day["sources"].values()) != 608 for day in calendar) or
-            not read(folder / "checkpoints/latest.json")["directory"].startswith("night-0038-")):
-        raise ValueError(f"Incomplete calendar or checkpoint at {folder}")
+    if len(calendar) != 38 or any(sum(day["sources"].values()) != 608 for day in calendar):
+        raise ValueError(f"Incomplete training calendar at {folder}")
     return calendar
 
 
@@ -140,8 +140,10 @@ def summarize(root: Path, reference: Path, reference_seconds: float):
             raise ValueError(f"Model, data, adapter or first-night samples differ at {folder}")
         costs[name] = resources(rows, seconds(folder), teacher[rank]["trainable_parameters"], dreams)
         costs[name]["whole_process_sampled_peak_gb"] = device[arm]["peak_mib"] * 2**20 / 1e9
-        calendar = check_official(folder, rows, audit["official_orders"], dreams)
-        tuning[arm] = development(studies[rank], arm, selected[arm], manifest, dev_anchor)
+        if not read(folder / "checkpoints/latest.json")["directory"].startswith("night-0038-"):
+            raise ValueError(f"Missing endpoint checkpoint at {folder}")
+        calendar = check_schedule(folder, rows, audit["official_orders"], dreams)
+        tuning[arm] = development(studies[rank], arm, selected[arm], manifest, dev_anchor, audit["development_orders"])
     endpoints = task_endpoints(tuple(records.values()))
     scores = {label: dict(zip(METHODS, values, strict=True)) for label, *values in endpoints}
     subjects = {}
@@ -309,6 +311,8 @@ def report(root: Path = REPO / "runs", reference: Path = REFERENCE, output: Path
     change = differences["rank16_gain_dreams"]
     text_change = differences["rank16_gain_text_only"]
     gap = dream16 - dense
+    fraction = abs(change / (dream8 - dense))
+    direction = "closed" if change >= 0 else "widened"
     wins = sum(s["dream_benefit_rank16"] > 0 for k, s in data["comparisons"].items() if k != "Five-subject mean")
     subject_wins = "all five subjects" if wins == 5 else f"{wins} of five subjects"
     costs = [data["resources"][name] for name in METHODS]
@@ -321,12 +325,15 @@ def report(root: Path = REPO / "runs", reference: Path = REFERENCE, output: Path
              p(f"On unseen passages after day 38, <b>rank-16 dreaming scored {dream16:.4f} and rank-16 text only "
                f"scored {text16:.4f}</b>. Lower loss means better predictions. The dreamer finished ahead on {subject_wins}, "
                f"and its average loss was <b>{abs(benefit):.4f} nats {lower_or_higher(benefit)}</b> than text only. "
-               f"At rank 8 the same comparison was {dream8:.4f} versus {text8:.4f}, a {text8-dream8:.4f}-nat benefit."),
+               f"At rank 8, dreaming lowered loss on all five, from {text8:.4f} to {dream8:.4f} on average "
+               f"(a {text8-dream8:.4f}-nat gain). Dreamers received "
+               "10,412 extra practice updates over the 38 days."),
              p(f"Doubling the rank brought the dreamer's loss {abs(change):.4f} nats {lower_or_higher(change)} and the "
                f"text-only learner's loss {abs(text_change):.4f} {lower_or_higher(text_change)}. The full-weight "
                f"dreamer still provides the reference at <b>{dense:.4f}</b>. Rank-16 dreaming finished {abs(gap):.4f} "
-               f"nats {'above' if gap >= 0 else 'below'} it. These are separately tuned learners on one official "
-               "sequence, with the same real passages presented in exactly the same order."),
+               f"nats {'above' if gap >= 0 else 'below'} it. Doubling the rank {direction} the rank-8 gap by "
+               f"<b>{fraction:.1%}</b>. These are separately tuned learners on one official sequence, with the same "
+               "real passages presented in exactly the same order."),
              Image(str(endpoint), width=490, height=490 * 3.65 / 8),
              table([["Day-38 loss", *SHORT], *[[s, *(f"{v:.4f}" for v in values)] for s, *values in endpoints]],
                    [125, 77, 71, 71, 77, 77], summary=True),
@@ -341,10 +348,9 @@ def report(root: Path = REPO / "runs", reference: Path = REFERENCE, output: Path
                              "11 days after its single lesson. Python, German and biomedical text all return later in the sequence.", note),
              PageBreak(), p("What did each learner acquire and keep?", head)]
     dutch = [data["subjects"][m]["dutch"] for m in METHODS]
-    story += [p(f"The last day of each subject's first teaching period gives each learner credit for what it learned "
-                f"before later subjects intervened. Rank-16 dreaming averaged <b>{first[3]:.4f}</b> at those five "
-                f"points, compared with <b>{first[4]:.4f}</b> for rank-16 text only. The corresponding rank-8 "
-                f"losses were {first[1]:.4f} and {first[2]:.4f}. The full-weight learner reached {first[0]:.4f}."),
+    story += [p(f"On the last day of each subject's first teaching period, loss averaged <b>{first[3]:.4f}</b> "
+                f"with rank-16 dreams and <b>{first[4]:.4f}</b> with text only. At rank 8 the same averages were "
+                f"{first[1]:.4f} and {first[2]:.4f}. Full-weight dreaming reached {first[0]:.4f}."),
               table([["Loss at end of first lessons", *SHORT],
                      *[[f"{label} (day {ENDS[s]})", *(f"{data['subjects'][m][s]['first_phase_end']:.3f}" for m in METHODS)]
                        for s, label in SUBJECTS.items()], ["Five-subject mean", *(f"{x:.3f}" for x in first)]],
@@ -367,6 +373,18 @@ def report(root: Path = REPO / "runs", reference: Path = REFERENCE, output: Path
                      ["Fraction of initial gain left", *(f"{d['gain_kept_at_day38'] / (d['pretrained'] - d['first_phase_end']):.0%}"
                                                          for d in dutch)]],
                     [145, 74, 66, 66, 74, 74])]
+    rank_effects = {label: data["comparisons"][label]["rank16_gain_dreams"] for label in SUBJECTS.values()}
+    first_subject, second_subject = sorted(rank_effects, key=lambda label: abs(rank_effects[label]), reverse=True)[:2]
+    story += [Spacer(1, 8),
+              p(f"The largest day-38 gains from doubling the dreamer's rank were in {first_subject} "
+                f"({rank_effects[first_subject]:.3f} nats) and {second_subject} ({rank_effects[second_subject]:.3f}). "
+                f"Most of the Dutch advantage was already present when teaching stopped. The wider dreamer started "
+                f"{dutch[1]['first_phase_end']-dutch[3]['first_phase_end']:.3f} nats ahead, then gave back "
+                f"{dutch[3]['change_since_first']:.3f} nats versus {dutch[1]['change_since_first']:.3f} at rank 8. "
+                f"Across subjects, its advantage was {first[1]-first[3]:.3f} at first acquisition and {change:.3f} at day 38."),
+              p(f"Text alone also learned more Dutch at rank 16 ({dutch[4]['first_phase_end']:.3f} versus "
+                f"{dutch[2]['first_phase_end']:.3f} at the last lesson). By day 38 that advantage had disappeared "
+                f"({dutch[4]['day38']:.3f} versus {dutch[2]['day38']:.3f}).")]
     cal = data["calendar"]
     blend = lambda day: ", ".join(f"{n} {SUBJECTS[s]}" for s, n in cal[day-1]["sources"].items())
     story += [PageBreak(), p("The same real lessons, with or without dreams", head),
@@ -395,8 +413,7 @@ def report(root: Path = REPO / "runs", reference: Path = REFERENCE, output: Path
                     [172, 69, 63, 63, 68, 68]),
               Spacer(1, 7), p(f"Doubling the rank doubled each adapter from 12 to 24 MiB, its two Adam moments from "
                 "24 to 48 MiB, and the extra bedtime copy from 12 to 24 MiB in the dreaming arms. Full-weight dreaming "
-                "used 1.32 GiB for trainable weights, 2.64 GiB for the moments and 1.32 GiB for its bedtime copy. "
-                f"The rank-16 dreamer used {costs[3]['gpu_minutes']:.1f} GPU-minutes on the official run."),
+                "used 1.32 GiB for trainable weights, 2.64 GiB for the moments and 1.32 GiB for its bedtime copy."),
               p("Worker time includes evaluation and checkpoints as well as the timed components. Adapter fits saved "
                 "nightly. The older full-weight clock includes container startup and exit and saved every sixth night. "
                 "Live tensors and reserved blocks are PyTorch nightly peaks. The last row is once-per-second driver "
@@ -410,6 +427,15 @@ def report(root: Path = REPO / "runs", reference: Path = REFERENCE, output: Path
     fits = [{row["rate"]: row for row in data["development"][arm]} for arm in ARMS]
     grid = sorted(set().union(*fits))
     chosen = [data["selection"][arm]["rate"] for arm in ARMS]
+    if chosen[:2] == chosen[2:]:
+        rate_comparison = (f"Both ranks independently selected <b>{decimal_rate(chosen[2])}</b> for dreaming and "
+                           f"<b>{decimal_rate(chosen[3])}</b> for text only. The rank comparison therefore holds step size fixed.")
+    else:
+        rate_comparison = (f"Dreaming and text only selected {decimal_rate(chosen[0])} and {decimal_rate(chosen[1])} at rank 8, "
+                           f"and {decimal_rate(chosen[2])} and {decimal_rate(chosen[3])} at rank 16.")
+    shared = [sorted(d.keys() & t.keys()) for d, t in ((fits[0], fits[1]), (fits[2], fits[3]))]
+    same_rate_wins = [sum(d[r]["day38"] < t[r]["day38"] for r in rates)
+                      for (d, t), rates in zip(((fits[0], fits[1]), (fits[2], fits[3])), shared, strict=True)]
     grid_rows = [["Adam learning rate", *SHORT[1:]]]
     for rate in grid:
         cells = []
@@ -421,22 +447,20 @@ def report(root: Path = REPO / "runs", reference: Path = REFERENCE, output: Path
         grid_rows.append([decimal_rate(rate), *cells])
     story += [table(grid_rows, [118, 96, 96, 96, 96]),
               Spacer(1, 5), p("Cells give development loss. An asterisk marks the winner within a column. A dash "
-                               "means the planned selection rule did not call for that trial. Full-weight dreaming "
-                               "used the archived rate of 0.00003.", note),
-              p(f"The selected rank-16 rates were <b>{decimal_rate(chosen[2])}</b> for dreaming and "
-                f"<b>{decimal_rate(chosen[3])}</b> for text only. Rank 8 used {decimal_rate(chosen[0])} and "
-                f"{decimal_rate(chosen[1])}. The official results compare the best tested version of each learner. "
+                               "means the planned selection rule did not call for that trial. At identical rates, "
+                               f"dreaming beat text only in {same_rate_wins[0]} of {len(shared[0])} development comparisons at "
+                               f"rank 8 and {same_rate_wins[1]} of {len(shared[1])} at rank 16. Full weights used 0.00003.", note),
+              p(f"{rate_comparison} Both text-only winners were the smallest rate tested. "
                 f"Calibration took {data['calibration_gpu_minutes_by_rank'][8]/60:.2f} GPU-hours at rank 8 and "
                 f"{data['calibration_gpu_minutes_by_rank'][16]/60:.2f} at rank 16, summed across fits. Restart and "
                 f"real-order checks took another {data['recovery_check_gpu_minutes_by_rank'][8]:.1f} and "
                 f"{data['recovery_check_gpu_minutes_by_rank'][16]:.1f} GPU-minutes, respectively."),
               p("What this says about scaling", sub)]
-    fraction = abs(change / (dream8 - dense))
-    direction = "closed" if change >= 0 else "widened"
-    story += [p(f"Moving from 0.89% to 1.77% as many trainable weights as GPT-2 {direction} the observed rank-8 "
-                f"dreamer's gap to full-weight dreaming by {fraction:.1%} of that gap. Each learner used the same "
-                "persistent adapter across all subjects. The size of its trainable state stayed fixed as the stream "
-                "grew. These measurements describe one model, one official seed and one subject order. A frontier-scale "
+    story += [p(f"The rank-8 and rank-16 learners updated 0.89% and 1.77% as many weights as full GPT-2. One "
+                "persistent adapter served every subject, so trainable storage stayed fixed as the stream grew. "
+                "Generating every token still used the full backbone. The measured rank-16 dreamer took "
+                f"{costs[3]['gpu_minutes']:.1f} L40S minutes versus {costs[0]['gpu_minutes']:.1f} for full weights. "
+                "These measurements describe one model, one official seed and one subject order. A frontier-scale "
                 "memory or retention claim would require measurements on a larger model."),
               p("Terms and verification", sub),
               p("<b>Token, passage and loss.</b> A token is one vocabulary item. A passage is a consecutive sequence "

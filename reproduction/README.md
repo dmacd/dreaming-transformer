@@ -57,7 +57,7 @@ For a fresh CITB campaign, create a separate training directory, for example wit
 | Source to obtain | Stored size | When it is needed |
 | --- | ---: | --- |
 | `openai-community/gpt2` at `607a30d783dfa663caf39e06633721c8d4cfcd7e` | 0.51 GiB | 124M scaling, CITB and OAKS |
-| `openai-community/gpt2-medium` at `6dcaa7a952f72f9298047fd5137cd6e4f05f41da` | 1.42 GiB | 355M scaling, replay, OSFT and rank-8 and rank-16 adapters |
+| `openai-community/gpt2-medium` at `6dcaa7a952f72f9298047fd5137cd6e4f05f41da` | 1.42 GiB | 355M scaling, replay, OSFT, and adapter studies at ranks 8 and 16 |
 | `allenai/OLMo-2-1124-7B` at `7df9a82518afdecae4e8c026b27adccc8c1f0032` | 27.20 GiB | 7B studies |
 | `Qwen/Qwen2.5-0.5B-Instruct` at `7ae557604adf67be50417f59c2c2f167def9a775` | 0.93 GiB | OAKS and TRACE |
 | `EleutherAI/pythia-1.4b` at `fedc38a16eea3bd36a96b906d78d11d2ce18ed79` | 2.73 GiB | Additional precision diagnostics |

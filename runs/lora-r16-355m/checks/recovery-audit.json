@@ -1,0 +1,14 @@
+{
+  "continuous_and_resumed_night": 2,
+  "identical_science": [
+    "eval",
+    "drift",
+    "kl_bed",
+    "losses",
+    "dream_hashes",
+    "held_hash",
+    "grad_norm_mean"
+  ],
+  "identical_adapter_and_adam_tensors": true,
+  "real_order_verified": true
+}

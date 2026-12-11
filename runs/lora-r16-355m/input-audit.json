@@ -1,0 +1,328 @@
+{
+  "development_unique_training_pool": 24320,
+  "development_unique_evaluation": 1024,
+  "development_official_exact_overlap": 0,
+  "development_internal_exact_overlap": 0,
+  "archived": {
+    "admitted_rows": 23104,
+    "unique_full_token_sequences": 23104,
+    "exact_train_eval_overlap_by_set": {
+      "c4": 0,
+      "code": 0,
+      "dutch": 0,
+      "french": 0,
+      "german": 0,
+      "pile": 0,
+      "pubmed": 0,
+      "web": 0
+    }
+  },
+  "development_orders": [
+    {
+      "admissions": "5415c77c199d15dd72bb8164afaac7b57921bd86c5085b4cb9ac001836e23ea4",
+      "real_minibatches": "81e0da652fe2bfb61f7aadd9fafff48a4eb72ff537a61e4a99d17721dba3b7f9"
+    },
+    {
+      "admissions": "e9405d1f5d5adc631d3a4cc014a9b8b93549f9f3a92c320bbd637acd95c08c82",
+      "real_minibatches": "aa051c28fd25d66447ea29bc69018f223f72e6ee0d057a25265ffa3a2ce97052"
+    },
+    {
+      "admissions": "5dfc454b0f4c592185aa9dea897b9dbfe8cefa3f8534eaf912662af3b2ee26a2",
+      "real_minibatches": "3bfa6509a2cec3502dbbdcc34b3714c039a9647c4aea78f5a4fb8d778717b645"
+    },
+    {
+      "admissions": "91442d4d2ed12bdd312741bd6de2dadcf3e15c10e0b2ffdabed72683c5d06236",
+      "real_minibatches": "61b626d7cd2284a4c6f367ae261e214277fcd12beef5e4db84f6cb8dac6f4e23"
+    },
+    {
+      "admissions": "9c95408fb2122324ac7d1e7df07dcc366946a0750bc8d1dc8726ad66552db0a7",
+      "real_minibatches": "97668ff4452499b4fff433ba7e040d540ed496f88bd353918fc62c2df0defc66"
+    },
+    {
+      "admissions": "85099ba83b0b10dc4db5b46a248033ca9f95666c8df49a2874d608ab385b06a9",
+      "real_minibatches": "53cf02312e12b0313b4d96b9c91bd2c9f1572448c0b49c5c4da63933eea6d50f"
+    },
+    {
+      "admissions": "b066d83aa675eed1df28a62b4c47c3a466e45a87a6f6ddb6f07afe9202e98117",
+      "real_minibatches": "f2ccbc02e097ce858d08b9e961b822caeabaf551ce45e88a4ff9290216dfe990"
+    },
+    {
+      "admissions": "c5b316e54a489a80f9df786a0b66b4dbc83f79ba58a704a4c6878f2f3216b762",
+      "real_minibatches": "d9922dc0197415c04e63386fbf45bf0516009f5b84c471d4be440b73027fdfbe"
+    },
+    {
+      "admissions": "92c20f60eb5a6f16ba6c805fe76e64cfdbf8d1b9e40273e86c6a834d11a5757d",
+      "real_minibatches": "23670e0936e90251f85bf24c58468801fc40403c507fc4309a7afc221d8f3eb7"
+    },
+    {
+      "admissions": "a9e35beda2018897a6ce1588d768df7b31a0b28bfe07d1ed670d292ed6903d7b",
+      "real_minibatches": "334f6ab11257d3a9c0a2b28561353f95d1f1892676c3444af110907859943359"
+    },
+    {
+      "admissions": "9bddd4f8f0c1c800d8daa050d06cc84e355cf23215cd9aba23a1a8898b81ed95",
+      "real_minibatches": "869b848f32056e468d88f4478e7d7713ee6b3b3c91e693106a8075c05365b987"
+    },
+    {
+      "admissions": "a1c9c23418002b044fcc330a9f180777fb0618483b030a02f77d94e9aa40a1dc",
+      "real_minibatches": "94e0f11fb8dd5350533fa19667060ef9ed95ccc8cb801a617607009b6b7e8911"
+    },
+    {
+      "admissions": "0be162540fcd085bd578274244c4beaaee860dd4e957562a233139248545abbe",
+      "real_minibatches": "dd829ba29517de24d47697b1724ca290543e9974d5ea98910b4e22ffb692439c"
+    },
+    {
+      "admissions": "6720e98887ba59944c2f1432f9b1dcf9c6af80b91adbd42fc3db1470f1bb0af5",
+      "real_minibatches": "5fdacb9e0d214ef5f2084321709f5b47b3b0dd69a3b1745511c808544c6eea83"
+    },
+    {
+      "admissions": "9826e3c1091887b7c209fddfa8067212bb9f8e9574ff5a85c0ed315f76d173a7",
+      "real_minibatches": "1edde9143d85c421b5089288d83ae74bdae252de69e8ba0a9859fd144399f3dd"
+    },
+    {
+      "admissions": "8cb7440dd0de2138b30bf3d570b7f41017d40a7ec5559d379e450ebb1eeef008",
+      "real_minibatches": "8a67fa724047e42fd8594227362867bf3398f01176ac95cae2c163e062e17060"
+    },
+    {
+      "admissions": "3d23f20334f40085da2eb1bb436b3cfe8a39c57b6f3a20da877601341349c5dc",
+      "real_minibatches": "c24c32640ce07c011d63c4c10cfc484fe6e97134bd16e2dafdb9a11cd3c0b6f4"
+    },
+    {
+      "admissions": "003625dd3f43a0f983b38c1ada914dcc3b1b34201cc03394abb577423587684a",
+      "real_minibatches": "23b6fb1b6c5a4a45df7866e3c46946e09696d197f57f69fc997e8411e760d093"
+    },
+    {
+      "admissions": "bc661e55fa6cde86d48e80b3fccc8ace7aef8d11e7be0d0683ea3c3e376768a6",
+      "real_minibatches": "724adaf87d0a208316c56eae22fedcc5b9078066b98a0b4c250812ef97a132c7"
+    },
+    {
+      "admissions": "e1a3a28e905af745419bdd4177f218eab091253f5abb31960313ffc6a06cf62b",
+      "real_minibatches": "137d64aeac81e11b859eaa9cf59fd1f7e34f9c890cb461fefebc8a348415f738"
+    },
+    {
+      "admissions": "3f8c298199a8fa1e2a0cb15f2265c4b6ab6db2bcfb23c7a20069af18631f1efc",
+      "real_minibatches": "43bd7506c15567598bddaa24398a17acc97972d72e3e32758c88f21efa83e58c"
+    },
+    {
+      "admissions": "870923cb58204cad3625ea208f37b8015ec508626c50c85e6104352713c61a78",
+      "real_minibatches": "d1e64f99bb02cc067048851174fb0496da3db860ddfb9460fbabb20b6c5d5104"
+    },
+    {
+      "admissions": "3e7e6ac97da554a68f6b03c9dbb8708be4f153bd39f8c8b05e009976cd56459d",
+      "real_minibatches": "d0d8e861b6a2803e91df5f87a656f4efad7c70b23eb5ca22fbe67ffbc059c705"
+    },
+    {
+      "admissions": "11ab778c22d4c83d44429a45039e914933dbe1d8a5a9ba533a9880abea214cd5",
+      "real_minibatches": "ce616f4e4948b5cb68dd625340a836608a0e595c41271627961ce58a9c8f8b8d"
+    },
+    {
+      "admissions": "7656ae78c0aa2d0634e9475ed50df4417cb68448c33cb7d9609bb6489a8d0c19",
+      "real_minibatches": "d1d83d73d4029a17efcfee03daa705dbad04ad9bc7063a58ae35cea7931c35b4"
+    },
+    {
+      "admissions": "9bb4501c233deb3fcde8eeb51b31cf0df67afa3b4b13acba64332b9ef25e8d7c",
+      "real_minibatches": "c08c54fb43d2de1ce6a245c46b42b0f3c9f37cb1ab433771d561a1a0ad5c73ff"
+    },
+    {
+      "admissions": "bfd425f8bf80fb17a442b59d5270c0cb08ec91e4fda4b9e2ce45e2dc7018ea12",
+      "real_minibatches": "0eed2f33f3c3a03d5213a8f3a227500ce8b72e26e84f50a84b32ef80ec1c4288"
+    },
+    {
+      "admissions": "8ca420f1e82f949a7386fb5edc4905d084f84a6a114ccabd72a1d09f5638adec",
+      "real_minibatches": "3e406baa37b38b71d4c84a000515b2f9bc0884ca89733dbc3da6c6d0bb42a43a"
+    },
+    {
+      "admissions": "4f0e43455eecf8bb0bb5dbe63024ccfbe9491d0e35897880cde16900fa2d63d3",
+      "real_minibatches": "a655751ad3da3ef5c886a57b3f54d69198c9f80d0a23178040ad4fbad9495c71"
+    },
+    {
+      "admissions": "944804906f604c2fe6bbf7b2a538c4162de6589eeca32b3087592501b94ad269",
+      "real_minibatches": "9d31a73b9b2602ae4221d1c59e0acaac79d72386ff9122defa72da201802dd23"
+    },
+    {
+      "admissions": "69e70120ecefe24c2814e5667755eeed0b78b59c6c3d3e7268065f2056f4a723",
+      "real_minibatches": "45919cdf84e68d1b4e3e240a0227659024a4bd77aede564b403b5fe56b7199fc"
+    },
+    {
+      "admissions": "3de64d47486885a8e388ee934943ba4a47d4bf87757b0921ac59a06db893f892",
+      "real_minibatches": "8dfe87b9781bc796b8fa933e6f3ab3a4c3fa752fb3e1dca1a9d6a05a67c771aa"
+    },
+    {
+      "admissions": "5fd36fd1bd514eb9a8c89f84d213a88b7bb7e7691c3cbe75e442d761a6836c2a",
+      "real_minibatches": "ff82437340afde5daa043c4c927c62f59cac2182e4fe29f0ffc0c7135618da60"
+    },
+    {
+      "admissions": "b6daeef8cfb6a6dccbe423e1e0df5a2ca4f7a809cf80a62e7645a7d987fca008",
+      "real_minibatches": "ff6d47efaeb33fe90ccd58bcd8d3fcf6c09bd80de73b1535f8a1f30533aa1524"
+    },
+    {
+      "admissions": "cc088f977a09893a86cc0e5a8c92f2a2147ca67b28a98d66920b2f11dc780145",
+      "real_minibatches": "46505732218e0ebecc37e44ee26fd0df90ff7753ddedc394bcf9ff6f9ce0a136"
+    },
+    {
+      "admissions": "9f7deffa466edac84f58898aad55f597913aef3557e610bef2dfaa7b3239f030",
+      "real_minibatches": "f15c032bcd927870795fb7fff3350eed1e3ae7dd24f91876627c8b47367f5979"
+    },
+    {
+      "admissions": "a6752ca9c35e5cbbca92f146725f7e3bde1d24a4ee7510e98deb9fbc4c8bd664",
+      "real_minibatches": "a42263adffed1f6ed5850bf0d530d7b0b9527ca7eee7b64c48e6bcf1918b3f0d"
+    },
+    {
+      "admissions": "56c5d0bb43473b9db47f4276b0bed77e1c392c73360b0345266bfc2a04c5bee2",
+      "real_minibatches": "705b4c88be0a495f6f2a5c91a4e2b1a2c178fdda50a5e6fbe685f37b0d4d479e"
+    }
+  ],
+  "official_orders": [
+    {
+      "admissions": "3c7052a539ae12624a3a0034464b87b7087331475a83a29296ee3b9520865e4f",
+      "real_minibatches": "caab7efd1d7e27dcde6b99a08e672de09eac092f086aa91d853a279e95113a85"
+    },
+    {
+      "admissions": "16cd237965ab104f43e5d8aa56f03034c82e2a9c7c8f1575116cd2ce787ac9ad",
+      "real_minibatches": "34555279a1acb8f779e684812acdf6d504daacb4a13ad62fb63cbc8617175a0b"
+    },
+    {
+      "admissions": "7bb8d7862460b0d851ae3a44192a99c8b90456732994e536a37c08ec08de7569",
+      "real_minibatches": "57df6a02d08c2e0cf774897ad88a013ef66661c2abf8460bb5270da4469dffe9"
+    },
+    {
+      "admissions": "1f8f054ba60941e353412f3cc5b6c2a1bf8b7e00d9d83c6fccf43a4548c346f8",
+      "real_minibatches": "d60ca9b0147b0a47e40accb54e0d13ecac08a6a732b67ef28aa17c6fa879862e"
+    },
+    {
+      "admissions": "39b42a7e3599428ce5270b63dcd4bfd83a76a3ac76afce73790f2faaee1e23c8",
+      "real_minibatches": "be2e8ffad461798ed84a5d58d8dad2acc4ab01d531affdd752682187d94a25d1"
+    },
+    {
+      "admissions": "0e43482865097ad4c1c7338c96272aac1274573b123941d0a36d8d18ec470309",
+      "real_minibatches": "6ab1fd918220e3bf4e748ca8d0744e79ed93f7149fb70aaf2a17a6daa3a891e0"
+    },
+    {
+      "admissions": "eb7bf265e714a4a1a2837e35b484f8a8de75e362b642a7fe406bd6555d45c532",
+      "real_minibatches": "698ec808e6732dba9c989d8e454889e05d3db19a4c35e8aa5184ae92c092b1ef"
+    },
+    {
+      "admissions": "e6e56a79e71891449fb877033ffc889ae2ae32cdd2300309aaf6287ef8bb51ac",
+      "real_minibatches": "012268e19dcb00ca4e8d3ebf4079de96a51de29fb06dd6b2fca34d16b571864c"
+    },
+    {
+      "admissions": "837fe33ee1e1f359c1050f1dce45bce4c7026e64608b4bda743c03468ae48767",
+      "real_minibatches": "1259df9df7109052e99b958da1ee75efa2469d9b304d750c8efb061829609a48"
+    },
+    {
+      "admissions": "3f954792395af7007db47db530978fe5150c0cb0b41d00b7b84cadc25a08f655",
+      "real_minibatches": "cd6ac73ac42ef2e01e7d8b193a03617224bb048607ff0d840d4120ffd8afe215"
+    },
+    {
+      "admissions": "e4370c7c220c788d8d1eb89e4db6927af3053b79b59e0c48e76a854b34281480",
+      "real_minibatches": "8b3d957f88d2a2608b3b7946f79fef313956ca950702ada8958720654e8da877"
+    },
+    {
+      "admissions": "e5c125f83aa0c0e02c2079134c39fea7f51f23cdfce1508d122a02c9ee203a20",
+      "real_minibatches": "9bcf3cb18a2a845d6e2676d279cc15f6eaf1cf11549cfbdea9c88e518ea34f38"
+    },
+    {
+      "admissions": "5bd16eaf2dd311bd778252ac7a99d6f15b257f706c3fc451473a9e04c3f9c184",
+      "real_minibatches": "a4f4a9af0db338bedd2f9c146bc8bf48e6f5a854c9db6ba6d4d11c45e83032e3"
+    },
+    {
+      "admissions": "af8181a66aaebcea39e589a3a9d91d8556b679bfa187e035484a50e718e646fe",
+      "real_minibatches": "0bb82b22bb595b42261cf37ecc583553634c0ea7e3931356eec6fd3a493c606e"
+    },
+    {
+      "admissions": "c86e08172e7a5fab4adc4de0f15cf83c3552a1a25371ee7375713d6f057ff096",
+      "real_minibatches": "934cf2038481580b268f69ebb820c1b3b56174909aee1988519f0e6ab35a7aa4"
+    },
+    {
+      "admissions": "6ad0e9222c17e7dc2f4beeb2ef813de834f023c5462442afd200ec68f97fc91a",
+      "real_minibatches": "9c076673dae396ce010e2141c6b6a23afdb0e884e34b028c28b506579ff56e93"
+    },
+    {
+      "admissions": "0c356d7deebe70815f2bc74f971ffd3c21fa97d6e5af3af7795abd648470356b",
+      "real_minibatches": "2217c4dfdbba7cc5082120c8024d49a2c8c673709bae0aaecfe6344704ee7a18"
+    },
+    {
+      "admissions": "f14671e23969ff5290dcec90728a569299da254f67e759126a8b563e2cae3bd9",
+      "real_minibatches": "1df99f7acd5062d7b8ce64ac95fa46ecebc2f5c9af38cdc73442a27b89c6cf52"
+    },
+    {
+      "admissions": "27a92943d7589f70fcd5fb8bf0debf0d24f50f226386dfff2a5b2937fea8f445",
+      "real_minibatches": "71287befe095a3c2badba22cb1e83a33256605ce618ced5c7913b6a0787e3204"
+    },
+    {
+      "admissions": "68b7c2959bd990ea8f1724f7092a6364b789239b236ac3b92059d759ea6fea95",
+      "real_minibatches": "a22fbedb7e47bb7029d8f160b8a059f671970339aa2e1f7b6029d732925b2389"
+    },
+    {
+      "admissions": "dc9821229ad6c7850881a68cf9ba1e6f2e8f5f0284a27ebecef993352ddb2faa",
+      "real_minibatches": "840afe946a751e3d6c870622514e123997ffca482f86f192f2dce093064362a6"
+    },
+    {
+      "admissions": "dcf780f74a4d39e2c768985b5e776ddfa6c2dbb1329206f8df7d82c4212275dc",
+      "real_minibatches": "880b5c2524a283408d535743824b9db9e00a75e3cf0d0656a00a5448dccaf827"
+    },
+    {
+      "admissions": "6e76c9c8e66a18807838f02b6287d9ef1c54c012f330f65d5c13da3278eb6d9d",
+      "real_minibatches": "6f6999f4faa0676af30722d8e3667ec2435a1b22ec5c2ee4ccd1d7e3899319a3"
+    },
+    {
+      "admissions": "e345324cd1f271884ea92c4d167250b30dcd9572be1840c283559768ca50f1ab",
+      "real_minibatches": "2db899393662d13275a1f58cf06f1259e3a0ee1d712acefb5c335ab90a5b5125"
+    },
+    {
+      "admissions": "030fff2985c2b150987a359065294249e33e2b5b7ede13a02de460b98e253379",
+      "real_minibatches": "177c17c7c830040b5a2eccc970a541420b3546d2d1e4416b0aa5cccc45db76ae"
+    },
+    {
+      "admissions": "bf5e82f876b0fc4cbc1b8daae1a0babe31ea290daedcab6b1e4d4b0d1d1d45d5",
+      "real_minibatches": "6ad991a1472c400521b602ccc0284c97ca9ca0da5fb19b4a46eefb70873dd698"
+    },
+    {
+      "admissions": "6b4b8b0c14d1b137c92874a98e48a6f26b9839519aa1de4fb630470924860814",
+      "real_minibatches": "6963d7403c820755b03537045f56c0ce068325aa3e25f00372f96c49c68e06a7"
+    },
+    {
+      "admissions": "088bc1f470def151df4ad123ddbc888561843b6c96c547720ae5bbb15901506b",
+      "real_minibatches": "de097bca7ac1ce9eea52a007fea64132f099f0b522e7e567f930a6f7a9c90b3d"
+    },
+    {
+      "admissions": "e89aaa8a8bbdeea46b5259ff92a457de2b895cfc895e455dd310f4fa8f7505bb",
+      "real_minibatches": "00e9ea99c6be4df71a6f4e4c4637c3e0355e7211115f7da60ad0e2b238537d6b"
+    },
+    {
+      "admissions": "d72c062b93d116996f27026264dee995e1ee3a8bfaa77d64da601007956dcbb2",
+      "real_minibatches": "5479c3bdbc006ce61583b9ce0553938f081aed11f0a43143bfa9c176829d6557"
+    },
+    {
+      "admissions": "f6556be8ad627ca2abadc61d9d9c99cd193378b7824a83ad156c9ba0e87c8ed4",
+      "real_minibatches": "bf7de081c9bd965c05323ae0d407977f21beaf5f7ba65c80f221d78ea9711851"
+    },
+    {
+      "admissions": "306cb0376d686f4dd4a3c350fb7db8fd42c71f6c6ddf3c5116247954804f15cb",
+      "real_minibatches": "7c9a5a4b731a247b6c98bfe4378774ec54f40c2b282f1a7106a9ae782823275c"
+    },
+    {
+      "admissions": "be4901656b67f8ea15036347887434868e87d0188a6e6a703f992c0323d87270",
+      "real_minibatches": "1ea8c29041a7161861b7c7731bc15b69198b4aae17814ffd5471942e600ef415"
+    },
+    {
+      "admissions": "7884eafe1cd98702435f383c0220214417d617f6a6b7e9a293a7796f9d68d9af",
+      "real_minibatches": "11d4e301ec74721cb93826fced2af5a9386fdcc1868535239b2bfd7cd881b2e1"
+    },
+    {
+      "admissions": "184a213fe4ef969fc0267bacba812104f095fe00d05dab7db9405823ff0a06c0",
+      "real_minibatches": "d6ec4a075a18b15666c57a85c1c553efef1c8fb01a1f68cc111130705996bf24"
+    },
+    {
+      "admissions": "80acb35f5a2eac82d784e9030c67ec64c2eab61b9ca4e7b0187037c544653a11",
+      "real_minibatches": "b823508310e1841691cecae06e7592c3994f802b1d3781c14b71520c87f37a0e"
+    },
+    {
+      "admissions": "ae1bf226c7b7cb0d478d5cca2628923538d1813640b34c4392ad5d67801ddb82",
+      "real_minibatches": "88990609a329d11044e250fbcc5d970ff78f062d2a01bc0e449755bb93f22d70"
+    },
+    {
+      "admissions": "1613b98564134d6991866396baca57aac57bad627523bc7f96850260bb84459f",
+      "real_minibatches": "b0cb570ebf7ac316a582ad5960ac83423595cbe594ba5841bcfe677ede3d238f"
+    }
+  ]
+}

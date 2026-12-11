@@ -1,0 +1,9 @@
+[
+  {
+    "start_utc": "2026-12-11T01:39:01.398239+00:00",
+    "until": 38,
+    "seconds": 3350.339439961128,
+    "exit_code": 0,
+    "gpu": "GPU-a885cca8-0a6e-83ed-bcc3-c7cfaa7709bf"
+  }
+]

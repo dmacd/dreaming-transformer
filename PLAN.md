@@ -1,8 +1,12 @@
 # Research roadmap
 
-## Rank-16 GPT-2 medium comparison
+## Rank-16 GPT-2 medium comparison is complete
 
-Extend the existing 38-day adapter report with rank-16 dreaming and rank-16 text-only training. Both use the exact rank-8 development and official passages, identical real minibatches, and one persistent adapter across all 24 blocks. Alpha equals rank in both studies. The initial four rates for each method run concurrently on eight free L40S cards after the teacher, input and recovery checks. Each method independently tests its prescribed boundary rate if needed, locks its own development winner, and starts its seed-0 official fit. Compare all five methods on endpoint loss, first acquisition, subsequent forgetting, GPU time and memory. [Existing report](docs/lora-r8-355m/report.pdf) · [Campaign driver](scripts/run_lora_355m.py)
+Rank-16 dreaming finished at **3.1031 nats per token**, ahead of rank-16 text only at **3.2406** on all five subjects. Doubling the rank improved the dreamer's day-38 mean by 0.0323 nats and closed 13.9% of the rank-8 gap to the full-weight dreamer (2.9033). Both ranks independently selected 0.0001 for dreaming and 0.00001 for text only. All five learners received the same 23,104 distinct passages in the same 4,332 real minibatches. [Five-way report](docs/lora-r8-355m/report.pdf) · [Final losses](docs/lora-r8-355m/endpoint.png) · [Daily trajectories](docs/lora-r8-355m/learning-curves.png)
+
+Dutch and German contributed the largest improvements over rank-8 dreaming. On Dutch, the rank-16 dreamer gained 0.905 nats during the lessons and retained 0.488 after 18 days without new Dutch. Rank 8 gained 0.822 and retained 0.418. Their absolute losses rose by 0.417 and 0.404 after the switch, so the wider dreamer's advantage came chiefly from stronger acquisition. Rank-16 dreaming took 54.83 L40S minutes, compared with 54.46 at rank 8, 20.66 for rank-16 text only and 60.74 for full-weight dreaming. The adapter doubled from 12 to 24 MiB and peak live dreaming tensors went from 18.21 to 18.27 GB. [Daily losses and arrival counts](docs/lora-r8-355m/daily-losses.csv) · [Measurements and GPU clocks](docs/lora-r8-355m/results.json)
+
+The nine new calibration fits took 5.43 GPU-hours across independent L40S cards. The official comparison used seed 0, with an unchanged effective adapter scale and one persistent adapter across all 38 days. Nightly batch traces, rate scores, restart checks, timings and device samples are archived with the runs. The remaining scaling question is whether the small trainable state and observed retention gain carry over to a larger backbone. [Rank-16 evidence](runs/lora-r16-355m) · [Study driver](scripts/run_lora_355m.py) · [Report generator](scripts/report_lora_355m.py)
 
 ## Measurement archive
 

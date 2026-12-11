@@ -6,32 +6,44 @@
     "Python": {
       "Full-weight dreams": 1.740937501192093,
       "Rank-8 dreams": 1.7231812626123428,
-      "Rank-8 text only": 1.9216651767492294
+      "Rank-8 text only": 1.9216651767492294,
+      "Rank-16 dreams": 1.71934175491333,
+      "Rank-16 text only": 1.8200159519910812
     },
     "German": {
       "Full-weight dreams": 2.8780715465545654,
       "Rank-8 dreams": 3.2366230487823486,
-      "Rank-8 text only": 3.4066713452339172
+      "Rank-8 text only": 3.4066713452339172,
+      "Rank-16 dreams": 3.1689972281455994,
+      "Rank-16 text only": 3.3771520853042603
     },
     "Dutch": {
       "Full-weight dreams": 3.515968471765518,
       "Rank-8 dreams": 4.244482576847076,
-      "Rank-8 text only": 4.457488238811493
+      "Rank-8 text only": 4.457488238811493,
+      "Rank-16 dreams": 4.174509882926941,
+      "Rank-16 text only": 4.469916224479675
     },
     "Biomedical abstracts": {
       "Full-weight dreams": 2.9434955716133118,
       "Rank-8 dreams": 2.8865959346294403,
-      "Rank-8 text only": 2.909851610660553
+      "Rank-8 text only": 2.909851610660553,
+      "Rank-16 dreams": 2.890686333179474,
+      "Rank-16 text only": 2.9123572409152985
     },
     "French": {
       "Full-weight dreams": 3.4379119873046875,
       "Rank-8 dreams": 3.585851639509201,
-      "Rank-8 text only": 3.6157509982585907
+      "Rank-8 text only": 3.6157509982585907,
+      "Rank-16 dreams": 3.5617678463459015,
+      "Rank-16 text only": 3.6237122416496277
     },
     "Five-subject mean": {
       "Full-weight dreams": 2.9032770156860352,
       "Rank-8 dreams": 3.1353468924760817,
-      "Rank-8 text only": 3.2622854739427565
+      "Rank-8 text only": 3.2622854739427565,
+      "Rank-16 dreams": 3.1030606091022492,
+      "Rank-16 text only": 3.2406307488679884
     }
   },
   "subjects": {
@@ -41,35 +53,40 @@
         "first_phase_day": 6,
         "first_phase_end": 1.7263523489236832,
         "day38": 1.740937501192093,
-        "change_since_first": 0.014585152268409729
+        "change_since_first": 0.014585152268409729,
+        "gain_kept_at_day38": 0.962887316942215
       },
       "german": {
         "pretrained": 3.656212419271469,
         "first_phase_day": 12,
         "first_phase_end": 2.9285131990909576,
         "day38": 2.8780715465545654,
-        "change_since_first": -0.05044165253639221
+        "change_since_first": -0.05044165253639221,
+        "gain_kept_at_day38": 0.7781408727169037
       },
       "dutch": {
         "pretrained": 4.662443935871124,
         "first_phase_day": 20,
         "first_phase_end": 3.31179416179657,
         "day38": 3.515968471765518,
-        "change_since_first": 0.20417430996894836
+        "change_since_first": 0.20417430996894836,
+        "gain_kept_at_day38": 1.146475464105606
       },
       "pubmed": {
         "pretrained": 2.9877471923828125,
         "first_phase_day": 26,
         "first_phase_end": 2.9489360451698303,
         "day38": 2.9434955716133118,
-        "change_since_first": -0.005440473556518555
+        "change_since_first": -0.005440473556518555,
+        "gain_kept_at_day38": 0.04425162076950073
       },
       "french": {
         "pretrained": 3.778254449367523,
         "first_phase_day": 27,
         "first_phase_end": 3.394416719675064,
         "day38": 3.4379119873046875,
-        "change_since_first": 0.04349526762962341
+        "change_since_first": 0.04349526762962341,
+        "gain_kept_at_day38": 0.3403424620628357
       }
     },
     "Rank-8 dreams": {
@@ -78,35 +95,40 @@
         "first_phase_day": 6,
         "first_phase_end": 1.7248196601867676,
         "day38": 1.7231812626123428,
-        "change_since_first": -0.0016383975744247437
+        "change_since_first": -0.0016383975744247437,
+        "gain_kept_at_day38": 0.980643555521965
       },
       "german": {
         "pretrained": 3.656212419271469,
         "first_phase_day": 12,
         "first_phase_end": 3.2599204182624817,
         "day38": 3.2366230487823486,
-        "change_since_first": -0.023297369480133057
+        "change_since_first": -0.023297369480133057,
+        "gain_kept_at_day38": 0.4195893704891205
       },
       "dutch": {
         "pretrained": 4.662443935871124,
         "first_phase_day": 20,
         "first_phase_end": 3.8400550484657288,
         "day38": 4.244482576847076,
-        "change_since_first": 0.40442752838134766
+        "change_since_first": 0.40442752838134766,
+        "gain_kept_at_day38": 0.41796135902404785
       },
       "pubmed": {
         "pretrained": 2.9877471923828125,
         "first_phase_day": 26,
         "first_phase_end": 2.8717692494392395,
         "day38": 2.8865959346294403,
-        "change_since_first": 0.014826685190200806
+        "change_since_first": 0.014826685190200806,
+        "gain_kept_at_day38": 0.10115125775337219
       },
       "french": {
         "pretrained": 3.778254449367523,
         "first_phase_day": 27,
         "first_phase_end": 3.4948503375053406,
         "day38": 3.585851639509201,
-        "change_since_first": 0.09100130200386047
+        "change_since_first": 0.09100130200386047,
+        "gain_kept_at_day38": 0.19240280985832214
       }
     },
     "Rank-8 text only": {
@@ -115,36 +137,169 @@
         "first_phase_day": 6,
         "first_phase_end": 2.2616433650255203,
         "day38": 1.9216651767492294,
-        "change_since_first": -0.3399781882762909
+        "change_since_first": -0.3399781882762909,
+        "gain_kept_at_day38": 0.7821596413850784
       },
       "german": {
         "pretrained": 3.656212419271469,
         "first_phase_day": 12,
         "first_phase_end": 3.4468860924243927,
         "day38": 3.4066713452339172,
-        "change_since_first": -0.040214747190475464
+        "change_since_first": -0.040214747190475464,
+        "gain_kept_at_day38": 0.24954107403755188
       },
       "dutch": {
         "pretrained": 4.662443935871124,
         "first_phase_day": 20,
         "first_phase_end": 4.3342742919921875,
         "day38": 4.457488238811493,
-        "change_since_first": 0.12321394681930542
+        "change_since_first": 0.12321394681930542,
+        "gain_kept_at_day38": 0.20495569705963135
       },
       "pubmed": {
         "pretrained": 2.9877471923828125,
         "first_phase_day": 26,
         "first_phase_end": 2.875944823026657,
         "day38": 2.909851610660553,
-        "change_since_first": 0.033906787633895874
+        "change_since_first": 0.033906787633895874,
+        "gain_kept_at_day38": 0.07789558172225952
       },
       "french": {
         "pretrained": 3.778254449367523,
         "first_phase_day": 27,
         "first_phase_end": 3.580298274755478,
         "day38": 3.6157509982585907,
-        "change_since_first": 0.03545272350311279
+        "change_since_first": 0.03545272350311279,
+        "gain_kept_at_day38": 0.1625034511089325
       }
+    },
+    "Rank-16 dreams": {
+      "code": {
+        "pretrained": 2.703824818134308,
+        "first_phase_day": 6,
+        "first_phase_end": 1.7321706116199493,
+        "day38": 1.71934175491333,
+        "change_since_first": -0.012828856706619263,
+        "gain_kept_at_day38": 0.9844830632209778
+      },
+      "german": {
+        "pretrained": 3.656212419271469,
+        "first_phase_day": 12,
+        "first_phase_end": 3.218985855579376,
+        "day38": 3.1689972281455994,
+        "change_since_first": -0.049988627433776855,
+        "gain_kept_at_day38": 0.48721519112586975
+      },
+      "dutch": {
+        "pretrained": 4.662443935871124,
+        "first_phase_day": 20,
+        "first_phase_end": 3.757171005010605,
+        "day38": 4.174509882926941,
+        "change_since_first": 0.41733887791633606,
+        "gain_kept_at_day38": 0.48793405294418335
+      },
+      "pubmed": {
+        "pretrained": 2.9877471923828125,
+        "first_phase_day": 26,
+        "first_phase_end": 2.8738568127155304,
+        "day38": 2.890686333179474,
+        "change_since_first": 0.01682952046394348,
+        "gain_kept_at_day38": 0.09706085920333862
+      },
+      "french": {
+        "pretrained": 3.778254449367523,
+        "first_phase_day": 27,
+        "first_phase_end": 3.4743674099445343,
+        "day38": 3.5617678463459015,
+        "change_since_first": 0.08740043640136719,
+        "gain_kept_at_day38": 0.2164866030216217
+      }
+    },
+    "Rank-16 text only": {
+      "code": {
+        "pretrained": 2.703824818134308,
+        "first_phase_day": 6,
+        "first_phase_end": 2.1641519963741302,
+        "day38": 1.8200159519910812,
+        "change_since_first": -0.344136044383049,
+        "gain_kept_at_day38": 0.8838088661432266
+      },
+      "german": {
+        "pretrained": 3.656212419271469,
+        "first_phase_day": 12,
+        "first_phase_end": 3.4157881438732147,
+        "day38": 3.3771520853042603,
+        "change_since_first": -0.03863605856895447,
+        "gain_kept_at_day38": 0.27906033396720886
+      },
+      "dutch": {
+        "pretrained": 4.662443935871124,
+        "first_phase_day": 20,
+        "first_phase_end": 4.259905815124512,
+        "day38": 4.469916224479675,
+        "change_since_first": 0.21001040935516357,
+        "gain_kept_at_day38": 0.19252771139144897
+      },
+      "pubmed": {
+        "pretrained": 2.9877471923828125,
+        "first_phase_day": 26,
+        "first_phase_end": 2.8683407604694366,
+        "day38": 2.9123572409152985,
+        "change_since_first": 0.044016480445861816,
+        "gain_kept_at_day38": 0.07538995146751404
+      },
+      "french": {
+        "pretrained": 3.778254449367523,
+        "first_phase_day": 27,
+        "first_phase_end": 3.569550544023514,
+        "day38": 3.6237122416496277,
+        "change_since_first": 0.05416169762611389,
+        "gain_kept_at_day38": 0.1545422077178955
+      }
+    }
+  },
+  "comparisons": {
+    "Python": {
+      "dream_benefit_rank8": 0.1984839141368866,
+      "dream_benefit_rank16": 0.10067419707775116,
+      "rank16_gain_dreams": 0.0038395076990127563,
+      "rank16_gain_text_only": 0.1016492247581482,
+      "rank16_dream_gap_to_full": -0.021595746278762817
+    },
+    "German": {
+      "dream_benefit_rank8": 0.1700482964515686,
+      "dream_benefit_rank16": 0.2081548571586609,
+      "rank16_gain_dreams": 0.06762582063674927,
+      "rank16_gain_text_only": 0.029519259929656982,
+      "rank16_dream_gap_to_full": 0.29092568159103394
+    },
+    "Dutch": {
+      "dream_benefit_rank8": 0.2130056619644165,
+      "dream_benefit_rank16": 0.2954063415527344,
+      "rank16_gain_dreams": 0.0699726939201355,
+      "rank16_gain_text_only": -0.012427985668182373,
+      "rank16_dream_gap_to_full": 0.6585414111614227
+    },
+    "Biomedical abstracts": {
+      "dream_benefit_rank8": 0.02325567603111267,
+      "dream_benefit_rank16": 0.021670907735824585,
+      "rank16_gain_dreams": -0.004090398550033569,
+      "rank16_gain_text_only": -0.0025056302547454834,
+      "rank16_dream_gap_to_full": -0.05280923843383789
+    },
+    "French": {
+      "dream_benefit_rank8": 0.02989935874938965,
+      "dream_benefit_rank16": 0.061944395303726196,
+      "rank16_gain_dreams": 0.02408379316329956,
+      "rank16_gain_text_only": -0.007961243391036987,
+      "rank16_dream_gap_to_full": 0.12385585904121399
+    },
+    "Five-subject mean": {
+      "dream_benefit_rank8": 0.1269385814666748,
+      "dream_benefit_rank16": 0.13757013976573917,
+      "rank16_gain_dreams": 0.032286283373832436,
+      "rank16_gain_text_only": 0.021654725074768066,
+      "rank16_dream_gap_to_full": 0.199783593416214
     }
   },
   "resources": {
@@ -172,7 +327,8 @@
       "trainable_parameters": 3145728,
       "trainable_weight_bytes": 12582912,
       "adam_moments_bytes": 25165824,
-      "additional_bedtime_weight_bytes": 12582912
+      "additional_bedtime_weight_bytes": 12582912,
+      "whole_process_sampled_peak_gb": 47.592767488
     },
     "Rank-8 text only": {
       "gpu_minutes": 20.534667300766646,
@@ -185,7 +341,36 @@
       "trainable_parameters": 3145728,
       "trainable_weight_bytes": 12582912,
       "adam_moments_bytes": 25165824,
-      "additional_bedtime_weight_bytes": 0
+      "additional_bedtime_weight_bytes": 0,
+      "whole_process_sampled_peak_gb": 47.160754176
+    },
+    "Rank-16 dreams": {
+      "gpu_minutes": 54.83036737809889,
+      "peak_allocated_gb": 18.26922496,
+      "peak_reserved_gb": 46.038777856,
+      "real_update_minutes": 13.46764174088991,
+      "dream_update_minutes": 20.27646301355368,
+      "generation_minutes": 13.631586736890798,
+      "pool_scoring_minutes": 2.3802648327546194,
+      "trainable_parameters": 6291456,
+      "trainable_weight_bytes": 25165824,
+      "adam_moments_bytes": 50331648,
+      "additional_bedtime_weight_bytes": 25165824,
+      "whole_process_sampled_peak_gb": 47.485812736
+    },
+    "Rank-16 text only": {
+      "gpu_minutes": 20.66332417357092,
+      "peak_allocated_gb": 18.24251904,
+      "peak_reserved_gb": 46.030389248,
+      "real_update_minutes": 13.492350277677179,
+      "dream_update_minutes": 0.0,
+      "generation_minutes": 2.119434323705112,
+      "pool_scoring_minutes": 0.0,
+      "trainable_parameters": 6291456,
+      "trainable_weight_bytes": 25165824,
+      "adam_moments_bytes": 50331648,
+      "additional_bedtime_weight_bytes": 0,
+      "whole_process_sampled_peak_gb": 47.622127616
     }
   },
   "selection": {
@@ -206,6 +391,25 @@
         "0.0004": 3.377749478816986,
         "0.001": 3.6445885717868807,
         "1e-05": 3.286545938253403
+      }
+    },
+    "lora16_free": {
+      "rate": 0.0001,
+      "scores": {
+        "3e-05": 3.2124876379966736,
+        "0.0001": 3.176295500993729,
+        "0.0004": 3.2189581364393236,
+        "0.001": 3.5351076126098633
+      }
+    },
+    "lora16_nodream": {
+      "rate": 1e-05,
+      "scores": {
+        "3e-05": 3.310792949795723,
+        "0.0001": 3.333228436112404,
+        "0.0004": 3.4018197774887087,
+        "0.001": 3.864344781637192,
+        "1e-05": 3.2861997157335283
       }
     }
   },
@@ -258,44 +462,156 @@
         "day38": 3.6445885717868807,
         "gpu_minutes": 20.59685317023347
       }
+    ],
+    "lora16_free": [
+      {
+        "rate": 3e-05,
+        "day38": 3.2124876379966736,
+        "gpu_minutes": 55.395416701352225
+      },
+      {
+        "rate": 0.0001,
+        "day38": 3.176295500993729,
+        "gpu_minutes": 55.8389906660188
+      },
+      {
+        "rate": 0.0004,
+        "day38": 3.2189581364393236,
+        "gpu_minutes": 54.99991491015535
+      },
+      {
+        "rate": 0.001,
+        "day38": 3.5351076126098633,
+        "gpu_minutes": 55.72273981966234
+      }
+    ],
+    "lora16_nodream": [
+      {
+        "rate": 1e-05,
+        "day38": 3.2861997157335283,
+        "gpu_minutes": 20.546851547202095
+      },
+      {
+        "rate": 3e-05,
+        "day38": 3.310792949795723,
+        "gpu_minutes": 20.757868677238
+      },
+      {
+        "rate": 0.0001,
+        "day38": 3.333228436112404,
+        "gpu_minutes": 20.852061116547944
+      },
+      {
+        "rate": 0.0004,
+        "day38": 3.4018197774887087,
+        "gpu_minutes": 20.74141723079762
+      },
+      {
+        "rate": 0.001,
+        "day38": 3.864344781637192,
+        "gpu_minutes": 20.693983289933144
+      }
     ]
   },
-  "calibration_gpu_minutes": 322.2737661872448,
-  "recovery_check_gpu_minutes": 8.404113914747722,
-  "teacher_audit": {
-    "base_parameters": 354823168,
-    "trainable_parameters": 3145728,
-    "student_adapter_bytes": 12582912,
-    "bedtime_adapter_bytes": 12582912,
-    "adam_state_bytes": 25166592,
-    "zero_max_logit_change": 0,
-    "frozen_base_parameter_version_changes": 0,
-    "frozen_teacher_max_logit_change_after_update": 0,
-    "adapted_max_logit_change": 11.9140625,
-    "adapted_cached_logit_change": 0.5,
-    "adapted_top32_probability_change": 0.20757657289505005
+  "calibration_gpu_minutes_by_rank": {
+    "8": 322.2737661872448,
+    "16": 325.5492439589075
   },
-  "recovery_audit": {
-    "continuous_and_resumed_night": 2,
-    "identical_science": [
-      "eval",
-      "drift",
-      "kl_bed",
-      "losses",
-      "dream_hashes",
-      "held_hash",
-      "grad_norm_mean"
-    ],
-    "identical_adapter_and_adam_tensors": true,
-    "real_order_verified": true
+  "calibration_gpu_minutes": 647.8230101461522,
+  "recovery_check_gpu_minutes_by_rank": {
+    "8": 8.404113914747722,
+    "16": 8.448958710301667
+  },
+  "recovery_check_gpu_minutes": 16.85307262504939,
+  "teacher_audits": {
+    "8": {
+      "base_parameters": 354823168,
+      "trainable_parameters": 3145728,
+      "student_adapter_bytes": 12582912,
+      "bedtime_adapter_bytes": 12582912,
+      "adam_state_bytes": 25166592,
+      "zero_max_logit_change": 0,
+      "frozen_base_parameter_version_changes": 0,
+      "frozen_teacher_max_logit_change_after_update": 0,
+      "adapted_max_logit_change": 11.9140625,
+      "adapted_cached_logit_change": 0.5,
+      "adapted_top32_probability_change": 0.20757657289505005
+    },
+    "16": {
+      "rank": 16,
+      "base_parameters": 354823168,
+      "trainable_parameters": 6291456,
+      "student_adapter_bytes": 25165824,
+      "bedtime_adapter_bytes": 25165824,
+      "adam_state_bytes": 50332416,
+      "zero_max_logit_change": 0,
+      "frozen_base_parameter_version_changes": 0,
+      "frozen_teacher_max_logit_change_after_update": 0,
+      "adapted_max_logit_change": 7.0,
+      "adapted_cached_logit_change": 2.75,
+      "adapted_top32_probability_change": 0.13000798225402832
+    }
+  },
+  "recovery_audits": {
+    "8": {
+      "continuous_and_resumed_night": 2,
+      "identical_science": [
+        "eval",
+        "drift",
+        "kl_bed",
+        "losses",
+        "dream_hashes",
+        "held_hash",
+        "grad_norm_mean"
+      ],
+      "identical_adapter_and_adam_tensors": true,
+      "real_order_verified": true
+    },
+    "16": {
+      "continuous_and_resumed_night": 2,
+      "identical_science": [
+        "eval",
+        "drift",
+        "kl_bed",
+        "losses",
+        "dream_hashes",
+        "held_hash",
+        "grad_norm_mean"
+      ],
+      "identical_adapter_and_adam_tensors": true,
+      "real_order_verified": true
+    }
+  },
+  "whole_process_device_samples": {
+    "lora8_free": {
+      "samples": 3000,
+      "peak_mib": 45388
+    },
+    "lora8_nodream": {
+      "samples": 1127,
+      "peak_mib": 44976
+    },
+    "lora16_nodream": {
+      "samples": 1127,
+      "peak_mib": 45416
+    },
+    "lora16_free": {
+      "samples": 3022,
+      "peak_mib": 45286
+    }
   },
   "first_night_sampling": {
-    "dense_training_pool": "599a32a5978d52246e914bb2b92c882ee9464e1c72f83105e9f04bb9cb146647",
-    "adapter_training_pool": "599a32a5978d52246e914bb2b92c882ee9464e1c72f83105e9f04bb9cb146647",
+    "dream_pools": {
+      "Full-weight dreams": "599a32a5978d52246e914bb2b92c882ee9464e1c72f83105e9f04bb9cb146647",
+      "Rank-8 dreams": "599a32a5978d52246e914bb2b92c882ee9464e1c72f83105e9f04bb9cb146647",
+      "Rank-16 dreams": "599a32a5978d52246e914bb2b92c882ee9464e1c72f83105e9f04bb9cb146647"
+    },
     "held_diagnostics": {
       "Full-weight dreams": "afc3bfe931c6293b123582a10dd53f6e232b673b58e0785fd54277c474bfc3e8",
       "Rank-8 dreams": "afc3bfe931c6293b123582a10dd53f6e232b673b58e0785fd54277c474bfc3e8",
-      "Rank-8 text only": "afc3bfe931c6293b123582a10dd53f6e232b673b58e0785fd54277c474bfc3e8"
+      "Rank-8 text only": "afc3bfe931c6293b123582a10dd53f6e232b673b58e0785fd54277c474bfc3e8",
+      "Rank-16 dreams": "afc3bfe931c6293b123582a10dd53f6e232b673b58e0785fd54277c474bfc3e8",
+      "Rank-16 text only": "afc3bfe931c6293b123582a10dd53f6e232b673b58e0785fd54277c474bfc3e8"
     }
   },
   "data_audit": {
@@ -553,19 +869,15 @@
       }
     }
   ],
+  "input_audit_sha256": {
+    "8": "4001b5186af979df9bf8aea85d2e77132440ca817e63e19dd6203ce798204ab7",
+    "16": "4001b5186af979df9bf8aea85d2e77132440ca817e63e19dd6203ce798204ab7"
+  },
   "records_sha256": {
     "Full-weight dreams": "abe2584f8b01c1c58aed4a90b0662800d2c5cc32cb24436c856168978d0bc900",
     "Rank-8 dreams": "72bb3234a85295d054a93b0e798d9458d79008b77403f689a015f60ae6c407b1",
-    "Rank-8 text only": "99ca1e99430987e4496c6c790e6ab0778aa0e14e394bf80317c2fe600f5281fc"
-  },
-  "whole_process_device_samples": {
-    "lora8_free": {
-      "samples": 3000,
-      "peak_mib": 45388
-    },
-    "lora8_nodream": {
-      "samples": 1127,
-      "peak_mib": 44976
-    }
+    "Rank-8 text only": "99ca1e99430987e4496c6c790e6ab0778aa0e14e394bf80317c2fe600f5281fc",
+    "Rank-16 dreams": "81143d04d416185175afb27315630b1752f918654da86b412f17b5a83864d269",
+    "Rank-16 text only": "8b835ae6852d28d8d6e89576a7a5d2343ee12f1722a43b37fa73d43bb43da0ee"
   }
 }
