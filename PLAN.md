@@ -2,7 +2,7 @@
 
 ## Measurement archive
 
-Local `master` brings the scaling and economics histories together. The archive includes the 355M daily replay and OSFT decisions, rank-8 development histories, ten full 7B step logs, TRACE stage archives, native OAKS records, and the three CITB studies' 2,400 worker records and 2,350,626 answers. All three CITB score matrices can be recomputed from the archived inputs and measurements. [Measurement guide](docs/experiment-data/README.md) · [Economics studies](economics/README.md)
+Local `master` brings the scaling and economics histories together. The archive includes the 355M daily replay and OSFT decisions, rank-8 development histories, ten full 7B step logs, TRACE stage archives, native OAKS records, and the three CITB studies' 2,400 worker records and 2,350,626 answers. Rebuilding the three CITB reports reproduced all 50 score and analysis tables and all four answer files. The OAKS reducer reproduced all eight published CSV tables, and the four-way 355M verifier reproduced its published results. [Measurement guide](docs/experiment-data/README.md) · [Economics studies](economics/README.md)
 
 The compact rerun archives include both CITB banks and their upstream sources, the GPT-2 and OLMo training windows, the TRACE and OAKS datasets and scorers, and frozen worker code. Exact historical replay still needs external model weights and images. Two launch-time extension controller hashes have no matching source copy in the audited locations. A contributor-facing remote and distribution of the larger artifacts remain open. [Reproduction instructions and outstanding items](reproduction/README.md)
 
