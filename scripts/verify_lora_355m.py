@@ -2,6 +2,7 @@
 
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 
 import torch
@@ -12,10 +13,13 @@ from dreaming_transformer.dreams import live_targets
 from dreaming_transformer.lora import bedtime_snapshot, install_adapter
 from dreaming_transformer.objectives import text_cross_entropy
 from dreaming_transformer.randomness import day_split_generator
+from dreaming_transformer.schedule import lora_arm_names
 from stream_355m import ArchivedStudy
 
 
 STUDY = Path("/study")
+RANK = int(os.environ.get("LORA_RANK", "8"))
+ARMS = lora_arm_names(RANK)
 
 
 def digest(value: list) -> str:
@@ -77,15 +81,15 @@ def predictions(model, rows):
 def verify_teacher(study: ArchivedStudy, development: Stream) -> None:
     """Exercise the single-GPU 355M network and prove frozen tensors and both teacher paths are isolated."""
     model = study.model()
-    rows = development.data.evaluation["code"][:2, :34].to(model.parallel.device).long()
+    rows = development.data.train["code"][:2, :34].to(model.parallel.device).long()
     clean = predictions(model, rows)
     base_parameters = dict(model.network.named_parameters())
     base_versions = {k: p._version for k, p in base_parameters.items()}
-    factors = install_adapter(model, 8, 1)
+    factors = install_adapter(model, RANK, 1)
     if not all(torch.equal(a, b) for a, b in zip(clean, predictions(model, rows), strict=True)):
         raise ValueError("Zero adapters changed pretrained predictions")
     size = sum(p.numel() for p in factors.parameters())
-    if size != 3_145_728 or any(p.requires_grad for p in base_parameters.values()):
+    if size != 393_216 * RANK or any(p.requires_grad for p in base_parameters.values()):
         raise ValueError("Unexpected trainable parameters")
     optimizer = torch.optim.Adam(factors.parameters(), lr=4e-4)
 
@@ -114,7 +118,7 @@ def verify_teacher(study: ArchivedStudy, development: Stream) -> None:
             p._version != base_versions[k] for k, p in base_parameters.items()):
         raise ValueError("Student failed to change independently of the backbone")
     write_json(STUDY / "teacher-audit.json", {
-        "base_parameters": sum(p.numel() for p in base_parameters.values()), "trainable_parameters": size,
+        "rank": RANK, "base_parameters": sum(p.numel() for p in base_parameters.values()), "trainable_parameters": size,
         "student_adapter_bytes": sum(p.nbytes for p in factors.parameters()),
         "bedtime_adapter_bytes": sum(p.nbytes for p in factors.parameters()),
         "adam_state_bytes": sum(t.nbytes for state in optimizer.state.values() for t in state.values()),

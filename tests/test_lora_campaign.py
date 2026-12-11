@@ -14,8 +14,8 @@ class ParallelCampaignTest(unittest.TestCase):
     def test_eight_exclusive_cards_and_official_dreams_before_text_rate_is_locked(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)
-            for audit in ("input-audit.json", "teacher-audit.json"):
-                (root / audit).write_text("{}")
+            (root / "input-audit.json").write_text("{}")
+            campaign.write_json(root / "teacher-audit.json", {"trainable_parameters": 393_216 * campaign.RANK})
             optimal = dict(zip(campaign.ARMS, (1e-5, 0.003)))
             gate, dreams_started = Barrier(8, timeout=5), Event()
             mutex, active, evaluated = Lock(), set(), []

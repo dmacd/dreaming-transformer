@@ -1,4 +1,4 @@
-"""Run the verified rank-eight sweep and locked seed-zero fits, with one exclusive GPU per fit."""
+"""Run one adapter rank's development sweep and seed-zero comparison, with one exclusive GPU per fit."""
 
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
@@ -18,11 +18,10 @@ from torch.distributed.checkpoint.format_utils import dcp_to_torch_save
 
 from dreaming_transformer.checkpoints import write_json
 from dreaming_transformer.data import DOMAINS
-from verify_lora_355m import STUDY, digest
+from verify_lora_355m import ARMS, RANK, STUDY, digest
 
 
 RATES = (0.00003, 0.0001, 0.0004, 0.001)
-ARMS = ("lora8_free", "lora8_nodream")
 DAYS = 38
 
 
@@ -135,19 +134,25 @@ def run_worker(folder: Path, arm: str, rate: float, *, official: bool, until: in
     return audit_run(folder, arm, until, orders)
 
 
-def recovery_check() -> None:
+def recovery_check(available: Queue) -> None:
     """Compare a real interrupted and continuous 355M night, including generated passages and Adam state."""
     root = STUDY / "checks"
     target = root / "recovery-audit.json"
     if target.exists():
         return
-    continuous = fit(root / "continuous", ARMS[0], 0.0004, until=2)
-    # A recovered controller may already have completed the second half of the split fit.
-    split = root / "resumed"
-    prior = read(split / "usage.json") if (split / "usage.json").is_file() else []
-    if not any(attempt["until"] == 2 for attempt in prior):
-        fit(split, ARMS[0], 0.0004, until=1)
-    resumed = fit(split, ARMS[0], 0.0004, until=2)
+    def resume_after_one():
+        split = root / "resumed"
+        prior = read(split / "usage.json") if (split / "usage.json").is_file() else []
+        if not any(attempt["until"] == 2 for attempt in prior):
+            fit(split, ARMS[0], 0.0004, until=1, available=available)
+        return fit(split, ARMS[0], 0.0004, until=2, available=available)
+
+    with ThreadPoolExecutor(max_workers=3) as workers:
+        full = workers.submit(fit, root / "continuous", ARMS[0], 0.0004, until=2, available=available)
+        recovered = workers.submit(resume_after_one)
+        paired_text = workers.submit(fit, root / "text", ARMS[1], 0.0004, until=1, available=available)
+        continuous, resumed = full.result(), recovered.result()
+        paired_text.result()
     science = ("eval", "drift", "kl_bed", "losses", "dream_hashes", "held_hash", "grad_norm_mean")
     for key in science:
         if continuous[-1][key] != resumed[-1][key]:
@@ -163,7 +168,6 @@ def recovery_check() -> None:
         temporary.unlink()
     torch.testing.assert_close(states[0]["learner"], states[1]["learner"], rtol=0, atol=0)
     torch.testing.assert_close(states[0]["optimizer"]["state"], states[1]["optimizer"]["state"], rtol=0, atol=0)
-    fit(root / "text", ARMS[1], 0.0004, until=1)
     write_json(target, {"continuous_and_resumed_night": 2, "identical_science": list(science),
                         "identical_adapter_and_adam_tensors": True, "real_order_verified": True})
 
@@ -220,10 +224,12 @@ def run() -> None:
             ["nvidia-smi", "--query-gpu=uuid", "--format=csv,noheader"], text=True).splitlines())
         if not devices or len(set(devices)) != len(devices):
             raise ValueError("Expose a distinct physical GPU per parallel worker")
-        recovery_check()
         available = Queue()
         for device in devices:
             available.put(device)
+        if read(STUDY / "teacher-audit.json")["trainable_parameters"] != 393_216 * RANK:
+            raise ValueError("The teacher audit belongs to another adapter rank")
+        recovery_check(available)
         with ThreadPoolExecutor(max_workers=len(ARMS)) as pipelines:
             results = [pipelines.submit(run_arm, arm, available) for arm in ARMS]
             for outcome in results:

@@ -1,5 +1,9 @@
 # Research roadmap
 
+## Rank-16 GPT-2 medium comparison
+
+Extend the existing 38-day adapter report with rank-16 dreaming and rank-16 text-only training. Both use the exact rank-8 development and official passages, identical real minibatches, and one persistent adapter across all 24 blocks. Alpha equals rank in both studies. The initial four rates for each method run concurrently on eight free L40S cards after the teacher, input and recovery checks. Each method independently tests its prescribed boundary rate if needed, locks its own development winner, and starts its seed-0 official fit. Compare all five methods on endpoint loss, first acquisition, subsequent forgetting, GPU time and memory. [Existing report](docs/lora-r8-355m/report.pdf) · [Campaign driver](scripts/run_lora_355m.py)
+
 ## Measurement archive
 
 The public `master` branch brings the scaling and economics histories together. The archive includes the 355M daily replay and OSFT decisions, rank-8 development histories, ten full 7B step logs, TRACE stage archives, native OAKS records, and the three CITB studies' 2,400 worker records and 2,350,626 answers. Rebuilding the three CITB reports reproduced all 50 score and analysis tables and all four answer files. The OAKS reducer reproduced all eight published CSV tables, and the four-way 355M verifier reproduced its published results. [Measurement guide](docs/experiment-data/README.md) · [Economics studies](economics/README.md)

@@ -9,7 +9,6 @@ import time
 def sample(study: Path, controller: int) -> None:
     """Record driver-reported memory for each official child of the detached training controller."""
     threads = Path(f"/proc/{controller}/task")
-    outputs = {f"/study/official/{arm}" for arm in ("lora8_free", "lora8_nodream")}
     destination = study / "official-device-memory.csv"
     print(f"Recording whole-process GPU memory in {destination}", flush=True)
     with destination.open("a", buffering=1) as handle:
@@ -29,9 +28,11 @@ def sample(study: Path, controller: int) -> None:
                     args = Path(f"/proc/{child}/cmdline").read_bytes().decode().split("\0")
                 except (FileNotFoundError, ProcessLookupError):
                     continue
-                if "--output" not in args or (output := args[args.index("--output") + 1]) not in outputs:
+                if "--output" not in args:
                     continue
-                official[child] = Path(output).name
+                output = Path(args[args.index("--output") + 1])
+                if output.parent == Path("/study/official"):
+                    official[child] = output.name
             if official:
                 rows = subprocess.check_output(["nvidia-smi", "--query-compute-apps=pid,used_gpu_memory",
                                                 "--format=csv,noheader,nounits"], text=True)

@@ -12,7 +12,7 @@ from dreaming_transformer.data import fixture_stream
 from dreaming_transformer.lora import AdaptedProjection, bedtime_snapshot, install_adapter
 from dreaming_transformer.models import ModelFamily, load_learner
 from dreaming_transformer.parallel import Parallel
-from dreaming_transformer.schedule import TINY
+from dreaming_transformer.schedule import ARMS, LORA_RANKS, TINY, lora_arm_names
 from dreaming_transformer.trainer import RunOptions, Trainer
 
 
@@ -28,6 +28,18 @@ class LoRATests(unittest.TestCase):
 
     def model(self):
         return load_learner(self.family, self.parallel, bfloat16=False, initialization_seed=0)
+
+    def test_doubling_rank_doubles_trainable_state_for_both_conditions(self):
+        counts = {}
+        for rank in LORA_RANKS:
+            teacher_arm, text_arm = (ARMS[name] for name in lora_arm_names(rank))
+            self.assertEqual((teacher_arm.adapter_rank, text_arm.adapter_rank), (rank, rank))
+            self.assertEqual((teacher_arm.anchor, text_arm.anchor), ("fixed", "none"))
+            model = self.model()
+            factors = install_adapter(model, rank, 1)
+            counts[rank] = sum(p.numel() for p in factors.parameters())
+            self.assertEqual(counts[rank], sum(p.numel() for p in model.network.parameters() if p.requires_grad))
+        self.assertEqual(counts[16], 2 * counts[8])
 
     def test_snapshot_equals_independently_merged_weights_and_shares_frozen_storage(self):
         model = self.model()

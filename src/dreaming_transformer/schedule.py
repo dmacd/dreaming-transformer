@@ -67,9 +67,19 @@ class Arm:
     adapter_rank: int = 0
 
 
+LORA_RANKS = (8, 16)
+
+
+def lora_arm_names(rank: int) -> tuple[str, str]:
+    """Return the dreaming and text-only conditions for a supported adapter rank."""
+    if rank not in LORA_RANKS:
+        raise ValueError(f"Choose an adapter rank from {LORA_RANKS}")
+    return f"lora{rank}_free", f"lora{rank}_nodream"
+
+
 ARMS = {
-    "lora8_free": Arm("night", "fixed", 8),
-    "lora8_nodream": Arm("night", "none", 8),
+    **{name: Arm("night", anchor, rank) for rank in LORA_RANKS
+       for name, anchor in zip(lora_arm_names(rank), ("fixed", "none"), strict=True)},
     "uniform_replay": Arm("uniform_replay", "none"),
     "finetune_nodream": Arm("night", "none"),
     "finetune_free": Arm("night", "fixed"),
