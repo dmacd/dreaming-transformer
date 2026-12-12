@@ -117,8 +117,10 @@ def _prepare(
     bfloat16: bool,
     checkpoint_activations: bool,
     reshard_after_forward: bool | int,
+    offload_policy=None,
 ) -> None:
     mesh = init_device_mesh("cuda", (parallel.size,)) if parallel.sharded else None
+    placement = {} if offload_policy is None else {"offload_policy": offload_policy}
     policy = MixedPrecisionPolicy(
         param_dtype=torch.bfloat16 if bfloat16 else None, reduce_dtype=torch.float32,
         # OLMo 2 applies rotary positions in FP32 before narrowing queries and keys.
@@ -129,9 +131,9 @@ def _prepare(
         if checkpoint_activations:
             block = blocks[index] = checkpoint_wrapper(block)
         if mesh is not None:
-            fully_shard(block, mesh=mesh, mp_policy=policy, reshard_after_forward=reshard_after_forward)
+            fully_shard(block, mesh=mesh, mp_policy=policy, reshard_after_forward=reshard_after_forward, **placement)
     if mesh is not None:
-        fully_shard(model, mesh=mesh, mp_policy=policy, reshard_after_forward=True)
+        fully_shard(model, mesh=mesh, mp_policy=policy, reshard_after_forward=True, **placement)
     model.eval()
 
 

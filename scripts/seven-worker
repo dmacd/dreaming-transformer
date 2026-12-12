@@ -1,0 +1,13 @@
+#!/bin/bash
+set -eu
+scale=$1
+run() {
+    torchrun --nnodes=1 --nproc-per-node=4 --rdzv-backend=static --master-addr=127.0.0.1 --master-port=29500 \
+        -m dreaming_transformer.seven_run "$scale" "$@"
+}
+if [[ ! -f /job/restart-saved.json && ! -f /job/PAUSE ]]; then
+    run --proof-run
+fi
+if [[ ! -f /job/PAUSE && ! -f /job/complete.json ]]; then
+    run
+fi

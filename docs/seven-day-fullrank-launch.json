@@ -1,0 +1,548 @@
+{
+  "captured_at": "2026-12-12T06:59:56+00:00",
+  "host": "snet-cluster",
+  "curriculum": {
+    "source_manifest": "ece0dcc98b0589e3331ed50ec1a365bcd1e4acbd470167306f52855ab0a415cc",
+    "source_days": [
+      7,
+      8,
+      18,
+      19,
+      21,
+      22,
+      36
+    ],
+    "seed": 0,
+    "train_passages": 4256,
+    "eval_passages": 1024,
+    "text_sha256": "156c1a6a985322ca2a6d9abc789168b760b01218b476bab6bbf3848c1c09fc33",
+    "retokenized_olmo_ids": 0,
+    "normalized_unicode_passages": 0,
+    "passages_containing_replacement_character": 0,
+    "native_length_range": {
+      "7b": [
+        257,
+        257
+      ],
+      "22b": [
+        240,
+        440
+      ]
+    },
+    "native_total_tokens": {
+      "7b": 1356960,
+      "22b": 1570787
+    },
+    "files": {
+      "7b": "6a436bb2bcdc4ec98dad71b661f6e3f36922c08472b94ff0e77fe39973c190c2",
+      "22b": "5076f7bf2b9628612f5b14abf79d89da05e50e76ed2dac442c9bfdeb8c8e0495"
+    }
+  },
+  "models": {
+    "22b": {
+      "signature": {
+        "model": "mistralai/Codestral-22B-v0.1",
+        "revision": "28b1c1a51dabe9d86ca8c41420ada1984632498f",
+        "seed": 0,
+        "lr": 3e-06,
+        "parameters": 22247282688,
+        "data": "5076f7bf2b9628612f5b14abf79d89da05e50e76ed2dac442c9bfdeb8c8e0495",
+        "text": "156c1a6a985322ca2a6d9abc789168b760b01218b476bab6bbf3848c1c09fc33",
+        "source_days": [
+          7,
+          8,
+          18,
+          19,
+          21,
+          22,
+          36
+        ],
+        "world_size": 4,
+        "format_version": 1
+      },
+      "physical_gpus": "0,1,2,3",
+      "initial_worker_release": "3bc885321818",
+      "later_worker_releases": [],
+      "training_state": "cpu",
+      "first_dream_branch_updates": [],
+      "pretrained_weight_hashes": {
+        "model-00001-of-00009.safetensors": {
+          "sha256": "6c911e66544527032c9e49f602ed0645f748045248eb8fb8ec9982866b899674",
+          "bytes": 4882298776
+        },
+        "model-00002-of-00009.safetensors": {
+          "sha256": "cc1de07197a04eaeeaa6dcb7ed6604f729ed822e92273c25c112f85c366b5696",
+          "bytes": 4983012160
+        },
+        "model-00003-of-00009.safetensors": {
+          "sha256": "90dc483e3b22d3d21a03edd588a8ffe5743b8dea33fc9f1ffc01eb1e529aedf8",
+          "bytes": 4957821336
+        },
+        "model-00004-of-00009.safetensors": {
+          "sha256": "76ee31da7cdd8fde0a257030ffdf7d3fb293935a62b8469f6dec1c1a19e14eee",
+          "bytes": 4882323744
+        },
+        "model-00005-of-00009.safetensors": {
+          "sha256": "1d56824727ffaf568f7a1c7770fd5cb531df71ebe143567b1cb3968aca7f98cd",
+          "bytes": 4983012192
+        },
+        "model-00006-of-00009.safetensors": {
+          "sha256": "9f30bb3fdbcad8d1c00e0b421908bebc6cb5544669cd3c916ae592acb7263ae4",
+          "bytes": 4957821336
+        },
+        "model-00007-of-00009.safetensors": {
+          "sha256": "54eb704485dce4f8c7c245169d25f394ea08dec1562a1ab981715f294ef93314",
+          "bytes": 4882323744
+        },
+        "model-00008-of-00009.safetensors": {
+          "sha256": "cfbe26e02d475904ecc92cbe54a614607156aabed3503867d8af5023673d6374",
+          "bytes": 4983012192
+        },
+        "model-00009-of-00009.safetensors": {
+          "sha256": "c834720ddae75dc683e52284ffe27ea35f48eb2c5500c71025925fe0dd398a8c",
+          "bytes": 4982999056
+        }
+      },
+      "cache_check": {
+        "max_tv": 0.007111296057701111,
+        "mean_tv": 0.0005543634055577444
+      },
+      "baseline": {
+        "c4": {
+          "ce": 2.4958790989429662,
+          "bits_per_byte": 0.8876427026245379
+        },
+        "code": {
+          "ce": 1.078034031012775,
+          "bits_per_byte": 0.4853679169358766
+        },
+        "dutch": {
+          "ce": 1.8273138885272853,
+          "bits_per_byte": 0.8864108678423517
+        },
+        "french": {
+          "ce": 1.7807835294431693,
+          "bits_per_byte": 0.7757577604585675
+        },
+        "german": {
+          "ce": 1.4743864227939083,
+          "bits_per_byte": 0.7675338414644021
+        },
+        "pile": {
+          "ce": 2.318856627274979,
+          "bits_per_byte": 0.798227657639529
+        },
+        "pubmed": {
+          "ce": 2.0209166200897113,
+          "bits_per_byte": 0.7194634236359868
+        },
+        "web": {
+          "ce": 2.3043331533902767,
+          "bits_per_byte": 0.8545223932055488
+        }
+      },
+      "first_updates": [
+        {
+          "time": "2026-12-12T06:51:50+00:00",
+          "event": "training",
+          "stage": "shared",
+          "day": 1,
+          "step": 1,
+          "adam_steps": 1,
+          "loss": 1.791776180267334,
+          "gradient_norm": 33.35269967146135
+        },
+        {
+          "time": "2026-12-12T06:52:11+00:00",
+          "event": "training",
+          "stage": "shared",
+          "day": 1,
+          "step": 2,
+          "adam_steps": 2,
+          "loss": 1.78304922580719,
+          "gradient_norm": 9.714014407218203
+        },
+        {
+          "time": "2026-12-12T06:56:22+00:00",
+          "event": "training",
+          "stage": "shared",
+          "day": 1,
+          "step": 3,
+          "adam_steps": 3,
+          "loss": 1.7753829956054688,
+          "gradient_norm": 8.675312469284076
+        }
+      ],
+      "pause_and_resume": {
+        "pause_requested_at": "2026-12-12T06:52:11.807826+00:00",
+        "resumed_at": "2026-12-12T06:54:34.746588+00:00",
+        "checkpoint": "day-01-step-0002-d28c1dcce3d3428aab8cc13c115206bf",
+        "after_pause": {
+          "scale": "22b",
+          "container": "exited",
+          "exit": 0,
+          "pause_requested": true,
+          "complete": false,
+          "last_event": {
+            "time": "2026-12-12T06:52:11+00:00",
+            "event": "saving-restart-test",
+            "stage": "shared",
+            "day": 1,
+            "step": 2
+          },
+          "occupied_gpu_hours": 0.9814,
+          "cold_restart_verified": false,
+          "checkpoints": {
+            "shared": "day-01-step-0002-d28c1dcce3d3428aab8cc13c115206bf"
+          }
+        },
+        "after_resume": {
+          "scale": "22b",
+          "container": "running",
+          "exit": 0,
+          "pause_requested": false,
+          "complete": false,
+          "last_event": {
+            "time": "2026-12-12T06:52:11+00:00",
+            "event": "saving-restart-test",
+            "stage": "shared",
+            "day": 1,
+            "step": 2
+          },
+          "occupied_gpu_hours": 0.9817,
+          "cold_restart_verified": false,
+          "checkpoints": {
+            "shared": "day-01-step-0002-d28c1dcce3d3428aab8cc13c115206bf"
+          }
+        }
+      },
+      "cold_restart": {
+        "time": "2026-12-12T06:56:22+00:00",
+        "checkpoint": "day-01-step-0002-d28c1dcce3d3428aab8cc13c115206bf",
+        "ranks": 4,
+        "restored_adam_steps": 2,
+        "next_adam_step": 3,
+        "loss": 1.7753829956054688,
+        "gradient_norm": 8.675312469284076,
+        "shard_fingerprints": [
+          "4038505dca6301e2d6176253527e01023412906418c033af0f20e9c64aa007be",
+          "3e8e564f4b4da5893aeb8e3a5ed1d747bf304208e3837fe09474feb7558ed6bc",
+          "5235f7c9b2a3f39d36d88cd4c5b24d990329dec2ff7b7a576e78a4eec546f923",
+          "88068d51adac19cb41f91bede68e47f2b8765a7d316884bcf4034419697d9fad"
+        ]
+      },
+      "status_at_capture": {
+        "scale": "22b",
+        "container": "running",
+        "exit": 0,
+        "pause_requested": false,
+        "complete": false,
+        "last_event": {
+          "time": "2026-12-12T06:58:07+00:00",
+          "event": "training",
+          "stage": "shared",
+          "day": 1,
+          "step": 10,
+          "adam_steps": 10,
+          "loss": 1.6255390644073486,
+          "gradient_norm": 9.422991349797865
+        },
+        "occupied_gpu_hours": 1.3391,
+        "cold_restart_verified": true,
+        "checkpoints": {
+          "shared": "day-01-step-0002-d28c1dcce3d3428aab8cc13c115206bf"
+        }
+      }
+    },
+    "7b": {
+      "signature": {
+        "model": "allenai/OLMo-2-1124-7B",
+        "revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+        "seed": 0,
+        "lr": 3e-06,
+        "parameters": 7298617344,
+        "data": "6a436bb2bcdc4ec98dad71b661f6e3f36922c08472b94ff0e77fe39973c190c2",
+        "text": "156c1a6a985322ca2a6d9abc789168b760b01218b476bab6bbf3848c1c09fc33",
+        "source_days": [
+          7,
+          8,
+          18,
+          19,
+          21,
+          22,
+          36
+        ],
+        "world_size": 4,
+        "format_version": 1
+      },
+      "physical_gpus": "4,5,6,7",
+      "initial_worker_release": "3bc885321818",
+      "later_worker_releases": [
+        {
+          "time": "2026-12-12T06:54:42+00:00",
+          "event": "loading-pretrained",
+          "scale": "7b",
+          "worker_release": "a3cf9c669b23"
+        },
+        {
+          "time": "2026-12-12T06:59:11+00:00",
+          "event": "loading-pretrained",
+          "scale": "7b",
+          "worker_release": "a3cf9c669b23"
+        }
+      ],
+      "training_state": "cuda",
+      "first_dream_branch_updates": [
+        {
+          "time": "2026-12-12T06:58:18+00:00",
+          "event": "training",
+          "stage": "dream",
+          "day": 2,
+          "step": 1,
+          "adam_steps": 115,
+          "loss": 2.5107336044311523,
+          "gradient_norm": 6.903291556907142
+        },
+        {
+          "time": "2026-12-12T06:58:21+00:00",
+          "event": "training",
+          "stage": "dream",
+          "day": 2,
+          "step": 2,
+          "adam_steps": 116,
+          "loss": 2.6307120323181152,
+          "gradient_norm": 0.37700037468547015
+        },
+        {
+          "time": "2026-12-12T06:58:24+00:00",
+          "event": "training",
+          "stage": "dream",
+          "day": 2,
+          "step": 3,
+          "adam_steps": 117,
+          "loss": 2.4239253997802734,
+          "gradient_norm": 6.3042140746830375
+        }
+      ],
+      "pretrained_weight_hashes": {
+        "model-00001-of-00006.safetensors": {
+          "sha256": "880c0d9bd7311ca020584a7304504918dfcf17bfa35b464b1ab8dc01a06138d3",
+          "bytes": 4949546184
+        },
+        "model-00002-of-00006.safetensors": {
+          "sha256": "de0b6a357d03676c4986588aaf4dc96afc3f44a0498514961d2b2cfa1940655e",
+          "bytes": 4991622816
+        },
+        "model-00003-of-00006.safetensors": {
+          "sha256": "c1038a7d346a681a8fb6949e054c2246f3f3c80e826855c1cec6af1155cc607d",
+          "bytes": 4924546896
+        },
+        "model-00004-of-00006.safetensors": {
+          "sha256": "33c0a21146ace02d36928787ae7f34be868f7c81b894dea98ec7b0e5a3ea01b2",
+          "bytes": 4857404928
+        },
+        "model-00005-of-00006.safetensors": {
+          "sha256": "e7f82a3014ccfc0f67208f63785ae4bc71f09aba86db48bf6139d18178abbfed",
+          "bytes": 4857404928
+        },
+        "model-00006-of-00006.safetensors": {
+          "sha256": "2dda0bdc36c113e54909a798f8847f76f052b17a082ceaf1fa8b0fd30b0b3041",
+          "bytes": 4613984792
+        }
+      },
+      "cache_check": {
+        "max_tv": 0.006656554061919451,
+        "mean_tv": 0.0005205671661175214
+      },
+      "baseline": {
+        "c4": {
+          "ce": 2.7027524625894643,
+          "bits_per_byte": 0.8481768567349957
+        },
+        "code": {
+          "ce": 1.8440025828783795,
+          "bits_per_byte": 0.6213208764661876
+        },
+        "dutch": {
+          "ce": 2.754646530585105,
+          "bits_per_byte": 1.2083074350992236
+        },
+        "french": {
+          "ce": 2.25514158557396,
+          "bits_per_byte": 0.8877931918598975
+        },
+        "german": {
+          "ce": 2.205652543994925,
+          "bits_per_byte": 0.9713684598352366
+        },
+        "pile": {
+          "ce": 2.5763248308292077,
+          "bits_per_byte": 0.7742327231175633
+        },
+        "pubmed": {
+          "ce": 2.174877221030859,
+          "bits_per_byte": 0.6639910203622473
+        },
+        "web": {
+          "ce": 2.2424544855969843,
+          "bits_per_byte": 0.7385882602574084
+        }
+      },
+      "first_updates": [
+        {
+          "time": "2026-12-12T06:44:22+00:00",
+          "event": "training",
+          "stage": "shared",
+          "day": 1,
+          "step": 1,
+          "adam_steps": 1,
+          "loss": 2.3435451984405518,
+          "gradient_norm": 3.8828479017807807
+        },
+        {
+          "time": "2026-12-12T06:44:25+00:00",
+          "event": "training",
+          "stage": "shared",
+          "day": 1,
+          "step": 2,
+          "adam_steps": 2,
+          "loss": 2.396605968475342,
+          "gradient_norm": 4.479666062446728
+        },
+        {
+          "time": "2026-12-12T06:45:26+00:00",
+          "event": "training",
+          "stage": "shared",
+          "day": 1,
+          "step": 3,
+          "adam_steps": 3,
+          "loss": 2.2821593284606934,
+          "gradient_norm": 3.9250271832881007
+        }
+      ],
+      "pause_and_resume": {
+        "pause_requested_at": "2026-12-12T06:44:25.709933+00:00",
+        "resumed_at": "2026-12-12T06:45:08.566995+00:00",
+        "checkpoint": "day-01-step-0002-c5210f2aa19046c5b7ad63ec893c1d57",
+        "after_pause": {
+          "scale": "7b",
+          "container": "exited",
+          "exit": 0,
+          "pause_requested": true,
+          "complete": false,
+          "last_event": {
+            "time": "2026-12-12T06:44:25+00:00",
+            "event": "saving-restart-test",
+            "stage": "shared",
+            "day": 1,
+            "step": 2
+          },
+          "cold_restart_verified": false,
+          "checkpoints": {
+            "shared": "day-01-step-0002-c5210f2aa19046c5b7ad63ec893c1d57"
+          }
+        },
+        "after_resume": {
+          "scale": "7b",
+          "container": "running",
+          "exit": 0,
+          "pause_requested": false,
+          "complete": false,
+          "last_event": {
+            "time": "2026-12-12T06:44:25+00:00",
+            "event": "saving-restart-test",
+            "stage": "shared",
+            "day": 1,
+            "step": 2
+          },
+          "cold_restart_verified": false,
+          "checkpoints": {
+            "shared": "day-01-step-0002-c5210f2aa19046c5b7ad63ec893c1d57"
+          }
+        }
+      },
+      "cold_restart": {
+        "time": "2026-12-12T06:45:26+00:00",
+        "checkpoint": "day-01-step-0002-c5210f2aa19046c5b7ad63ec893c1d57",
+        "ranks": 4,
+        "restored_adam_steps": 2,
+        "next_adam_step": 3,
+        "loss": 2.2821593284606934,
+        "gradient_norm": 3.9250271832881007,
+        "shard_fingerprints": [
+          "e4f352445fae6b7bc472a48c2df7445997f658de611d29e1023b9c6e3e1feb21",
+          "15afcc70a12c8a41dbbbd6145b07f51dc8b15f45da89cab0972b809791aa9313",
+          "98d204ff1b0874160c690064eca19462690792b95521bdf1614f93273520bbe9",
+          "f7bd8711c1e4bd5fdf2587faf3f757d7531b9d316c90d853cd5ba3fc9508c5b0"
+        ]
+      },
+      "status_at_capture": {
+        "scale": "7b",
+        "container": "running",
+        "exit": 0,
+        "pause_requested": false,
+        "complete": false,
+        "last_event": {
+          "time": "2026-12-12T06:59:42+00:00",
+          "event": "training",
+          "stage": "dream",
+          "day": 2,
+          "step": 10,
+          "adam_steps": 124,
+          "loss": 2.465663433074951,
+          "gradient_norm": 0.7034396750912075
+        },
+        "occupied_gpu_hours": 1.1839,
+        "cold_restart_verified": true,
+        "checkpoints": {
+          "dream": "day-02-step-0003-31fdce356cac4c759de3263abe1ae305",
+          "shared": "day-02-step-0000-5cd7886083404ee2bf907f72507ab7d6"
+        }
+      },
+      "mid_dream_resume": {
+        "time": "2026-12-12T06:59:43.263935+00:00",
+        "checkpoint": "day-02-step-0003-31fdce356cac4c759de3263abe1ae305",
+        "paused_after_step": 3,
+        "resumed_update": {
+          "time": "2026-12-12T06:59:42+00:00",
+          "event": "training",
+          "stage": "dream",
+          "day": 2,
+          "step": 10,
+          "adam_steps": 124,
+          "loss": 2.465663433074951,
+          "gradient_norm": 0.7034396750912075
+        },
+        "frozen_bedtime_context": {
+          "targets_file_sha256": "ea524cb1a84714bf4c59449cc62eec792dc7c9a5e78c708f59c6df4ac3c85a10",
+          "generated_pool": "9c119a6ccaf00585ee757259999aa6d19c826923c55afb8e725e9faf1f3922a9",
+          "held_tokens": "33d37f423adf53522f9aa85fdaa2cf1c050d59cd61f95ce321e143863223b3ca",
+          "reference_files": {
+            "held-0.pt": [
+              41943478,
+              1797058679882796567
+            ],
+            "held-1.pt": [
+              41943477,
+              1797058679877796577
+            ],
+            "held-2.pt": [
+              41943479,
+              1797058679905796520
+            ],
+            "held-3.pt": [
+              41943476,
+              1797058679791796752
+            ]
+          }
+        }
+      },
+      "first_fork_recovery": {
+        "reason": "GPU memory exhausted allocating the frozen replica",
+        "completed_shared_updates": 114,
+        "recovery": "Temporarily store both idle FP32 Adam moments on the host during inference",
+        "previous_container": "dream-seven-7b-fork-memory-3bc8"
+      }
+    }
+  }
+}

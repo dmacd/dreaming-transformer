@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""Run on snet-cluster. Own only the two named seven-day experiment containers."""
+import argparse
+from datetime import datetime, timezone
+import fcntl
+import json
+import os
+from pathlib import Path
+import subprocess
+import time
+
+ROOT = Path("/data/dreaming-fullrank-seven")
+IMAGE = "sha256:1c00ab0a587ae528d0258a6664952876249f29dfe4c06d45810d21951ea90111"
+GPUS = {"22b": "0,1,2,3", "7b": "4,5,6,7"}
+
+
+def docker(*args, check=True):
+    return subprocess.run(["docker", *args], capture_output=True, text=True, check=check)
+
+
+def inspect(scale):
+    result = docker("inspect", f"dream-seven-{scale}", check=False)
+    if result.returncode:
+        if "no such object" in result.stderr.lower():
+            return None
+        raise RuntimeError(result.stderr.strip())
+    state = json.loads(result.stdout)[0]
+    if state["Config"]["Labels"].get("dreaming.study") != "seven-fullrank":
+        raise RuntimeError("Container name is owned by a different workload")
+    return state["State"]
+
+
+def intervals(path, state):
+    ledger = path / "gpu-intervals.json"
+    entries = json.loads(ledger.read_text()) if ledger.is_file() else {}
+    if state and (state["Running"] or state["Status"] == "exited"):
+        entries[state["StartedAt"]] = None if state["Running"] else state["FinishedAt"]
+    return entries
+
+
+def persist_closed(path, state):
+    if state and state["Status"] == "exited":
+        temporary = path / ".gpu-intervals.json"
+        temporary.write_text(json.dumps(intervals(path, state), indent=2) + "\n")
+        temporary.replace(path / "gpu-intervals.json")
+
+
+def status(scale):
+    path = ROOT / "jobs" / scale
+    state = inspect(scale)
+    status_file = path / "status.json"
+    value = json.loads(status_file.read_text()) if status_file.is_file() else {}
+    pointers = {f.parent.name: json.loads(f.read_text())["directory"] for f in path.glob("*/latest.json")}
+    clock = datetime.now(timezone.utc)
+    hours = sum(((datetime.fromisoformat(end) if end else clock) - datetime.fromisoformat(start)).total_seconds()
+                for start, end in intervals(path, state).items()) * len(GPUS[scale].split(",")) / 3600
+    print(json.dumps({"scale": scale, "container": state["Status"] if state else "absent",
+                      "exit": state["ExitCode"] if state else None, "pause_requested": (path / "PAUSE").exists(),
+                      "complete": (path / "complete.json").exists(), "last_event": value,
+                      "occupied_gpu_hours": round(hours, 4),
+                      "cold_restart_verified": (path / "restart-verified.json").exists(),
+                      "checkpoints": pointers}), flush=True)
+
+
+def start(scale):
+    state = inspect(scale)
+    path = ROOT / "jobs" / scale
+    path.mkdir(parents=True, exist_ok=True)
+    if (path / "complete.json").exists() or (state and state["Running"]):
+        return
+    if state:
+        persist_closed(path, state)
+        docker("start", f"dream-seven-{scale}")
+        return
+    release = (ROOT / "current").resolve(strict=True)
+    data = ROOT / "input" / "seven"
+    if not (data / "manifest.json").is_file():
+        raise ValueError("Matched seven-day inputs are missing")
+    cache = (ROOT / "cache" / "hub" if scale == "22b"
+             else Path.home() / "dreaming-transformer-phase1" / "cache" / "hub")
+    args = ["run", "-d", "--name", f"dream-seven-{scale}", "--label", "dreaming.study=seven-fullrank",
+            "--user", f"{os.getuid()}:{os.getgid()}", "--network", "none", "--shm-size", "12g",
+            "--ulimit", "memlock=-1", "--gpus", f'"device={GPUS[scale]}"',
+            "--cpus", "48" if scale == "22b" else "24", "--memory", "750g" if scale == "22b" else "200g"]
+    for key, value in {"HOME": "/tmp", "PYTHONPATH": "/app/src:/extra", "HF_HUB_CACHE": "/cache",
+                       "HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1", "PYTHONUNBUFFERED": "1",
+                       "NCCL_P2P_DISABLE": "1", "NCCL_CUMEM_HOST_ENABLE": "0", "NCCL_SOCKET_IFNAME": "lo",
+                       "GLOO_SOCKET_IFNAME": "lo", "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+                       "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+                       "OMP_NUM_THREADS": "8" if scale == "22b" else "2",
+                       "STUDY_GPUS": GPUS[scale], "STUDY_RELEASE": release.name}.items():
+        args.extend(["-e", f"{key}={value}"])
+    for host, mount in [(release, "/app:ro"), (data, "/inputs:ro"), (cache, "/cache:ro"),
+                        (ROOT / "python-deps", "/extra:ro"), (path, "/job")]:
+        args.extend(["-v", f"{host}:{mount}"])
+    result = docker(*args, IMAGE, "nice", "-n", "12", "bash", "/app/scripts/seven-worker", scale, check=False)
+    if result.returncode:
+        raise RuntimeError(result.stderr.strip())
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("action", choices=("start", "pause", "resume", "status"))
+    parser.add_argument("scale", nargs="?", choices=(*GPUS, "both"), default="both")
+    args = parser.parse_args()
+    scales = tuple(GPUS) if args.scale == "both" else (args.scale,)
+    if args.action == "status":
+        for scale in scales:
+            status(scale)
+        return
+    with (ROOT / "control.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        for scale in scales:
+            path = ROOT / "jobs" / scale
+            path.mkdir(parents=True, exist_ok=True)
+            marker = path / "PAUSE"
+            if args.action == "pause":
+                marker.touch()
+            else:
+                if args.action == "resume":
+                    marker.unlink(missing_ok=True)
+                if not marker.exists():
+                    start(scale)
+        if args.action == "pause":
+            while any((inspect(scale) or {}).get("Running") for scale in scales):
+                time.sleep(3)
+        for scale in scales:
+            state = inspect(scale)
+            persist_closed(ROOT / "jobs" / scale, state)
+            status(scale)
+            if args.action == "pause" and state and state["ExitCode"] != 0:
+                raise SystemExit(f"{scale} exited unsuccessfully. Check its most recent checkpoint and Docker logs.")
+
+
+if __name__ == "__main__":
+    main()

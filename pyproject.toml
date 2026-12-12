@@ -18,6 +18,7 @@ dependencies = [
 
 [project.optional-dependencies]
 test = ["scipy==1.16.3"]
+seven = ["sentencepiece==0.2.1", "protobuf==5.29.5"]
 osft = ["peft==0.22.0"]
 citb = ["rouge-score==0.1.2", "nltk==3.9.2", "absl-py==2.3.1"]
 citb-report = ["matplotlib>=3.6", "reportlab>=3.6"]
