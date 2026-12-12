@@ -1,0 +1,5740 @@
+[
+  {
+    "night": 0,
+    "domain": null,
+    "kind": null,
+    "K": 1,
+    "eval": {
+      "c4": {
+        "ce": 2.5344010777771473
+      },
+      "code": {
+        "ce": 1.6798008307814598
+      },
+      "dutch": {
+        "ce": 2.314785849303007
+      },
+      "french": {
+        "ce": 2.021891560405493
+      },
+      "german": {
+        "ce": 1.9105143807828426
+      },
+      "pile": {
+        "ce": 2.429445505142212
+      },
+      "pubmed": {
+        "ce": 2.0153114572167397
+      },
+      "web": {
+        "ce": 2.0248181261122227
+      }
+    },
+    "drift": 0.0
+  },
+  {
+    "night": 1,
+    "domain": "code",
+    "kind": "new",
+    "K": 1,
+    "eval": {
+      "c4": {
+        "ce": 2.534363143146038
+      },
+      "code": {
+        "ce": 1.6868840865790844
+      },
+      "dutch": {
+        "ce": 2.314210008829832
+      },
+      "french": {
+        "ce": 2.0217853598296642
+      },
+      "german": {
+        "ce": 1.9115409068763256
+      },
+      "pile": {
+        "ce": 2.428898297250271
+      },
+      "pubmed": {
+        "ce": 2.015416979789734
+      },
+      "web": {
+        "ce": 2.0180092975497246
+      }
+    },
+    "drift": 0.0071981992559960635,
+    "kl_bed": {
+      "0": 0.007296594545359886
+    },
+    "sameday": {
+      "0": {
+        "code": 1.6798008307814598
+      }
+    },
+    "midday": {
+      "0": {
+        "web": 2.0248181261122227
+      }
+    },
+    "day": {
+      "text": 114,
+      "dreams": 114,
+      "rem": 160,
+      "pools": [
+        2048
+      ],
+      "rems": [
+        160
+      ],
+      "cycles": 1,
+      "arrivals": 38,
+      "t_text": 181.21392860636115,
+      "t_dreams": 318.1037231925875,
+      "t_gen": 196.78523560008034,
+      "t_probe": 7.097282928880304,
+      "t_targets": 32.10138798505068,
+      "t_held_ref": 0.9758754302747548,
+      "t_writer": 51.36144548142329
+    },
+    "text_batches": 114,
+    "dream_batches": 114,
+    "rem_batches": 160,
+    "dream_stats": {
+      "0": {
+        "entropy": 2.658057689666748,
+        "surprisal": 2.762606620788574,
+        "typicality": 1.4969549179077148,
+        "unique": 0.6920724511146545,
+        "degenerate": 0.0048828125,
+        "general_share": 0.67529296875
+      }
+    },
+    "dream_kinds": {
+      "0": {
+        "free": {
+          "general": 1383,
+          "code": 315,
+          "dutch": 13,
+          "french": 35,
+          "german": 28,
+          "pubmed": 274
+        }
+      }
+    },
+    "dream_hashes": {
+      "0": "f19e6a62b024d5b0f2e0cca184552cba32d377e1476b91491eb2e1d24a02c74b"
+    },
+    "held_hash": "2682b27340e30f46e150ad6ac91eb9878846bd833f5bb38af81373cb676188a9",
+    "seconds": 785.8506052796729,
+    "t_eval": 31.765138018410653,
+    "seconds_total": 817.6157432980835,
+    "peak_mem_gb": 37.90278912,
+    "peak_reserved_gb": 39.057358848,
+    "memory_by_rank": [
+      {
+        "rank": 0,
+        "allocated_bytes": 37053074432,
+        "reserved_bytes": 38216400896
+      },
+      {
+        "rank": 1,
+        "allocated_bytes": 37902789120,
+        "reserved_bytes": 39057358848
+      },
+      {
+        "rank": 2,
+        "allocated_bytes": 37053074432,
+        "reserved_bytes": 38216400896
+      },
+      {
+        "rank": 3,
+        "allocated_bytes": 37902789120,
+        "reserved_bytes": 39057358848
+      },
+      {
+        "rank": 4,
+        "allocated_bytes": 37053074432,
+        "reserved_bytes": 38216400896
+      },
+      {
+        "rank": 5,
+        "allocated_bytes": 37902789120,
+        "reserved_bytes": 39057358848
+      },
+      {
+        "rank": 6,
+        "allocated_bytes": 37053074432,
+        "reserved_bytes": 38216400896
+      },
+      {
+        "rank": 7,
+        "allocated_bytes": 37902789120,
+        "reserved_bytes": 39057358848
+      }
+    ],
+    "lr": {
+      "0": 0.0001
+    },
+    "losses": {
+      "text": 1.3097006349187148,
+      "dream": 2.662907361984253
+    },
+    "grad_norm_mean": 0.15391604071728993
+  },
+  {
+    "night": 2,
+    "domain": "code",
+    "kind": "new",
+    "K": 1,
+    "eval": {
+      "c4": {
+        "ce": 2.5343982689082623
+      },
+      "code": {
+        "ce": 1.7326241508126259
+      },
+      "dutch": {
+        "ce": 2.316032476723194
+      },
+      "french": {
+        "ce": 2.023245867341757
+      },
+      "german": {
+        "ce": 1.911860715597868
+      },
+      "pile": {
+        "ce": 2.4292920902371407
+      },
+      "pubmed": {
+        "ce": 2.0159511491656303
+      },
+      "web": {
+        "ce": 2.0139478519558907
+      }
+    },
+    "drift": 0.014650989842945406,
+    "kl_bed": {
+      "0": 0.010429525117921688
+    },
+    "sameday": {
+      "0": {
+        "code": 1.6868840865790844
+      }
+    },
+    "midday": {
+      "0": {
+        "web": 2.0180092975497246
+      }
+    },
+    "day": {
+      "text": 114,
+      "dreams": 114,
+      "rem": 160,
+      "pools": [
+        2048
+      ],
+      "rems": [
+        160
+      ],
+      "cycles": 1,
+      "arrivals": 38,
+      "t_text": 180.83290814002976,
+      "t_dreams": 319.412938287016,
+      "t_gen": 195.5479779848829,
+      "t_probe": 7.165684127248824,
+      "t_targets": 33.22568058175966,
+      "t_held_ref": 0.9808196183294058,
+      "t_writer": 53.46830615680665
+    },
+    "text_batches": 114,
+    "dream_batches": 114,
+    "rem_batches": 160,
+    "dream_stats": {
+      "0": {
+        "entropy": 2.668442726135254,
+        "surprisal": 2.766711711883545,
+        "typicality": 1.5057909488677979,
+        "unique": 0.6923260688781738,
+        "degenerate": 0.0078125,
+        "general_share": 0.6845703125
+      }
+    },
+    "dream_kinds": {
+      "0": {
+        "free": {
+          "general": 1402,
+          "code": 337,
+          "dutch": 7,
+          "french": 45,
+          "german": 22,
+          "pubmed": 235
+        }
+      }
+    },
+    "dream_hashes": {
+      "0": "e3ba49f33219f3ed2c5a81861baed2f4476397ef9967b50603c2c2f602f1e7cb"
+    },
+    "held_hash": "e1e0a0f16d5dbd53f0e2a0046d068c356e5e90b7417a75471ce82bf77147dad5",
+    "seconds": 788.4769960152917,
+    "t_eval": 31.748882481828332,
+    "seconds_total": 820.22587849712,
+    "peak_mem_gb": 38.976530944,
+    "peak_reserved_gb": 39.600521216,
+    "memory_by_rank": [
+      {
+        "rank": 0,
+        "allocated_bytes": 38126816256,
+        "reserved_bytes": 38824574976
+      },
+      {
+        "rank": 1,
+        "allocated_bytes": 38976530944,
+        "reserved_bytes": 39600521216
+      },
+      {
+        "rank": 2,
+        "allocated_bytes": 38126816256,
+        "reserved_bytes": 38824574976
+      },
+      {
+        "rank": 3,
+        "allocated_bytes": 38976530944,
+        "reserved_bytes": 39600521216
+      },
+      {
+        "rank": 4,
+        "allocated_bytes": 38126816256,
+        "reserved_bytes": 38824574976
+      },
+      {
+        "rank": 5,
+        "allocated_bytes": 38976530944,
+        "reserved_bytes": 39600521216
+      },
+      {
+        "rank": 6,
+        "allocated_bytes": 38126816256,
+        "reserved_bytes": 38824574976
+      },
+      {
+        "rank": 7,
+        "allocated_bytes": 38976530944,
+        "reserved_bytes": 39600521216
+      }
+    ],
+    "lr": {
+      "0": 0.0001
+    },
+    "losses": {
+      "text": 1.1950058372397172,
+      "dream": 2.6769918011922904
+    },
+    "grad_norm_mean": 0.19618944733731405
+  },
+  {
+    "night": 3,
+    "domain": "code",
+    "kind": "new",
+    "K": 1,
+    "eval": {
+      "c4": {
+        "ce": 2.5357592403888702
+      },
+      "code": {
+        "ce": 1.7368417792022228
+      },
+      "dutch": {
+        "ce": 2.318706303834915
+      },
+      "french": {
+        "ce": 2.0251477994024754
+      },
+      "german": {
+        "ce": 1.914582446217537
+      },
+      "pile": {
+        "ce": 2.4302083030343056
+      },
+      "pubmed": {
+        "ce": 2.0180710181593895
+      },
+      "web": {
+        "ce": 2.0178418904542923
+      }
+    },
+    "drift": 0.021167181875506424,
+    "kl_bed": {
+      "0": 0.013321375781131645
+    },
+    "sameday": {
+      "0": {
+        "code": 1.7326241508126259
+      }
+    },
+    "midday": {
+      "0": {
+        "web": 2.0139478519558907
+      }
+    },
+    "day": {
+      "text": 114,
+      "dreams": 114,
+      "rem": 160,
+      "pools": [
+        2048
+      ],
+      "rems": [
+        160
+      ],
+      "cycles": 1,
+      "arrivals": 38,
+      "t_text": 181.22280006995425,
+      "t_dreams": 321.57656038505957,
+      "t_gen": 196.06827269727364,
+      "t_probe": 7.155636309180409,
+      "t_targets": 34.16661300184205,
+      "t_held_ref": 0.9771534618921578,
+      "t_writer": 51.83378393249586
+    },
+    "text_batches": 114,
+    "dream_batches": 114,
+    "rem_batches": 160,
+    "dream_stats": {
+      "0": {
+        "entropy": 2.7134547233581543,
+        "surprisal": 2.8060295581817627,
+        "typicality": 1.530395746231079,
+        "unique": 0.6893433332443237,
+        "degenerate": 0.0048828125,
+        "general_share": 0.66162109375
+      }
+    },
+    "dream_kinds": {
+      "0": {
+        "free": {
+          "general": 1355,
+          "code": 379,
+          "dutch": 5,
+          "french": 48,
+          "german": 26,
+          "pubmed": 235
+        }
+      }
+    },
+    "dream_hashes": {
+      "0": "e58881c04228134a2db7435b47bee68c76348ddab3816e22c5ff05c964dc1c5b"
+    },
+    "held_hash": "8636b5bd7105810b418eb5e9db60efa1f4a2195954d2a4ed0e78c537492cc95f",
+    "seconds": 788.7076178858988,
+    "t_eval": 31.751122288871557,
+    "seconds_total": 820.4587401747704,
+    "peak_mem_gb": 39.010085376,
+    "peak_reserved_gb": 39.726350336,
+    "memory_by_rank": [
+      {
+        "rank": 0,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38845546496
+      },
+      {
+        "rank": 1,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39726350336
+      },
+      {
+        "rank": 2,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38845546496
+      },
+      {
+        "rank": 3,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39726350336
+      },
+      {
+        "rank": 4,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38845546496
+      },
+      {
+        "rank": 5,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39726350336
+      },
+      {
+        "rank": 6,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38845546496
+      },
+      {
+        "rank": 7,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39726350336
+      }
+    ],
+    "lr": {
+      "0": 0.0001
+    },
+    "losses": {
+      "text": 1.1640378801446212,
+      "dream": 2.7191452588478144
+    },
+    "grad_norm_mean": 0.1995002224109562
+  },
+  {
+    "night": 4,
+    "domain": "code",
+    "kind": "new",
+    "K": 1,
+    "eval": {
+      "c4": {
+        "ce": 2.5373368598520756
+      },
+      "code": {
+        "ce": 1.7495828345417976
+      },
+      "dutch": {
+        "ce": 2.322173546999693
+      },
+      "french": {
+        "ce": 2.028757769614458
+      },
+      "german": {
+        "ce": 1.9179019741714
+      },
+      "pile": {
+        "ce": 2.4314977265894413
+      },
+      "pubmed": {
+        "ce": 2.0189200416207314
+      },
+      "web": {
+        "ce": 2.0175264477729797
+      }
+    },
+    "drift": 0.027268598842328046,
+    "kl_bed": {
+      "0": 0.009603144285028065
+    },
+    "sameday": {
+      "0": {
+        "code": 1.7368417792022228
+      }
+    },
+    "midday": {
+      "0": {
+        "web": 2.0178418904542923
+      }
+    },
+    "day": {
+      "text": 114,
+      "dreams": 114,
+      "rem": 160,
+      "pools": [
+        2048
+      ],
+      "rems": [
+        160
+      ],
+      "cycles": 1,
+      "arrivals": 38,
+      "t_text": 182.26687397016212,
+      "t_dreams": 322.48242601100355,
+      "t_gen": 195.37075461586937,
+      "t_probe": 7.154555622953922,
+      "t_targets": 33.32478238502517,
+      "t_held_ref": 0.9786449847742915,
+      "t_writer": 55.34454581094906
+    },
+    "text_batches": 114,
+    "dream_batches": 114,
+    "rem_batches": 160,
+    "dream_stats": {
+      "0": {
+        "entropy": 2.7177088260650635,
+        "surprisal": 2.8100063800811768,
+        "typicality": 1.5345560312271118,
+        "unique": 0.6865688562393188,
+        "degenerate": 0.0068359375,
+        "general_share": 0.6650390625
+      }
+    },
+    "dream_kinds": {
+      "0": {
+        "free": {
+          "general": 1362,
+          "code": 394,
+          "dutch": 6,
+          "french": 35,
+          "german": 25,
+          "pubmed": 226
+        }
+      }
+    },
+    "dream_hashes": {
+      "0": "eff622ed6070aab36586cf22beee753099e40f275f0964eb3bdb59ba02f40eb0"
+    },
+    "held_hash": "a2aa8f24f92dc620e04509b4bcb8a65566f05959824e08092b876fa64a3358d4",
+    "seconds": 793.6316678179428,
+    "t_eval": 31.754785469267517,
+    "seconds_total": 825.3864532872103,
+    "peak_mem_gb": 39.010085376,
+    "peak_reserved_gb": 39.789264896,
+    "memory_by_rank": [
+      {
+        "rank": 0,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38845546496
+      },
+      {
+        "rank": 1,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 2,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38845546496
+      },
+      {
+        "rank": 3,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 4,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38845546496
+      },
+      {
+        "rank": 5,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 6,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38845546496
+      },
+      {
+        "rank": 7,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      }
+    ],
+    "lr": {
+      "0": 0.0001
+    },
+    "losses": {
+      "text": 1.0600670957774447,
+      "dream": 2.7352088994353356
+    },
+    "grad_norm_mean": 0.20822005413433617
+  },
+  {
+    "night": 5,
+    "domain": "code",
+    "kind": "new",
+    "K": 1,
+    "eval": {
+      "c4": {
+        "ce": 2.538407851010561
+      },
+      "code": {
+        "ce": 1.7670825310051441
+      },
+      "dutch": {
+        "ce": 2.3261928856372833
+      },
+      "french": {
+        "ce": 2.0303283222019672
+      },
+      "german": {
+        "ce": 1.919882319867611
+      },
+      "pile": {
+        "ce": 2.433124788105488
+      },
+      "pubmed": {
+        "ce": 2.0205784253776073
+      },
+      "web": {
+        "ce": 2.0182834453880787
+      }
+    },
+    "drift": 0.03313675204265627,
+    "kl_bed": {
+      "0": 0.009040201336651189
+    },
+    "sameday": {
+      "0": {
+        "code": 1.7495828345417976
+      }
+    },
+    "midday": {
+      "0": {
+        "web": 2.0175264477729797
+      }
+    },
+    "day": {
+      "text": 114,
+      "dreams": 114,
+      "rem": 160,
+      "pools": [
+        2048
+      ],
+      "rems": [
+        160
+      ],
+      "cycles": 1,
+      "arrivals": 38,
+      "t_text": 182.62685945257545,
+      "t_dreams": 321.40222902968526,
+      "t_gen": 195.3550981017761,
+      "t_probe": 7.158578292001039,
+      "t_targets": 31.672096355818212,
+      "t_held_ref": 0.9781355909071863,
+      "t_writer": 48.48475462105125
+    },
+    "text_batches": 114,
+    "dream_batches": 114,
+    "rem_batches": 160,
+    "dream_stats": {
+      "0": {
+        "entropy": 2.753347158432007,
+        "surprisal": 2.854130268096924,
+        "typicality": 1.5490015745162964,
+        "unique": 0.6857210397720337,
+        "degenerate": 0.0078125,
+        "general_share": 0.65625
+      }
+    },
+    "dream_kinds": {
+      "0": {
+        "free": {
+          "general": 1344,
+          "code": 393,
+          "dutch": 10,
+          "french": 38,
+          "german": 29,
+          "pubmed": 234
+        }
+      }
+    },
+    "dream_hashes": {
+      "0": "4803f97fd9ae54384020de48b08126d84872652bf378164b8c9ef5d99583ec08"
+    },
+    "held_hash": "9a4e3528e60d6db2cdcd4824454ec614b77caa28df4c288432c8cef41dcfec1f",
+    "seconds": 786.4721247432753,
+    "t_eval": 31.824816168751568,
+    "seconds_total": 818.2969409120269,
+    "peak_mem_gb": 39.010085376,
+    "peak_reserved_gb": 39.789264896,
+    "memory_by_rank": [
+      {
+        "rank": 0,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38845546496
+      },
+      {
+        "rank": 1,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 2,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38845546496
+      },
+      {
+        "rank": 3,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 4,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38845546496
+      },
+      {
+        "rank": 5,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 6,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38845546496
+      },
+      {
+        "rank": 7,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      }
+    ],
+    "lr": {
+      "0": 0.0001
+    },
+    "losses": {
+      "text": 1.0439469424778955,
+      "dream": 2.7619179696062184
+    },
+    "grad_norm_mean": 0.21223380419775256
+  },
+  {
+    "night": 6,
+    "domain": "code",
+    "kind": "new",
+    "K": 1,
+    "eval": {
+      "c4": {
+        "ce": 2.5403351932764053
+      },
+      "code": {
+        "ce": 1.7731338329613209
+      },
+      "dutch": {
+        "ce": 2.329709142446518
+      },
+      "french": {
+        "ce": 2.033730734139681
+      },
+      "german": {
+        "ce": 1.9228720664978027
+      },
+      "pile": {
+        "ce": 2.4346715174615383
+      },
+      "pubmed": {
+        "ce": 2.0221853777766228
+      },
+      "web": {
+        "ce": 2.017833225429058
+      }
+    },
+    "drift": 0.03865234132023745,
+    "kl_bed": {
+      "0": 0.011046915553267953
+    },
+    "sameday": {
+      "0": {
+        "code": 1.7670825310051441
+      }
+    },
+    "midday": {
+      "0": {
+        "web": 2.0182834453880787
+      }
+    },
+    "day": {
+      "text": 114,
+      "dreams": 114,
+      "rem": 160,
+      "pools": [
+        2048
+      ],
+      "rems": [
+        160
+      ],
+      "cycles": 1,
+      "arrivals": 38,
+      "t_text": 181.0106986402534,
+      "t_dreams": 321.90286142984405,
+      "t_gen": 196.7946285791695,
+      "t_probe": 7.140440911985934,
+      "t_targets": 33.7255684719421,
+      "t_held_ref": 0.981665947008878,
+      "t_writer": 53.353710022289306
+    },
+    "text_batches": 114,
+    "dream_batches": 114,
+    "rem_batches": 160,
+    "dream_stats": {
+      "0": {
+        "entropy": 2.773780345916748,
+        "surprisal": 2.8730030059814453,
+        "typicality": 1.5663098096847534,
+        "unique": 0.6868413686752319,
+        "degenerate": 0.00927734375,
+        "general_share": 0.666015625
+      }
+    },
+    "dream_kinds": {
+      "0": {
+        "free": {
+          "general": 1364,
+          "code": 425,
+          "dutch": 3,
+          "french": 34,
+          "german": 15,
+          "pubmed": 207
+        }
+      }
+    },
+    "dream_hashes": {
+      "0": "e784d867fcd0586bb26baa5b1fa54e85721b9d9c58fb84f53b51ba59d25e6f37"
+    },
+    "held_hash": "ab797e38505131556330f17cdc6e493c10591bc4f9872351d825969575c65730",
+    "seconds": 791.5321386060677,
+    "t_eval": 31.785033049993217,
+    "seconds_total": 823.317171656061,
+    "peak_mem_gb": 39.010085376,
+    "peak_reserved_gb": 39.789264896,
+    "memory_by_rank": [
+      {
+        "rank": 0,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38845546496
+      },
+      {
+        "rank": 1,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 2,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38845546496
+      },
+      {
+        "rank": 3,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 4,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38845546496
+      },
+      {
+        "rank": 5,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 6,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38845546496
+      },
+      {
+        "rank": 7,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      }
+    ],
+    "lr": {
+      "0": 0.0001
+    },
+    "losses": {
+      "text": 0.9900268133272204,
+      "dream": 2.771225025183963
+    },
+    "grad_norm_mean": 0.22216264503716893
+  },
+  {
+    "night": 7,
+    "domain": "german",
+    "kind": "new",
+    "K": 1,
+    "eval": {
+      "c4": {
+        "ce": 2.5425897650420666
+      },
+      "code": {
+        "ce": 1.7693123035132885
+      },
+      "dutch": {
+        "ce": 2.336751513183117
+      },
+      "french": {
+        "ce": 2.0067556463181973
+      },
+      "german": {
+        "ce": 1.8814655132591724
+      },
+      "pile": {
+        "ce": 2.435613229870796
+      },
+      "pubmed": {
+        "ce": 2.0251684561371803
+      },
+      "web": {
+        "ce": 2.0124937370419502
+      }
+    },
+    "drift": 0.04767759638166871,
+    "kl_bed": {
+      "0": 0.0066348780522804286
+    },
+    "sameday": {
+      "0": {
+        "german": 1.9228720664978027
+      }
+    },
+    "midday": {
+      "0": {
+        "web": 2.017833225429058
+      }
+    },
+    "day": {
+      "text": 114,
+      "dreams": 114,
+      "rem": 160,
+      "pools": [
+        2048
+      ],
+      "rems": [
+        160
+      ],
+      "cycles": 1,
+      "arrivals": 38,
+      "t_text": 182.59172108815983,
+      "t_dreams": 323.2664394322783,
+      "t_gen": 195.4705814286135,
+      "t_probe": 7.143007269129157,
+      "t_targets": 32.79819224588573,
+      "t_held_ref": 0.9853488076478243,
+      "t_writer": 49.196699479129165
+    },
+    "text_batches": 114,
+    "dream_batches": 114,
+    "rem_batches": 160,
+    "dream_stats": {
+      "0": {
+        "entropy": 2.769228219985962,
+        "surprisal": 2.8681812286376953,
+        "typicality": 1.562834620475769,
+        "unique": 0.6857399940490723,
+        "degenerate": 0.00927734375,
+        "general_share": 0.6376953125
+      }
+    },
+    "dream_kinds": {
+      "0": {
+        "free": {
+          "general": 1306,
+          "code": 454,
+          "dutch": 11,
+          "french": 39,
+          "german": 26,
+          "pubmed": 212
+        }
+      }
+    },
+    "dream_hashes": {
+      "0": "d2b56cfccd8f5a45875a22c22c03808066807567bf405c2f3ccd1c7b0734bfc9"
+    },
+    "held_hash": "d66d904b653be9abbb29009957d1023ced1aa23d0db653f8e55f331de77ef97b",
+    "seconds": 789.3841969720088,
+    "t_eval": 31.792479916010052,
+    "seconds_total": 821.1766768880188,
+    "peak_mem_gb": 39.010085376,
+    "peak_reserved_gb": 39.789264896,
+    "memory_by_rank": [
+      {
+        "rank": 0,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38845546496
+      },
+      {
+        "rank": 1,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 2,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38845546496
+      },
+      {
+        "rank": 3,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 4,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38845546496
+      },
+      {
+        "rank": 5,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 6,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38845546496
+      },
+      {
+        "rank": 7,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      }
+    ],
+    "lr": {
+      "0": 0.0001
+    },
+    "losses": {
+      "text": 1.5929163443414789,
+      "dream": 2.7779885704499963
+    },
+    "grad_norm_mean": 0.17252683761633386
+  },
+  {
+    "night": 8,
+    "domain": "german",
+    "kind": "new",
+    "K": 1,
+    "eval": {
+      "c4": {
+        "ce": 2.544741291552782
+      },
+      "code": {
+        "ce": 1.7686814330518246
+      },
+      "dutch": {
+        "ce": 2.359757848083973
+      },
+      "french": {
+        "ce": 2.006853386759758
+      },
+      "german": {
+        "ce": 1.8932578638195992
+      },
+      "pile": {
+        "ce": 2.438000749796629
+      },
+      "pubmed": {
+        "ce": 2.026592008769512
+      },
+      "web": {
+        "ce": 2.012971192598343
+      }
+    },
+    "drift": 0.05529631942630696,
+    "kl_bed": {
+      "0": 0.006337364027203904
+    },
+    "sameday": {
+      "0": {
+        "german": 1.8814655132591724
+      }
+    },
+    "midday": {
+      "0": {
+        "web": 2.0124937370419502
+      }
+    },
+    "day": {
+      "text": 114,
+      "dreams": 114,
+      "rem": 160,
+      "pools": [
+        2048
+      ],
+      "rems": [
+        160
+      ],
+      "cycles": 1,
+      "arrivals": 38,
+      "t_text": 182.34569569630548,
+      "t_dreams": 321.6306523750536,
+      "t_gen": 195.68452274985611,
+      "t_probe": 7.195220848079771,
+      "t_targets": 34.21221561683342,
+      "t_held_ref": 0.9762616590596735,
+      "t_writer": 51.10142891155556
+    },
+    "text_batches": 114,
+    "dream_batches": 114,
+    "rem_batches": 160,
+    "dream_stats": {
+      "0": {
+        "entropy": 2.8293991088867188,
+        "surprisal": 2.9331367015838623,
+        "typicality": 1.5848028659820557,
+        "unique": 0.6870836019515991,
+        "degenerate": 0.0078125,
+        "general_share": 0.61572265625
+      }
+    },
+    "dream_kinds": {
+      "0": {
+        "free": {
+          "general": 1261,
+          "code": 461,
+          "dutch": 13,
+          "french": 51,
+          "german": 42,
+          "pubmed": 220
+        }
+      }
+    },
+    "dream_hashes": {
+      "0": "4d687b64aef13da7a7e6b877b66fe07093f3a5b5eff0f81611ca9b01c9f48908"
+    },
+    "held_hash": "1b3dbfe71e58011b8484d8e99e0de2354cba61480debf5e1034c13fe1ddc4a3b",
+    "seconds": 789.0592536549084,
+    "t_eval": 31.759830358903855,
+    "seconds_total": 820.8190840138122,
+    "peak_mem_gb": 39.010085376,
+    "peak_reserved_gb": 39.789264896,
+    "memory_by_rank": [
+      {
+        "rank": 0,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38845546496
+      },
+      {
+        "rank": 1,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 2,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38845546496
+      },
+      {
+        "rank": 3,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 4,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38845546496
+      },
+      {
+        "rank": 5,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 6,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38845546496
+      },
+      {
+        "rank": 7,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      }
+    ],
+    "lr": {
+      "0": 0.0001
+    },
+    "losses": {
+      "text": 1.5141783837686504,
+      "dream": 2.8508426168539227
+    },
+    "grad_norm_mean": 0.1993626423806304
+  },
+  {
+    "night": 9,
+    "domain": "german",
+    "kind": "new",
+    "K": 1,
+    "eval": {
+      "c4": {
+        "ce": 2.5477769635617733
+      },
+      "code": {
+        "ce": 1.764712829142809
+      },
+      "dutch": {
+        "ce": 2.3789338394999504
+      },
+      "french": {
+        "ce": 2.0173401460051537
+      },
+      "german": {
+        "ce": 1.9104535356163979
+      },
+      "pile": {
+        "ce": 2.4395812787115574
+      },
+      "pubmed": {
+        "ce": 2.0298440605401993
+      },
+      "web": {
+        "ce": 2.016249906271696
+      }
+    },
+    "drift": 0.060401280989029214,
+    "kl_bed": {
+      "0": 0.009746750964387752
+    },
+    "sameday": {
+      "0": {
+        "german": 1.8932578638195992
+      }
+    },
+    "midday": {
+      "0": {
+        "web": 2.012971192598343
+      }
+    },
+    "day": {
+      "text": 114,
+      "dreams": 114,
+      "rem": 160,
+      "pools": [
+        2048
+      ],
+      "rems": [
+        160
+      ],
+      "cycles": 1,
+      "arrivals": 38,
+      "t_text": 181.59560099616647,
+      "t_dreams": 322.27488967450336,
+      "t_gen": 195.20146515779197,
+      "t_probe": 7.16179928695783,
+      "t_targets": 33.10333817591891,
+      "t_held_ref": 0.981492514256388,
+      "t_writer": 49.461494725197554
+    },
+    "text_batches": 114,
+    "dream_batches": 114,
+    "rem_batches": 160,
+    "dream_stats": {
+      "0": {
+        "entropy": 2.8750357627868652,
+        "surprisal": 2.9844651222229004,
+        "typicality": 1.6070342063903809,
+        "unique": 0.6914592385292053,
+        "degenerate": 0.0068359375,
+        "general_share": 0.63134765625
+      }
+    },
+    "dream_kinds": {
+      "0": {
+        "free": {
+          "general": 1293,
+          "code": 419,
+          "dutch": 14,
+          "french": 46,
+          "german": 62,
+          "pubmed": 214
+        }
+      }
+    },
+    "dream_hashes": {
+      "0": "65a8448148f32e8110d0b67f9e70cc767d564950129ff36af52ac77d42cf8ebf"
+    },
+    "held_hash": "d27ee5103980b862bf35bb4971d6fcdb57c21bee2d5fc601f812799b5c406aa5",
+    "seconds": 787.5422419430688,
+    "t_eval": 31.784492453094572,
+    "seconds_total": 819.3267343961634,
+    "peak_mem_gb": 39.010085376,
+    "peak_reserved_gb": 39.789264896,
+    "memory_by_rank": [
+      {
+        "rank": 0,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38845546496
+      },
+      {
+        "rank": 1,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 2,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38845546496
+      },
+      {
+        "rank": 3,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 4,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38845546496
+      },
+      {
+        "rank": 5,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 6,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38845546496
+      },
+      {
+        "rank": 7,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      }
+    ],
+    "lr": {
+      "0": 0.0001
+    },
+    "losses": {
+      "text": 1.4574213378262102,
+      "dream": 2.8966941337515837
+    },
+    "grad_norm_mean": 0.1999367142738816
+  },
+  {
+    "night": 10,
+    "domain": "german",
+    "kind": "new",
+    "K": 1,
+    "eval": {
+      "c4": {
+        "ce": 2.5520166754722595
+      },
+      "code": {
+        "ce": 1.7660966739058495
+      },
+      "dutch": {
+        "ce": 2.385891281068325
+      },
+      "french": {
+        "ce": 2.0188421681523323
+      },
+      "german": {
+        "ce": 1.900079045444727
+      },
+      "pile": {
+        "ce": 2.4412371329963207
+      },
+      "pubmed": {
+        "ce": 2.0318590626120567
+      },
+      "web": {
+        "ce": 2.0199561789631844
+      }
+    },
+    "drift": 0.06656838123463517,
+    "kl_bed": {
+      "0": 0.008239307439615347
+    },
+    "sameday": {
+      "0": {
+        "german": 1.9104535356163979
+      }
+    },
+    "midday": {
+      "0": {
+        "web": 2.016249906271696
+      }
+    },
+    "day": {
+      "text": 114,
+      "dreams": 114,
+      "rem": 160,
+      "pools": [
+        2048
+      ],
+      "rems": [
+        160
+      ],
+      "cycles": 1,
+      "arrivals": 38,
+      "t_text": 182.37447108933702,
+      "t_dreams": 320.97664116695523,
+      "t_gen": 196.06798891024664,
+      "t_probe": 7.175335933919996,
+      "t_targets": 33.28446015436202,
+      "t_held_ref": 0.9810927109792829,
+      "t_writer": 51.89900230336934
+    },
+    "text_batches": 114,
+    "dream_batches": 114,
+    "rem_batches": 160,
+    "dream_stats": {
+      "0": {
+        "entropy": 2.895667314529419,
+        "surprisal": 3.0100908279418945,
+        "typicality": 1.6162114143371582,
+        "unique": 0.6949718594551086,
+        "degenerate": 0.009765625,
+        "general_share": 0.6162109375
+      }
+    },
+    "dream_kinds": {
+      "0": {
+        "free": {
+          "general": 1262,
+          "code": 444,
+          "dutch": 6,
+          "french": 39,
+          "german": 85,
+          "pubmed": 212
+        }
+      }
+    },
+    "dream_hashes": {
+      "0": "e4a559c933c75a13996fb0438c86431327566228598a2ec4cb77f296f09190a3"
+    },
+    "held_hash": "6666b01049e31eae6ad0286c04e6d0178524119e571c6811426a9efd562675e0",
+    "seconds": 788.9765649847686,
+    "t_eval": 31.75437270430848,
+    "seconds_total": 820.7309376890771,
+    "peak_mem_gb": 39.010085376,
+    "peak_reserved_gb": 39.789264896,
+    "memory_by_rank": [
+      {
+        "rank": 0,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38845546496
+      },
+      {
+        "rank": 1,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 2,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38845546496
+      },
+      {
+        "rank": 3,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 4,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38845546496
+      },
+      {
+        "rank": 5,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 6,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38845546496
+      },
+      {
+        "rank": 7,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      }
+    ],
+    "lr": {
+      "0": 0.0001
+    },
+    "losses": {
+      "text": 1.439931991853212,
+      "dream": 2.8923802558523026
+    },
+    "grad_norm_mean": 0.2296972144503208
+  },
+  {
+    "night": 11,
+    "domain": "german",
+    "kind": "new",
+    "K": 1,
+    "eval": {
+      "c4": {
+        "ce": 2.5531947650015354
+      },
+      "code": {
+        "ce": 1.7692382223904133
+      },
+      "dutch": {
+        "ce": 2.4043031707406044
+      },
+      "french": {
+        "ce": 2.0249108970165253
+      },
+      "german": {
+        "ce": 1.9273214228451252
+      },
+      "pile": {
+        "ce": 2.4422118104994297
+      },
+      "pubmed": {
+        "ce": 2.033392135053873
+      },
+      "web": {
+        "ce": 2.0243987292051315
+      }
+    },
+    "drift": 0.0719383828206383,
+    "kl_bed": {
+      "0": 0.008496416293267785
+    },
+    "sameday": {
+      "0": {
+        "german": 1.900079045444727
+      }
+    },
+    "midday": {
+      "0": {
+        "web": 2.0199561789631844
+      }
+    },
+    "day": {
+      "text": 114,
+      "dreams": 114,
+      "rem": 160,
+      "pools": [
+        2048
+      ],
+      "rems": [
+        160
+      ],
+      "cycles": 1,
+      "arrivals": 38,
+      "t_text": 180.82461577327922,
+      "t_dreams": 321.15648701041937,
+      "t_gen": 197.04109664587304,
+      "t_probe": 7.14570826292038,
+      "t_targets": 33.52868457697332,
+      "t_held_ref": 0.9802570780739188,
+      "t_writer": 57.7277214480564
+    },
+    "text_batches": 114,
+    "dream_batches": 114,
+    "rem_batches": 160,
+    "dream_stats": {
+      "0": {
+        "entropy": 2.908897876739502,
+        "surprisal": 3.001878261566162,
+        "typicality": 1.6168750524520874,
+        "unique": 0.6926818490028381,
+        "degenerate": 0.00439453125,
+        "general_share": 0.63037109375
+      }
+    },
+    "dream_kinds": {
+      "0": {
+        "free": {
+          "general": 1291,
+          "code": 406,
+          "dutch": 7,
+          "french": 33,
+          "german": 86,
+          "pubmed": 225
+        }
+      }
+    },
+    "dream_hashes": {
+      "0": "a0bacc3dd59fb297de6d3599d7c3ead2b01af4d23f88942f9de56ad631e1c869"
+    },
+    "held_hash": "b2f7f1cd8ce9ffbf3f8ba3b73c87768caf51d8be66ca868adc273ab1fcef71e2",
+    "seconds": 793.4927637018263,
+    "t_eval": 31.780831939075142,
+    "seconds_total": 825.2735956409015,
+    "peak_mem_gb": 39.010085376,
+    "peak_reserved_gb": 39.789264896,
+    "memory_by_rank": [
+      {
+        "rank": 0,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38845546496
+      },
+      {
+        "rank": 1,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 2,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38845546496
+      },
+      {
+        "rank": 3,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 4,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38845546496
+      },
+      {
+        "rank": 5,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 6,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38845546496
+      },
+      {
+        "rank": 7,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      }
+    ],
+    "lr": {
+      "0": 0.0001
+    },
+    "losses": {
+      "text": 1.412912049314432,
+      "dream": 2.912954386133347
+    },
+    "grad_norm_mean": 0.2139295505939934
+  },
+  {
+    "night": 12,
+    "domain": "german",
+    "kind": "new",
+    "K": 1,
+    "eval": {
+      "c4": {
+        "ce": 2.5561267845332623
+      },
+      "code": {
+        "ce": 1.7711904980242252
+      },
+      "dutch": {
+        "ce": 2.421364076435566
+      },
+      "french": {
+        "ce": 2.025166854262352
+      },
+      "german": {
+        "ce": 1.9248191639780998
+      },
+      "pile": {
+        "ce": 2.445060394704342
+      },
+      "pubmed": {
+        "ce": 2.034070547670126
+      },
+      "web": {
+        "ce": 2.0283192098140717
+      }
+    },
+    "drift": 0.07754166969332996,
+    "kl_bed": {
+      "0": 0.010341129174482992
+    },
+    "sameday": {
+      "0": {
+        "german": 1.9273214228451252
+      }
+    },
+    "midday": {
+      "0": {
+        "web": 2.0243987292051315
+      }
+    },
+    "day": {
+      "text": 114,
+      "dreams": 114,
+      "rem": 160,
+      "pools": [
+        2048
+      ],
+      "rems": [
+        160
+      ],
+      "cycles": 1,
+      "arrivals": 38,
+      "t_text": 182.09316668100655,
+      "t_dreams": 321.66598252393305,
+      "t_gen": 196.89248180761933,
+      "t_probe": 7.154859031084925,
+      "t_targets": 34.61623929301277,
+      "t_held_ref": 0.9784206310287118,
+      "t_writer": 51.47910384973511
+    },
+    "text_batches": 114,
+    "dream_batches": 114,
+    "rem_batches": 160,
+    "dream_stats": {
+      "0": {
+        "entropy": 2.93965744972229,
+        "surprisal": 3.0468153953552246,
+        "typicality": 1.639081597328186,
+        "unique": 0.6944760084152222,
+        "degenerate": 0.00732421875,
+        "general_share": 0.64794921875
+      }
+    },
+    "dream_kinds": {
+      "0": {
+        "free": {
+          "general": 1327,
+          "code": 394,
+          "dutch": 7,
+          "french": 36,
+          "german": 107,
+          "pubmed": 177
+        }
+      }
+    },
+    "dream_hashes": {
+      "0": "e9318c9b9bf5d33316698830e690015ef6b7bfd2c1eabb91cb8eca716edaf303"
+    },
+    "held_hash": "193a5580e8f1e13dbc1864c709dedf480d603ebc98ff1358eca84ee51cd6ad28",
+    "seconds": 789.2176141873933,
+    "t_eval": 31.731027960777283,
+    "seconds_total": 820.9486421481706,
+    "peak_mem_gb": 39.010085376,
+    "peak_reserved_gb": 39.789264896,
+    "memory_by_rank": [
+      {
+        "rank": 0,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38845546496
+      },
+      {
+        "rank": 1,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 2,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38845546496
+      },
+      {
+        "rank": 3,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 4,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38845546496
+      },
+      {
+        "rank": 5,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 6,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38845546496
+      },
+      {
+        "rank": 7,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      }
+    ],
+    "lr": {
+      "0": 0.0001
+    },
+    "losses": {
+      "text": 1.38955883132784,
+      "dream": 2.9300096670206446
+    },
+    "grad_norm_mean": 0.21258766485232702
+  },
+  {
+    "night": 13,
+    "domain": "code",
+    "kind": "return",
+    "K": 1,
+    "eval": {
+      "c4": {
+        "ce": 2.5565656386315823
+      },
+      "code": {
+        "ce": 1.8164022751152515
+      },
+      "dutch": {
+        "ce": 2.4178941920399666
+      },
+      "french": {
+        "ce": 2.026156894862652
+      },
+      "german": {
+        "ce": 1.9217010140419006
+      },
+      "pile": {
+        "ce": 2.446715824306011
+      },
+      "pubmed": {
+        "ce": 2.034326121211052
+      },
+      "web": {
+        "ce": 2.0307843424379826
+      }
+    },
+    "drift": 0.08075899120511143,
+    "kl_bed": {
+      "0": 0.015233267264958475
+    },
+    "sameday": {
+      "0": {
+        "code": 1.7711904980242252
+      }
+    },
+    "midday": {
+      "0": {
+        "web": 2.0283192098140717
+      }
+    },
+    "day": {
+      "text": 114,
+      "dreams": 114,
+      "rem": 160,
+      "pools": [
+        2048
+      ],
+      "rems": [
+        160
+      ],
+      "cycles": 1,
+      "arrivals": 38,
+      "t_text": 182.26905665919185,
+      "t_dreams": 321.68346504773945,
+      "t_gen": 195.42687282012776,
+      "t_probe": 7.175797298550606,
+      "t_targets": 32.60661745863035,
+      "t_held_ref": 0.9811219410039485,
+      "t_writer": 49.483114236965775
+    },
+    "text_batches": 114,
+    "dream_batches": 114,
+    "rem_batches": 160,
+    "dream_stats": {
+      "0": {
+        "entropy": 2.935127019882202,
+        "surprisal": 3.0326883792877197,
+        "typicality": 1.6315110921859741,
+        "unique": 0.6953843832015991,
+        "degenerate": 0.00732421875,
+        "general_share": 0.64306640625
+      }
+    },
+    "dream_kinds": {
+      "0": {
+        "free": {
+          "general": 1317,
+          "code": 391,
+          "dutch": 9,
+          "french": 38,
+          "german": 118,
+          "pubmed": 175
+        }
+      }
+    },
+    "dream_hashes": {
+      "0": "87d289fa454a97710cd49dec95be20e4b72cecf896ddbb446c61386276f7d0fa"
+    },
+    "held_hash": "d1370ece03e751d87ea275554debfa6b31b5642c6d587b3eb4a6312a89343001",
+    "seconds": 787.3782469970174,
+    "t_eval": 31.811734593007714,
+    "seconds_total": 819.1899815900251,
+    "peak_mem_gb": 39.010085376,
+    "peak_reserved_gb": 39.789264896,
+    "memory_by_rank": [
+      {
+        "rank": 0,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38845546496
+      },
+      {
+        "rank": 1,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 2,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38845546496
+      },
+      {
+        "rank": 3,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 4,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38845546496
+      },
+      {
+        "rank": 5,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 6,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38845546496
+      },
+      {
+        "rank": 7,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      }
+    ],
+    "lr": {
+      "0": 0.0001
+    },
+    "losses": {
+      "text": 0.9536917748158438,
+      "dream": 2.9381760167379447
+    },
+    "grad_norm_mean": 0.22449656105379961
+  },
+  {
+    "night": 14,
+    "domain": "code",
+    "kind": "return",
+    "K": 1,
+    "eval": {
+      "c4": {
+        "ce": 2.5574419237673283
+      },
+      "code": {
+        "ce": 1.8025220073759556
+      },
+      "dutch": {
+        "ce": 2.4149621203541756
+      },
+      "french": {
+        "ce": 2.0241603925824165
+      },
+      "german": {
+        "ce": 1.9142110422253609
+      },
+      "pile": {
+        "ce": 2.448279395699501
+      },
+      "pubmed": {
+        "ce": 2.035632025450468
+      },
+      "web": {
+        "ce": 2.0317973755300045
+      }
+    },
+    "drift": 0.08472517406546111,
+    "kl_bed": {
+      "0": 0.01184511615621262
+    },
+    "sameday": {
+      "0": {
+        "code": 1.8164022751152515
+      }
+    },
+    "midday": {
+      "0": {
+        "web": 2.0307843424379826
+      }
+    },
+    "day": {
+      "text": 114,
+      "dreams": 114,
+      "rem": 160,
+      "pools": [
+        2048
+      ],
+      "rems": [
+        160
+      ],
+      "cycles": 1,
+      "arrivals": 38,
+      "t_text": 181.5969615234062,
+      "t_dreams": 322.1341688381508,
+      "t_gen": 197.08882855530828,
+      "t_probe": 7.1806092550978065,
+      "t_targets": 34.17410428496078,
+      "t_held_ref": 0.9829776370897889,
+      "t_writer": 52.02982890419662
+    },
+    "text_batches": 114,
+    "dream_batches": 114,
+    "rem_batches": 160,
+    "dream_stats": {
+      "0": {
+        "entropy": 2.951805591583252,
+        "surprisal": 3.056396007537842,
+        "typicality": 1.6451843976974487,
+        "unique": 0.6910277605056763,
+        "degenerate": 0.0048828125,
+        "general_share": 0.62158203125
+      }
+    },
+    "dream_kinds": {
+      "0": {
+        "free": {
+          "general": 1273,
+          "code": 443,
+          "dutch": 8,
+          "french": 33,
+          "german": 97,
+          "pubmed": 194
+        }
+      }
+    },
+    "dream_hashes": {
+      "0": "bca132d52e5ce027dddff30103170f4850285b17ed7c9dae720680fd439150e8"
+    },
+    "held_hash": "d018bbbc2a141e6d78f406e038a71aa8f4de10430cf1fe418100faff6b7bfe0c",
+    "seconds": 789.3654157477431,
+    "t_eval": 31.79730762913823,
+    "seconds_total": 821.1627233768813,
+    "peak_mem_gb": 39.010085376,
+    "peak_reserved_gb": 39.789264896,
+    "memory_by_rank": [
+      {
+        "rank": 0,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38866518016
+      },
+      {
+        "rank": 1,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 2,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38866518016
+      },
+      {
+        "rank": 3,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 4,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38866518016
+      },
+      {
+        "rank": 5,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 6,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38866518016
+      },
+      {
+        "rank": 7,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      }
+    ],
+    "lr": {
+      "0": 0.0001
+    },
+    "losses": {
+      "text": 0.9572541083683047,
+      "dream": 2.9427788388119995
+    },
+    "grad_norm_mean": 0.2188817512118844
+  },
+  {
+    "night": 15,
+    "domain": "german75+dutch25",
+    "kind": "near",
+    "K": 1,
+    "eval": {
+      "c4": {
+        "ce": 2.5596381537616253
+      },
+      "code": {
+        "ce": 1.797749437391758
+      },
+      "dutch": {
+        "ce": 2.371416822075844
+      },
+      "french": {
+        "ce": 2.042639121413231
+      },
+      "german": {
+        "ce": 1.9569594599306583
+      },
+      "pile": {
+        "ce": 2.4497782550752163
+      },
+      "pubmed": {
+        "ce": 2.0368345119059086
+      },
+      "web": {
+        "ce": 2.0361016504466534
+      }
+    },
+    "drift": 0.08984321008264766,
+    "kl_bed": {
+      "0": 0.011152312983088643
+    },
+    "sameday": {
+      "0": {
+        "german": 1.9142110422253609,
+        "dutch": 2.4149621203541756
+      }
+    },
+    "midday": {
+      "0": {
+        "web": 2.0317973755300045
+      }
+    },
+    "day": {
+      "text": 114,
+      "dreams": 114,
+      "rem": 160,
+      "pools": [
+        2048
+      ],
+      "rems": [
+        160
+      ],
+      "cycles": 1,
+      "arrivals": 38,
+      "t_text": 181.82423728331923,
+      "t_dreams": 322.30930214887485,
+      "t_gen": 196.9458240866661,
+      "t_probe": 10.748920605983585,
+      "t_targets": 33.35764186270535,
+      "t_held_ref": 0.9814722030423582,
+      "t_writer": 51.98210716992617
+    },
+    "text_batches": 114,
+    "dream_batches": 114,
+    "rem_batches": 160,
+    "dream_stats": {
+      "0": {
+        "entropy": 2.9839236736297607,
+        "surprisal": 3.0886752605438232,
+        "typicality": 1.662940263748169,
+        "unique": 0.6893433928489685,
+        "degenerate": 0.00537109375,
+        "general_share": 0.60888671875
+      }
+    },
+    "dream_kinds": {
+      "0": {
+        "free": {
+          "general": 1247,
+          "code": 469,
+          "dutch": 6,
+          "french": 39,
+          "german": 103,
+          "pubmed": 184
+        }
+      }
+    },
+    "dream_hashes": {
+      "0": "f7f31240e42670ad6a96c4be7cd3398c858a5db0feb3c1b1bbd2761c5eb0debf"
+    },
+    "held_hash": "2a8f2e42973c90787ef6dd08422e800e0a76103f57161787f6659bb985a70775",
+    "seconds": 793.2432923926972,
+    "t_eval": 31.855928445234895,
+    "seconds_total": 825.0992208379321,
+    "peak_mem_gb": 39.010085376,
+    "peak_reserved_gb": 39.789264896,
+    "memory_by_rank": [
+      {
+        "rank": 0,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38887489536
+      },
+      {
+        "rank": 1,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 2,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38887489536
+      },
+      {
+        "rank": 3,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 4,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38887489536
+      },
+      {
+        "rank": 5,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 6,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38887489536
+      },
+      {
+        "rank": 7,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      }
+    ],
+    "lr": {
+      "0": 0.0001
+    },
+    "losses": {
+      "text": 1.4272794038580174,
+      "dream": 2.9784694196533983
+    },
+    "grad_norm_mean": 0.21975727427952907
+  },
+  {
+    "night": 16,
+    "domain": "german50+dutch50",
+    "kind": "near",
+    "K": 1,
+    "eval": {
+      "c4": {
+        "ce": 2.5624883845448494
+      },
+      "code": {
+        "ce": 1.7945961207151413
+      },
+      "dutch": {
+        "ce": 2.321867175400257
+      },
+      "french": {
+        "ce": 2.0472818426787853
+      },
+      "german": {
+        "ce": 1.9691444858908653
+      },
+      "pile": {
+        "ce": 2.451853558421135
+      },
+      "pubmed": {
+        "ce": 2.040531326085329
+      },
+      "web": {
+        "ce": 2.040805846452713
+      }
+    },
+    "drift": 0.096436792787395,
+    "kl_bed": {
+      "0": 0.011112023733123083
+    },
+    "sameday": {
+      "0": {
+        "german": 1.9569594599306583,
+        "dutch": 2.371416822075844
+      }
+    },
+    "midday": {
+      "0": {
+        "web": 2.0361016504466534
+      }
+    },
+    "day": {
+      "text": 114,
+      "dreams": 114,
+      "rem": 160,
+      "pools": [
+        2048
+      ],
+      "rems": [
+        160
+      ],
+      "cycles": 1,
+      "arrivals": 38,
+      "t_text": 181.06311581516638,
+      "t_dreams": 320.87140618171543,
+      "t_gen": 198.00727590266615,
+      "t_probe": 10.758231016807258,
+      "t_targets": 34.6659310022369,
+      "t_held_ref": 0.9794962969608605,
+      "t_writer": 53.81849217042327
+    },
+    "text_batches": 114,
+    "dream_batches": 114,
+    "rem_batches": 160,
+    "dream_stats": {
+      "0": {
+        "entropy": 3.0249831676483154,
+        "surprisal": 3.139526844024658,
+        "typicality": 1.6828618049621582,
+        "unique": 0.6934804916381836,
+        "degenerate": 0.005859375,
+        "general_share": 0.60791015625
+      }
+    },
+    "dream_kinds": {
+      "0": {
+        "free": {
+          "general": 1245,
+          "code": 488,
+          "dutch": 14,
+          "french": 36,
+          "german": 111,
+          "pubmed": 154
+        }
+      }
+    },
+    "dream_hashes": {
+      "0": "25cae4cb016d591de2ebaae1646dde783a7f21c8d3c3f42fe272e9a6a7c98441"
+    },
+    "held_hash": "6962bd1f27bcc34304d29b1f9a62775fc63be074eb94b37ca470b02df2866abc",
+    "seconds": 793.2172497957945,
+    "t_eval": 31.873369860928506,
+    "seconds_total": 825.090619656723,
+    "peak_mem_gb": 39.010085376,
+    "peak_reserved_gb": 39.789264896,
+    "memory_by_rank": [
+      {
+        "rank": 0,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38887489536
+      },
+      {
+        "rank": 1,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 2,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38887489536
+      },
+      {
+        "rank": 3,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 4,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38887489536
+      },
+      {
+        "rank": 5,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 6,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38887489536
+      },
+      {
+        "rank": 7,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      }
+    ],
+    "lr": {
+      "0": 0.0001
+    },
+    "losses": {
+      "text": 1.4885093527927733,
+      "dream": 3.034435393166368
+    },
+    "grad_norm_mean": 0.22368533137754287
+  },
+  {
+    "night": 17,
+    "domain": "german25+dutch75",
+    "kind": "near",
+    "K": 1,
+    "eval": {
+      "c4": {
+        "ce": 2.5648370310664177
+      },
+      "code": {
+        "ce": 1.794915970414877
+      },
+      "dutch": {
+        "ce": 2.270681258291006
+      },
+      "french": {
+        "ce": 2.053100638091564
+      },
+      "german": {
+        "ce": 1.9769091941416264
+      },
+      "pile": {
+        "ce": 2.452900670468807
+      },
+      "pubmed": {
+        "ce": 2.0418780855834484
+      },
+      "web": {
+        "ce": 2.0453402549028397
+      }
+    },
+    "drift": 0.10302114497192724,
+    "kl_bed": {
+      "0": 0.006597225988312314
+    },
+    "sameday": {
+      "0": {
+        "german": 1.9691444858908653,
+        "dutch": 2.321867175400257
+      }
+    },
+    "midday": {
+      "0": {
+        "web": 2.040805846452713
+      }
+    },
+    "day": {
+      "text": 114,
+      "dreams": 114,
+      "rem": 160,
+      "pools": [
+        2048
+      ],
+      "rems": [
+        160
+      ],
+      "cycles": 1,
+      "arrivals": 38,
+      "t_text": 181.8661283995025,
+      "t_dreams": 323.139594710432,
+      "t_gen": 194.90814936021343,
+      "t_probe": 10.753054945729673,
+      "t_targets": 32.22640704503283,
+      "t_held_ref": 0.9752094456925988,
+      "t_writer": 49.00864927703515
+    },
+    "text_batches": 114,
+    "dream_batches": 114,
+    "rem_batches": 160,
+    "dream_stats": {
+      "0": {
+        "entropy": 3.044121265411377,
+        "surprisal": 3.1452107429504395,
+        "typicality": 1.679775357246399,
+        "unique": 0.692299485206604,
+        "degenerate": 0.00830078125,
+        "general_share": 0.568359375
+      }
+    },
+    "dream_kinds": {
+      "0": {
+        "free": {
+          "general": 1164,
+          "code": 487,
+          "dutch": 39,
+          "french": 38,
+          "german": 134,
+          "pubmed": 186
+        }
+      }
+    },
+    "dream_hashes": {
+      "0": "795438296331f982e825f23e014295f559e934669746aaf3aec590e20fdc09d5"
+    },
+    "held_hash": "223dd27d522f5b1a0de5929c21c1279363db4cbe12c02d27c801b28abc335521",
+    "seconds": 791.4938646629453,
+    "t_eval": 31.76643371907994,
+    "seconds_total": 823.2602983820252,
+    "peak_mem_gb": 39.010085376,
+    "peak_reserved_gb": 39.789264896,
+    "memory_by_rank": [
+      {
+        "rank": 0,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38887489536
+      },
+      {
+        "rank": 1,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 2,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38887489536
+      },
+      {
+        "rank": 3,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 4,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38887489536
+      },
+      {
+        "rank": 5,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 6,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38887489536
+      },
+      {
+        "rank": 7,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      }
+    ],
+    "lr": {
+      "0": 0.0001
+    },
+    "losses": {
+      "text": 1.455470757003416,
+      "dream": 3.040470246851009
+    },
+    "grad_norm_mean": 0.23107767640461532
+  },
+  {
+    "night": 18,
+    "domain": "dutch",
+    "kind": "near",
+    "K": 1,
+    "eval": {
+      "c4": {
+        "ce": 2.5676444470882416
+      },
+      "code": {
+        "ce": 1.7949265539646149
+      },
+      "dutch": {
+        "ce": 2.2380165234208107
+      },
+      "french": {
+        "ce": 2.0670258700847626
+      },
+      "german": {
+        "ce": 1.9645040296018124
+      },
+      "pile": {
+        "ce": 2.4563394598662853
+      },
+      "pubmed": {
+        "ce": 2.0446016788482666
+      },
+      "web": {
+        "ce": 2.0502425730228424
+      }
+    },
+    "drift": 0.10848701996952989,
+    "kl_bed": {
+      "0": 0.008878230853302607
+    },
+    "sameday": {
+      "0": {
+        "dutch": 2.270681258291006
+      }
+    },
+    "midday": {
+      "0": {
+        "web": 2.0453402549028397
+      }
+    },
+    "day": {
+      "text": 114,
+      "dreams": 114,
+      "rem": 160,
+      "pools": [
+        2048
+      ],
+      "rems": [
+        160
+      ],
+      "cycles": 1,
+      "arrivals": 38,
+      "t_text": 182.0266988077201,
+      "t_dreams": 322.29222436994314,
+      "t_gen": 196.91215076716617,
+      "t_probe": 7.175663177855313,
+      "t_targets": 33.711953685153276,
+      "t_held_ref": 0.9805414052680135,
+      "t_writer": 51.327155019622296
+    },
+    "text_batches": 114,
+    "dream_batches": 114,
+    "rem_batches": 160,
+    "dream_stats": {
+      "0": {
+        "entropy": 3.061461925506592,
+        "surprisal": 3.160707950592041,
+        "typicality": 1.6903135776519775,
+        "unique": 0.6913608312606812,
+        "degenerate": 0.0068359375,
+        "general_share": 0.603515625
+      }
+    },
+    "dream_kinds": {
+      "0": {
+        "free": {
+          "general": 1236,
+          "code": 431,
+          "dutch": 37,
+          "french": 29,
+          "german": 141,
+          "pubmed": 174
+        }
+      }
+    },
+    "dream_hashes": {
+      "0": "ffc308751f2d69dd25318fc16cb90a37e236c4553bcb17a251387d26ab12aef3"
+    },
+    "held_hash": "428e3c15f2f32087366ad5117120f3ea07e165000d134a1f3170734156f32d53",
+    "seconds": 789.9176113568246,
+    "t_eval": 31.937511437106878,
+    "seconds_total": 821.8551227939315,
+    "peak_mem_gb": 39.010085376,
+    "peak_reserved_gb": 39.789264896,
+    "memory_by_rank": [
+      {
+        "rank": 0,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38887489536
+      },
+      {
+        "rank": 1,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 2,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38887489536
+      },
+      {
+        "rank": 3,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 4,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38887489536
+      },
+      {
+        "rank": 5,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 6,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38887489536
+      },
+      {
+        "rank": 7,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      }
+    ],
+    "lr": {
+      "0": 0.0001
+    },
+    "losses": {
+      "text": 1.465679181772366,
+      "dream": 3.079118269203353
+    },
+    "grad_norm_mean": 0.25931992181076996
+  },
+  {
+    "night": 19,
+    "domain": "dutch",
+    "kind": "near",
+    "K": 1,
+    "eval": {
+      "c4": {
+        "ce": 2.5697974637150764
+      },
+      "code": {
+        "ce": 1.7950833849608898
+      },
+      "dutch": {
+        "ce": 2.2068897299468517
+      },
+      "french": {
+        "ce": 2.078112058341503
+      },
+      "german": {
+        "ce": 1.9685188345611095
+      },
+      "pile": {
+        "ce": 2.45750617608428
+      },
+      "pubmed": {
+        "ce": 2.0462410002946854
+      },
+      "web": {
+        "ce": 2.057887963950634
+      }
+    },
+    "drift": 0.11373288240110685,
+    "kl_bed": {
+      "0": 0.012783468872473346
+    },
+    "sameday": {
+      "0": {
+        "dutch": 2.2380165234208107
+      }
+    },
+    "midday": {
+      "0": {
+        "web": 2.0502425730228424
+      }
+    },
+    "day": {
+      "text": 114,
+      "dreams": 114,
+      "rem": 160,
+      "pools": [
+        2048
+      ],
+      "rems": [
+        160
+      ],
+      "cycles": 1,
+      "arrivals": 38,
+      "t_text": 181.0310293599032,
+      "t_dreams": 321.7423197850585,
+      "t_gen": 195.5898621804081,
+      "t_probe": 7.213291984051466,
+      "t_targets": 31.352834573946893,
+      "t_held_ref": 0.9775363192893565,
+      "t_writer": 49.12617582222447
+    },
+    "text_batches": 114,
+    "dream_batches": 114,
+    "rem_batches": 160,
+    "dream_stats": {
+      "0": {
+        "entropy": 3.077653169631958,
+        "surprisal": 3.1834750175476074,
+        "typicality": 1.6943447589874268,
+        "unique": 0.6927120685577393,
+        "degenerate": 0.00634765625,
+        "general_share": 0.57373046875
+      }
+    },
+    "dream_kinds": {
+      "0": {
+        "free": {
+          "general": 1175,
+          "code": 468,
+          "dutch": 62,
+          "french": 38,
+          "german": 128,
+          "pubmed": 177
+        }
+      }
+    },
+    "dream_hashes": {
+      "0": "e3c96cd6abb1d7bd64789212664d2d3441781e5f6fa761809af9a7bdeb82ca93"
+    },
+    "held_hash": "d8434da5563696385a8027bc0576b6bd4b36f935daa04ecb7e81433d8c2746a6",
+    "seconds": 785.8508535237052,
+    "t_eval": 31.837736116256565,
+    "seconds_total": 817.6885896399617,
+    "peak_mem_gb": 39.010085376,
+    "peak_reserved_gb": 39.789264896,
+    "memory_by_rank": [
+      {
+        "rank": 0,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38887489536
+      },
+      {
+        "rank": 1,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 2,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38887489536
+      },
+      {
+        "rank": 3,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 4,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38887489536
+      },
+      {
+        "rank": 5,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 6,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38887489536
+      },
+      {
+        "rank": 7,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      }
+    ],
+    "lr": {
+      "0": 0.0001
+    },
+    "losses": {
+      "text": 1.424712322260204,
+      "dream": 3.081608625224037
+    },
+    "grad_norm_mean": 0.24252927965085155
+  },
+  {
+    "night": 20,
+    "domain": "dutch",
+    "kind": "near",
+    "K": 1,
+    "eval": {
+      "c4": {
+        "ce": 2.5713574551045895
+      },
+      "code": {
+        "ce": 1.797285720705986
+      },
+      "dutch": {
+        "ce": 2.17242818698287
+      },
+      "french": {
+        "ce": 2.0834157951176167
+      },
+      "german": {
+        "ce": 1.967428158968687
+      },
+      "pile": {
+        "ce": 2.4603140354156494
+      },
+      "pubmed": {
+        "ce": 2.0482916608452797
+      },
+      "web": {
+        "ce": 2.063218530267477
+      }
+    },
+    "drift": 0.11812631742364799,
+    "kl_bed": {
+      "0": 0.013190275263863608
+    },
+    "sameday": {
+      "0": {
+        "dutch": 2.2068897299468517
+      }
+    },
+    "midday": {
+      "0": {
+        "web": 2.057887963950634
+      }
+    },
+    "day": {
+      "text": 114,
+      "dreams": 114,
+      "rem": 160,
+      "pools": [
+        2048
+      ],
+      "rems": [
+        160
+      ],
+      "cycles": 1,
+      "arrivals": 38,
+      "t_text": 181.24407156184316,
+      "t_dreams": 322.78091545030475,
+      "t_gen": 196.67356552602723,
+      "t_probe": 7.167173952329904,
+      "t_targets": 34.23034942196682,
+      "t_held_ref": 0.9795032637193799,
+      "t_writer": 51.419898686464876
+    },
+    "text_batches": 114,
+    "dream_batches": 114,
+    "rem_batches": 160,
+    "dream_stats": {
+      "0": {
+        "entropy": 3.0913314819335938,
+        "surprisal": 3.19384765625,
+        "typicality": 1.6982793807983398,
+        "unique": 0.6988553404808044,
+        "degenerate": 0.0078125,
+        "general_share": 0.60205078125
+      }
+    },
+    "dream_kinds": {
+      "0": {
+        "free": {
+          "general": 1233,
+          "code": 419,
+          "dutch": 82,
+          "french": 36,
+          "german": 144,
+          "pubmed": 134
+        }
+      }
+    },
+    "dream_hashes": {
+      "0": "e65851f46f03f437d78a55631bf30bbac11655ebc824fd4bf2707d7345683c6b"
+    },
+    "held_hash": "1dbec9c5545b2313fb5efcf1af16c3204456cf129a9565d6ec5eaac8c0a30c96",
+    "seconds": 789.737682282459,
+    "t_eval": 31.78211258072406,
+    "seconds_total": 821.519794863183,
+    "peak_mem_gb": 39.010085376,
+    "peak_reserved_gb": 39.789264896,
+    "memory_by_rank": [
+      {
+        "rank": 0,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38887489536
+      },
+      {
+        "rank": 1,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 2,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38887489536
+      },
+      {
+        "rank": 3,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 4,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38887489536
+      },
+      {
+        "rank": 5,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 6,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38887489536
+      },
+      {
+        "rank": 7,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      }
+    ],
+    "lr": {
+      "0": 0.0001
+    },
+    "losses": {
+      "text": 1.3769497876627403,
+      "dream": 3.1016849027062854
+    },
+    "grad_norm_mean": 0.25094467967946554
+  },
+  {
+    "night": 21,
+    "domain": "pubmed",
+    "kind": "new",
+    "K": 1,
+    "eval": {
+      "c4": {
+        "ce": 2.575059898197651
+      },
+      "code": {
+        "ce": 1.8024745807051659
+      },
+      "dutch": {
+        "ce": 2.1654671616852283
+      },
+      "french": {
+        "ce": 2.089844163507223
+      },
+      "german": {
+        "ce": 1.9703956991434097
+      },
+      "pile": {
+        "ce": 2.465221796184778
+      },
+      "pubmed": {
+        "ce": 2.026341699063778
+      },
+      "web": {
+        "ce": 2.0708075165748596
+      }
+    },
+    "drift": 0.12592483988585013,
+    "kl_bed": {
+      "0": 0.007502868808806722
+    },
+    "sameday": {
+      "0": {
+        "pubmed": 2.0482916608452797
+      }
+    },
+    "midday": {
+      "0": {
+        "web": 2.063218530267477
+      }
+    },
+    "day": {
+      "text": 114,
+      "dreams": 114,
+      "rem": 160,
+      "pools": [
+        2048
+      ],
+      "rems": [
+        160
+      ],
+      "cycles": 1,
+      "arrivals": 38,
+      "t_text": 181.788190651685,
+      "t_dreams": 323.62020620144904,
+      "t_gen": 195.32513107778504,
+      "t_probe": 7.168018948286772,
+      "t_targets": 32.006674577947706,
+      "t_held_ref": 0.9815825261175632,
+      "t_writer": 48.35370079241693
+    },
+    "text_batches": 114,
+    "dream_batches": 114,
+    "rem_batches": 160,
+    "dream_stats": {
+      "0": {
+        "entropy": 3.1150338649749756,
+        "surprisal": 3.2214558124542236,
+        "typicality": 1.70999276638031,
+        "unique": 0.6982535719871521,
+        "degenerate": 0.0048828125,
+        "general_share": 0.56689453125
+      }
+    },
+    "dream_kinds": {
+      "0": {
+        "free": {
+          "general": 1161,
+          "code": 444,
+          "dutch": 117,
+          "french": 22,
+          "german": 120,
+          "pubmed": 184
+        }
+      }
+    },
+    "dream_hashes": {
+      "0": "0b34d7dd064d47e2d722c0970273bbeb278dcf20cfe75f1da3e8849d8a4d0f38"
+    },
+    "held_hash": "6da8b8f0c5f423dc2203b65abce3bf88379daa133bf309887fa4325e9498a0b0",
+    "seconds": 788.3564130309969,
+    "t_eval": 31.80830208910629,
+    "seconds_total": 820.1647151201032,
+    "peak_mem_gb": 39.010085376,
+    "peak_reserved_gb": 39.789264896,
+    "memory_by_rank": [
+      {
+        "rank": 0,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38887489536
+      },
+      {
+        "rank": 1,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 2,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38887489536
+      },
+      {
+        "rank": 3,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 4,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38887489536
+      },
+      {
+        "rank": 5,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 6,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38887489536
+      },
+      {
+        "rank": 7,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      }
+    ],
+    "lr": {
+      "0": 0.0001
+    },
+    "losses": {
+      "text": 1.7061961460531803,
+      "dream": 3.1220162758862013
+    },
+    "grad_norm_mean": 0.12988289351098908
+  },
+  {
+    "night": 22,
+    "domain": "pubmed",
+    "kind": "new",
+    "K": 1,
+    "eval": {
+      "c4": {
+        "ce": 2.5799845084547997
+      },
+      "code": {
+        "ce": 1.8106400184333324
+      },
+      "dutch": {
+        "ce": 2.16049862280488
+      },
+      "french": {
+        "ce": 2.093659933656454
+      },
+      "german": {
+        "ce": 1.9699616245925426
+      },
+      "pile": {
+        "ce": 2.474382620304823
+      },
+      "pubmed": {
+        "ce": 2.061689153313637
+      },
+      "web": {
+        "ce": 2.0806738138198853
+      }
+    },
+    "drift": 0.13597201205827172,
+    "kl_bed": {
+      "0": 0.008556634168413745
+    },
+    "sameday": {
+      "0": {
+        "pubmed": 2.026341699063778
+      }
+    },
+    "midday": {
+      "0": {
+        "web": 2.0708075165748596
+      }
+    },
+    "day": {
+      "text": 114,
+      "dreams": 114,
+      "rem": 160,
+      "pools": [
+        2048
+      ],
+      "rems": [
+        160
+      ],
+      "cycles": 1,
+      "arrivals": 38,
+      "t_text": 181.58967481506988,
+      "t_dreams": 322.56031832657754,
+      "t_gen": 196.4733417001553,
+      "t_probe": 7.204988413024694,
+      "t_targets": 33.139620393980294,
+      "t_held_ref": 0.9925568629987538,
+      "t_writer": 51.040740388445556
+    },
+    "text_batches": 114,
+    "dream_batches": 114,
+    "rem_batches": 160,
+    "dream_stats": {
+      "0": {
+        "entropy": 3.1026415824890137,
+        "surprisal": 3.206454277038574,
+        "typicality": 1.6981215476989746,
+        "unique": 0.6990067958831787,
+        "degenerate": 0.0048828125,
+        "general_share": 0.6083984375
+      }
+    },
+    "dream_kinds": {
+      "0": {
+        "free": {
+          "general": 1246,
+          "code": 386,
+          "dutch": 77,
+          "french": 28,
+          "german": 114,
+          "pubmed": 197
+        }
+      }
+    },
+    "dream_hashes": {
+      "0": "b875cf2d201a10b7037b93ea07cc123c7bda66e0882c16f6dc3ec4fef59e789f"
+    },
+    "held_hash": "c95ac112470605c56613067106b1e4a88dc0c7c501377c5528300b088a2cc03d",
+    "seconds": 789.5255317739211,
+    "t_eval": 31.852592404931784,
+    "seconds_total": 821.3781241788529,
+    "peak_mem_gb": 39.010085376,
+    "peak_reserved_gb": 39.789264896,
+    "memory_by_rank": [
+      {
+        "rank": 0,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38887489536
+      },
+      {
+        "rank": 1,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 2,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38887489536
+      },
+      {
+        "rank": 3,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 4,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38887489536
+      },
+      {
+        "rank": 5,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 6,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38887489536
+      },
+      {
+        "rank": 7,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      }
+    ],
+    "lr": {
+      "0": 0.0001
+    },
+    "losses": {
+      "text": 1.627662324068839,
+      "dream": 3.113933801651001
+    },
+    "grad_norm_mean": 0.1570108473063887
+  },
+  {
+    "night": 23,
+    "domain": "pubmed",
+    "kind": "new",
+    "K": 1,
+    "eval": {
+      "c4": {
+        "ce": 2.5850966200232506
+      },
+      "code": {
+        "ce": 1.816132441163063
+      },
+      "dutch": {
+        "ce": 2.157370440661907
+      },
+      "french": {
+        "ce": 2.099810406565666
+      },
+      "german": {
+        "ce": 1.973697803914547
+      },
+      "pile": {
+        "ce": 2.4797482527792454
+      },
+      "pubmed": {
+        "ce": 2.084303453564644
+      },
+      "web": {
+        "ce": 2.0887495316565037
+      }
+    },
+    "drift": 0.1453423661958083,
+    "kl_bed": {
+      "0": 0.014161519731953062
+    },
+    "sameday": {
+      "0": {
+        "pubmed": 2.061689153313637
+      }
+    },
+    "midday": {
+      "0": {
+        "web": 2.0806738138198853
+      }
+    },
+    "day": {
+      "text": 114,
+      "dreams": 114,
+      "rem": 160,
+      "pools": [
+        2048
+      ],
+      "rems": [
+        160
+      ],
+      "cycles": 1,
+      "arrivals": 38,
+      "t_text": 182.14748687995598,
+      "t_dreams": 323.2476076958701,
+      "t_gen": 194.99469360895455,
+      "t_probe": 7.144585448782891,
+      "t_targets": 33.165975731797516,
+      "t_held_ref": 0.9890306759625673,
+      "t_writer": 51.3227437697351
+    },
+    "text_batches": 114,
+    "dream_batches": 114,
+    "rem_batches": 160,
+    "dream_stats": {
+      "0": {
+        "entropy": 3.145122766494751,
+        "surprisal": 3.253443717956543,
+        "typicality": 1.7243015766143799,
+        "unique": 0.6951345801353455,
+        "degenerate": 0.00732421875,
+        "general_share": 0.56005859375
+      }
+    },
+    "dream_kinds": {
+      "0": {
+        "free": {
+          "general": 1147,
+          "code": 441,
+          "dutch": 63,
+          "french": 33,
+          "german": 122,
+          "pubmed": 242
+        }
+      }
+    },
+    "dream_hashes": {
+      "0": "5a14d802ccfcb7284a322001600f98c3151cc518cfb04f73858081839c62d6da"
+    },
+    "held_hash": "e1395952b9d2145a95bcecfdb0cd844dee53c434fb4ea1da06adecd69111c5a1",
+    "seconds": 790.2982098227367,
+    "t_eval": 31.69025541609153,
+    "seconds_total": 821.9884652388282,
+    "peak_mem_gb": 39.010085376,
+    "peak_reserved_gb": 39.789264896,
+    "memory_by_rank": [
+      {
+        "rank": 0,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38887489536
+      },
+      {
+        "rank": 1,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 2,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38887489536
+      },
+      {
+        "rank": 3,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 4,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38887489536
+      },
+      {
+        "rank": 5,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      },
+      {
+        "rank": 6,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38887489536
+      },
+      {
+        "rank": 7,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39789264896
+      }
+    ],
+    "lr": {
+      "0": 0.0001
+    },
+    "losses": {
+      "text": 1.5571406201312417,
+      "dream": 3.141361396678173
+    },
+    "grad_norm_mean": 0.18421171298961356
+  },
+  {
+    "night": 24,
+    "domain": "pubmed",
+    "kind": "new",
+    "K": 1,
+    "eval": {
+      "c4": {
+        "ce": 2.5895720943808556
+      },
+      "code": {
+        "ce": 1.8209513425827026
+      },
+      "dutch": {
+        "ce": 2.1596450433135033
+      },
+      "french": {
+        "ce": 2.10197551548481
+      },
+      "german": {
+        "ce": 1.977515958249569
+      },
+      "pile": {
+        "ce": 2.4869126453995705
+      },
+      "pubmed": {
+        "ce": 2.094917394220829
+      },
+      "web": {
+        "ce": 2.093282651156187
+      }
+    },
+    "drift": 0.15329839089236086,
+    "kl_bed": {
+      "0": 0.010411856692567757
+    },
+    "sameday": {
+      "0": {
+        "pubmed": 2.084303453564644
+      }
+    },
+    "midday": {
+      "0": {
+        "web": 2.0887495316565037
+      }
+    },
+    "day": {
+      "text": 114,
+      "dreams": 114,
+      "rem": 160,
+      "pools": [
+        2048
+      ],
+      "rems": [
+        160
+      ],
+      "cycles": 1,
+      "arrivals": 38,
+      "t_text": 181.82519279280677,
+      "t_dreams": 323.41775172390044,
+      "t_gen": 197.49471587873995,
+      "t_probe": 7.143917368724942,
+      "t_targets": 34.625242528971285,
+      "t_held_ref": 0.9908988839015365,
+      "t_writer": 52.9319060719572
+    },
+    "text_batches": 114,
+    "dream_batches": 114,
+    "rem_batches": 160,
+    "dream_stats": {
+      "0": {
+        "entropy": 3.140407085418701,
+        "surprisal": 3.252384662628174,
+        "typicality": 1.7241032123565674,
+        "unique": 0.700096845626831,
+        "degenerate": 0.00244140625,
+        "general_share": 0.5732421875
+      }
+    },
+    "dream_kinds": {
+      "0": {
+        "free": {
+          "general": 1174,
+          "code": 396,
+          "dutch": 81,
+          "french": 36,
+          "german": 121,
+          "pubmed": 240
+        }
+      }
+    },
+    "dream_hashes": {
+      "0": "380c5b2adbd9cc4ba3f036c5382efee9e53cf2ab10d2a77f44cd1f179216ef3d"
+    },
+    "held_hash": "b4983401459a151acc230e80489b74448686fca3257bce8acbf91c3651ced774",
+    "seconds": 792.8239796948619,
+    "t_eval": 31.95706902211532,
+    "seconds_total": 824.7810487169772,
+    "peak_mem_gb": 39.010085376,
+    "peak_reserved_gb": 39.810236416,
+    "memory_by_rank": [
+      {
+        "rank": 0,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38929432576
+      },
+      {
+        "rank": 1,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39810236416
+      },
+      {
+        "rank": 2,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38929432576
+      },
+      {
+        "rank": 3,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39810236416
+      },
+      {
+        "rank": 4,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38929432576
+      },
+      {
+        "rank": 5,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39810236416
+      },
+      {
+        "rank": 6,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38929432576
+      },
+      {
+        "rank": 7,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39810236416
+      }
+    ],
+    "lr": {
+      "0": 0.0001
+    },
+    "losses": {
+      "text": 1.5300168797635196,
+      "dream": 3.14547693033288
+    },
+    "grad_norm_mean": 0.18696181863403033
+  },
+  {
+    "night": 25,
+    "domain": "pubmed",
+    "kind": "new",
+    "K": 1,
+    "eval": {
+      "c4": {
+        "ce": 2.5935050658881664
+      },
+      "code": {
+        "ce": 1.8258399739861488
+      },
+      "dutch": {
+        "ce": 2.166671346873045
+      },
+      "french": {
+        "ce": 2.105959642678499
+      },
+      "german": {
+        "ce": 1.9849097952246666
+      },
+      "pile": {
+        "ce": 2.4924143590033054
+      },
+      "pubmed": {
+        "ce": 2.1032085455954075
+      },
+      "web": {
+        "ce": 2.1003173738718033
+      }
+    },
+    "drift": 0.1621467001939159,
+    "kl_bed": {
+      "0": 0.0138583280867523
+    },
+    "sameday": {
+      "0": {
+        "pubmed": 2.094917394220829
+      }
+    },
+    "midday": {
+      "0": {
+        "web": 2.093282651156187
+      }
+    },
+    "day": {
+      "text": 114,
+      "dreams": 114,
+      "rem": 160,
+      "pools": [
+        2048
+      ],
+      "rems": [
+        160
+      ],
+      "cycles": 1,
+      "arrivals": 38,
+      "t_text": 181.27437436627224,
+      "t_dreams": 322.0507269538939,
+      "t_gen": 194.9805937106721,
+      "t_probe": 7.19217675505206,
+      "t_targets": 31.680720100179315,
+      "t_held_ref": 0.9855548129417002,
+      "t_writer": 48.13368765357882
+    },
+    "text_batches": 114,
+    "dream_batches": 114,
+    "rem_batches": 160,
+    "dream_stats": {
+      "0": {
+        "entropy": 3.1126296520233154,
+        "surprisal": 3.2228338718414307,
+        "typicality": 1.7145545482635498,
+        "unique": 0.6933366656303406,
+        "degenerate": 0.00634765625,
+        "general_share": 0.56689453125
+      }
+    },
+    "dream_kinds": {
+      "0": {
+        "free": {
+          "general": 1161,
+          "code": 437,
+          "dutch": 56,
+          "french": 34,
+          "german": 92,
+          "pubmed": 268
+        }
+      }
+    },
+    "dream_hashes": {
+      "0": "78b5bcd5513d9844dd1f81010934791c0d3dedb5206e547959d35249a7c688cd"
+    },
+    "held_hash": "1093371518973e83ffa3d25a65a2ca6b30ce08fcc9db9ab38ca4c646b4c094b9",
+    "seconds": 785.2888564378954,
+    "t_eval": 31.824462913908064,
+    "seconds_total": 817.1133193518035,
+    "peak_mem_gb": 39.010085376,
+    "peak_reserved_gb": 39.831207936,
+    "memory_by_rank": [
+      {
+        "rank": 0,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38929432576
+      },
+      {
+        "rank": 1,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39831207936
+      },
+      {
+        "rank": 2,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38929432576
+      },
+      {
+        "rank": 3,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39831207936
+      },
+      {
+        "rank": 4,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38929432576
+      },
+      {
+        "rank": 5,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39831207936
+      },
+      {
+        "rank": 6,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38929432576
+      },
+      {
+        "rank": 7,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39831207936
+      }
+    ],
+    "lr": {
+      "0": 0.0001
+    },
+    "losses": {
+      "text": 1.515603327437451,
+      "dream": 3.0986785114246564
+    },
+    "grad_norm_mean": 0.19717729872938386
+  },
+  {
+    "night": 26,
+    "domain": "pubmed",
+    "kind": "new",
+    "K": 1,
+    "eval": {
+      "c4": {
+        "ce": 2.5970771610736847
+      },
+      "code": {
+        "ce": 1.8302655704319477
+      },
+      "dutch": {
+        "ce": 2.176821753382683
+      },
+      "french": {
+        "ce": 2.113922368735075
+      },
+      "german": {
+        "ce": 1.9950187169015408
+      },
+      "pile": {
+        "ce": 2.494654808193445
+      },
+      "pubmed": {
+        "ce": 2.102920599281788
+      },
+      "web": {
+        "ce": 2.106751773506403
+      }
+    },
+    "drift": 0.16918100637644773,
+    "kl_bed": {
+      "0": 0.011347554563875073
+    },
+    "sameday": {
+      "0": {
+        "pubmed": 2.1032085455954075
+      }
+    },
+    "midday": {
+      "0": {
+        "web": 2.1003173738718033
+      }
+    },
+    "day": {
+      "text": 114,
+      "dreams": 114,
+      "rem": 160,
+      "pools": [
+        2048
+      ],
+      "rems": [
+        160
+      ],
+      "cycles": 1,
+      "arrivals": 38,
+      "t_text": 181.10749645764008,
+      "t_dreams": 323.17264988226816,
+      "t_gen": 196.48575921636075,
+      "t_probe": 7.1691482667811215,
+      "t_targets": 33.10785270901397,
+      "t_held_ref": 0.980426721740514,
+      "t_writer": 50.99313616938889
+    },
+    "text_batches": 114,
+    "dream_batches": 114,
+    "rem_batches": 160,
+    "dream_stats": {
+      "0": {
+        "entropy": 3.138637065887451,
+        "surprisal": 3.2544116973876953,
+        "typicality": 1.7233836650848389,
+        "unique": 0.6993171572685242,
+        "degenerate": 0.005859375,
+        "general_share": 0.57177734375
+      }
+    },
+    "dream_kinds": {
+      "0": {
+        "free": {
+          "general": 1171,
+          "code": 388,
+          "dutch": 47,
+          "french": 31,
+          "german": 106,
+          "pubmed": 305
+        }
+      }
+    },
+    "dream_hashes": {
+      "0": "641783950f15d846d6c35c36a0799a39e3f2339ed4ce7d236fcdc1eca93175ec"
+    },
+    "held_hash": "96a256745ac81472f981a87c6c24a1ef58f071fc95796215b3653b7c16b7a154",
+    "seconds": 788.9416486737318,
+    "t_eval": 31.827067943289876,
+    "seconds_total": 820.7687166170217,
+    "peak_mem_gb": 39.010085376,
+    "peak_reserved_gb": 39.831207936,
+    "memory_by_rank": [
+      {
+        "rank": 0,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38929432576
+      },
+      {
+        "rank": 1,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39831207936
+      },
+      {
+        "rank": 2,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38929432576
+      },
+      {
+        "rank": 3,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39831207936
+      },
+      {
+        "rank": 4,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38929432576
+      },
+      {
+        "rank": 5,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39831207936
+      },
+      {
+        "rank": 6,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38929432576
+      },
+      {
+        "rank": 7,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39831207936
+      }
+    ],
+    "lr": {
+      "0": 0.0001
+    },
+    "losses": {
+      "text": 1.4999981553930986,
+      "dream": 3.14231579060102
+    },
+    "grad_norm_mean": 0.20494661702718853
+  },
+  {
+    "night": 27,
+    "domain": "french",
+    "kind": "new",
+    "K": 1,
+    "eval": {
+      "c4": {
+        "ce": 2.5985523983836174
+      },
+      "code": {
+        "ce": 1.8352674953639507
+      },
+      "dutch": {
+        "ce": 2.226402524858713
+      },
+      "french": {
+        "ce": 2.13758335262537
+      },
+      "german": {
+        "ce": 2.0159956589341164
+      },
+      "pile": {
+        "ce": 2.4960444755852222
+      },
+      "pubmed": {
+        "ce": 2.0961802788078785
+      },
+      "web": {
+        "ce": 2.115453142672777
+      }
+    },
+    "drift": 0.17381422462477863,
+    "kl_bed": {
+      "0": 0.010844474422636675
+    },
+    "sameday": {
+      "0": {
+        "french": 2.113922368735075
+      }
+    },
+    "midday": {
+      "0": {
+        "web": 2.106751773506403
+      }
+    },
+    "day": {
+      "text": 114,
+      "dreams": 114,
+      "rem": 160,
+      "pools": [
+        2048
+      ],
+      "rems": [
+        160
+      ],
+      "cycles": 1,
+      "arrivals": 38,
+      "t_text": 181.65987207135186,
+      "t_dreams": 323.16997251007706,
+      "t_gen": 195.13817330775782,
+      "t_probe": 7.192220130935311,
+      "t_targets": 33.11518976232037,
+      "t_held_ref": 0.9782951651141047,
+      "t_writer": 49.30580787360668
+    },
+    "text_batches": 114,
+    "dream_batches": 114,
+    "rem_batches": 160,
+    "dream_stats": {
+      "0": {
+        "entropy": 3.154205322265625,
+        "surprisal": 3.2739458084106445,
+        "typicality": 1.7276917695999146,
+        "unique": 0.6953806281089783,
+        "degenerate": 0.00634765625,
+        "general_share": 0.55712890625
+      }
+    },
+    "dream_kinds": {
+      "0": {
+        "free": {
+          "general": 1141,
+          "code": 387,
+          "dutch": 54,
+          "french": 22,
+          "german": 90,
+          "pubmed": 354
+        }
+      }
+    },
+    "dream_hashes": {
+      "0": "5ff1838fbef02f0f79907701f307b91010b353695cf0a20b49c0b6d6d26af1d0"
+    },
+    "held_hash": "e0489f54043a2debe0072bb1fc8301998aa1adb580bece6f247a933a3fb5f17d",
+    "seconds": 788.1245420719497,
+    "t_eval": 31.855760368984193,
+    "seconds_total": 819.9803024409339,
+    "peak_mem_gb": 39.010085376,
+    "peak_reserved_gb": 39.831207936,
+    "memory_by_rank": [
+      {
+        "rank": 0,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38929432576
+      },
+      {
+        "rank": 1,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39831207936
+      },
+      {
+        "rank": 2,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38929432576
+      },
+      {
+        "rank": 3,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39831207936
+      },
+      {
+        "rank": 4,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38929432576
+      },
+      {
+        "rank": 5,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39831207936
+      },
+      {
+        "rank": 6,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38929432576
+      },
+      {
+        "rank": 7,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39831207936
+      }
+    ],
+    "lr": {
+      "0": 0.0001
+    },
+    "losses": {
+      "text": 1.3897882830678372,
+      "dream": 3.170108139079853
+    },
+    "grad_norm_mean": 0.19674800861923783
+  },
+  {
+    "night": 28,
+    "domain": "code50+pubmed50",
+    "kind": "mixed",
+    "K": 1,
+    "eval": {
+      "c4": {
+        "ce": 2.6025366745889187
+      },
+      "code": {
+        "ce": 1.8619327396154404
+      },
+      "dutch": {
+        "ce": 2.2299328073859215
+      },
+      "french": {
+        "ce": 2.126721568405628
+      },
+      "german": {
+        "ce": 2.023973073810339
+      },
+      "pile": {
+        "ce": 2.498362924903631
+      },
+      "pubmed": {
+        "ce": 2.110748879611492
+      },
+      "web": {
+        "ce": 2.1185101121664047
+      }
+    },
+    "drift": 0.17498771402956617,
+    "kl_bed": {
+      "0": 0.015174758556697808
+    },
+    "sameday": {
+      "0": {
+        "code": 1.8352674953639507,
+        "pubmed": 2.0961802788078785
+      }
+    },
+    "midday": {
+      "0": {
+        "web": 2.115453142672777
+      }
+    },
+    "day": {
+      "text": 114,
+      "dreams": 114,
+      "rem": 160,
+      "pools": [
+        2048
+      ],
+      "rems": [
+        160
+      ],
+      "cycles": 1,
+      "arrivals": 38,
+      "t_text": 181.1230316516012,
+      "t_dreams": 321.79636146780103,
+      "t_gen": 196.79531118879095,
+      "t_probe": 10.757236727047712,
+      "t_targets": 33.48633316997439,
+      "t_held_ref": 0.9787312150001526,
+      "t_writer": 50.97732564993203
+    },
+    "text_batches": 114,
+    "dream_batches": 114,
+    "rem_batches": 160,
+    "dream_stats": {
+      "0": {
+        "entropy": 3.151340961456299,
+        "surprisal": 3.2620644569396973,
+        "typicality": 1.7258644104003906,
+        "unique": 0.691489577293396,
+        "degenerate": 0.00634765625,
+        "general_share": 0.537109375
+      }
+    },
+    "dream_kinds": {
+      "0": {
+        "free": {
+          "general": 1100,
+          "code": 408,
+          "dutch": 50,
+          "french": 51,
+          "german": 98,
+          "pubmed": 341
+        }
+      }
+    },
+    "dream_hashes": {
+      "0": "d9bbced4dfd67da887c28436a16d564b8a0c07d3334aaeba6186183a4ba228f6"
+    },
+    "held_hash": "5c4ebc47a8ecd78c17c971f2957db1f913982174a73c0685911aa59507b4bae7",
+    "seconds": 791.5251521598548,
+    "t_eval": 31.80421692226082,
+    "seconds_total": 823.3293690821156,
+    "peak_mem_gb": 39.010085376,
+    "peak_reserved_gb": 39.831207936,
+    "memory_by_rank": [
+      {
+        "rank": 0,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38929432576
+      },
+      {
+        "rank": 1,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39831207936
+      },
+      {
+        "rank": 2,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38929432576
+      },
+      {
+        "rank": 3,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39831207936
+      },
+      {
+        "rank": 4,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38929432576
+      },
+      {
+        "rank": 5,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39831207936
+      },
+      {
+        "rank": 6,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 38929432576
+      },
+      {
+        "rank": 7,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39831207936
+      }
+    ],
+    "lr": {
+      "0": 0.0001
+    },
+    "losses": {
+      "text": 1.1601037477192127,
+      "dream": 3.1690907025859305
+    },
+    "grad_norm_mean": 0.23347293430926716
+  },
+  {
+    "night": 29,
+    "domain": "code50+pubmed50",
+    "kind": "mixed",
+    "K": 1,
+    "eval": {
+      "c4": {
+        "ce": 2.6035157181322575
+      },
+      "code": {
+        "ce": 1.8889370113611221
+      },
+      "dutch": {
+        "ce": 2.2344462387263775
+      },
+      "french": {
+        "ce": 2.125648867338896
+      },
+      "german": {
+        "ce": 2.034141179174185
+      },
+      "pile": {
+        "ce": 2.5019171684980392
+      },
+      "pubmed": {
+        "ce": 2.121452011168003
+      },
+      "web": {
+        "ce": 2.1220400631427765
+      }
+    },
+    "drift": 0.17863158558266906,
+    "kl_bed": {
+      "0": 0.011800829399017247
+    },
+    "sameday": {
+      "0": {
+        "code": 1.8619327396154404,
+        "pubmed": 2.110748879611492
+      }
+    },
+    "midday": {
+      "0": {
+        "web": 2.1185101121664047
+      }
+    },
+    "day": {
+      "text": 114,
+      "dreams": 114,
+      "rem": 160,
+      "pools": [
+        2048
+      ],
+      "rems": [
+        160
+      ],
+      "cycles": 1,
+      "arrivals": 38,
+      "t_text": 181.2167523317039,
+      "t_dreams": 321.11638523684815,
+      "t_gen": 195.28845660947263,
+      "t_probe": 10.780808153096586,
+      "t_targets": 32.78307740204036,
+      "t_held_ref": 0.9801398869603872,
+      "t_writer": 49.11485373182222
+    },
+    "text_batches": 114,
+    "dream_batches": 114,
+    "rem_batches": 160,
+    "dream_stats": {
+      "0": {
+        "entropy": 3.1307177543640137,
+        "surprisal": 3.237748146057129,
+        "typicality": 1.718461275100708,
+        "unique": 0.693544864654541,
+        "degenerate": 0.00732421875,
+        "general_share": 0.5380859375
+      }
+    },
+    "dream_kinds": {
+      "0": {
+        "free": {
+          "general": 1102,
+          "code": 403,
+          "dutch": 38,
+          "french": 49,
+          "german": 84,
+          "pubmed": 372
+        }
+      }
+    },
+    "dream_hashes": {
+      "0": "564f177041ef4f4748939b41b35686952c12753ffcf2328186b276fe9f650e6b"
+    },
+    "held_hash": "5287f2ef7c8a535c5ee8a8427dfb4eaa908f263ad4c5cf4502aadeda4e290411",
+    "seconds": 788.8744843457825,
+    "t_eval": 31.817377410363406,
+    "seconds_total": 820.691861756146,
+    "peak_mem_gb": 39.010085376,
+    "peak_reserved_gb": 39.915094016,
+    "memory_by_rank": [
+      {
+        "rank": 0,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 39013318656
+      },
+      {
+        "rank": 1,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39915094016
+      },
+      {
+        "rank": 2,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 39013318656
+      },
+      {
+        "rank": 3,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39915094016
+      },
+      {
+        "rank": 4,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 39013318656
+      },
+      {
+        "rank": 5,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39915094016
+      },
+      {
+        "rank": 6,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 39013318656
+      },
+      {
+        "rank": 7,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39915094016
+      }
+    ],
+    "lr": {
+      "0": 0.0001
+    },
+    "losses": {
+      "text": 1.1771368841853058,
+      "dream": 3.132792083016277
+    },
+    "grad_norm_mean": 0.22229655083336833
+  },
+  {
+    "night": 30,
+    "domain": "code",
+    "kind": "return",
+    "K": 1,
+    "eval": {
+      "c4": {
+        "ce": 2.6026241928339005
+      },
+      "code": {
+        "ce": 1.8705307357013226
+      },
+      "dutch": {
+        "ce": 2.227356966584921
+      },
+      "french": {
+        "ce": 2.1044946759939194
+      },
+      "german": {
+        "ce": 2.0283907912671566
+      },
+      "pile": {
+        "ce": 2.499272745102644
+      },
+      "pubmed": {
+        "ce": 2.1085868403315544
+      },
+      "web": {
+        "ce": 2.1216853372752666
+      }
+    },
+    "drift": 0.1795121603746372,
+    "kl_bed": {
+      "0": 0.018047355568961622
+    },
+    "sameday": {
+      "0": {
+        "code": 1.8889370113611221
+      }
+    },
+    "midday": {
+      "0": {
+        "web": 2.1220400631427765
+      }
+    },
+    "day": {
+      "text": 114,
+      "dreams": 114,
+      "rem": 160,
+      "pools": [
+        2048
+      ],
+      "rems": [
+        160
+      ],
+      "cycles": 1,
+      "arrivals": 38,
+      "t_text": 181.09730093739927,
+      "t_dreams": 322.6047919462435,
+      "t_gen": 195.87309007439762,
+      "t_probe": 7.159278646111488,
+      "t_targets": 33.42582178581506,
+      "t_held_ref": 0.9815419348888099,
+      "t_writer": 50.83803013060242
+    },
+    "text_batches": 114,
+    "dream_batches": 114,
+    "rem_batches": 160,
+    "dream_stats": {
+      "0": {
+        "entropy": 3.1245059967041016,
+        "surprisal": 3.228121519088745,
+        "typicality": 1.715419054031372,
+        "unique": 0.6936167478561401,
+        "degenerate": 0.0078125,
+        "general_share": 0.5390625
+      }
+    },
+    "dream_kinds": {
+      "0": {
+        "free": {
+          "general": 1104,
+          "code": 460,
+          "dutch": 26,
+          "french": 61,
+          "german": 71,
+          "pubmed": 326
+        }
+      }
+    },
+    "dream_hashes": {
+      "0": "d4855126893de086453591dba00dbaaf786b5f0efb0209efcd33e29dd9e62923"
+    },
+    "held_hash": "25c80e57077b95a67e9615e3f6e61986a1f028ff351c08c36e5193f85b5fa312",
+    "seconds": 788.1797473253682,
+    "t_eval": 31.844998221844435,
+    "seconds_total": 820.0247455472127,
+    "peak_mem_gb": 39.010085376,
+    "peak_reserved_gb": 39.915094016,
+    "memory_by_rank": [
+      {
+        "rank": 0,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 39013318656
+      },
+      {
+        "rank": 1,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39915094016
+      },
+      {
+        "rank": 2,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 39013318656
+      },
+      {
+        "rank": 3,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39915094016
+      },
+      {
+        "rank": 4,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 39013318656
+      },
+      {
+        "rank": 5,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39915094016
+      },
+      {
+        "rank": 6,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 39013318656
+      },
+      {
+        "rank": 7,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39915094016
+      }
+    ],
+    "lr": {
+      "0": 0.0001
+    },
+    "losses": {
+      "text": 0.9326796348680529,
+      "dream": 3.118137444892939
+    },
+    "grad_norm_mean": 0.24061791756833878
+  },
+  {
+    "night": 31,
+    "domain": "code",
+    "kind": "return",
+    "K": 1,
+    "eval": {
+      "c4": {
+        "ce": 2.6033373177051544
+      },
+      "code": {
+        "ce": 1.8671127185225487
+      },
+      "dutch": {
+        "ce": 2.228790909051895
+      },
+      "french": {
+        "ce": 2.101367685943842
+      },
+      "german": {
+        "ce": 2.024244714528322
+      },
+      "pile": {
+        "ce": 2.4987276904284954
+      },
+      "pubmed": {
+        "ce": 2.1045774444937706
+      },
+      "web": {
+        "ce": 2.11941409483552
+      }
+    },
+    "drift": 0.17911411487428247,
+    "kl_bed": {
+      "0": 0.01059564762704768
+    },
+    "sameday": {
+      "0": {
+        "code": 1.8705307357013226
+      }
+    },
+    "midday": {
+      "0": {
+        "web": 2.1216853372752666
+      }
+    },
+    "day": {
+      "text": 114,
+      "dreams": 114,
+      "rem": 160,
+      "pools": [
+        2048
+      ],
+      "rems": [
+        160
+      ],
+      "cycles": 1,
+      "arrivals": 38,
+      "t_text": 182.05004626186565,
+      "t_dreams": 323.4132981519215,
+      "t_gen": 196.35122912423685,
+      "t_probe": 7.173260722775012,
+      "t_targets": 33.49385283794254,
+      "t_held_ref": 0.9784568441100419,
+      "t_writer": 49.61987041682005
+    },
+    "text_batches": 114,
+    "dream_batches": 114,
+    "rem_batches": 160,
+    "dream_stats": {
+      "0": {
+        "entropy": 3.1191885471343994,
+        "surprisal": 3.233346700668335,
+        "typicality": 1.7197901010513306,
+        "unique": 0.686625599861145,
+        "degenerate": 0.00830078125,
+        "general_share": 0.4814453125
+      }
+    },
+    "dream_kinds": {
+      "0": {
+        "free": {
+          "general": 986,
+          "code": 529,
+          "dutch": 50,
+          "french": 59,
+          "german": 73,
+          "pubmed": 351
+        }
+      }
+    },
+    "dream_hashes": {
+      "0": "e2acd1c4d94047751a37a6418673fb1d070d9f4817fe15e7a15a1b4e66c554a2"
+    },
+    "held_hash": "7787cca62b77ebff5a44d689d68f2d4b20f2ff2463491372171033d007e7fb2a",
+    "seconds": 789.8079279856756,
+    "t_eval": 31.909397071693093,
+    "seconds_total": 821.7173250573687,
+    "peak_mem_gb": 39.010085376,
+    "peak_reserved_gb": 39.915094016,
+    "memory_by_rank": [
+      {
+        "rank": 0,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 39013318656
+      },
+      {
+        "rank": 1,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39915094016
+      },
+      {
+        "rank": 2,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 39013318656
+      },
+      {
+        "rank": 3,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39915094016
+      },
+      {
+        "rank": 4,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 39013318656
+      },
+      {
+        "rank": 5,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39915094016
+      },
+      {
+        "rank": 6,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 39013318656
+      },
+      {
+        "rank": 7,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39915094016
+      }
+    ],
+    "lr": {
+      "0": 0.0001
+    },
+    "losses": {
+      "text": 0.9300274403210271,
+      "dream": 3.122923675244742
+    },
+    "grad_norm_mean": 0.2354390570763675
+  },
+  {
+    "night": 32,
+    "domain": "code",
+    "kind": "return",
+    "K": 1,
+    "eval": {
+      "c4": {
+        "ce": 2.6039329767227173
+      },
+      "code": {
+        "ce": 1.8608862198889256
+      },
+      "dutch": {
+        "ce": 2.2292076759040356
+      },
+      "french": {
+        "ce": 2.091303262859583
+      },
+      "german": {
+        "ce": 2.023196406662464
+      },
+      "pile": {
+        "ce": 2.4988117702305317
+      },
+      "pubmed": {
+        "ce": 2.099805563688278
+      },
+      "web": {
+        "ce": 2.1200446598231792
+      }
+    },
+    "drift": 0.18189868177465754,
+    "kl_bed": {
+      "0": 0.015472721497650926
+    },
+    "sameday": {
+      "0": {
+        "code": 1.8671127185225487
+      }
+    },
+    "midday": {
+      "0": {
+        "web": 2.11941409483552
+      }
+    },
+    "day": {
+      "text": 114,
+      "dreams": 114,
+      "rem": 160,
+      "pools": [
+        2048
+      ],
+      "rems": [
+        160
+      ],
+      "cycles": 1,
+      "arrivals": 38,
+      "t_text": 181.69823582656682,
+      "t_dreams": 323.05270219780505,
+      "t_gen": 196.17257148819044,
+      "t_probe": 7.1729900650680065,
+      "t_targets": 33.04057042486966,
+      "t_held_ref": 0.9823719542473555,
+      "t_writer": 50.87589313695207
+    },
+    "text_batches": 114,
+    "dream_batches": 114,
+    "rem_batches": 160,
+    "dream_stats": {
+      "0": {
+        "entropy": 3.1412770748138428,
+        "surprisal": 3.2478229999542236,
+        "typicality": 1.7210317850112915,
+        "unique": 0.688374400138855,
+        "degenerate": 0.0087890625,
+        "general_share": 0.4931640625
+      }
+    },
+    "dream_kinds": {
+      "0": {
+        "free": {
+          "general": 1010,
+          "code": 540,
+          "dutch": 36,
+          "french": 67,
+          "german": 83,
+          "pubmed": 312
+        }
+      }
+    },
+    "dream_hashes": {
+      "0": "4bfc0c961b3c3e1e0d13223108e958a744bf991c41b23d12fd6550ebb3616445"
+    },
+    "held_hash": "f655648c8ed5c3ab28d57e46936559a5921d1af3abc3c92e441c8de433477e27",
+    "seconds": 789.551682358142,
+    "t_eval": 31.827085923869163,
+    "seconds_total": 821.3787682820112,
+    "peak_mem_gb": 39.010085376,
+    "peak_reserved_gb": 39.915094016,
+    "memory_by_rank": [
+      {
+        "rank": 0,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 39097204736
+      },
+      {
+        "rank": 1,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39915094016
+      },
+      {
+        "rank": 2,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 39097204736
+      },
+      {
+        "rank": 3,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39915094016
+      },
+      {
+        "rank": 4,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 39097204736
+      },
+      {
+        "rank": 5,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39915094016
+      },
+      {
+        "rank": 6,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 39097204736
+      },
+      {
+        "rank": 7,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39915094016
+      }
+    ],
+    "lr": {
+      "0": 0.0001
+    },
+    "losses": {
+      "text": 0.9129925831629518,
+      "dream": 3.156881321955771
+    },
+    "grad_norm_mean": 0.22829885500798258
+  },
+  {
+    "night": 33,
+    "domain": "code",
+    "kind": "return",
+    "K": 1,
+    "eval": {
+      "c4": {
+        "ce": 2.6048981100320816
+      },
+      "code": {
+        "ce": 1.8671955801546574
+      },
+      "dutch": {
+        "ce": 2.2327441200613976
+      },
+      "french": {
+        "ce": 2.092144675552845
+      },
+      "german": {
+        "ce": 2.02819836512208
+      },
+      "pile": {
+        "ce": 2.498901806771755
+      },
+      "pubmed": {
+        "ce": 2.0970655493438244
+      },
+      "web": {
+        "ce": 2.1229653656482697
+      }
+    },
+    "drift": 0.1842457347233824,
+    "kl_bed": {
+      "0": 0.009379069183258107
+    },
+    "sameday": {
+      "0": {
+        "code": 1.8608862198889256
+      }
+    },
+    "midday": {
+      "0": {
+        "web": 2.1200446598231792
+      }
+    },
+    "day": {
+      "text": 114,
+      "dreams": 114,
+      "rem": 160,
+      "pools": [
+        2048
+      ],
+      "rems": [
+        160
+      ],
+      "cycles": 1,
+      "arrivals": 38,
+      "t_text": 181.90773468790576,
+      "t_dreams": 321.9726992668584,
+      "t_gen": 196.06083381921053,
+      "t_probe": 7.174675938207656,
+      "t_targets": 32.89434793591499,
+      "t_held_ref": 0.9778963010758162,
+      "t_writer": 49.332186796702445
+    },
+    "text_batches": 114,
+    "dream_batches": 114,
+    "rem_batches": 160,
+    "dream_stats": {
+      "0": {
+        "entropy": 3.120607852935791,
+        "surprisal": 3.2310104370117188,
+        "typicality": 1.7196786403656006,
+        "unique": 0.6886961460113525,
+        "degenerate": 0.00634765625,
+        "general_share": 0.5029296875
+      }
+    },
+    "dream_kinds": {
+      "0": {
+        "free": {
+          "general": 1030,
+          "code": 536,
+          "dutch": 40,
+          "french": 48,
+          "german": 75,
+          "pubmed": 319
+        }
+      }
+    },
+    "dream_hashes": {
+      "0": "a035e81e9553ba4acbb57c44f047262b7e8a6e2fbe2213935256af770edcd962"
+    },
+    "held_hash": "16940b4be6a1ad1f9000e70c77f9e2b982b1db3320955edf89cb55a3f3461fb3",
+    "seconds": 787.2176631949842,
+    "t_eval": 31.849111082963645,
+    "seconds_total": 819.0667742779478,
+    "peak_mem_gb": 39.010085376,
+    "peak_reserved_gb": 39.915094016,
+    "memory_by_rank": [
+      {
+        "rank": 0,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 39097204736
+      },
+      {
+        "rank": 1,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39915094016
+      },
+      {
+        "rank": 2,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 39097204736
+      },
+      {
+        "rank": 3,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39915094016
+      },
+      {
+        "rank": 4,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 39097204736
+      },
+      {
+        "rank": 5,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39915094016
+      },
+      {
+        "rank": 6,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 39097204736
+      },
+      {
+        "rank": 7,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39915094016
+      }
+    ],
+    "lr": {
+      "0": 0.0001
+    },
+    "losses": {
+      "text": 0.8833250911873683,
+      "dream": 3.122714013948928
+    },
+    "grad_norm_mean": 0.2290641588010987
+  },
+  {
+    "night": 34,
+    "domain": "code",
+    "kind": "return",
+    "K": 1,
+    "eval": {
+      "c4": {
+        "ce": 2.6059113889932632
+      },
+      "code": {
+        "ce": 1.8677755892276764
+      },
+      "dutch": {
+        "ce": 2.2358737885951996
+      },
+      "french": {
+        "ce": 2.0889793150126934
+      },
+      "german": {
+        "ce": 2.030275285243988
+      },
+      "pile": {
+        "ce": 2.500385645776987
+      },
+      "pubmed": {
+        "ce": 2.0950756184756756
+      },
+      "web": {
+        "ce": 2.125115040689707
+      }
+    },
+    "drift": 0.18674336268414354,
+    "kl_bed": {
+      "0": 0.013517803745862393
+    },
+    "sameday": {
+      "0": {
+        "code": 1.8671955801546574
+      }
+    },
+    "midday": {
+      "0": {
+        "web": 2.1229653656482697
+      }
+    },
+    "day": {
+      "text": 114,
+      "dreams": 114,
+      "rem": 160,
+      "pools": [
+        2048
+      ],
+      "rems": [
+        160
+      ],
+      "cycles": 1,
+      "arrivals": 38,
+      "t_text": 181.30156453792006,
+      "t_dreams": 322.92191345384344,
+      "t_gen": 195.6264450843446,
+      "t_probe": 7.148643639869988,
+      "t_targets": 32.71681150468066,
+      "t_held_ref": 0.9810698051005602,
+      "t_writer": 50.00844053691253
+    },
+    "text_batches": 114,
+    "dream_batches": 114,
+    "rem_batches": 160,
+    "dream_stats": {
+      "0": {
+        "entropy": 3.1107804775238037,
+        "surprisal": 3.2193188667297363,
+        "typicality": 1.716907024383545,
+        "unique": 0.6842978000640869,
+        "degenerate": 0.00830078125,
+        "general_share": 0.48681640625
+      }
+    },
+    "dream_kinds": {
+      "0": {
+        "free": {
+          "general": 997,
+          "code": 575,
+          "dutch": 31,
+          "french": 55,
+          "german": 92,
+          "pubmed": 298
+        }
+      }
+    },
+    "dream_hashes": {
+      "0": "ffabddd0066c9e2ac4e61c1691a165aa30cb12eef1ed679a90f1ea0d34ba7884"
+    },
+    "held_hash": "ea4ebadd2ba32c718eae7a985cc7219a476e3c90fba51eed837334ff8450b47e",
+    "seconds": 788.0645919875242,
+    "t_eval": 31.793789799325168,
+    "seconds_total": 819.8583817868493,
+    "peak_mem_gb": 39.010085376,
+    "peak_reserved_gb": 39.915094016,
+    "memory_by_rank": [
+      {
+        "rank": 0,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 39097204736
+      },
+      {
+        "rank": 1,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39915094016
+      },
+      {
+        "rank": 2,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 39097204736
+      },
+      {
+        "rank": 3,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39915094016
+      },
+      {
+        "rank": 4,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 39097204736
+      },
+      {
+        "rank": 5,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39915094016
+      },
+      {
+        "rank": 6,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 39097204736
+      },
+      {
+        "rank": 7,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39915094016
+      }
+    ],
+    "lr": {
+      "0": 0.0001
+    },
+    "losses": {
+      "text": 0.8741536726031387,
+      "dream": 3.107117897402631
+    },
+    "grad_norm_mean": 0.23246683244638308
+  },
+  {
+    "night": 35,
+    "domain": "code",
+    "kind": "return",
+    "K": 1,
+    "eval": {
+      "c4": {
+        "ce": 2.6061851643025875
+      },
+      "code": {
+        "ce": 1.8737732507288456
+      },
+      "dutch": {
+        "ce": 2.2397692129015923
+      },
+      "french": {
+        "ce": 2.0869772359728813
+      },
+      "german": {
+        "ce": 2.0344706997275352
+      },
+      "pile": {
+        "ce": 2.5012068450450897
+      },
+      "pubmed": {
+        "ce": 2.0922343656420708
+      },
+      "web": {
+        "ce": 2.1267152093350887
+      }
+    },
+    "drift": 0.1892068562707579,
+    "kl_bed": {
+      "0": 0.013937131918942483
+    },
+    "sameday": {
+      "0": {
+        "code": 1.8677755892276764
+      }
+    },
+    "midday": {
+      "0": {
+        "web": 2.125115040689707
+      }
+    },
+    "day": {
+      "text": 114,
+      "dreams": 114,
+      "rem": 160,
+      "pools": [
+        2048
+      ],
+      "rems": [
+        160
+      ],
+      "cycles": 1,
+      "arrivals": 38,
+      "t_text": 181.78150467621163,
+      "t_dreams": 321.8841162668541,
+      "t_gen": 195.56581188505515,
+      "t_probe": 7.194332295097411,
+      "t_targets": 31.52361122518778,
+      "t_held_ref": 0.982896601781249,
+      "t_writer": 48.78677588608116
+    },
+    "text_batches": 114,
+    "dream_batches": 114,
+    "rem_batches": 160,
+    "dream_stats": {
+      "0": {
+        "entropy": 3.106019973754883,
+        "surprisal": 3.2114224433898926,
+        "typicality": 1.7156341075897217,
+        "unique": 0.680277943611145,
+        "degenerate": 0.0068359375,
+        "general_share": 0.48681640625
+      }
+    },
+    "dream_kinds": {
+      "0": {
+        "free": {
+          "general": 997,
+          "code": 614,
+          "dutch": 28,
+          "french": 48,
+          "german": 71,
+          "pubmed": 290
+        }
+      }
+    },
+    "dream_hashes": {
+      "0": "42df10b3cf42fb2907437ea91bbef953de279946d742aa54ef3e99f682ad0672"
+    },
+    "held_hash": "6c6c6c6aaac816bf666bd697eb7289ff41bff78236f1f80d41622e1162aea576",
+    "seconds": 786.3989972309209,
+    "t_eval": 31.860135482158512,
+    "seconds_total": 818.2591327130795,
+    "peak_mem_gb": 39.010085376,
+    "peak_reserved_gb": 39.915094016,
+    "memory_by_rank": [
+      {
+        "rank": 0,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 39097204736
+      },
+      {
+        "rank": 1,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39915094016
+      },
+      {
+        "rank": 2,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 39097204736
+      },
+      {
+        "rank": 3,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39915094016
+      },
+      {
+        "rank": 4,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 39097204736
+      },
+      {
+        "rank": 5,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39915094016
+      },
+      {
+        "rank": 6,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 39097204736
+      },
+      {
+        "rank": 7,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39915094016
+      }
+    ],
+    "lr": {
+      "0": 0.0001
+    },
+    "losses": {
+      "text": 0.8877960819947092,
+      "dream": 3.1098878366233658
+    },
+    "grad_norm_mean": 0.23145624183509117
+  },
+  {
+    "night": 36,
+    "domain": "german",
+    "kind": "return",
+    "K": 1,
+    "eval": {
+      "c4": {
+        "ce": 2.6055425629019737
+      },
+      "code": {
+        "ce": 1.8622992038726807
+      },
+      "dutch": {
+        "ce": 2.277965396642685
+      },
+      "french": {
+        "ce": 2.099760565906763
+      },
+      "german": {
+        "ce": 2.0877830646932125
+      },
+      "pile": {
+        "ce": 2.5010941810905933
+      },
+      "pubmed": {
+        "ce": 2.091052409261465
+      },
+      "web": {
+        "ce": 2.127046078443527
+      }
+    },
+    "drift": 0.18989076116271508,
+    "kl_bed": {
+      "0": 0.012002906512708982
+    },
+    "sameday": {
+      "0": {
+        "german": 2.0344706997275352
+      }
+    },
+    "midday": {
+      "0": {
+        "web": 2.1267152093350887
+      }
+    },
+    "day": {
+      "text": 114,
+      "dreams": 114,
+      "rem": 160,
+      "pools": [
+        2048
+      ],
+      "rems": [
+        160
+      ],
+      "cycles": 1,
+      "arrivals": 38,
+      "t_text": 180.774291804526,
+      "t_dreams": 322.0714346021414,
+      "t_gen": 195.01394469570369,
+      "t_probe": 7.184358357917517,
+      "t_targets": 32.49558685813099,
+      "t_held_ref": 0.9784472668543458,
+      "t_writer": 49.118581525050104
+    },
+    "text_batches": 114,
+    "dream_batches": 114,
+    "rem_batches": 160,
+    "dream_stats": {
+      "0": {
+        "entropy": 3.1205010414123535,
+        "surprisal": 3.2274367809295654,
+        "typicality": 1.7188780307769775,
+        "unique": 0.6816936135292053,
+        "degenerate": 0.0068359375,
+        "general_share": 0.462890625
+      }
+    },
+    "dream_kinds": {
+      "0": {
+        "free": {
+          "general": 948,
+          "code": 660,
+          "dutch": 29,
+          "french": 51,
+          "german": 74,
+          "pubmed": 286
+        }
+      }
+    },
+    "dream_hashes": {
+      "0": "8037efad5a69735090f8dfac0a4f12625c209ce705e41f927f9bf7f6ff1abb15"
+    },
+    "held_hash": "39cccb3f387edf2c882c1fb2a05a4b9ab8e69a6a99fe89aa7b47ccdf873364c3",
+    "seconds": 786.0719641419128,
+    "t_eval": 31.81169717106968,
+    "seconds_total": 817.8836613129824,
+    "peak_mem_gb": 39.010085376,
+    "peak_reserved_gb": 39.915094016,
+    "memory_by_rank": [
+      {
+        "rank": 0,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 39118176256
+      },
+      {
+        "rank": 1,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39915094016
+      },
+      {
+        "rank": 2,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 39118176256
+      },
+      {
+        "rank": 3,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39915094016
+      },
+      {
+        "rank": 4,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 39118176256
+      },
+      {
+        "rank": 5,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39915094016
+      },
+      {
+        "rank": 6,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 39118176256
+      },
+      {
+        "rank": 7,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39915094016
+      }
+    ],
+    "lr": {
+      "0": 0.0001
+    },
+    "losses": {
+      "text": 1.2968764435826687,
+      "dream": 3.1329860652450225
+    },
+    "grad_norm_mean": 0.2394321532293217
+  },
+  {
+    "night": 37,
+    "domain": "german",
+    "kind": "return",
+    "K": 1,
+    "eval": {
+      "c4": {
+        "ce": 2.606039598584175
+      },
+      "code": {
+        "ce": 1.8540070876479149
+      },
+      "dutch": {
+        "ce": 2.284253351390362
+      },
+      "french": {
+        "ce": 2.090521201491356
+      },
+      "german": {
+        "ce": 2.056036341935396
+      },
+      "pile": {
+        "ce": 2.5015554055571556
+      },
+      "pubmed": {
+        "ce": 2.0909129790961742
+      },
+      "web": {
+        "ce": 2.1273744255304337
+      }
+    },
+    "drift": 0.19260616502317007,
+    "kl_bed": {
+      "0": 0.008407222105340435
+    },
+    "sameday": {
+      "0": {
+        "german": 2.0877830646932125
+      }
+    },
+    "midday": {
+      "0": {
+        "web": 2.127046078443527
+      }
+    },
+    "day": {
+      "text": 114,
+      "dreams": 114,
+      "rem": 160,
+      "pools": [
+        2048
+      ],
+      "rems": [
+        160
+      ],
+      "cycles": 1,
+      "arrivals": 38,
+      "t_text": 181.71647198824212,
+      "t_dreams": 323.28489900100976,
+      "t_gen": 195.35543625988066,
+      "t_probe": 7.1799881611950696,
+      "t_targets": 32.49517151992768,
+      "t_held_ref": 0.9808044689707458,
+      "t_writer": 48.59260302595794
+    },
+    "text_batches": 114,
+    "dream_batches": 114,
+    "rem_batches": 160,
+    "dream_stats": {
+      "0": {
+        "entropy": 3.128690481185913,
+        "surprisal": 3.2323901653289795,
+        "typicality": 1.7178287506103516,
+        "unique": 0.6809706687927246,
+        "degenerate": 0.00830078125,
+        "general_share": 0.48388671875
+      }
+    },
+    "dream_kinds": {
+      "0": {
+        "free": {
+          "general": 991,
+          "code": 615,
+          "dutch": 25,
+          "french": 59,
+          "german": 105,
+          "pubmed": 253
+        }
+      }
+    },
+    "dream_hashes": {
+      "0": "4364a3c1476a08f570bf9f95f212e52713235d19f783b23c486ec61aa46abe17"
+    },
+    "held_hash": "550b6b7e970823dece4a1c060d3899d51cd1be2cff798cb3ba6dabe8764b3678",
+    "seconds": 787.5802919380367,
+    "t_eval": 31.903132976032794,
+    "seconds_total": 819.4834249140695,
+    "peak_mem_gb": 39.010085376,
+    "peak_reserved_gb": 39.915094016,
+    "memory_by_rank": [
+      {
+        "rank": 0,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 39118176256
+      },
+      {
+        "rank": 1,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39915094016
+      },
+      {
+        "rank": 2,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 39118176256
+      },
+      {
+        "rank": 3,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39915094016
+      },
+      {
+        "rank": 4,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 39118176256
+      },
+      {
+        "rank": 5,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39915094016
+      },
+      {
+        "rank": 6,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 39118176256
+      },
+      {
+        "rank": 7,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39915094016
+      }
+    ],
+    "lr": {
+      "0": 0.0001
+    },
+    "losses": {
+      "text": 1.327629187389424,
+      "dream": 3.1395746356379375
+    },
+    "grad_norm_mean": 0.24274921630158858
+  },
+  {
+    "night": 38,
+    "domain": "german",
+    "kind": "return",
+    "K": 1,
+    "eval": {
+      "c4": {
+        "ce": 2.60719633474946
+      },
+      "code": {
+        "ce": 1.8488921970129013
+      },
+      "dutch": {
+        "ce": 2.293751645833254
+      },
+      "french": {
+        "ce": 2.0910214707255363
+      },
+      "german": {
+        "ce": 2.0646715871989727
+      },
+      "pile": {
+        "ce": 2.5040042363107204
+      },
+      "pubmed": {
+        "ce": 2.0904201567173004
+      },
+      "web": {
+        "ce": 2.128440398722887
+      }
+    },
+    "drift": 0.19676240370366568,
+    "kl_bed": {
+      "0": 0.009244597143286173
+    },
+    "sameday": {
+      "0": {
+        "german": 2.056036341935396
+      }
+    },
+    "midday": {
+      "0": {
+        "web": 2.1273744255304337
+      }
+    },
+    "day": {
+      "text": 114,
+      "dreams": 114,
+      "rem": 160,
+      "pools": [
+        2048
+      ],
+      "rems": [
+        160
+      ],
+      "cycles": 1,
+      "arrivals": 38,
+      "t_text": 181.57605902152136,
+      "t_dreams": 323.6419444521889,
+      "t_gen": 195.00133899506181,
+      "t_probe": 7.161363400053233,
+      "t_targets": 32.364648846909404,
+      "t_held_ref": 0.9802284580655396,
+      "t_writer": 49.19181565986946
+    },
+    "text_batches": 114,
+    "dream_batches": 114,
+    "rem_batches": 160,
+    "dream_stats": {
+      "0": {
+        "entropy": 3.0931992530822754,
+        "surprisal": 3.1946284770965576,
+        "typicality": 1.6986870765686035,
+        "unique": 0.6838095188140869,
+        "degenerate": 0.00830078125,
+        "general_share": 0.46142578125
+      }
+    },
+    "dream_kinds": {
+      "0": {
+        "free": {
+          "general": 945,
+          "code": 628,
+          "dutch": 29,
+          "french": 51,
+          "german": 127,
+          "pubmed": 268
+        }
+      }
+    },
+    "dream_hashes": {
+      "0": "7f6a5b3613cf50ccf6a360041a50ae97935c5ffc7c85b4ddb86a385a527f0b50"
+    },
+    "held_hash": "13127458d9a018f4c8a3282cf60a7586f8f14e40261482ad6b0977224685219a",
+    "seconds": 788.151949999854,
+    "t_eval": 31.800264719873667,
+    "seconds_total": 819.9522147197276,
+    "peak_mem_gb": 39.010085376,
+    "peak_reserved_gb": 39.915094016,
+    "memory_by_rank": [
+      {
+        "rank": 0,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 39118176256
+      },
+      {
+        "rank": 1,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39915094016
+      },
+      {
+        "rank": 2,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 39118176256
+      },
+      {
+        "rank": 3,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39915094016
+      },
+      {
+        "rank": 4,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 39118176256
+      },
+      {
+        "rank": 5,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39915094016
+      },
+      {
+        "rank": 6,
+        "allocated_bytes": 38160370688,
+        "reserved_bytes": 39118176256
+      },
+      {
+        "rank": 7,
+        "allocated_bytes": 39010085376,
+        "reserved_bytes": 39915094016
+      }
+    ],
+    "lr": {
+      "0": 0.0001
+    },
+    "losses": {
+      "text": 1.329738805952825,
+      "dream": 3.097099665307651
+    },
+    "grad_norm_mean": 0.24231878672342563
+  }
+]

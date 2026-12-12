@@ -1,0 +1,18 @@
+{
+  "host": "snet-cluster",
+  "container": "dream-olmo2-32b-r32-s0",
+  "exit_code": 0,
+  "started_at": "2026-12-11T20:18:16.142100209Z",
+  "finished_at": "2026-12-12T05:11:02.279198198Z",
+  "verified_at": "2026-12-12T06:23:28.785680+00:00",
+  "wall_seconds": 31966.137098,
+  "allocated_l40s_gpu_hours": 71.03586021777778,
+  "completed_nights": 38,
+  "text_updates": 4332,
+  "dream_updates": 10412,
+  "records_sha256": "ec73af49eafb4df02b4b6859925a4940f0972db4e8b32a68ab1ce261d99db73a",
+  "checkpoint": "/data/dreaming-olmo2-32b-lora/runs/seed-0/lora32_free/checkpoints/night-0038-38018ea6ab254e4c90d1186f6e934cef/adapter.pt",
+  "checkpoint_bytes": 3222296727,
+  "ordered_minibatch_traces_matching_original_seed": 38,
+  "all_step_losses_and_gradient_norms_finite": true
+}
