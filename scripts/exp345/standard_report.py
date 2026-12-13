@@ -89,6 +89,7 @@ def draw(out, original, effects, ppm):
     save(fig, out / "core-losses.png")
 
     phases = ("0", "1", "7", "30", "90")
+    ages = [int(p) for p in phases]
     fig, axes = plt.subplots(1, 2, figsize=(9.2,3), layout="constrained")
     historical = csv_rows(original / "dated-paired-factual-effects.csv")
     values = {(r["arm"],r["phase"],r["metric"]):r for r in [*historical,*effects]
@@ -96,10 +97,14 @@ def draw(out, original, effects, ppm):
     for ax, metric, scale, unit in zip(axes, ("gold_logp","accuracy"), (1,100), ("Nats","Percentage points")):
         for arm in ARMS:
             rows = [values[arm, p, metric] for p in phases]
-            ax.plot(range(5), [scale*float(r["mean"]) for r in rows], marker="o", ms=3,
+            ax.plot(ages, [scale*float(r["mean"]) for r in rows], marker="o", ms=3,
                     color=COLOR[arm], label=LABEL[arm])
+            if arm == NEW:
+                ax.fill_between(ages, [scale*float(r["low_95"]) for r in rows],
+                                [scale*float(r["high_95"]) for r in rows], color=COLOR[arm], alpha=.16)
         ax.axhline(0, lw=.7, color="#777777")
-        ax.set(xticks=range(5), xticklabels=phases, xlabel="Nights since exposure", ylabel=unit,
+        ax.set_xscale("symlog", linthresh=1)
+        ax.set(xticks=ages, xticklabels=phases, xlabel="Nights since exposure (log scale after 1)", ylabel=unit,
                title="Correct-answer log probability" if scale==1 else "Four-choice accuracy")
         ax.spines[["top","right"]].set_visible(False)
     fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center", bbox_to_anchor=(.5,-.13),
@@ -140,7 +145,7 @@ def build(out, original):
     p.p("The earlier stored-replay control alternated current-text updates with updates on earlier text and ended each night with 160 consecutive historical updates. Its final loss rose sharply on unseen text. Here each optimizer step receives 16 new passages once and a uniform sample from the growing archive. We tested whether the learner could retain earlier material while continuing to learn on arrival.")
     p.p(f"Eight December pilot fits selected <b>{pct} of historical passages per new batch</b>. We locked that fraction and trained the same 355M pretrained model on the original 38-day curriculum and the January–June 180-day stream at seeds 0 and 1. Adam used a learning rate of 0.00003 throughout.")
     p.p(f"On the 38-day stream the five-subject held-out loss was <b>{core_pair(NEW,'end')}</b> nats per token for standard replay, {core_pair(OLD,'end')} for the earlier reservoir and {core_pair(DREAM,'end')} for nightly dreaming. Lower values predict unseen text more accurately. Paired numbers give seeds 0 and 1 in that order.")
-    p.p(f"On the 180-day stream, standard replay’s final correct-answer log probability on trained-document questions changed by <b>{pair(NEW,'train','endpoint','from_base_logp')}</b> nats from the pretrained model. Four-choice accuracy reached {100*raw(NEW,0,'endpoint','train','accuracy'):.1f}% and {100*raw(NEW,1,'endpoint','train','accuracy'):.1f}%. The pretrained model answered 22.1% correctly.")
+    p.p(f"On the 180-day stream, standard replay’s final correct-answer log probability on trained-document questions changed by <b>{pair(NEW,'train','endpoint','from_base_logp')}</b> nats from the pretrained model. The earlier reservoir changed by {pair(OLD,'train','endpoint','from_base_logp')} nats and nightly dreaming by {pair(DREAM,'train','endpoint','from_base_logp')}. Standard replay’s four-choice accuracy reached {100*raw(NEW,0,'endpoint','train','accuracy'):.1f}% and {100*raw(NEW,1,'endpoint','train','accuracy'):.1f}%, compared with 22.1% for the pretrained model.")
     p.p(f"After subtracting the gain on matched held-out questions, the day-180 difference in retained improvement was {interval(effect(OLD,'endpoint'))} nats against the earlier reservoir and {interval(effect(DREAM,'endpoint'))} against nightly dreaming. Intervals resample whole dates with seeds and questions kept together.")
     p.p(f"The complete replay follow-up consumed {sum(costs.values()):.2f} L40S GPU-hours. The two 180-day fits accounted for {costs['dated']:.2f} hours including factual scoring. The archived baselines were reused.")
     p.end("Selection receipt · per-seed conditions · paired factual estimates · measured GPU allocations")
@@ -166,7 +171,8 @@ def build(out, original):
 
     p.start("38-day control", "Acquisition and forgetting on five subjects")
     p.img(out/"core-losses.png",199)
-    p.cap("Lines average available seeds. Bands span the two seed values where both exist. The ordinary nightly curve uses seed 0. Dutch stops after night 20, leaving an 18-night gap. Lower loss means more accurate next-token predictions.")
+    gap = read(out/"verified-delivery.json")["core"]["dutch_during_nights_21_to_38"]
+    p.cap(f"Lines average available seeds, with their range shaded. Ordinary nightly uses seed 0. Fresh Dutch stopped at night 20. Standard replay drew Dutch passages from history {gap['0']['dutch_draws']:,} and {gap['1']['dutch_draws']:,} times during the remaining 18 nights.")
     tab = []
     for arm in ARMS:
         for s in SEEDS:
@@ -182,7 +188,7 @@ def build(out, original):
 
     p.start("180-day control", "What remained from each lesson?")
     p.img(out/"factual-retention.png",184)
-    p.cap("Each measure subtracts the change on held-out questions from the change on trained questions, both measured from immediately before the lesson. Age 90 includes the first 90 dates. The endpoint comparison below includes all 180 dates.")
+    p.cap("Each measure subtracts the held-out gain from the trained gain since the start of the lesson. Shading gives standard replay’s paired 95% interval over dates. Age 90 covers the first 90 dates. The final-night comparison below covers all 180.")
     tab = []
     for a in ("", PLAIN, DREAM, OLD):
         tab.append([LABEL.get(a,"Standard replay alone"),*[interval(effect(a,phase)) for phase in ("0","90","endpoint")]])
@@ -230,7 +236,7 @@ def build(out, original):
     p.p("<b>Passage, arrival and night.</b> A passage is a window of 257 GPT-2 tokens with 256 next-token targets. An arrival contains 16 new passages. One night covers the training and evaluation for a stream date. Each date supplies 608 training passages and 32 daily holdouts.")
     p.p("<b>Archive and historical fraction.</b> The archive contains all previously arrived training passages. The fraction sets the share sampled for each arrival. With one optimizer step per arrival, total steps and storage grow linearly with stream length. Total historical presentations grow approximately quadratically.")
     p.p("<b>Optimizer batch and physical batch.</b> All passages chosen for one arrival contribute to one weight update. A physical batch is the subset evaluated in one forward and backward pass. The optimizer accumulates these contributions before it changes the weights.")
-    p.p("<b>Comparison schedules.</b> Ordinary nightly training makes three passes over the day’s text. Nightly dreaming also trains on generated text using a frozen teacher. The earlier reservoir uses the same schedule as nightly dreaming, replacing dream steps with passages sampled from up to 4,096 earlier examples.")
+    p.p("<b>Comparison schedules.</b> Ordinary nightly training makes three passes over the day’s text. Nightly dreaming also matches a frozen teacher’s predictions on generated text. From night 2 the earlier reservoir replaces those dream steps with updates on passages sampled from up to 4,096 earlier examples.")
     p.p("<b>Acquisition, forgetting and English loss.</b> Short-stream acquisition is the mean drop in held-out loss during each subject’s first teaching phase. Dutch forgetting is the loss increase from nights 20 to 38. General-English drift is the WikiText loss change from pretrained.")
     p.p("<b>Forward transfer, acquisition and retention on facts.</b> Each four-choice question tests a fact from a trained or held-out document. The pre-lesson change from base measures forward transfer. The change during the lesson measures acquisition. Change since the end of the lesson measures retention or relearning under that schedule. Stored replay can revisit the document during that interval.")
     p.p("The January–June bank contains 3,600 trained and 3,600 held-out questions, paired by date and source. Scoring is closed-book. Rust supplied 91.5% of training windows and 41.7% of the questions. The original score-blind review flagged 14 of 36 official items for wording, missing scope or incomplete visible evidence. All frozen questions remain in the comparison.")

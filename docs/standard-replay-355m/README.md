@@ -4,7 +4,7 @@ Each arrival brings 16 new training passages. If `H` passages have already arriv
 
 After `N` arrivals the archive holds `16N` passages and the model has taken `N` optimizer steps. The total number of historical presentations is the sum of `ceil(16fi)` for `i = 0 … N−1`, approximately `8fN(N−1)`. Keeping the fraction fixed therefore makes total replay work grow quadratically with stream length.
 
-Gradient accumulation keeps every physical batch mixed after that first update. Each physical batch holds at most 17 passages, and each selected passage has unit total weight in the optimizer batch. When a large historical sample needs more than 16 physical batches, a fresh passage can be evaluated several times. Its loss weight is divided over those passes. The resource tables count effective and physically processed tokens separately. [Training implementation](../../src/dreaming_transformer/trainer.py) · [Physical batch partition](../../src/dreaming_transformer/standard_replay.py)
+Gradient accumulation keeps every physical batch mixed after that first update. Each physical batch holds at most 17 passages, and each selected passage has unit total weight in the optimizer batch. When a large historical sample needs more than 16 physical batches, a fresh passage can be evaluated several times. Its loss weight is divided over those passes. The resource tables count effective and physically processed tokens separately. [Sampling schedule](../../src/dreaming_transformer/schedule.py) · [Mixed optimizer update](../../src/dreaming_transformer/trainer.py) · [Physical batch partition](../../src/dreaming_transformer/standard_replay.py)
 
 ## Pilot selection
 
@@ -23,7 +23,7 @@ The independent audit reproduced all 4,256 optimizer batches across the eight pi
 
 ## 38-day results
 
-Standard replay and nightly dreaming ended within 0.004 nats/token of one another at each seed on the same five held-out subject banks. Dutch stopped arriving after night 20. Over the next 18 nights standard replay improved on unseen Dutch by another 0.109 and 0.108 nats, while nightly dreaming lost 0.204 and 0.182 nats. Standard replay learned less during the first teaching phase and produced somewhat more general-English drift. Paired entries below give seeds 0 and 1. [Daily losses](core-losses.csv) · [Per-subject losses](core-subjects.csv) · [Archived comparison schedules](../experiment345-355m/conditions.csv)
+Standard replay and nightly dreaming ended within 0.004 nats/token of one another at each seed on the same five held-out subject banks. Dutch stopped arriving after night 20. Over the next 18 nights standard replay improved on unseen Dutch by another 0.109 and 0.108 nats, while nightly dreaming lost 0.204 and 0.182 nats. During that gap the replay learners drew older Dutch passages 3,824 and 3,850 times, covering 2,065 and 2,058 distinct training windows. Standard replay learned less during the first teaching phase and produced somewhat more general-English drift. Paired entries below give seeds 0 and 1. [Daily losses](core-losses.csv) · [Per-subject losses](core-subjects.csv) · [Archived comparison schedules](../experiment345-355m/conditions.csv)
 
 | Schedule | First-phase gain ↑ | Day-38 loss ↓ | Dutch loss change, nights 20–38 ↓ | WikiText loss change ↓ |
 |---|---:|---:|---:|---:|

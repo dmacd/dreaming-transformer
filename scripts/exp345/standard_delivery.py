@@ -45,6 +45,7 @@ def verify(study, original):
     with (study / "core-runs.csv").open() as file:
         short_arrivals = {int(r["seed"]): r["arrivals_sha256"] for r in csv.DictReader(file)}
     observed_scores = {}
+    dutch_gap = {}
     receipt = {}
     for group, runs, nights in (("pilot", 8, 14), ("restart", 1, 3), ("core", 2, 38),
                                ("dated", 2, 180), ("capabilities", 2, 180)):
@@ -62,6 +63,7 @@ def verify(study, original):
                 raise ValueError(f"Archive checksum or size mismatch: {path}")
             seen, members, caps = set(), set(), set()
             arrivals = {}
+            gap_draws = []
             with tarfile.open(path, "r|gz") as archive:
                 for member in archive:
                     if not member.isfile():
@@ -80,8 +82,10 @@ def verify(study, original):
                         observed_scores[trial["ppm"], trial["seed"]] = score
                     elif group == "core" and name.parent.name == "batches" and name.name.startswith("night-"):
                         n = int(name.stem.split("-")[1])
-                        windows = json.load(archive.extractfile(member))["current_windows"]
-                        arrivals[n] = json.dumps(windows, separators=(",", ":")).encode() + b"\n"
+                        trace = json.load(archive.extractfile(member))
+                        arrivals[n] = trace["current_windows"]
+                        if n > 20:
+                            gap_draws.extend(i for _, _, old, _ in trace["updates"] for i in old)
                     elif name.parent.name == "facts" and name.name.endswith(".jsonl.gz"):
                         phase, n = name.name.split(".")[0].split("-")
                         key = phase, int(n)
@@ -101,9 +105,18 @@ def verify(study, original):
                 raise ValueError(f"Incomplete native output: {path}")
             if group == "core":
                 seed = int(path.name.split("-")[1])
-                digest = sha256(b"".join(arrivals[n] for n in range(1, nights + 1))).hexdigest()
-                if digest != short_arrivals[seed] or (seed == 0 and digest != earlier_replay["archive_sha256"]):
+                h = sha256()
+                sources = []
+                for n in range(1, nights + 1):
+                    h.update(json.dumps(arrivals[n], separators=(",", ":")).encode() + b"\n")
+                    sources.extend(source for source, _ in arrivals[n])
+                    if n > 20 and any(source == "dutch" for source, _ in arrivals[n]):
+                        raise ValueError(f"Unexpected fresh Dutch input during the gap: {path}")
+                if h.hexdigest() != short_arrivals[seed] or (seed == 0 and h.hexdigest() != earlier_replay["archive_sha256"]):
                     raise ValueError(f"Incoming passages differ from the archived replay comparisons: {path}")
+                repeated_dutch = [i for i in gap_draws if sources[i] == "dutch"]
+                dutch_gap[seed] = {"fresh_dutch_after_night_20": 0, "historical_draws": len(gap_draws),
+                                   "dutch_draws": len(repeated_dutch), "distinct_dutch_windows": len(set(repeated_dutch))}
             if group == "capabilities" and caps != {(n, t) for n in range(30, 181, 30) for t in tasks}:
                 raise ValueError(f"Incomplete capability milestones: {path}")
         receipt[group] = {"archives": runs, **totals, "max_factual_logp_error": maximum}
@@ -115,6 +128,7 @@ def verify(study, original):
         raise ValueError("The published fraction differs from the eight native validation scores")
     receipt["pilot"]["verified_fraction_ppm"] = best
     receipt["core"]["experiment1_seed_0_arrivals_sha256"] = short_arrivals[0]
+    receipt["core"]["dutch_during_nights_21_to_38"] = dutch_gap
     for group in ("core", "dated"):
         with (study / f"{group}-weights.csv").open() as file:
             rows = list(csv.DictReader(file))
