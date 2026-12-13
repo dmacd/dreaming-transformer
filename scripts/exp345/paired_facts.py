@@ -46,6 +46,10 @@ def paired_effects(source, destination):
             contrasts.update({(arm, ordinary): gain - gains[ordinary] for arm, gain in gains.items() if arm != ordinary})
         if "replay_stored" in gains and "finetune_free" in gains:
             contrasts["replay_stored", "finetune_free"] = gains["replay_stored"] - gains["finetune_free"]
+        if "standard_replay" in gains:
+            for comparator in ("finetune_free", "replay_stored"):
+                if comparator in gains:
+                    contrasts["standard_replay", comparator] = gains["standard_replay"] - gains[comparator]
         daily = np.stack([gain.mean(axis=1) for gain in contrasts.values()], axis=1)
         rng = np.random.default_rng(3452026)
         chunks = []

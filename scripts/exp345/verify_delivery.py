@@ -33,6 +33,25 @@ def file_digest(path):
         return content_digest(file)
 
 
+def check_factual_scores(archive, member, gold, expected):
+    seen = set()
+    maximum = 0.0
+    for r in scores(archive, member):
+        ll, key = r["ll"], r["id"]
+        if len(ll) != 4 or key in seen or key not in gold or not all(map(math.isfinite, ll)):
+            raise ValueError(f"Invalid four-option score: {member.name} {key}")
+        best = max(ll)
+        normalized = ll[gold[key]] - best - math.log(sum(math.exp(x - best) for x in ll))
+        error = abs(normalized - r["gold_logp"])
+        if not math.isfinite(error) or error > 1e-10 or r["correct"] != (ll.index(best) == gold[key]):
+            raise ValueError(f"Factual likelihood or accuracy mismatch: {member.name} {key}")
+        maximum = max(maximum, error)
+        seen.add(key)
+    if seen != expected:
+        raise ValueError(f"Scored a different factual item set: {member.name}")
+    return len(seen), maximum
+
+
 def verify_inputs(study, period):
     inputs = study / "inputs"
     manifest = inputs / f"{period}-stream.json"
@@ -125,21 +144,9 @@ def verify(study, complete):
                             checkpoints[str(name.parent)] += len(ids)
                     elif expected and name.parent.name == "facts" and name.name.endswith(".jsonl.gz"):
                         phase, n = name.name.split(".")[0].split("-")
-                        seen = set()
-                        for r in scores(archive, member):
-                            ll, key = r["ll"], r["id"]
-                            if len(ll) != 4 or key in seen or key not in gold or not all(map(math.isfinite, ll)):
-                                raise ValueError(f"Invalid four-option score: {member.name} {r['id']}")
-                            best = max(ll)
-                            normalized = ll[gold[key]] - best - math.log(sum(math.exp(x - best) for x in ll))
-                            error = abs(normalized - r["gold_logp"])
-                            if not math.isfinite(error) or error > 1e-10 or r["correct"] != (ll.index(best) == gold[key]):
-                                raise ValueError(f"Factual likelihood or accuracy mismatch: {member.name} {key}")
-                            max_logp_error = max(max_logp_error, error)
-                            seen.add(key)
-                        if seen != expected[phase, int(n)]:
-                            raise ValueError(f"Scored a different factual item set: {member.name}")
-                        factual[phase] += len(seen)
+                        count, error = check_factual_scores(archive, member, gold, expected[phase, int(n)])
+                        max_logp_error = max(max_logp_error, error)
+                        factual[phase] += count
                 if files != entry["files"]:
                     raise ValueError(f"Archive member count mismatch: {path}")
         if group.startswith("capabilities-"):

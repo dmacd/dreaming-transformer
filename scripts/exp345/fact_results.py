@@ -30,6 +30,9 @@ def write_json(path, data):
 
 
 def analyze(root, period, single_arm=None):
+    group = period
+    if group == "standard-dated":
+        period = "dated"
     arms = (
         ["finetune_nodream"]
         if period == "pilot"
@@ -38,7 +41,9 @@ def analyze(root, period, single_arm=None):
             "day_whole_ema_rolling", "replay_stored",
         ]
     )
-    folder = root / "results" / period
+    if group == "standard-dated":
+        arms = ["standard_replay"]
+    folder = root / "results" / group
     if single_arm is not None:
         if period != "dated" or single_arm not in arms:
             raise ValueError("Individual method reports require a registered 180-day condition")
@@ -92,7 +97,7 @@ def analyze(root, period, single_arm=None):
         )
         for arm in arms:
             for seed in (0, 1):
-                run = root / "runs" / period / f"seed-{seed}" / arm
+                run = root / "runs" / group / f"seed-{seed}" / arm
                 if not (run / "complete.json").is_file():
                     raise ValueError(f"Incomplete run: {run}")
                 fit_data = json.loads((run / "manifest.json").read_text())["data"]
@@ -355,7 +360,7 @@ def analyze(root, period, single_arm=None):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("root", type=Path)
-    p.add_argument("period", choices=("pilot", "dated"))
+    p.add_argument("period", choices=("pilot", "dated", "standard-dated"))
     p.add_argument("--arm", help="Analyze one completed official seed pair under results/by-method")
     args = p.parse_args()
     analyze(args.root, args.period, args.arm)
