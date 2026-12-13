@@ -35,6 +35,14 @@ def audit(root, group, output):
     complete = sorted(run_root.glob("seed-*/*/complete.json"))
     if len(complete) != {"pilot": 8, "restart": 1, "core": 2, "dated": 2}[group]:
         raise ValueError(f"Incomplete {group} study")
+    if group in ("core", "dated"):
+        chosen = read(output / "selection.json")["fraction_ppm"]
+        required = {(chosen, seed) for seed in (0, 1)}
+    elif group == "pilot":
+        required = {(ppm, seed) for ppm in (125, 500, 2000, 8000) for seed in (0, 1)}
+    else:
+        required = {(2000, 1)}
+    observed = set()
     daily, summary, archives, weights = [], [], [], []
     subject_rows, loss_rows = [], []
     for marker in complete:
@@ -43,13 +51,17 @@ def audit(root, group, output):
         config = read(run / "manifest.json")
         ppm = config["options"]["standard_replay_ppm"]
         seed = config["options"]["seed"]
+        if (ppm, seed) not in required or (ppm, seed) in observed or run.parent.name != f"seed-{seed}":
+            raise ValueError(f"Run differs from its registered fraction and seed: {run}")
+        observed.add((ppm, seed))
         if (config["revision"] != "6dcaa7a952f72f9298047fd5137cd6e4f05f41da"
                 or config["options"]["learning_rate"] != 3e-5 or config["arm"] != "standard_replay"
                 or not config["options"]["record_finite_spikes"] or len(records) != days + 1):
             raise ValueError(f"Unexpected run configuration: {run}")
         ref = root / "runs" / period / run.parent.name / base_arm
-        if config["data_hashes"] != read(ref / "manifest.json")["data_hashes"]:
-            raise ValueError(f"Input tensors differ from {ref}")
+        reference_manifest = read(ref / "manifest.json")
+        if any(config[k] != reference_manifest[k] for k in ("data_hashes", "data")):
+            raise ValueError(f"Input manifests or tensors differ from {ref}")
         if period != "core":
             if file_digest(run / "facts/base-0000.jsonl.gz") != file_digest(ref / "facts/base-0000.jsonl.gz"):
                 raise ValueError("The frozen factual scores differ from the original study")

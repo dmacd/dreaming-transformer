@@ -1,0 +1,4 @@
+group,seed,ppm,night,optimizer_steps,fresh,historical,old_in_first_update,old_in_last_update,microbatches,physical_fresh,history_windows,history_token_bytes,seconds
+restart,1,2000,1,38,608,43,0,2,44,608,608,625024,14.908976082224399
+restart,1,2000,2,38,608,89,2,3,76,608,1216,1250048,14.970310353673995
+restart,1,2000,3,38,608,134,3,4,76,608,1824,1875072,15.534981129691005

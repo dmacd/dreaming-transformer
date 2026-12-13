@@ -1,0 +1,2 @@
+group,seed,ppm,days,updates,fresh,historical,effective_target_tokens,physical_target_tokens,microbatches,archive_token_bytes,gpu_hours,peak_gpu_gb,finite_spikes,arrivals_sha256,input_reference
+restart,1,2000,3,114,1824,266,535040,535040,196,1875072,0.033188891135570074,21.732065792,0,1013cd742329ec68a54e432cee3af2545717ef9a6cc9ddf45f9ed65432452324,runs/pilot/seed-1/finetune_nodream

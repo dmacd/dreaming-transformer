@@ -1,0 +1,173 @@
+{
+  "date_range": [
+    "2023-12-01",
+    "2023-12-14"
+  ],
+  "fraction_ppm": 2000,
+  "metric": "mean endpoint held-out nats/token, equal sources then seeds",
+  "tie_break": "smaller fraction",
+  "trials": [
+    {
+      "ppm": 125,
+      "seed": 0,
+      "sources": {
+        "news": {
+          "ce": 2.7310283110123272,
+          "windows": 129
+        },
+        "science": {
+          "ce": 3.179826354980469,
+          "windows": 60
+        },
+        "code": {
+          "ce": 1.4064255221009714,
+          "windows": 259
+        }
+      },
+      "score": 2.439093396031256,
+      "records_sha256": "425b02424534453c308dfda519898dc5a2933c3f4bdcfb8713fb3308a4b13b60"
+    },
+    {
+      "ppm": 125,
+      "seed": 1,
+      "sources": {
+        "news": {
+          "ce": 2.7307612729627033,
+          "windows": 129
+        },
+        "science": {
+          "ce": 3.1777734756469727,
+          "windows": 60
+        },
+        "code": {
+          "ce": 1.400614832358931,
+          "windows": 259
+        }
+      },
+      "score": 2.4363831936562024,
+      "records_sha256": "4140001ac10e6d1f0db7902bca01181a467ecd759af8bbd3146a107a48bd6423"
+    },
+    {
+      "ppm": 500,
+      "seed": 0,
+      "sources": {
+        "news": {
+          "ce": 2.733691455781922,
+          "windows": 129
+        },
+        "science": {
+          "ce": 3.1782446543375653,
+          "windows": 60
+        },
+        "code": {
+          "ce": 1.3988778057245674,
+          "windows": 259
+        }
+      },
+      "score": 2.4369379719480184,
+      "records_sha256": "65f3ecd35a4852c921078ccbb795b4edd0ee3b4deb9c714bcc23cfcc2fbcae0a"
+    },
+    {
+      "ppm": 500,
+      "seed": 1,
+      "sources": {
+        "news": {
+          "ce": 2.729984819427017,
+          "windows": 129
+        },
+        "science": {
+          "ce": 3.1758159001668296,
+          "windows": 60
+        },
+        "code": {
+          "ce": 1.3840458954623307,
+          "windows": 259
+        }
+      },
+      "score": 2.4299488716853923,
+      "records_sha256": "dbd767b6a1a573a74fccee5d2cea1199f94eadc62edc3229e55319111b6df718"
+    },
+    {
+      "ppm": 2000,
+      "seed": 0,
+      "sources": {
+        "news": {
+          "ce": 2.7350222972012306,
+          "windows": 129
+        },
+        "science": {
+          "ce": 3.1847750981648764,
+          "windows": 60
+        },
+        "code": {
+          "ce": 1.3661417077406952,
+          "windows": 259
+        }
+      },
+      "score": 2.4286463677022674,
+      "records_sha256": "e23fc61f7dbf392192ecdce577ddca68e011721518a9117c526603835ede981e"
+    },
+    {
+      "ppm": 2000,
+      "seed": 1,
+      "sources": {
+        "news": {
+          "ce": 2.73457538619522,
+          "windows": 129
+        },
+        "science": {
+          "ce": 3.1800782521565756,
+          "windows": 60
+        },
+        "code": {
+          "ce": 1.3628477461089499,
+          "windows": 259
+        }
+      },
+      "score": 2.4258337948202486,
+      "records_sha256": "48ccea24271d29f768bb6bff594b602ff02cdb77457c31385dc43ccdb7c4fb29"
+    },
+    {
+      "ppm": 8000,
+      "seed": 0,
+      "sources": {
+        "news": {
+          "ce": 2.782113138095353,
+          "windows": 129
+        },
+        "science": {
+          "ce": 3.2359774271647135,
+          "windows": 60
+        },
+        "code": {
+          "ce": 1.4151845447805398,
+          "windows": 259
+        }
+      },
+      "score": 2.4777583700135355,
+      "records_sha256": "695678c93de5aef2d28951405bd9735538d2e62d5e0f0a10c0cf3ab0457b8cac"
+    },
+    {
+      "ppm": 8000,
+      "seed": 1,
+      "sources": {
+        "news": {
+          "ce": 2.77364236624666,
+          "windows": 129
+        },
+        "science": {
+          "ce": 3.2322842280069985,
+          "windows": 60
+        },
+        "code": {
+          "ce": 1.419997601895719,
+          "windows": 259
+        }
+      },
+      "score": 2.4753080653831256,
+      "records_sha256": "7309543e1c81c3f3be309ebe5b2e5c9e32c61bcceb81d160833094c73b97238a"
+    }
+  ],
+  "stream_sha256": "4a66c143bb3b015cb22aa8b31f42f4f0c01848b95d5112c2ba9fab747befcf9c",
+  "locked_at_utc": "2026-12-13T19:08:20.445924+00:00"
+}
