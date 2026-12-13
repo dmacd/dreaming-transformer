@@ -47,6 +47,13 @@ TASKS = {
     "pubmedqa": "PubMedQA",
 }
 SOURCES = {"news": "#3389a0", "science": "#de9e48", "code": "#8064a6"}
+LONG_METHODS = (
+    "finetune_free",
+    "finetune_nodream",
+    "day_whole_morning_evening_once",
+    "day_whole_ema_rolling",
+    "replay_stored",
+)
 
 
 def csv_rows(path):
@@ -192,18 +199,14 @@ def capabilities(out):
 
 def facts(out, period):
     """Show gold-answer likelihood changes by exposure age, with both training seeds."""
-    data = csv_rows(out / f"{period}-by-exposure-day.csv")
-    chosen = (
-        ["finetune_nodream"]
-        if period == "pilot"
-        else [
-            "finetune_free",
-            "finetune_nodream",
-            "day_whole_morning_evening_once",
-            "day_whole_ema_rolling",
-            "replay_stored",
-        ]
-    )
+    chosen = ("finetune_nodream",) if period == "pilot" else LONG_METHODS
+    groups = defaultdict(lambda: defaultdict(lambda: [0.0, 0]))
+    with (out / f"{period}-by-exposure-day.csv").open() as file:
+        for r in csv.DictReader(file):
+            if r["phase"] == "night":
+                cell = groups[r["arm"], r["seed"], r["split"]][int(r["age"])]
+                cell[0] += float(r["delta_pre_logp"])
+                cell[1] += 1
     fig, axes = plt.subplots(
         1,
         len(chosen),
@@ -215,19 +218,11 @@ def facts(out, period):
     for ax, arm in zip(axes[0], chosen):
         for split, color in (("train", "#246775"), ("holdout", "#ad6d35")):
             for seed, style in (("0", "-"), ("1", "--")):
-                group = defaultdict(list)
-                for r in data:
-                    if (
-                        r["arm"] == arm
-                        and r["seed"] == seed
-                        and r["phase"] == "night"
-                        and r["split"] == split
-                    ):
-                        group[int(r["age"])].append(float(r["delta_pre_logp"]))
+                group = groups[arm, seed, split]
                 ages = sorted(group)
                 ax.plot(
                     ages,
-                    [np.mean(group[a]) for a in ages],
+                    [group[a][0] / group[a][1] for a in ages],
                     style,
                     color=color,
                     lw=1.6,
@@ -241,6 +236,67 @@ def facts(out, period):
     save(fig, out / f"{period}-retention.png")
 
 
+def dated_capabilities(out):
+    """Compare the same three capability tests at six successive 30-night milestones."""
+    rows = csv_rows(out / "dated-capabilities.csv")
+    fig, axes = plt.subplots(3, 1, figsize=(8.1, 6.4), sharex=True, layout="constrained")
+    for ax, task in zip(axes, ("hellaswag", "pubmedqa", "humaneval")):
+        for arm in LONG_METHODS:
+            points = defaultdict(list)
+            for r in rows:
+                if (r["arm"], r["task"], r["coverage"]) == (arm, task, "all"):
+                    points[int(r["night"])].append(100 * float(r["delta"]))
+            nights = sorted(points)
+            if nights != list(range(30, 181, 30)) or any(len(v) != 2 for v in points.values()):
+                raise ValueError(f"Incomplete 30-night series: {arm}/{task}")
+            ax.plot(
+                [0, *nights], [0, *[np.mean(points[n]) for n in nights]],
+                color=COLORS[arm], label=ARMS[arm], lw=1.6, marker="o", markersize=3,
+            )
+        ax.axhline(0, color="#646767", linewidth=0.7)
+        ax.set_ylabel("Change (pp)")
+        ax.set_title(TASKS[task], loc="left", fontsize=10)
+        ax.grid(axis="y", alpha=0.2)
+    axes[-1].set(xlabel="Training night", xticks=range(0, 181, 30))
+    fig.legend(*axes[0].get_legend_handles_labels(), loc="outside lower center", ncol=3, frameon=False)
+    save(fig, out / "dated-capabilities.png")
+
+
+def acquisition(out, period):
+    """Display exposure-specific lesson gains over the calendar, with dates paired before averaging."""
+    pilot = period == "pilot"
+    chosen = ("finetune_nodream",) if pilot else LONG_METHODS
+    lessons = defaultdict(dict)
+    with (out / f"{period}-by-exposure-day.csv").open() as file:
+        for r in csv.DictReader(file):
+            if r["phase"] == "night" and r["age"] == "0":
+                lessons[r["arm"], int(r["seed"]), r["date"]][r["split"]] = np.array(
+                    [float(r["delta_pre_logp"]), 100 * float(r["delta_pre_acc"])]
+                )
+    fig, axes = plt.subplots(2, 1, figsize=(8, 4.2), sharex=True, layout="constrained")
+    for arm in chosen:
+        groups = defaultdict(list)
+        for (method, seed, date), pair in lessons.items():
+            if method == arm:
+                label = date[-2:] if pilot else date[:7]
+                groups[seed, label].append(pair["train"] - pair["holdout"])
+        labels = sorted({label for _, label in groups})
+        observed = np.array([[np.mean(groups[seed, label], axis=0) for label in labels] for seed in (0, 1)])
+        x = np.arange(len(labels))
+        for metric, ax in enumerate(axes):
+            series = observed[:, :, metric]
+            ax.fill_between(x, series.min(0), series.max(0), color=COLORS[arm], alpha=0.12)
+            ax.plot(x, series.mean(0), color=COLORS[arm], label=ARMS[arm], lw=1.6, marker="o", markersize=3)
+    for ax, label in zip(axes, ("Log probability (nats)", "Accuracy (pp)")):
+        ax.axhline(0, color="#646767", linewidth=0.8)
+        ax.grid(axis="y", alpha=0.18)
+        ax.set_ylabel(label)
+    axes[-1].set(xticks=x, xticklabels=labels, xlabel="December lesson date" if pilot else "UTC lesson month")
+    if not pilot:
+        fig.legend(*axes[0].get_legend_handles_labels(), loc="outside lower center", ncol=3, frameon=False)
+    save(fig, out / f"{period}-acquisition.png")
+
+
 def main(out):
     plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False})
     timeline(out)
@@ -248,9 +304,12 @@ def main(out):
         core_curves(out)
     if (out / "core-capabilities.csv").exists():
         capabilities(out)
+    if (out / "dated-capabilities.csv").exists():
+        dated_capabilities(out)
     for period in ("pilot", "dated"):
         if (out / f"{period}-by-exposure-day.csv").exists():
             facts(out, period)
+            acquisition(out, period)
 
 
 if __name__ == "__main__":

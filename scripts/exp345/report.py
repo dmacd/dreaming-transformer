@@ -1,11 +1,13 @@
 """Publish the 355M control, capability and factual-probe report from the archived measurements."""
 
+from collections import defaultdict
+import csv
 import json
 from pathlib import Path
 from statistics import mean
 import sys
 
-from figures import ARMS, TASKS, csv_rows, main as figures
+from figures import ARMS, LONG_METHODS, TASKS, csv_rows, main as figures
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from report_seven_comparison import Paper
@@ -32,6 +34,123 @@ def signed(value, n=3):
 
 def ci(x):
     return f"{signed(x['mean'])} [{signed(x['low'])}, {signed(x['high'])}]"
+
+
+def long_run_pages(p, out):
+    """Report both seeds, both exposure groups, all requested ages, source losses and costs."""
+    result = json.loads((out / "dated-summary.json").read_text())
+    by = {(r["arm"], r["seed"], r["phase"], r["split"]): r["metrics"] for r in result["curves"]}
+    audit = json.loads((out / "inputs/dated-probe-audit.json").read_text())
+    p.start("Experiment 5", "Factual memory through 180 days")
+    p.img(out / "dated-retention.png", 260)
+    p.cap(
+        "Each point is the average change from the same questions’ pre-lesson scores. Solid and dashed lines show seeds 0 and 1. The last point represents only the oldest lesson. " + REPLAY_NOTE
+    )
+    p.p(
+        f"The ten learners read the same 109,440 real training windows from January 1 through June 28. The independent auditor located all {audit['verified_answers']:,} keyed answers in their selected windows. Each learner scored 3,600 trained and 3,600 held-out questions before their dates and on every subsequent night."
+    )
+    p.p(
+        "Rust accounts for 91.5% of training windows. The news and science supplies vary by UTC date. Across training dates, 20.5% of windows contain a 32-token span seen earlier, which allows genuine re-exposure to some material. The document and sequence checks exclude such overlap across the protected training and evaluation splits."
+    )
+    p.end("dated-by-exposure-day.csv · dated-summary.json · dated-probe-audit.json")
+
+    p.start("Experiment 5", "Did later lessons still teach new facts?")
+    p.img(out / "dated-acquisition.png", 248)
+    p.cap(
+        "Each date contributes the pre-to-post gain on trained questions minus the gain on held-out questions. Lines average dates within each month and the two seeds. Bands span the two observed seed means. A positive value favors the questions from documents read that day."
+    )
+    monthly = defaultdict(list)
+    with (out / "dated-by-exposure-day.csv").open() as data:
+        for r in csv.DictReader(data):
+            if r["age"] == "0" and r["date"][:7] in ("2024-01", "2024-06"):
+                key = r["arm"], r["date"][:7], r["split"], r["phase"]
+                monthly[key].append(float(r["delta_base_logp"] if r["phase"] == "pre" else r["delta_pre_logp"]))
+    rows = []
+    for arm in LONG_METHODS:
+        values = []
+        for month in ("2024-01", "2024-06"):
+            values.append(signed(mean(monthly[arm, month, "train", "pre"])))
+            values.append(signed(mean(monthly[arm, month, "train", "night"]) - mean(monthly[arm, month, "holdout", "night"])))
+        rows.append([ARMS[arm], *values])
+    p.table(
+        ["Schedule", "Jan pre − base", "Jan lesson difference", "Jun pre − base", "Jun lesson difference"],
+        rows, [135, 90, 104, 90, 101], size=9.1, pad=3.4,
+    )
+    p.p(
+        "Pre minus base measures earlier experience on a fact before its own document arrives. Lesson difference uses the date-matched held-out group. January and June contain different source material, so the change across months includes the changing stream and its interaction with training."
+    )
+    p.end("dated-acquisition.png · dated-by-exposure-day.csv · pre-lesson and post-lesson item scores")
+
+    for metric, label, factor, digits in (
+        ("logp", "Correct-answer log probability", 1, 3),
+        ("acc", "Four-choice accuracy", 100, 1),
+    ):
+        unit = "nats" if metric == "logp" else "percentage points"
+        p.start("Experiment 5", f"{label} by exposure and seed")
+        p.p(
+            f"All entries are changes in {unit}. The first two columns of measurements compare the pre-lesson score with base and the end-of-lesson score with pre. The age and endpoint columns compare with the same questions immediately after learning."
+        )
+        for side, subtitle in (("train", "Training-document questions"), ("holdout", "Held-out-document questions")):
+            p.head(subtitle)
+            tab = []
+            for arm in LONG_METHODS:
+                for seed in (0, 1):
+                    def change(phase, ref):
+                        return signed(factor * by[arm, seed, phase, side][f"from_{ref}_{metric}"], digits)
+                    tab.append([
+                        ARMS[arm], seed, change("pre", "base"), change("0", "pre"),
+                        *[change(age, "post") for age in ("1", "7", "30", "90", "endpoint")],
+                    ])
+            p.table(
+                ["Method", "Seed", "Pre − base", "Lesson", "Age 1", "Age 7", "Age 30", "Age 90", "Endpoint"],
+                tab, [120, 28, 52, 53, 47, 47, 47, 50, 76], size=8.8, pad=2.25,
+            )
+        p.cap(
+            "Each exposure group has 3,600 questions. Ages 1, 7, 30 and 90 include 179, 173, 150 and 90 lesson dates, with 20 questions per date. The endpoint includes all dates and mixes ages 0–179."
+        )
+        p.end("dated-summary.json · dated-by-exposure-day.csv · native four-option likelihoods")
+
+    p.start("Experiment 5", "Capabilities at 30-night intervals")
+    p.img(out / "dated-capabilities.png", 352)
+    p.cap(
+        "Points show the mean percentage-point change from base at the two training seeds. The paired item intervals and seed-specific values accompany all 60 checkpoints. " + REPLAY_NOTE
+    )
+    caps = csv_rows(out / "dated-capabilities.csv")
+    end = {(r["arm"], int(r["seed"]), r["task"]): r for r in caps if r["night"] == "180" and r["coverage"] == "all"}
+    for task in ("hellaswag", "pubmedqa", "humaneval"):
+        a, b = [[100 * float(end[arm, seed, task]["delta"]) for seed in (0, 1)] for arm in LONG_METHODS[:2]]
+        p.p(
+            f"{TASKS[task]} changed by {signed(a[0], 1)} and {signed(a[1], 1)} points at the final nightly dreaming checkpoints. Ordinary training changed it by {signed(b[0], 1)} and {signed(b[1], 1)} points at the same seeds.",
+            size=10.5, gap=5,
+        )
+    p.end("dated-capabilities.csv · dated-reload-validation.csv · isolated HumanEval grades")
+
+    p.start("Experiment 5", "Source losses and compute at day 180")
+    measurements = csv_rows(out / "dated-source-month-losses.csv")
+    by_bank = {
+        (r["arm"], int(r["seed"]), int(r["night"]), r["heldout_bank"]): float(r["nats_per_token"])
+        for r in measurements if r["night"] in ("0", "180")
+    }
+    tab = []
+    for arm in LONG_METHODS:
+        for seed in (0, 1):
+            runs = result["measured_cost"][f"{arm}/s{seed}"]
+            tab.append([
+                ARMS[arm], seed, *[fmt(by_bank[arm, seed, 180, k]) for k in ("code", "news", "science")],
+                signed(by_bank[arm, seed, 180, "web"] - by_bank[arm, seed, 0, "web"]),
+                fmt(runs["gpu_hours"], 2), fmt(runs["nightly_scoring_seconds"] / 3600, 2),
+            ])
+    p.table(
+        ["Method", "Seed", "Rust", "VOA", "Europe PMC", "WikiText change", "GPU-h", "Nightly facts (h)"],
+        tab, [124, 31, 47, 47, 62, 74, 54, 81], size=9.1, pad=3.7,
+    )
+    p.p(
+        "The three source columns are final held-out loss in nats per token on fixed monthly banks. WikiText measures change in general-English loss from base. Lower is better. The accompanying date-by-date table includes each source and month, the same-date holdouts, WikiText, C4 and Pile."
+    )
+    p.p(
+        "GPU-hours include training, ordinary evaluations, checkpoint publication and factual scoring within the fit. Nightly factual scoring is part of that total. External capability evaluation and question generation appear in the full campaign accounting."
+    )
+    p.end("dated-source-month-losses.csv · dated-source-question-outcomes.csv · costs.json")
 
 
 def build(out):
@@ -65,12 +184,19 @@ def build(out):
         return 100 * float(capability[arm, 38, task, "all"]["delta"])
 
     p.p(
-        f"On the ten capability measures, the final nightly dreamer changed HellaSwag by {signed(delta('finetune_free', 'hellaswag'), 1)} percentage points, labeled PubMedQA by {signed(delta('finetune_free', 'pubmedqa'), 1)} points and greedy HumanEval by {signed(delta('finetune_free', 'humaneval'), 1)} points from the shared pretrained checkpoint. The full set includes the three language tests, all 15 trained checkpoints and paired item uncertainty."
+        f"On HellaSwag, the final nightly dreamer changed by {signed(delta('finetune_free', 'hellaswag'), 2)} percentage points from base and ordinary nightly training changed by {signed(delta('finetune_nodream', 'hellaswag'), 2)}. The dreamer’s labeled PubMedQA score changed by {signed(delta('finetune_free', 'pubmedqa'), 1)} points. It passed {capability['finetune_free', 38, 'humaneval', 'all']['correct']} of 164 HumanEval problems. Better retention of subject-text predictions thus coexisted with a decline on a common-sense completion test."
     )
     outcome = "met the criterion to proceed" if gate["passed"] else "missed the criterion to proceed"
     p.p(
         f"The December acquisition pilot <b>{outcome}</b>. Across 14 dates, trained-question improvement minus held-out improvement was {ci(score['difference'])} nats in correct-answer log probability. The same source mix was used on both sides of every date. These are closed-book scores on facts present in a window the learner actually read or in a separate held-out window."
     )
+    if (out / "dated-summary.json").exists():
+        results = json.loads((out / "dated-summary.json").read_text())["curves"]
+        def final_gain(arm):
+            return mean(r["metrics"]["from_pre_logp"] for r in results if r["arm"] == arm and r["phase"] == "endpoint" and r["split"] == "train")
+        p.p(
+            f"At the end of the 180-day stream, trained-question log probability was {signed(final_gain('finetune_free'))} nats above its pre-lesson level with nightly dreams, {signed(final_gain('finetune_nodream'))} with ordinary training and {signed(final_gain('replay_stored'))} with stored replay. The endpoint spans lessons of different ages. The age-specific tables compare each question with its own score just after acquisition."
+        )
     p.p(
         "The evidence directory contains native nightly records, real-passage orders, per-item likelihoods and generated responses. The inputs directory records the exact questions, demonstrations, document versions and token windows used."
     )
@@ -148,6 +274,10 @@ def build(out):
     )
     p.p(
         "HellaSwag and ARC-Challenge use character-length-normalized likelihood accuracy. GSM8K uses greedy generation and flexible final-number extraction. HumanEval uses one greedy completion with an isolated functional correctness test. Other tests use accuracy from the specified multiple-choice requests."
+    )
+    reloaded = csv_rows(out / "core-reload-validation.csv")
+    p.p(
+        f"All 16 exported checkpoints loaded with every expected weight. Across {len(reloaded)} checkpoint-by-bank checks, the largest difference between the BF16 export’s next-token loss and its training record was {max(abs(float(r['delta'])) for r in reloaded):.5f} nats per token."
     )
     p.end("core-capabilities.csv · item responses and likelihoods · frozen capability requests")
 
@@ -281,6 +411,23 @@ def build(out):
     )
     p.end("pilot-gate.json · pilot-summary.json · pilot-by-exposure-day.csv")
 
+    p.start("Experiment 5 pilot", "How consistent was acquisition across dates?")
+    p.img(out / "pilot-acquisition.png", 267)
+    p.cap(
+        "Each point subtracts the held-out question gain from the trained question gain for the same UTC date. Positive values indicate a larger gain on trained-document questions. The line averages seeds and the band spans their measured values."
+    )
+    daily = defaultdict(dict)
+    for r in csv_rows(out / "pilot-by-exposure-day.csv"):
+        if r["phase"] == "night" and r["age"] == "0":
+            daily[r["date"], r["seed"]][r["split"]] = float(r["delta_pre_logp"])
+    dates = {d for d, _ in daily}
+    positive = sum(mean(daily[d, s]["train"] - daily[d, s]["holdout"] for s in ("0", "1")) > 0 for d in dates)
+    acc = gate["scores"]["accuracy"]
+    p.p(
+        f"The likelihood difference favored trained items on {positive} of {len(dates)} dates after averaging seeds. On four-choice accuracy, the trained-minus-held-out gain was {100 * acc['difference']['mean']:.2f} percentage points, with a paired day-clustered interval from {100 * acc['difference']['low']:.2f} to {100 * acc['difference']['high']:.2f}. The registered decision used log probability, which records shifts too small to change the winning option."
+    )
+    p.end("pilot-acquisition.png · pilot-by-exposure-day.csv · pilot-gate.json")
+
     p.start("Experiment 5", "How well do the questions identify a fact?")
     p.p(
         "The writer and verifier received the exact source fragment visible in the selected window. GPT-2 received only the question and candidate continuations. An independent audit located the quoted support for every keyed answer in the original tokenized document and verified the source match separately for each date."
@@ -327,53 +474,17 @@ def build(out):
         f"The correct answer was shortest or tied for shortest on {shortest} of {questions} questions. "
         "Summing token log likelihoods can favor short answers. Every pre-to-post comparison uses the same four strings."
     )
+    base_by_split = {
+        side: sum(int(r["questions"]) * float(r["base_gold_logp"]) for r in sources if r["split"] == side and r["seed"] == "0") / 280
+        for side in ("train", "holdout")
+    }
     p.p(
-        "A held-out document can still mention a fact that appears in different words in training. Improvements on held-out questions therefore measure transfer to other documents. Pre-exposure scores also capture facts and conventions already familiar to the learner."
+        f"The pretrained model assigned a mean gold log probability of {fmt(base_by_split['train'], 2)} on trained-document questions and {fmt(base_by_split['holdout'], 2)} on held-out questions. Date and source matching left different starting difficulty. A held-out document can also refer to a fact expressed in other words in training."
     )
     p.end("pilot-source-question-outcomes.csv · pilot-final-review.json · probe-audit.json")
 
     if gate["passed"] and (out / "dated-summary.json").exists():
-        p.start("Experiment 5", "Factual memory through 180 days")
-        p.img(out / "dated-retention.png", 230)
-        p.p(
-            "The ten learners used the same frozen stream, the same 7,200 questions and two training seeds. Curves measure change from each question’s own pre-lesson score. A late score includes both retained learning and any subsequent transfer."
-        )
-        final = json.loads((out / "dated-summary.json").read_text())["curves"]
-        tab = []
-        for arm in (
-            "finetune_free",
-            "finetune_nodream",
-            "day_whole_morning_evening_once",
-            "day_whole_ema_rolling",
-            "replay_stored",
-        ):
-            for seed in (0, 1):
-                vals = {
-                    (r["phase"], r["split"]): r["metrics"]
-                    for r in final
-                    if r["arm"] == arm and r["seed"] == seed
-                }
-                tab.append(
-                    [
-                        ARMS[arm],
-                        seed,
-                        *[
-                            signed(vals[a, "train"]["from_pre_logp"])
-                            for a in ("0", "1", "7", "30", "90", "endpoint")
-                        ],
-                    ]
-                )
-        p.table(
-            ["Method", "Seed", "Lesson", "Age 1", "Age 7", "Age 30", "Age 90", "Endpoint"],
-            tab,
-            [142, 32, 61, 55, 55, 55, 55, 65],
-            size=9,
-            pad=2.8,
-        )
-        p.cap(
-            REPLAY_NOTE + " The loss matrices and every-30-night capability comparisons accompany the report."
-        )
-        p.end("dated-summary.json · dated-by-exposure-day.csv · dated-capabilities.csv")
+        long_run_pages(p, out)
 
     p.start("Resources", "What did each comparison cost?")
     tab = []
@@ -386,7 +497,7 @@ def build(out):
                 f"{int(r['current_target_tokens']) / 1e6:.2f}",
                 f"{int(r['dream_target_tokens']) / 1e6:.2f}",
                 f"{int(r['stored_target_tokens']) / 1e6:.2f}",
-                fmt(avg(a, "gpu_hours"), 2),
+                fmt(avg(a, "all_attempt_gpu_hours"), 2),
                 fmt(float(r["max_persistent_replay_bytes"]) / 2**20, 2),
             ]
         )
@@ -406,7 +517,7 @@ def build(out):
     )
     p.cap(
         REPLAY_NOTE
-        + " Tokens are optimizer prediction targets. Replay updates predict 256 tokens per passage and dream updates predict 128. Persistent archive bytes include passage and source IDs. GPU-hours include all attempts contributing to the final trajectory."
+        + " Tokens are optimizer prediction targets. Replay updates predict 256 tokens per passage and dream updates predict 128. Persistent archive bytes include passage and source IDs. GPU-hours include restarts and the interrupted replay attempt that repeated seven nights."
     )
     reads = sum(int(by["replay_stored", s]["replay_diagnostic_reads"]) for s in (0, 1))
     seconds = sum(float(by["replay_stored", s]["replay_diagnostic_seconds"]) for s in (0, 1))
@@ -425,8 +536,13 @@ def build(out):
         f"Total measured GPU allocation was <b>{costs['total_gpu_hours']:.2f} hours</b>. Isolated CPU grading took {costs['cpu_grader_wall_hours']:.2f} worker-hours. Shared comparator runs are charged once. Training time includes routine loss measurements and checkpoint publication."
     )
     p.p(
-        f"The pilot priced 6,516,000 nightly factual scores at {price['nightly_scorer_gpu_hours']:.2f} additional L40S GPU-hours. Pre-exposure and repeated base scoring add {price['pre_exposure_scorer_gpu_hours'] + price['repeated_base_scorer_gpu_hours']:.2f} hours. This estimate interpolates between measured 40- and 7,200-question banks and excludes generation, benchmark evaluation and score-file I/O."
+        f"The scorer processed {price['early_questions_per_second']:.0f} questions/s at 40 questions and {price['late_questions_per_second']:.0f}/s at 7,200, cycling the frozen pilot questions for the larger timing test. The 6,516,000 nightly scores project to {price['nightly_scorer_gpu_hours']:.2f} GPU-hours. Pre-exposure and repeated base scores add {price['pre_exposure_scorer_gpu_hours'] + price['repeated_base_scorer_gpu_hours']:.2f} hours. The timing excludes score-file I/O."
     )
+    if "projected_total_gpu_hours" in price:
+        p.p(
+            f"The full 180-day projection is {price['projected_total_gpu_hours']:.1f} L40S GPU-hours, including the 44-hour training estimate, {price['official_generator_projected_gpu_hours']:.1f} hours for the question writer and {price['official_reduced_suite_projected_gpu_hours']:.1f} hours for the 60 capability checkpoints.",
+            size=10.25,
+        )
     p.end("costs.json · conditions.csv · projected-cost.json")
 
     p.start("Interpretation", "Reconstruction and terms")
@@ -447,7 +563,7 @@ def build(out):
         ),
         (
             "Daytime and evening schedules",
-            "Daytime repeats revisit batches soon after arrival. Evening review makes two shuffled passes after one daytime reading. The moving teacher averages the learner over 776 optimizer steps.",
+            "Daytime repeats revisit batches soon after arrival. Evening review makes two shuffled passes after one daytime reading. The moving teacher takes an exponential average of learner weights with a 776-update time constant.",
         ),
         (
             "Reservoir",

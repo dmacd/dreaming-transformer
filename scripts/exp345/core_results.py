@@ -176,6 +176,7 @@ def summarize_all(root, repository, output):
                 ),
                 "gpu_hours": elapsed / 3600,
                 "interrupted_gpu_hours": retry / 3600,
+                "all_attempt_gpu_hours": (elapsed + retry) / 3600,
             }
         )
         for domain, night in PHASE_END.items():

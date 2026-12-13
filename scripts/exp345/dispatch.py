@@ -1,6 +1,7 @@
 """Dispatch independent study conditions onto distinct available L40S devices."""
 
 import fcntl
+from hashlib import sha256
 import json
 from pathlib import Path
 import subprocess
@@ -55,10 +56,16 @@ def dispatch(stage, release):
         if not gate["passed"] or not (STUDY / "results/pilot/projected-cost.json").is_file():
             raise ValueError("The 180-day study requires a passing pilot and published cost projection")
     if stage in ("pilot", "dated"):
-        receipt = STUDY / "inputs" / stage / "probe-audit.json"
+        inputs = STUDY / "inputs" / stage
+        receipt = inputs / "probe-audit.json"
         while not receipt.is_file():
             time.sleep(10)
-        if json.loads(receipt.read_text())["verified_answers"] != (560 if stage == "pilot" else 7200):
+        audit = json.loads(receipt.read_text())
+        if (
+            audit["verified_answers"] != (560 if stage == "pilot" else 7200)
+            or audit["probe_sha256"] != sha256((inputs / "probes.jsonl.gz").read_bytes()).hexdigest()
+            or audit["manifest_sha256"] != sha256((inputs / "stream.json").read_bytes()).hexdigest()
+        ):
             raise ValueError("Dated training requires the complete independently audited probe bank")
     jobs = [
         (arm, seed)

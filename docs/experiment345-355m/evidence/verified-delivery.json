@@ -1,0 +1,24 @@
+{
+  "calibration": {
+    "files_in_index": 1,
+    "archive_bytes": 861540
+  },
+  "capabilities-core": {
+    "files_in_index": 5,
+    "archive_bytes": 7911586,
+    "isolated_humaneval_grades": 2624,
+    "item_scores": 499296,
+    "checkpoints": 16
+  },
+  "pilot": {
+    "files_in_index": 2,
+    "archive_bytes": 954720,
+    "base": 1120,
+    "night": 8400,
+    "pre": 1120
+  },
+  "pilot-inputs": {
+    "files_in_index": 1,
+    "archive_bytes": 530821
+  }
+}

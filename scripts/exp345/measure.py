@@ -142,8 +142,10 @@ def job(kind, key, gpu):
         )
 
 
-def run_queue(kind, group):
-    if kind == "questions":
+def run_queue(kind, group, keys=None):
+    if keys is not None:
+        keys = list(keys)
+    elif kind == "questions":
         keys = [(group, 0, "qwen", 0)]
     elif group == "core":
         keys = [(group, 0, CORE[0], 0)] + [(group, 0, arm, n) for n in (12, 26, 38) for arm in CORE]
@@ -183,7 +185,7 @@ def run_queue(kind, group):
             with (STUDY / "control/gpu-launch.lock").open("a") as lock:
                 fcntl.flock(lock, fcntl.LOCK_EX)
                 for gpu, key in zip(free_devices(), ready):
-                    with (STUDY / "control" / f"{kind}-{group}.log").open("a") as log:
+                    with (STUDY / "control" / f"{kind}-{key[0]}.log").open("a") as log:
                         p = subprocess.Popen(
                             [
                                 "nice",

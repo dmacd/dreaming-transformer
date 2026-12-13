@@ -2,6 +2,10 @@
 
 The training backbone is the project's pinned GPT-2 medium at revision `6dcaa7a952f72f9298047fd5137cd6e4f05f41da`. Every fit uses the Colab stream settings, FP32 Adam state, BF16 compute, a batch of 16, and a learning rate of 0.00003. Schedules and results are identified by seed, night and input hashes. Large recovery states live in `/data/dreaming-gpt2-exp345` on `snet-cluster`.
 
+The 14-day acquisition pilot passed its registered criterion. Trained gain was 3.040 nats of correct-answer log probability, held-out gain was 0.071 and their difference was 2.969 [2.215, 3.816] with dates resampled jointly. The difference was 2.922 at seed 0 and 3.016 at seed 1. Trained four-choice accuracy increased 4.11 percentage points. The 180-day forecast published before official generation was 53.37 L40S GPU-hours, including 2.62 for the nightly factual scores. [Pilot decision](pilot-gate.json) · [Per-date results](pilot-by-exposure-day.csv) · [Compute forecast](projected-cost.json)
+
+The 16 capability checkpoints produced 499,296 scored items. At night 38 the nightly dreamer changed HellaSwag by −1.28 percentage points [−1.84, −0.73] and ordinary training by +1.33 [+0.69, +1.97] from base. The nightly dreamer passed two HumanEval problems, up from zero, and scored 275/500 on labeled PubMedQA at both checkpoints. [All checkpoint changes and 95% intervals](core-capabilities.csv) · [Context coverage](context-coverage.csv) · [Reload checks](core-reload-validation.csv) · [Per-item evidence](evidence/capabilities-core/archives.json)
+
 ## Replay and evening review
 
 Compare each control to its own seed's dreaming trajectory. Stored replay retains up to 4,096 earlier real passages and therefore violates the paper's no-stored-data constraint. Each day's 608 training passages enter the reservoir once, after its last update. Evening review without dreams sees each arriving batch once and makes two shuffled evening passes. The historical time-matched uniform replay uses its original schedule and unrestricted archive. [Specification, sections 9.2–9.4](../Dreaming_Transformers_8B_Specification.pdf) · [Earlier replay study](../experiment1-355m/report.pdf)

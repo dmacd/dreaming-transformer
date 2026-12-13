@@ -1,0 +1,14 @@
+[
+  {
+    "archive": "seed-0-finetune_nodream.tar.gz",
+    "files": 51,
+    "bytes": 477308,
+    "sha256": "8524307aaa081ea5ea0272f007aa8dd675e2c016f5152871d1ac3233193adaf8"
+  },
+  {
+    "archive": "seed-1-finetune_nodream.tar.gz",
+    "files": 50,
+    "bytes": 477412,
+    "sha256": "d0c53f1017e4c30d061370c41a236726b70cfb63dd9f963e6cd261ca31e2c0dd"
+  }
+]
