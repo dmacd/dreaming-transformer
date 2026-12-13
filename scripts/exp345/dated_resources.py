@@ -22,6 +22,7 @@ def summarize(directory, output):
             if [r["night"] for r in records] != list(range(1, 181)):
                 raise ValueError(f"Incomplete 180-day fit: {run}")
             counts = Counter()
+            peak_reread_windows = 0
             for r in records:
                 night = r["night"]
                 trace = load(run / "batches" / f"night-{night:04d}.json")
@@ -33,6 +34,7 @@ def summarize(directory, output):
                 ):
                     raise ValueError(f"Update counts disagree with the trace: {run}, night {night}")
                 if arm == "day_whole_ema_rolling":
+                    peak_reread_windows = max(peak_reread_windows, sum(len(d["windows"]) for d in trace["revisit_days"]))
                     for previous, archived in zip(
                         range(night - 1, max(0, night - 3), -1), trace["revisit_days"], strict=True
                     ):
@@ -51,6 +53,10 @@ def summarize(directory, output):
                 "text_target_tokens": text * 16 * 256, "dream_target_tokens": dream * 16 * 128,
                 "stored_target_tokens": replay * 16 * 256,
                 "max_reservoir_bytes": max(r.get("reservoir", {}).get("bytes", 0) for r in records),
+                "max_scheduled_reread_windows": peak_reread_windows,
+                # Each RetainedDay keeps 257 int32 tokens, one int32 source and one int64 row per passage.
+                "max_scheduled_reread_tensor_bytes": peak_reread_windows * (257 * 4 + 4 + 8),
+                "recovery_file_bytes": sum(f.stat().st_size for f in (run / "checkpoints").rglob("*") if f.is_file()),
                 "peak_allocated_gpu_gb": max(r["peak_mem_gb"] for r in records),
                 "recorded_finite_spikes": len(spikes.read_text().splitlines()) if spikes.exists() else 0,
                 "measured_gpu_hours": sum(a["seconds"] for a in attempts) / 3600,

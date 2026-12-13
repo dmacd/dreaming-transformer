@@ -115,7 +115,6 @@ def long_run_pages(p, out):
     p.end("dated-acquisition.png · dated-by-exposure-day.csv · pre-lesson and post-lesson item scores")
 
     effects_path = out / "dated-paired-factual-effects.csv"
-    paired_effects(out / "dated-by-exposure-day.csv", effects_path)
     effects = {
         (r["arm"], r["subtract_arm"], r["phase"], r["change_from"], r["metric"]): r
         for r in csv_rows(effects_path)
@@ -181,6 +180,39 @@ def long_run_pages(p, out):
         )
         p.end("dated-summary.json · dated-by-exposure-day.csv · native four-option likelihoods")
 
+    p.start("Experiment 5", "Which source supplied the retained gains?")
+    source_rows = csv_rows(out / "dated-source-question-outcomes.csv")
+    source_values = {(r["arm"], r["seed"], r["source"], r["split"]): r for r in source_rows}
+    p.p(
+        "Both exposure groups contain 1,501 Rust, 1,297 VOA and 802 Europe PMC questions. Rust supplied 91.5% of training windows and 41.7% of questions. The daily source match determines how many facts from each source enter the measurement."
+    )
+    for metric, label, scale, digits in (
+        ("gold_logp", "Correct-answer log probability in nats", 1, 2),
+        ("correct", "Four-choice accuracy in percentage points", 100, 1),
+    ):
+        p.head(label)
+        tab = []
+        for arm in LONG_METHODS:
+            cols = []
+            for source in ("code", "news", "science"):
+                for phase in ("post", "endpoint"):
+                    effects_by_seed = []
+                    for seed in ("0", "1"):
+                        def change(group):
+                            r = source_values[arm, seed, source, group]
+                            return float(r[f"{phase}_{metric}"]) - float(r[f"pre_{metric}"])
+                        effects_by_seed.append(change("train") - change("holdout"))
+                    cols.append(signed(scale * mean(effects_by_seed), digits))
+            tab.append([ARMS[arm], *cols])
+        p.table(
+            ["Schedule", "Rust lesson", "Rust end", "VOA lesson", "VOA end", "Abstract lesson", "Abstract end"],
+            tab, [128, 65, 59, 62, 53, 78, 75], size=9.3, pad=3.7,
+        )
+    p.cap(
+        "Lesson and end are changes from each question’s own pre-lesson score, with the change on that source’s held-out questions subtracted. These source means weight each question equally within its source and average the two seeds. The companion table reports unrounded per-seed values and the number of dates for each source. " + REPLAY_NOTE
+    )
+    p.end("dated-source-question-outcomes.csv · dated-probe-audit.json")
+
     p.start("Experiment 5", "Capabilities at 30-night intervals")
     p.img(out / "dated-capabilities.png", 352)
     p.cap(
@@ -229,7 +261,7 @@ def long_run_pages(p, out):
         f"The replay controls matched {sum(int(r['matching_current_batches']) for r in replays):,} current minibatches to their nightly-dreaming comparators. "
         f"All {sum(int(r['replay_batches_reconstructed']) for r in replays):,} prior-passage draws reproduced independently. "
         f"The workers logged {sum(int(r['recorded_finite_spikes']) for r in resources):,} finite spikes. "
-        f"The 60 retained capability weight files occupy {weight_bytes / 2**30:.1f} GiB."
+        f"The rolling text buffer peaked at {max(int(r['max_scheduled_reread_windows']) for r in resources):,} passages ({max(int(r['max_scheduled_reread_tensor_bytes']) for r in resources)/2**20:.2f} MiB of tensors). The 60 retained capability weight files occupy {weight_bytes / 2**30:.1f} GiB."
     )
     p.end("dated-resources.csv · dated-paired-traces.csv · dated-source-month-losses.csv · costs.json")
 
@@ -237,6 +269,8 @@ def long_run_pages(p, out):
 def build(out):
     """Write a paper with per-seed controls, every capability checkpoint, and the factual gate."""
     figures(out)
+    if (out / "dated-summary.json").exists():
+        paired_effects(out / "dated-by-exposure-day.csv", out / "dated-paired-factual-effects.csv")
     conditions = csv_rows(out / "conditions.csv")
     by = {(r["arm"], int(r["seed"])): r for r in conditions}
     caps = csv_rows(out / "core-capabilities.csv")
@@ -272,11 +306,14 @@ def build(out):
         f"The December acquisition pilot <b>{outcome}</b>. Across 14 dates, trained-question improvement minus held-out improvement was {ci(score['difference'])} nats in correct-answer log probability. The same source mix was used on both sides of every date. These are closed-book scores on facts present in a window the learner actually read or in a separate held-out window."
     )
     if (out / "dated-summary.json").exists():
-        results = json.loads((out / "dated-summary.json").read_text())["curves"]
-        def final_gain(arm):
-            return mean(r["metrics"]["from_pre_logp"] for r in results if r["arm"] == arm and r["phase"] == "endpoint" and r["split"] == "train")
+        effects = [r for r in csv_rows(out / "dated-paired-factual-effects.csv") if r["metric"] == "gold_logp"]
+        final_gain = {r["arm"]: r["mean"] for r in effects if not r["subtract_arm"] and (r["phase"], r["change_from"]) == ("endpoint", "pre")}
+        paired = {(r["phase"], r["change_from"]): r for r in effects
+                  if (r["arm"], r["subtract_arm"]) == ("finetune_free", "finetune_nodream")}
+        endpoint = paired["endpoint", "pre"]
         p.p(
-            f"At the end of the 180-day stream, trained-question log probability was {signed(final_gain('finetune_free'))} nats above its pre-lesson level with nightly dreams, {signed(final_gain('finetune_nodream'))} with ordinary training and {signed(final_gain('replay_stored'))} with stored replay. The endpoint spans lessons of different ages. The age-specific tables compare each question with its own score just after acquisition."
+            f"At day 180, trained-question improvement over pre-lesson exceeded matched held-out improvement by {fmt(final_gain['finetune_free'])} nats for nightly dreaming, {fmt(final_gain['finetune_nodream'])} for ordinary training and {fmt(final_gain['replay_stored'])} for stored replay. "
+            f"Relative to ordinary training, the dreaming effect was {signed(paired['0', 'pre']['mean'], 2)} nats during acquisition and {signed(paired['endpoint', 'post']['mean'], 2)} on subsequent change. The endpoint difference was {signed(endpoint['mean'], 2)} nats [95% date interval {signed(endpoint['low_95'], 2)}, {signed(endpoint['high_95'], 2)}]."
         )
     elif gate["passed"]:
         p.cap("The official January–June study is underway. This edition reports the completed 38-night comparisons and December pilot.")

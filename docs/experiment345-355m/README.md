@@ -60,6 +60,7 @@ python scripts/exp345/fact_results.py "$STUDY" dated
 python scripts/exp345/capability_results.py "$STUDY" "$STUDY/results/dated" dated
 PYTHONPATH=src python scripts/exp345/dated_resources.py "$STUDY/runs/dated" "$STUDY/results/dated"
 python scripts/exp345/costs.py "$STUDY"
+python scripts/exp345/verify_weights.py "$STUDY"
 ```
 
 The dated analysis can also verify both seeds of a completed method while other methods train. For example, adding `--arm finetune_nodream` to the dated factual analysis writes the ordinary pair under `results/by-method/dated/finetune_nodream`. The complete comparison checks all ten pretrained score files for equality.
