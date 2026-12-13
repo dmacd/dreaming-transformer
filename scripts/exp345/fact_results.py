@@ -273,6 +273,7 @@ def analyze(root, period):
     # One shared base would suffice scientifically. The worker also repeats it as a consistency check.
     estimate = {
         "device": "single L40S",
+        "pilot_probe_sha256": bank_sha,
         "time_scorer": timing,
         "routine_training_gpu_hours_budget": 44,
         "nightly_questions": 6516000,
@@ -293,9 +294,15 @@ def analyze(root, period):
     observed = {}
     caps = root / "results/capabilities/core"
     for task in ("hellaswag", "pubmedqa", "humaneval"):
-        seconds = [json.loads(p.read_text())["seconds"] for p in caps.glob(f"*/*/night-*/{task}.json")]
+        receipts = sorted(caps.glob(f"*/*/night-*/{task}.json"))
+        measured = {str(p.relative_to(caps)): json.loads(p.read_text())["seconds"] for p in receipts}
+        seconds = list(measured.values())
         if seconds:
-            observed[task] = {"completed_measurements": len(seconds), "median_seconds": median(seconds)}
+            observed[task] = {
+                "completed_measurements": len(seconds),
+                "median_seconds": median(seconds),
+                "measurement_seconds": measured,
+            }
     estimate["reduced_suite_timing"] = observed
     if len(observed) == 3:
         estimate["official_reduced_suite_projected_gpu_hours"] = (
@@ -322,7 +329,13 @@ def analyze(root, period):
                 "official_reduced_suite_projected_gpu_hours",
             )
         )
-    write_json(folder / "projected-cost.json", estimate)
+    price = folder / "projected-cost.json"
+    if price.exists():
+        previous = json.loads(price.read_text())
+        if previous["pilot_probe_sha256"] != bank_sha or previous["time_scorer"] != timing:
+            raise ValueError("A different pilot supplied the published cost projection")
+    else:
+        write_json(price, estimate)
     gate = {
         "passed": passed,
         "days": len(calendar),

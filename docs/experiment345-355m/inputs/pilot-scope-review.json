@@ -1,0 +1,186 @@
+{
+  "bank_before": "62d6acbaa359d851f2d17467cdec1c4a888ee57b61c889dfd7ba1188b3da1964",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "system_prompt": "Rewrite one factual multiple-choice question so a reader can answer it without seeing the source. Use the reviewer's scope instruction and only stated facts. Keep the exact fact, correct answer and choices. Output only a single short question ending in a question mark.",
+  "instructions": {
+    "1e251890e8e160f0e4cf925d": {
+      "focus": "Name Rust's Context constructor literal that sets handles, scalar_floats and scalar_ints. Ask which reference initializes its tensors field.",
+      "reviewed_question": "In the Rust Context literal that initializes handles, scalar_floats and scalar_ints, which reference initializes the tensors field?",
+      "evidence": "tensors: &self.tensors_relative2global,"
+    },
+    "c1c50add00f64e7b44f6e212": {
+      "focus": "Identify the specific Rust maximum method by its two parameters len1 and len2 and the expression len1.max(len2). Ask for the declared return type.",
+      "reviewed_question": "What is the return type of the Rust method `maximum` that takes two `usize` parameters and returns the maximum of the two?",
+      "evidence": "fn maximum(&self, len1: usize, len2: usize) -> usize {"
+    },
+    "bd9da139490183124c3dfb2d": {
+      "focus": "Name the Wednesday December 6, 2023 U.S. Navy downing of a drone from Yemen in the Red Sea. Ask only what damage to U.S. ships was reported.",
+      "reviewed_question": "What damage to U.S. ships was reported after the U.S. Navy downed a drone from Yemen in the Red Sea on December 6, 2023?",
+      "evidence": "There was no reported damage to U.S. ships and no U.S. personnel suffered injuries, according to a U.S. official."
+    },
+    "56633305100df4ba2b335a76": {
+      "focus": "Identify the Rust builder for an Amazon FIS experiment template. Ask which collection receives a key-value pair, so the containing builder object is unambiguously excluded.",
+      "reviewed_question": "Which named collection does the Amazon FIS experiment template builder describe with the words \u201cAdds a key-value pair to\u201d?",
+      "evidence": "Adds a key-value pair to `tags`."
+    }
+  },
+  "items": [
+    {
+      "original": {
+        "date": "2023-12-01",
+        "doc": "burn-fusion@0.11.0/src/graph/context.rs",
+        "evidence": "tensors: &self.tensors_relative2global,",
+        "gold": 2,
+        "id": "1e251890e8e160f0e4cf925d",
+        "options": [
+          "&self.tensors_global2relative",
+          "&self.shapes_global2relative",
+          "&self.tensors_relative2global",
+          "&self.scalar_floats"
+        ],
+        "question": "What does the field `tensors` reference in the given struct implementation?",
+        "source": "code",
+        "split": "train",
+        "window": "44705fffd1a3a8de0a46e7995aa03269feab4ed93b9198bacd756ff5de5000cb"
+      },
+      "writer_rewrite": "Which reference initializes the `tensors` field in the given struct implementation? ['&self.tensors_global2relative', '&self.shapes_global2relative', '&self.tensors_relative2global', '&self.scalar_floats']",
+      "revision": {
+        "date": "2023-12-01",
+        "doc": "burn-fusion@0.11.0/src/graph/context.rs",
+        "evidence": "tensors: &self.tensors_relative2global,",
+        "gold": 2,
+        "id": "1e251890e8e160f0e4cf925d",
+        "options": [
+          "&self.tensors_global2relative",
+          "&self.shapes_global2relative",
+          "&self.tensors_relative2global",
+          "&self.scalar_floats"
+        ],
+        "question": "In the Rust Context literal that initializes handles, scalar_floats and scalar_ints, which reference initializes the tensors field?",
+        "source": "code",
+        "split": "train",
+        "window": "44705fffd1a3a8de0a46e7995aa03269feab4ed93b9198bacd756ff5de5000cb"
+      },
+      "blind_choice": 2,
+      "accepted": true
+    },
+    {
+      "original": {
+        "date": "2023-12-01",
+        "doc": "rapidfuzz@0.4.0/src/distance/postfix.rs",
+        "evidence": "fn maximum(&self, len1: usize, len2: usize) -> usize {",
+        "gold": 3,
+        "id": "c1c50add00f64e7b44f6e212",
+        "options": [
+          "f64",
+          "Vec<usize>",
+          "String",
+          "usize"
+        ],
+        "question": "What is the return type of the Rust method `maximum`?",
+        "source": "code",
+        "split": "holdout",
+        "window": "04a1cab0f22a06bea59031efc0ec5eb568c94f0d202daae055b67417eeb0fbbf"
+      },
+      "writer_rewrite": "What is the return type of the Rust method `maximum` that takes two `usize` parameters and returns the maximum of the two?",
+      "revision": {
+        "date": "2023-12-01",
+        "doc": "rapidfuzz@0.4.0/src/distance/postfix.rs",
+        "evidence": "fn maximum(&self, len1: usize, len2: usize) -> usize {",
+        "gold": 3,
+        "id": "c1c50add00f64e7b44f6e212",
+        "options": [
+          "f64",
+          "Vec<usize>",
+          "String",
+          "usize"
+        ],
+        "question": "What is the return type of the Rust method `maximum` that takes two `usize` parameters and returns the maximum of the two?",
+        "source": "code",
+        "split": "holdout",
+        "window": "04a1cab0f22a06bea59031efc0ec5eb568c94f0d202daae055b67417eeb0fbbf"
+      },
+      "blind_choice": 3,
+      "accepted": true
+    },
+    {
+      "original": {
+        "date": "2023-12-06",
+        "doc": "https://www.voanews.com/a/us-navy-shoots-down-drone-from-houthi-territory-in-yemen/7386915.html",
+        "evidence": "There was no reported damage to U.S.",
+        "gold": 1,
+        "id": "bd9da139490183124c3dfb2d",
+        "options": [
+          "significant damage",
+          "no reported damage",
+          "severe damage",
+          "minor damage"
+        ],
+        "question": "What was the outcome regarding U.S. ships during the drone shooting incident?",
+        "source": "news",
+        "split": "holdout",
+        "window": "86162ba940403fde5b7486103476379ddff1cb1041bfcd9a13ff1d113941b11b"
+      },
+      "writer_rewrite": "What was the reported damage to U.S. ships during the drone shooting incident?",
+      "revision": {
+        "date": "2023-12-06",
+        "doc": "https://www.voanews.com/a/us-navy-shoots-down-drone-from-houthi-territory-in-yemen/7386915.html",
+        "evidence": "There was no reported damage to U.S. ships and no U.S. personnel suffered injuries, according to a U.S. official.",
+        "gold": 1,
+        "id": "bd9da139490183124c3dfb2d",
+        "options": [
+          "significant damage",
+          "no reported damage",
+          "severe damage",
+          "minor damage"
+        ],
+        "question": "What damage to U.S. ships was reported after the U.S. Navy downed a drone from Yemen in the Red Sea on December 6, 2023?",
+        "source": "news",
+        "split": "holdout",
+        "window": "86162ba940403fde5b7486103476379ddff1cb1041bfcd9a13ff1d113941b11b"
+      },
+      "blind_choice": 1,
+      "accepted": true
+    },
+    {
+      "original": {
+        "date": "2023-12-13",
+        "doc": "aws-sdk-fis@1.6.0/src/operation/create_experiment_template/builders.rs",
+        "evidence": "pub fn tags(mut self, k: impl ::std::convert::Into<::std::string::String>, v: impl ::std::convert::Into<::std::string::String>) -> Self {",
+        "gold": 3,
+        "id": "56633305100df4ba2b335a76",
+        "options": [
+          "get_role_arn",
+          "inner",
+          "role_arn",
+          "tags"
+        ],
+        "question": "What does the `tags` method modify in the `ExperimentTemplate` struct?",
+        "source": "code",
+        "split": "train",
+        "window": "539107319338795c4490bb6bfe5efc66e3cfcb01656816da95b7769fc9cd642a"
+      },
+      "writer_rewrite": "What collection does the `tags` method add key-value pairs to in the `ExperimentTemplate` struct?",
+      "revision": {
+        "date": "2023-12-13",
+        "doc": "aws-sdk-fis@1.6.0/src/operation/create_experiment_template/builders.rs",
+        "evidence": "Adds a key-value pair to `tags`.",
+        "gold": 3,
+        "id": "56633305100df4ba2b335a76",
+        "options": [
+          "get_role_arn",
+          "inner",
+          "role_arn",
+          "tags"
+        ],
+        "question": "Which named collection does the Amazon FIS experiment template builder describe with the words \u201cAdds a key-value pair to\u201d?",
+        "source": "code",
+        "split": "train",
+        "window": "539107319338795c4490bb6bfe5efc66e3cfcb01656816da95b7769fc9cd642a"
+      },
+      "blind_choice": 3,
+      "accepted": true
+    }
+  ]
+}

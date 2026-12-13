@@ -315,6 +315,18 @@ def build(out):
     p.cap(
         "These source-specific descriptive means give each question equal weight and average the two seeds. The registered pilot decision pairs the exposure groups within each UTC date."
     )
+    lengths = json.loads((out / "inputs/pilot-probe-audit.json").read_text())[
+        "answer_length_and_position_by_source_split"
+    ].values()
+    questions = sum(v["questions"] for v in lengths)
+    correct_tokens = sum(v["gold_tokens"] for v in lengths) / questions
+    other_tokens = sum(v["distractor_tokens"] for v in lengths) / (3 * questions)
+    shortest = sum(v["gold_tied_or_sole_shortest"] for v in lengths)
+    p.p(
+        f"Correct answers averaged {correct_tokens:.1f} GPT-2 tokens and distractors averaged {other_tokens:.1f}. "
+        f"The correct answer was shortest or tied for shortest on {shortest} of {questions} questions. "
+        "Summing token log likelihoods can favor short answers. Every pre-to-post comparison uses the same four strings."
+    )
     p.p(
         "A held-out document can still mention a fact that appears in different words in training. Improvements on held-out questions therefore measure transfer to other documents. Pre-exposure scores also capture facts and conventions already familiar to the learner."
     )

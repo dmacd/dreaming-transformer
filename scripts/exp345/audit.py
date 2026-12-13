@@ -86,6 +86,7 @@ def audit(folder):
                     prior.update(grams(w))
     count = Counter()
     questions = Counter()
+    choice_stats = defaultdict(Counter)
     volume = Counter()
     all_windows = sorted(rows(folder / "windows.jsonl.gz"), key=lambda r: (r["role"] == "train", r["date"]))
     earlier_training, today_training = set(), set()
@@ -141,6 +142,21 @@ def audit(folder):
                 ):
                     raise ValueError(f"Unsupported answer for {q['id']}")
                 questions[q["date"], q["source"], q["split"]] += 1
+                group = choice_stats[q["source"], q["split"]]
+                lengths = [
+                    len(tokenizer.encode(" " + option.strip(), add_special_tokens=False))
+                    for option in q["options"]
+                ]
+                gold_length = lengths[q["gold"]]
+                group.update(
+                    {
+                        "questions": 1,
+                        "gold_tokens": gold_length,
+                        "distractor_tokens": sum(lengths) - gold_length,
+                        "gold_tied_or_sole_shortest": int(gold_length == min(lengths)),
+                        f"gold_position_{q['gold']}": 1,
+                    }
+                )
             count[w["role"]] += 1
             volume[w["date"], w["source"], w["role"]] += 1
     if probes:
@@ -166,6 +182,9 @@ def audit(folder):
         "training_overlap_by_date_source": {"/".join(k): v for k, v in sorted(repeated.items())},
         "verified_answers": sum(questions.values()),
         "date_source_question_counts": {"/".join(k): v for k, v in sorted(questions.items())},
+        "answer_length_and_position_by_source_split": {
+            "/".join(k): dict(v) for k, v in sorted(choice_stats.items())
+        },
         "prior_pilot_32grams_checked": len(prior),
     }
     target = folder / ("probe-audit.json" if result["verified_answers"] else "corpus-audit.json")

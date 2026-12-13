@@ -1,0 +1,22 @@
+{
+  "1e251890e8e160f0e4cf925d": {
+    "focus": "Name Rust's Context constructor literal that sets handles, scalar_floats and scalar_ints. Ask which reference initializes its tensors field.",
+    "reviewed_question": "In the Rust Context literal that initializes handles, scalar_floats and scalar_ints, which reference initializes the tensors field?",
+    "evidence": "tensors: &self.tensors_relative2global,"
+  },
+  "c1c50add00f64e7b44f6e212": {
+    "focus": "Identify the specific Rust maximum method by its two parameters len1 and len2 and the expression len1.max(len2). Ask for the declared return type.",
+    "reviewed_question": "What is the return type of the Rust method `maximum` that takes two `usize` parameters and returns the maximum of the two?",
+    "evidence": "fn maximum(&self, len1: usize, len2: usize) -> usize {"
+  },
+  "bd9da139490183124c3dfb2d": {
+    "focus": "Name the Wednesday December 6, 2023 U.S. Navy downing of a drone from Yemen in the Red Sea. Ask only what damage to U.S. ships was reported.",
+    "reviewed_question": "What damage to U.S. ships was reported after the U.S. Navy downed a drone from Yemen in the Red Sea on December 6, 2023?",
+    "evidence": "There was no reported damage to U.S. ships and no U.S. personnel suffered injuries, according to a U.S. official."
+  },
+  "56633305100df4ba2b335a76": {
+    "focus": "Identify the Rust builder for an Amazon FIS experiment template. Ask which collection receives a key-value pair, so the containing builder object is unambiguously excluded.",
+    "reviewed_question": "Which named collection does the Amazon FIS experiment template builder describe with the words “Adds a key-value pair to”?",
+    "evidence": "Adds a key-value pair to `tags`."
+  }
+}

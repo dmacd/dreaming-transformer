@@ -1,0 +1,14 @@
+{
+  "stage": "Candidate audit before GPT-2 factual scoring",
+  "sample": "Three candidate IDs per source and exposure group, in ascending SHA-256 order of quality-audit-355M/ followed by ID, from the first 2,640 writer attempts.",
+  "checked": 18,
+  "excluded": {
+    "dac121305db87fb253024561": "The question asks Fidel Castro's relationship to the author. The keyed answer gives the author's relationship to Fidel.",
+    "84e23d36503b914dc655eaa8": "The September report is unnamed and the question omits the jurisdiction and task force.",
+    "9ed1e2aee96b6364186384ea": "The cited line cuts off in the middle of a clause before establishing the claimed characterization.",
+    "a34b59dc997550ead85c1d8b": "The question asks for a minister's name but all four choices are countries.",
+    "836f9778c85e260923523370": "The question only asks for a relationship. The claimed coinfection also qualifies as an association or interaction among the choices."
+  },
+  "other_ids": ["207936ab15eff2cf9786d6c0","af80ecc8195a4a3204a0bc71","7a5b31503a553ed5da8bb9ee","83624c6ac47fd7dc072e0e47","5170aac3edf5b0fb99738666","8353214fcd5742927e5054c6","05c618131f45ad5121d453db","fd305fc57e85948251becf7f","8bd3b1b0e2e23c3e3b85e6d1","e90b05751312ec844977efcd","92bf27849990ab9fa50a4106","8eb7fe83bcd36e71e9062970","2cae627f3fffc8bf00d3d448"],
+  "observation": "Some supported Rust questions echo the name of the answer, such as an enum variant and its lowercase spelling. Keep those eligible, and measure what the frozen learner already knows."
+}

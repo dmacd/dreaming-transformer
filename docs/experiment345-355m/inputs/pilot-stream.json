@@ -1,0 +1,294 @@
+{
+  "period": "pilot",
+  "dates": [
+    "2023-12-01",
+    "2023-12-02",
+    "2023-12-03",
+    "2023-12-04",
+    "2023-12-05",
+    "2023-12-06",
+    "2023-12-07",
+    "2023-12-08",
+    "2023-12-09",
+    "2023-12-10",
+    "2023-12-11",
+    "2023-12-12",
+    "2023-12-13",
+    "2023-12-14"
+  ],
+  "sources": [
+    "news",
+    "science",
+    "code"
+  ],
+  "model": "openai-community/gpt2-medium",
+  "revision": "6dcaa7a952f72f9298047fd5137cd6e4f05f41da",
+  "width": 257,
+  "files": {
+    "documents.jsonl.gz": "96acfbc30c7e1bd33384275d9cf504e1e31f0fc78cf7624d7b1a47514cd951bc",
+    "windows.jsonl.gz": "34627c12b020735cdeb4dd55c104aba6fbc1fabb2b73d88e63bbc537ba444b63",
+    "windows.safetensors": "182d55e6f7cb3d647be5abccbd465bf6de95b7abc7e420b3b0c20e015fb0a64d"
+  },
+  "volume": {
+    "2023-12-01": {
+      "news": {
+        "train": 44,
+        "holdout": 10
+      },
+      "science": {
+        "train": 18,
+        "holdout": 7
+      },
+      "code": {
+        "train": 546,
+        "holdout": 15
+      }
+    },
+    "2023-12-02": {
+      "news": {
+        "train": 17,
+        "holdout": 6
+      },
+      "science": {
+        "train": 5,
+        "holdout": 1
+      },
+      "code": {
+        "train": 586,
+        "holdout": 25
+      }
+    },
+    "2023-12-03": {
+      "news": {
+        "train": 21,
+        "holdout": 0
+      },
+      "science": {
+        "train": 8,
+        "holdout": 0
+      },
+      "code": {
+        "train": 579,
+        "holdout": 32
+      }
+    },
+    "2023-12-04": {
+      "news": {
+        "train": 6,
+        "holdout": 12
+      },
+      "science": {
+        "train": 25,
+        "holdout": 3
+      },
+      "code": {
+        "train": 577,
+        "holdout": 17
+      }
+    },
+    "2023-12-05": {
+      "news": {
+        "train": 23,
+        "holdout": 13
+      },
+      "science": {
+        "train": 24,
+        "holdout": 4
+      },
+      "code": {
+        "train": 561,
+        "holdout": 15
+      }
+    },
+    "2023-12-06": {
+      "news": {
+        "train": 66,
+        "holdout": 7
+      },
+      "science": {
+        "train": 35,
+        "holdout": 11
+      },
+      "code": {
+        "train": 507,
+        "holdout": 14
+      }
+    },
+    "2023-12-07": {
+      "news": {
+        "train": 45,
+        "holdout": 14
+      },
+      "science": {
+        "train": 34,
+        "holdout": 4
+      },
+      "code": {
+        "train": 529,
+        "holdout": 14
+      }
+    },
+    "2023-12-08": {
+      "news": {
+        "train": 49,
+        "holdout": 3
+      },
+      "science": {
+        "train": 26,
+        "holdout": 11
+      },
+      "code": {
+        "train": 533,
+        "holdout": 18
+      }
+    },
+    "2023-12-09": {
+      "news": {
+        "train": 33,
+        "holdout": 5
+      },
+      "science": {
+        "train": 20,
+        "holdout": 3
+      },
+      "code": {
+        "train": 555,
+        "holdout": 24
+      }
+    },
+    "2023-12-10": {
+      "news": {
+        "train": 10,
+        "holdout": 10
+      },
+      "science": {
+        "train": 5,
+        "holdout": 0
+      },
+      "code": {
+        "train": 593,
+        "holdout": 22
+      }
+    },
+    "2023-12-11": {
+      "news": {
+        "train": 29,
+        "holdout": 7
+      },
+      "science": {
+        "train": 14,
+        "holdout": 4
+      },
+      "code": {
+        "train": 565,
+        "holdout": 21
+      }
+    },
+    "2023-12-12": {
+      "news": {
+        "train": 49,
+        "holdout": 16
+      },
+      "science": {
+        "train": 17,
+        "holdout": 0
+      },
+      "code": {
+        "train": 542,
+        "holdout": 16
+      }
+    },
+    "2023-12-13": {
+      "news": {
+        "train": 65,
+        "holdout": 14
+      },
+      "science": {
+        "train": 29,
+        "holdout": 4
+      },
+      "code": {
+        "train": 514,
+        "holdout": 14
+      }
+    },
+    "2023-12-14": {
+      "news": {
+        "train": 38,
+        "holdout": 12
+      },
+      "science": {
+        "train": 27,
+        "holdout": 8
+      },
+      "code": {
+        "train": 543,
+        "holdout": 12
+      }
+    }
+  },
+  "monthly": {
+    "month/2023-12/code": 32,
+    "month/2023-12/news": 32,
+    "month/2023-12/science": 32
+  },
+  "rejected": {
+    "month/shared_32gram": 4,
+    "holdout/shared_32gram": 135,
+    "train/shared_32gram": 4542,
+    "train/exact": 19
+  },
+  "heldout_overlap_run_length": 32,
+  "family_crossings": 0,
+  "raw_daily_sha256": {
+    "news": {
+      "2023-12-01": "303ee88c07fd7b7c46f19c75233f4617c3843c185a822287ff6676434c1069cf",
+      "2023-12-02": "5f7e76736e72a4117a40cd2610ad15613e6d2ca9bfc4ddf091843f04c9fc0b56",
+      "2023-12-03": "1cc07e870bc5213acda7264198197526f486d9c39ef7fafbc57ad0e6e8a86196",
+      "2023-12-04": "8d73303649b45af260a3b42b0f910d9b2c92f227a5b78bc945e76165e016d920",
+      "2023-12-05": "999658a7bcbe36017a4a1758c78cc27e058b227450e667f8cc1b5bfe80e2eab0",
+      "2023-12-06": "6d6a5707cfbbd363e89f03944a9afd3c0ead87fe8e43d076855a43c35439a158",
+      "2023-12-07": "e876c091b88d9cdd75253f53ffb432d7fd3f1248f6227c41936e24b785d5efaa",
+      "2023-12-08": "33c3300cd657ac7995cd2f590e1dd257d48d3d78c675881fb14e12eaf845de0c",
+      "2023-12-09": "18e703c37101e69837dd522c6adad00feb66fb2845afe42b8fca51ecb98f1c9f",
+      "2023-12-10": "8226a4d70bd79683ed42575bb612efcd2906d6eb163a0fce71c0636eac382252",
+      "2023-12-11": "4498d444a26265bbed33fcd9468ed6e82fa32d33b9d7bb3e39b1cdc24c986ddd",
+      "2023-12-12": "0e872c589503d7156059eb2087318edf387aaffdad8c6a3735f5058f92425383",
+      "2023-12-13": "8c18175923a024ea653a09403ee8316f296da698e301d0969936a35a341578a7",
+      "2023-12-14": "798c35c3639da63f7337c466d33504042d87934273944f33fc3bd95e60db9576"
+    },
+    "science": {
+      "2023-12-01": "073bb9fa711d15efafa183033ccbf98174b0c11c6e443d05d0741bcc68fc6847",
+      "2023-12-02": "18720bd2b46fc3e4eda7239213610c63e75c0009298d80c294e7065cfb777c70",
+      "2023-12-03": "3ce2f72207b847acd4f27ca1112a69414fa3bd92cba492e5ebc57d1f8e78df66",
+      "2023-12-04": "9d24c93de07fb6bde8e2925753e4bd96f36e0ca1552eb79e13a492ba5c1a9008",
+      "2023-12-05": "056f77226fa8e4e8f6405c63e36b7fe47126318c1f70cbe4dea93a48e922239f",
+      "2023-12-06": "da8879d789d7e41442c52c72d472ad49af43b68b8b2868840da71d4938641bbc",
+      "2023-12-07": "0ef7de3386b27c18d1aa93f3ced47b3cc2d06011fb0d57709228e0654cf95ac2",
+      "2023-12-08": "72c16a2ed25a55c1fa99a602b0f34331a0faf983a2de0da4e29cb99caddf4b60",
+      "2023-12-09": "d5dc677f0c56c29c8ad196ff0be240e23c6df895a1cfec65f4f800d5f71b03ce",
+      "2023-12-10": "3b4d2e632164a9614d9cf61005643e2a0fd53ea8c55e419289093dc1f29bff2a",
+      "2023-12-11": "8863add6f48bde1cea9e6754f0816e5e00c69b70a7527ffc4787e921b01d1802",
+      "2023-12-12": "6103700323b6ccd31697304f603eb80eaa2b2e401429ca288a505c75875f5b0a",
+      "2023-12-13": "33a06d3b974f52300f7f5a9755699ed6f3405a252662e0e5e08312062c164747",
+      "2023-12-14": "8f5af8fef80a57db240f258fc6b8916626023b03e3038c5ca4621c3b120d989d"
+    },
+    "code": {
+      "2023-12-01": "953809e52cbf9f7401fba892a95676f43b02bee688e6dbcd19e52bdc5fbbf7f7",
+      "2023-12-02": "321ea4003dc61364abd8ac35de0b585dab95df16a53fe9cba8bf68c716991be7",
+      "2023-12-03": "408aba1d4e139b31a36c15b780efe14a45da0da2f37f96ca7a872bcedcbf1931",
+      "2023-12-04": "fba5515ffafca610a65a67e8fbfe06d006d6e126b429dab56f98b3a1dc5377a9",
+      "2023-12-05": "86934ae4b3163f3618c7779d2cc2949f7c3ec5ac627559f8acc916ee62466bfc",
+      "2023-12-06": "2ad487ee6a25b6316360bce6237c1a0b50e5b907ccbaa1acf10a6fe9813b00b6",
+      "2023-12-07": "7e57f8cafe9f1984d3203eb94a05f3096c11081d6a1d791a18ec43ba20c99d1a",
+      "2023-12-08": "9d3cc91d0146339da5da04cb1be88676ca81f135bf8026c2b3d5645bc16ced58",
+      "2023-12-09": "7113fae35684dfee81b1c54ad51e3200aa96dda5a115ab041eb251a04f238761",
+      "2023-12-10": "26f1fc1d291a650bda7a696c18178be7f554d141f0aca5f1387e479f85566d89",
+      "2023-12-11": "53e0d30b0e0636dcdfeb4ab2973d981359c358d8381af0577130651b8e76447c",
+      "2023-12-12": "5b53ca05ae4dc2db39950d2ccba287a5fbcb7ad25a4b66692a96df47cb1994cf",
+      "2023-12-13": "c2ce89860a933def743235f86dd9dcb62a6453fc9679b34c39c3be43abd2b6fd",
+      "2023-12-14": "db9dfeb53c9ea6f80c21fe3066b3c7c9591da6970d64ecee7b3168579dd356a2"
+    }
+  },
+  "selection": "SHA-256 family split 70:20:10; round-robin same-day backfill; exact window deduplication; exhaustive protected 32-token matches"
+}
