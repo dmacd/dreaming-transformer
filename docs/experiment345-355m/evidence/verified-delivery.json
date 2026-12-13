@@ -7,8 +7,8 @@
     "files_in_index": 5,
     "archive_bytes": 7911586,
     "isolated_humaneval_grades": 2624,
-    "item_scores": 499296,
-    "checkpoints": 16
+    "checkpoints": 16,
+    "item_scores": 499296
   },
   "core": {
     "files_in_index": 11,
@@ -24,6 +24,10 @@
   "pilot-inputs": {
     "files_in_index": 1,
     "archive_bytes": 530821
+  },
+  "restart-validation": {
+    "files_in_index": 1,
+    "archive_bytes": 93320
   },
   "stability-policy": {
     "files_in_index": 1,

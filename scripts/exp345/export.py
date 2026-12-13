@@ -9,7 +9,7 @@ import tarfile
 
 
 def package(destination, base, files):
-    """Publish a deterministic archive after hashing every original relative-path member."""
+    """Publish a deterministic archive and record its member count, byte size and SHA-256."""
     files = sorted(set(p for p in files if p.is_file()))
     if not files:
         raise ValueError(f"No evidence for {destination}")

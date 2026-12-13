@@ -8,6 +8,7 @@ from statistics import mean
 import sys
 
 from figures import ARMS, LONG_METHODS, TASKS, csv_rows, main as figures
+from paired_facts import paired_effects
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from report_seven_comparison import Paper
@@ -80,6 +81,40 @@ def long_run_pages(p, out):
         "Pre minus base measures earlier experience on a fact before its own document arrives. Lesson difference uses the date-matched held-out group. January and June contain different source material, so the change across months includes the changing stream and its interaction with training."
     )
     p.end("dated-acquisition.png · dated-by-exposure-day.csv · pre-lesson and post-lesson item scores")
+
+    effects_path = out / "dated-paired-factual-effects.csv"
+    paired_effects(out / "dated-by-exposure-day.csv", effects_path)
+    effects = {
+        (r["arm"], r["subtract_arm"], r["phase"], r["change_from"], r["metric"]): r
+        for r in csv_rows(effects_path)
+    }
+    def paired(arm, phase, comparator=""):
+        row = effects[arm, comparator, phase, "pre", "gold_logp"]
+        return f"{signed(row['mean'], 2)} [{signed(row['low_95'], 2)}, {signed(row['high_95'], 2)}]"
+
+    p.start("Experiment 5", "How much of the gain was specific to trained facts?")
+    p.p(
+        "Each entry subtracts the mean change on held-out-document questions from the mean change on trained-document questions for the same source mix, date and seed. Change is measured from the pre-lesson prediction. Positive values mean greater improvement on facts from text used for training."
+    )
+    p.table(
+        ["Method", "End of lesson", "At age 90", "Final night"],
+        [[ARMS[arm], *[paired(arm, phase) for phase in ("0", "90", "endpoint")]] for arm in LONG_METHODS],
+        [127, 131, 131, 131], size=9.5, pad=4,
+    )
+    p.p(
+        "Values are nats of correct-answer log probability averaged over the two seeds. The 95% intervals resample whole exposure dates 20,000 times, keeping the two seeds, exposure groups and methods paired. They describe variation across the observed dates at these checkpoints. The age-90 column uses the first 90 dates. The final-night column uses all 180."
+    )
+    p.head("Paired differences from ordinary nightly training")
+    p.table(
+        ["Method", "End of lesson", "At age 90", "Final night"],
+        [[ARMS[arm], *[paired(arm, phase, "finetune_nodream") for phase in ("0", "90", "endpoint")]]
+         for arm in LONG_METHODS if arm != "finetune_nodream"],
+        [127, 131, 131, 131], size=9.5, pad=4,
+    )
+    p.cap(
+        "For this table, a positive difference means a method gained more evidence specific to trained documents than ordinary training did. Accuracy differences, individual seeds, pre-exposure differences and changes since the end of the lesson are available in the accompanying table. " + REPLAY_NOTE
+    )
+    p.end("dated-paired-factual-effects.csv · dated-by-exposure-day.csv")
 
     for metric, label, factor, digits in (
         ("logp", "Correct-answer log probability", 1, 3),
@@ -202,7 +237,7 @@ def build(out):
     p.p(
         "The evidence directory contains native nightly records, real-passage orders, per-item likelihoods and generated responses. The inputs directory records the exact questions, demonstrations, document versions and token windows used."
     )
-    p.end("Paired 38-night results, 16 capability checkpoints and the December factual pilot")
+    p.end("Matched 38-night controls · checkpoint capabilities · factual acquisition and retention")
 
     p.start("Experiment 3", "What did the controls learn and forget?")
     p.p(
@@ -552,6 +587,10 @@ def build(out):
             f"The full 180-day projection is {price['projected_total_gpu_hours']:.1f} L40S GPU-hours, including the 44-hour training estimate, {price['official_generator_projected_gpu_hours']:.1f} hours for the question writer and {price['official_reduced_suite_projected_gpu_hours']:.1f} hours for the 60 capability checkpoints.",
             size=10.25,
         )
+    if (out / "dated-summary.json").exists():
+        paid = costs["gpu_hours"]
+        long_cost = sum(paid[k] for k in ("dated training", "180-day probe generation", "180-day capability evaluation"))
+        p.p(f"The official 180-day study occupied {long_cost:.2f} L40S GPU-hours across the ten fits, question generation and capability evaluation.", size=10.25)
     p.end("costs.json · conditions.csv · projected-cost.json")
 
     p.start("Interpretation", "Reconstruction and terms")
@@ -588,7 +627,7 @@ def build(out):
         ),
         (
             "Paired uncertainty",
-            "A capability bootstrap resamples the same items at both checkpoints. The pilot bootstrap resamples whole dates and keeps both seeds and both exposure groups together.",
+            "A capability bootstrap resamples the same items at both checkpoints. Factual-probe intervals resample whole exposure dates, keeping both seeds and both exposure groups together.",
         ),
     ):
         p.p(f"<b>{term}.</b> {description}", size=10.45, gap=6)
