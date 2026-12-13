@@ -1,0 +1,27 @@
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "generator_source_sha256": "730ec185a946e59849f3d51d122d50c4113e4592e09e767a264c5a4151627f51",
+  "generator_prompt": "Create a short factual quiz from the numbered source lines. First find a concrete named entity and one attribute or relationship stated in a line. Ask a standalone question naming that entity. For Rust, identifiers are factual entities: ask the type of a named field, value of a named constant, return type of a named method, or mapping in a named implementation. For news or research, identify the event, person, study subject or place and ask what the source says happened to it. The answer must be a short string copied from ONE numbered line. Give three distinct and plausible alternatives of the same kind and similar length. The reader will see only the question. Do not ask for harmful procedures or generic trivia. Output just a JSON object as in these FORMAT examples:\n{\"question\":\"What integer is assigned to the Rust constant DEFAULT_PAGE_LIMIT?\",\"answer\":\"48\",\"distractors\":[\"16\",\"32\",\"64\"],\"line\":3}\n{\"question\":\"Which city hosted the North Coast art fair in May 2023?\",\"answer\":\"Bergen\",\"distractors\":[\"Oslo\",\"Aarhus\",\"Malm\u00f6\"],\"line\":2}\nUse an actual fact and line number from the new source. If it contains no usable descriptive fact, output null.",
+  "quality_prompt": "Judge whether a factual quiz is valid. Reply A to accept or B to reject. Inspect the exact question, claimed answer, distractors and evidence. Reject if the answer has the wrong type (for example a country when the question asks for a person's name), reverses a relationship, has a plausible second correct option, or relies on an unnamed report, event, test or study that the question fails to identify. Reject evidence that cuts off before establishing the fact. The question must stand alone for a reader who learned the fact earlier. A correct answer must be entailed by the supplied source. Do not grade difficulty. Return exactly one letter.",
+  "verifier_prompt": "Answer a factual multiple-choice question using only the supplied excerpt. If the question needs more context, has multiple correct answers, or cannot be answered from the excerpt, reply X. Otherwise reply with the single letter of the one best answer. Do not explain.",
+  "questions": 7200,
+  "attempts": 45398,
+  "sha256": "8756cdece186d26e19a33a60c4a083c08529ad7ece82963680bb9744e114d782",
+  "stream_sha256": "8df1bccd970f5ddd909997c4813511011c0f6ae9d2205e15b837dc31830bf65b",
+  "matching": "identical source counts in each date's trained and held-out probes",
+  "shard_receipts": {
+    "dated-part-01": "29c25dd2fbc8ed74149bb467e35dc621de2223386559f556676b9794bca14be7",
+    "dated-part-02": "fcc47fd880c6491001b0327529e1428fbbd1975ab0d7c292607050c2f024ccbc",
+    "dated-part-03": "3f2aa10ff1b31e9ef87d14cfafb569222e56211f1be5f807cb63f5a8144f2e94",
+    "dated-part-04": "a17b4db08ddf584f7c8a435c5a2d4f9c783508bc691b43e667e2d0495daa9943",
+    "dated-part-05": "ac3d50b8de927a6fa228b1468f777783ba1fc14176e1027c65b9b8ef130b6206",
+    "dated-part-06": "cdea5deb6c28d3dcff3a9979da81c42503863a6b09348106c83593a923389c91",
+    "dated-part-07": "b2d3225577015facf1909e38cd54d7d13dfd47018b1e0e60f5824a3cc5e07e8f",
+    "dated-part-08": "ec8dfbda9766650acba875cb01674120a67ccecb42b4a7c8fa77abb47810ba2b",
+    "dated-part-09": "49f2a4feab944d210f6639be3911cdb8b60003b782c25d2ae9e3057460d6c502",
+    "dated-part-10": "5518c143dcf6620e149cc8ffd27ba05dc382ca66b2d9dde1b3135802084fc374",
+    "dated-part-11": "822a846b58a92848272181550d53199d93a4fc0c02a88155fd4d79edbc0f6783",
+    "dated-part-12": "8db50595c59555a766de35fe10a7a76cf85b3e366eb6252c20e230e8a68b22c3"
+  }
+}

@@ -53,7 +53,15 @@ def long_run_pages(p, out):
     p.p(
         "Rust accounts for 91.5% of training windows. The news and science supplies vary by UTC date. Across training dates, 20.5% of windows contain a 32-token span seen earlier, which allows genuine re-exposure to some material. The document and sequence checks exclude such overlap across the protected training and evaluation splits."
     )
-    p.end("dated-by-exposure-day.csv · dated-summary.json · dated-probe-audit.json")
+    review = json.loads((out / "inputs/dated-question-review.json").read_text())
+    quality = review["counts"]
+    p.p(
+        f"A separate reading of {review['checked']} official questions, one per month, source and exposure group, found {quality['supported and identifiable']} with identifiable, supported answers. "
+        f"{quality['missing scope']} lacked identifying context, {quality['wording or relation']} had wording or relationship problems and {quality['incomplete visible evidence']} had incomplete window evidence. "
+        "For example, one asked for the age range in an unnamed study. All questions enter the estimates. The scores measure preferences among the offered answers and include ambiguity of this kind.",
+        size=10.4,
+    )
+    p.end("dated-by-exposure-day.csv · dated-summary.json · independent window and question reviews")
 
     p.start("Experiment 5", "Did later lessons still teach new facts?")
     p.img(out / "dated-acquisition.png", 248)

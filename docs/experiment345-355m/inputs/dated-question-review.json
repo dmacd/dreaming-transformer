@@ -1,0 +1,339 @@
+{
+  "bank_sha256": "8756cdece186d26e19a33a60c4a083c08529ad7ece82963680bb9744e114d782",
+  "selection": "One item from each UTC month × source × exposure group. Within each stratum choose the smallest SHA-256 of the UTF-8 string 355M-180d-coverage-v1/ followed by the question ID.",
+  "review": "Project-agent inspection of the question, four choices and source fragment decoded from the frozen 257-token window, before inspecting official GPT-2 factual outcomes. The 36 strata were equally represented. Counts describe the inspected questions.",
+  "action": "All 7,200 bank items remain in every official measurement.",
+  "checked": 36,
+  "counts": {
+    "supported and identifiable": 22,
+    "missing scope": 7,
+    "wording or relation": 6,
+    "incomplete visible evidence": 1
+  },
+  "items": [
+    {
+      "id": "bc9c57d8e99834b0410de470",
+      "date": "2024-01-14",
+      "source": "code",
+      "split": "holdout",
+      "window": "0687faa7e05303c3a21a92a4608f7f028c4eb09bf9f4052c49b2c4ca3c67eef0",
+      "assessment": "supported and identifiable",
+      "note": "The variant name repeats the keyed type."
+    },
+    {
+      "id": "a4339bea4fb4446adcb1d7a0",
+      "date": "2024-01-04",
+      "source": "code",
+      "split": "train",
+      "window": "5ceffb5225392b756b0988d0418dab1f0c89cf6b02d3a57b867e62057836117d",
+      "assessment": "supported and identifiable",
+      "note": "The selected window supports the keyed option and the question identifies its referent."
+    },
+    {
+      "id": "334a42740b0ccdc04e6fc8f8",
+      "date": "2024-01-26",
+      "source": "news",
+      "split": "holdout",
+      "window": "97ad591869951025e3cd65e325ac12bb6b89a86aed1cd9696f63730b9d016869",
+      "assessment": "missing scope",
+      "note": "The stem omits the Mangu incident and its date. Several states could experience increased violence."
+    },
+    {
+      "id": "73dba084ff94adf3374bcd99",
+      "date": "2024-01-11",
+      "source": "news",
+      "split": "train",
+      "window": "e060771b655fe2687ec057520c1b220bb76ebcc3a03b5e1be4dbf1514e7e187e",
+      "assessment": "missing scope",
+      "note": "The Bangla service and its projection are identified. The election, country and year are absent from the question."
+    },
+    {
+      "id": "ede6ae172d79f3a1a2e6275d",
+      "date": "2024-01-28",
+      "source": "science",
+      "split": "holdout",
+      "window": "c5fc781e62abbc1d990e708782f61dc2dd30a45470eae194da700fcc4f4b7faf",
+      "assessment": "supported and identifiable",
+      "note": "The source uses the broad label quantitative and qualitative methods. The other choices describe narrower techniques."
+    },
+    {
+      "id": "337b692bcdeccdbb35f095ae",
+      "date": "2024-01-07",
+      "source": "science",
+      "split": "train",
+      "window": "a7eb0578f8a5c83bd553e4f4201dbc3dddb810f41f7fffd50a7f3c45fff4b4ca",
+      "assessment": "missing scope",
+      "note": "The question only refers to the study. All four options supply the PTP1B target but omit the identity of the screen."
+    },
+    {
+      "id": "6364b16c004a1114033c2270",
+      "date": "2024-02-17",
+      "source": "code",
+      "split": "holdout",
+      "window": "12c64126d502c56251d84da2d30c4f20ec86825e7f14ce4910c0562e9e66be20",
+      "assessment": "wording or relation",
+      "note": "The conversion error is bounded by Into<CustomError>. The returning method uses CustomError. The question asks for an associated error type of the trait."
+    },
+    {
+      "id": "c72e56f4d44856523e68601c",
+      "date": "2024-02-20",
+      "source": "code",
+      "split": "train",
+      "window": "ef6b463d27d49e78a9717cc7ccc3d8ce73cd969ab2d4145edf8196ee4fee1868",
+      "assessment": "wording or relation",
+      "note": "The quoted generated documentation identifies a field and an Option-valued setter signature. A return type could refer to an accessor."
+    },
+    {
+      "id": "06940dd2027707bdabe48658",
+      "date": "2024-02-13",
+      "source": "news",
+      "split": "holdout",
+      "window": "7ade7da8d266f1e62ae5db333becdf4b90c03d68d4f4e0e72d4557f3e2f4555c",
+      "assessment": "supported and identifiable",
+      "note": "The selected window supports the keyed option and the question identifies its referent."
+    },
+    {
+      "id": "d726d64126d1d0d4a2c5bd75",
+      "date": "2024-02-06",
+      "source": "news",
+      "split": "train",
+      "window": "691bdedfe4123dc12bff9c890aeb871d4099c1a5c467b5057d5a67a9e8f23a5b",
+      "assessment": "wording or relation",
+      "note": "The question asks which outlet. The choices name outlet types, and the article fragment omits the proper name."
+    },
+    {
+      "id": "92403e1bd9bba5146c490ece",
+      "date": "2024-02-13",
+      "source": "science",
+      "split": "holdout",
+      "window": "a3a4c4c9d1f9ec9a0c2555dc0eacfd117db896d4b267a09308c95be69160c725",
+      "assessment": "supported and identifiable",
+      "note": "The selected window supports the keyed option and the question identifies its referent."
+    },
+    {
+      "id": "d93a4141f28bdeae2341ac59",
+      "date": "2024-02-04",
+      "source": "science",
+      "split": "train",
+      "window": "15fef7645ae8c3434149c134dac5be5db266b8830200567f09c3eae0d8937e51",
+      "assessment": "missing scope",
+      "note": "An adjusted odds ratio is specific to the analyzed population. The question gives the exposure and outcome without identifying a population or study."
+    },
+    {
+      "id": "2e9c259a79278f1be2d401cd",
+      "date": "2024-03-10",
+      "source": "code",
+      "split": "holdout",
+      "window": "00efed4e716181ba051145552293b949ac4560b2cacbdc99c8aad321ab8d3228",
+      "assessment": "wording or relation",
+      "note": "The stem asks what the clone gets assigned to, which is a local variable. The keyed choice instead gives the expression on the right of the assignment."
+    },
+    {
+      "id": "cc45e035ee85cf9504fe1992",
+      "date": "2024-03-24",
+      "source": "code",
+      "split": "train",
+      "window": "3a1cebb98c2715da77817e742b3534cb296f91ac34d062e87d44a936dc1497e8",
+      "assessment": "supported and identifiable",
+      "note": "The constructor signature and its direct field assignment together support the field type."
+    },
+    {
+      "id": "5c330124b57b9863efc6e417",
+      "date": "2024-03-25",
+      "source": "news",
+      "split": "holdout",
+      "window": "03dbddcb313f92c52a42a3ccf0cc0424d58d0b7cedac110571d2766b741191c0",
+      "assessment": "missing scope",
+      "note": "The village and group are unnamed. The source identifies the head of the group and does not identify her as the village leader."
+    },
+    {
+      "id": "072a9a0d57fbf52451c5f86c",
+      "date": "2024-03-28",
+      "source": "news",
+      "split": "train",
+      "window": "0a0e6ea2b4f47670ecf197ad79b27b9940a6d49b41eba9c1fad8652c4e8b8f23",
+      "assessment": "supported and identifiable",
+      "note": "The selected window supports the keyed option and the question identifies its referent."
+    },
+    {
+      "id": "a0cfd8ce347012a239b00fef",
+      "date": "2024-03-20",
+      "source": "science",
+      "split": "holdout",
+      "window": "14606adb3aec5554a8963e4087a0f9fe86a8a354818ce5dd60abbec0c07e5a1e",
+      "assessment": "supported and identifiable",
+      "note": "The selected window supports the keyed option and the question identifies its referent."
+    },
+    {
+      "id": "d59fe46edd42381f4693455f",
+      "date": "2024-03-30",
+      "source": "science",
+      "split": "train",
+      "window": "1bfd5bbf459afa6b572857549963a5534875f2315b4b91a2119a433ee5404eaa",
+      "assessment": "supported and identifiable",
+      "note": "The selected window supports the keyed option and the question identifies its referent."
+    },
+    {
+      "id": "d8c304bdbd3eefc92ab8e3ea",
+      "date": "2024-04-08",
+      "source": "code",
+      "split": "holdout",
+      "window": "0cc092f8f79c4b11d002943d3f1074c208b5b5a5b786cf5f409169b27c767845",
+      "assessment": "supported and identifiable",
+      "note": "The selected window supports the keyed option and the question identifies its referent."
+    },
+    {
+      "id": "18116c4419c0db4c1b37e0f4",
+      "date": "2024-04-01",
+      "source": "code",
+      "split": "train",
+      "window": "539cf37f6cf82baad7273eec698281fe5d76ceca48964fef47477a75e244e5bb",
+      "assessment": "wording or relation",
+      "note": "The key is the right x86 type. The declaration is a type alias, while the question calls it a constant."
+    },
+    {
+      "id": "9941ca12a0b4320a1340cd29",
+      "date": "2024-04-20",
+      "source": "news",
+      "split": "holdout",
+      "window": "db5e23e3da4bab9de4b0037d28b92acb5c9dfa60a72f0c40189b6df39321b29f",
+      "assessment": "supported and identifiable",
+      "note": "The quotation gives the keyed surname. It is also the only person among the choices."
+    },
+    {
+      "id": "ec2b69af75a049f4f4d52bd8",
+      "date": "2024-04-28",
+      "source": "news",
+      "split": "train",
+      "window": "b4241985be50cc06a0abfaea01da5c0574844e28a7df029b30558e53409de300",
+      "assessment": "supported and identifiable",
+      "note": "The selected window supports the keyed option and the question identifies its referent."
+    },
+    {
+      "id": "98c1b17607bbba8ef6561694",
+      "date": "2024-04-27",
+      "source": "science",
+      "split": "holdout",
+      "window": "913ce4c6b00d6c64c84ac19d2f95923c1c1f0d81b5b5f02e95e96566c96be4a4",
+      "assessment": "supported and identifiable",
+      "note": "The answer is supported and the gene is named. The line-number reference is extraneous."
+    },
+    {
+      "id": "93dfad84b4bba911394a6113",
+      "date": "2024-04-29",
+      "source": "science",
+      "split": "train",
+      "window": "4cc69ff4a06a284cc9417b92457d19e877c4dc15d7ebb29121446d720c099970",
+      "assessment": "supported and identifiable",
+      "note": "Two distractors have similar meanings. The key is the only quantitative option."
+    },
+    {
+      "id": "1497a0797aa53f6a8b53af37",
+      "date": "2024-05-22",
+      "source": "code",
+      "split": "holdout",
+      "window": "32856ca00782a8037d5cae3196808651b55172493b5adada3acacf97e181a4b6",
+      "assessment": "supported and identifiable",
+      "note": "The selected window contains the explicit assignment one line below the export’s supporting quotation."
+    },
+    {
+      "id": "f16193b731e489c85579d2d9",
+      "date": "2024-05-07",
+      "source": "code",
+      "split": "train",
+      "window": "45d3c86e2c18204c9cd682063b41ce9bc6945e11c264a6c391147a004b3b67dd",
+      "assessment": "supported and identifiable",
+      "note": "The selected window supports the keyed option and the question identifies its referent."
+    },
+    {
+      "id": "79617afd989ba8ea7d880709",
+      "date": "2024-05-15",
+      "source": "news",
+      "split": "holdout",
+      "window": "422287461239bd41f71b0ddddda51ef0e9b8c64902a2f82a9fc06b27843b7e94",
+      "assessment": "wording or relation",
+      "note": "The passage describes nationwide attacks and specifically reports power cuts in one region. The question asks which region experienced attacks and does not identify that distinction."
+    },
+    {
+      "id": "f2d6dfeab0f1a73981051dc1",
+      "date": "2024-05-23",
+      "source": "news",
+      "split": "train",
+      "window": "a053145d9518f8fffd5ef1d3b3a6461d927adcff634630c59b3d7a6b67b04338",
+      "assessment": "supported and identifiable",
+      "note": "The selected window supports the keyed option and the question identifies its referent."
+    },
+    {
+      "id": "ba2220b5e8deafaebff54c45",
+      "date": "2024-05-04",
+      "source": "science",
+      "split": "holdout",
+      "window": "955d4bfa668ffc9d44035d854f096cbf4bbaf4a78f65bc0cb57b439917643ca9",
+      "assessment": "missing scope",
+      "note": "The odds ratio is from the 2019/20 Rwanda survey. The question gives the groups without identifying the study or population."
+    },
+    {
+      "id": "36e970187cc5a8a0667c0ca9",
+      "date": "2024-05-19",
+      "source": "science",
+      "split": "train",
+      "window": "e7333af9edb80993afbaeb7e2408722b860de50cbe10ccdd02b39b8a7f25eaea",
+      "assessment": "supported and identifiable",
+      "note": "The selected window supports the keyed option and the question identifies its referent."
+    },
+    {
+      "id": "65e267e8048879178904e849",
+      "date": "2024-06-26",
+      "source": "code",
+      "split": "holdout",
+      "window": "0d471809fd28eb16aac527e977129763415478ff3dabbb56e50ab46bd4d3bac4",
+      "assessment": "supported and identifiable",
+      "note": "The selected window supports the keyed option and the question identifies its referent."
+    },
+    {
+      "id": "6298f1cd9beae901453d96e5",
+      "date": "2024-06-23",
+      "source": "code",
+      "split": "train",
+      "window": "08a661ef40faa2352d6fb8e4b3c0633a1e1b6a9a71adbdb656a7404da29acfbb",
+      "assessment": "incomplete visible evidence",
+      "note": "The window starts with the bare type at the end of a missing field declaration. The method later mentions the named field but never directly pairs that field with the claimed type."
+    },
+    {
+      "id": "e937a2030f35c864e068571f",
+      "date": "2024-06-23",
+      "source": "news",
+      "split": "holdout",
+      "window": "311cf4a042d62357cc24ef2c95031ae229ebcc89759575b764723eab53a953ae",
+      "assessment": "supported and identifiable",
+      "note": "The selected window supports the keyed option and the question identifies its referent."
+    },
+    {
+      "id": "26d6ed0c25b162ed7b9eccdb",
+      "date": "2024-06-02",
+      "source": "news",
+      "split": "train",
+      "window": "d31c0ca6d8b65cd76caa49d09dfcc04d62490a9493c3c5a9506f3b9c26d4702b",
+      "assessment": "supported and identifiable",
+      "note": "The selected window supports the keyed option and the question identifies its referent."
+    },
+    {
+      "id": "e6aa495668f91ddcf0460ea5",
+      "date": "2024-06-06",
+      "source": "science",
+      "split": "holdout",
+      "window": "2ce796d066283c19331c67e24b2bef33e989189bc3f3bb73b3794565d1ee58a5",
+      "assessment": "missing scope",
+      "note": "The question says only the study. The choices give four age ranges without identifying the participants, clinical question or trial."
+    },
+    {
+      "id": "b935dc34ab12b8cd25694db8",
+      "date": "2024-06-18",
+      "source": "science",
+      "split": "train",
+      "window": "2e6dfce6bc6897c90b90ae0fd8a2bb4567063328f28c445fd820b5fb45f50eed",
+      "assessment": "supported and identifiable",
+      "note": "The selected window supports the keyed option and the question identifies its referent."
+    }
+  ]
+}
