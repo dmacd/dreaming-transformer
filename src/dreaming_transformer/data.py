@@ -166,6 +166,10 @@ class Day:
 
 
 class Stream:
+    source_names = DOMAINS
+    facts = None
+    daily_holdouts = ()
+
     def __init__(self, protocol: Protocol, data: DataBundle, days: tuple[DaySpec, ...]):
         self.protocol = protocol
         self.data = data

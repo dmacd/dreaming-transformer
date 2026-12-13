@@ -8,6 +8,7 @@ import importlib.metadata
 import json
 import os
 from pathlib import Path
+from random import Random
 import re
 import tomllib
 
@@ -48,6 +49,7 @@ def _parser() -> argparse.ArgumentParser:
     run.add_argument("--seed", type=int, default=0)
     run.add_argument("--profile", choices=("tiny", "colab", "pdf"), default="tiny")
     run.add_argument("--data", type=Path)
+    run.add_argument("--dated-stream", type=Path, help="verified daily windows and frozen four-choice factual probes")
     run.add_argument("--reference-batches", type=Path, help="reference arrival traces for uniform replay")
     run.add_argument("--replay-ppm", type=int, help="precalibrated share of past passages in millionths per fresh arrival")
     run.add_argument("--output", type=Path, required=True)
@@ -71,9 +73,12 @@ def _parser() -> argparse.ArgumentParser:
     return parser
 
 
-def _day_counts(arm: str, protocol: Protocol, recent_days: int) -> dict:
+def _day_counts(arm: str, protocol: Protocol, recent_days: int, *, reservoir_size: int = 0) -> dict:
     """Count updates, generated passages and evaluations for a day of the given schedule."""
-    events_in_day = list(events(protocol, ARMS[arm], range, range, recent_days=recent_days))
+    events_in_day = list(events(
+        protocol, ARMS[arm], range, range, recent_days=recent_days,
+        reservoir_size=reservoir_size, replay_rng=Random(0),
+    ))
     counts = Counter("block" if event.block else event.kind for event in events_in_day)
     return {
         "arm": arm, "events": counts,
@@ -88,6 +93,11 @@ def _plan(arm: str, protocol: Protocol) -> None:
         counts = {"arm": arm, "fraction_of_previous_windows": 0.013734, "fresh_batches_per_day": protocol.arrivals,
                   "replay_batches_by_day": [sum(map(replay_batch_count, range(day * protocol.arrivals,
                       (day + 1) * protocol.arrivals))) for day in range(38)]}
+    elif ARMS[arm].stored_replay:
+        counts = {
+            "day_1": _day_counts(arm, protocol, 0),
+            "day_2_onward": _day_counts(arm, protocol, 0, reservoir_size=protocol.training_windows),
+        }
     elif ARMS[arm].schedule == "rolling":
         counts = {phase: _day_counts(arm, protocol, age)
                   for age, phase in enumerate(("day_1", "day_2", "day_3_onward"))}
@@ -142,7 +152,13 @@ def _run(args: argparse.Namespace) -> None:
             raise ValueError(f"The stream has no training corpus for {domain}")
         day = DaySpec(domain, "new", ((domain, protocol.windows),))
         stream_days = (day,)
-    stream = Stream(protocol, data, stream_days)
+    if args.dated_stream:
+        from .dated import DatedStream
+        if not colab or not args.data or args.first_day_domain:
+            raise ValueError("Dated runs require the Colab model, English references and full daily stream")
+        stream = DatedStream(args.dated_stream, protocol, data, family)
+    else:
+        stream = Stream(protocol, data, stream_days)
     days = len(stream.days) if args.days is None else args.days
     end = days if args.until_night is None else args.until_night
     if not 1 <= end <= days <= len(stream.days):
@@ -161,6 +177,8 @@ def _run(args: argparse.Namespace) -> None:
         raise ValueError("The PDF adapter profile requires OLMo 2")
     session = paired_session if paired else parallel_session
     with session(args.device) as parallel, run_lock(args.output, parallel):
+        if args.dated_stream and parallel.size != 1:
+            raise ValueError("Dated factual scoring uses one device per independent fit")
         path = args.output / "manifest.json"
         bf16 = parallel.device.type == "cuda" if args.precision is None else args.precision == "bf16"
         checkpoint_activations = args.checkpoint_activations or parallel.sharded or paired
@@ -240,7 +258,18 @@ def _run(args: argparse.Namespace) -> None:
         trainer = Trainer(learner, stream, args.output, options, archive=archive)
         if args.checkpoint_workspace:
             trainer.checkpoints = Checkpoints(args.checkpoint_workspace, parallel)
-        trainer.run(end, resume_existing=args.resume)
+        restore = args.resume
+        if restore and not (trainer.checkpoints.root / "latest.json").exists():
+            records_path = args.output / "records.json"
+            completed = json.loads(records_path.read_text())[-1]["night"] if records_path.exists() else 0
+            if not options.checkpoint_every:
+                raise FileNotFoundError("This run did not enable recovery checkpoints")
+            if completed >= options.checkpoint_every:
+                raise FileNotFoundError("A previously published recovery checkpoint is missing")
+            if parallel.primary:
+                print("No night has a published recovery checkpoint yet; replaying from the frozen base.", flush=True)
+            restore = False
+        trainer.run(end, resume_existing=restore)
 
 
 def main() -> None:

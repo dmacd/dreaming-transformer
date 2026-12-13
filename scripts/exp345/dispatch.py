@@ -1,0 +1,132 @@
+"""Dispatch independent study conditions onto distinct available L40S devices."""
+
+import fcntl
+import json
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+
+STUDY = Path("/data/dreaming-gpt2-exp345")
+METHODS = (
+    "finetune_free",
+    "finetune_nodream",
+    "day_whole_morning_evening_once",
+    "day_whole_ema_rolling",
+    "replay_stored",
+)
+
+
+def free_devices():
+    """Exclude GPUs occupied by this campaign, including during checkpoint I/O."""
+    names = subprocess.check_output(["docker", "ps", "-q", "--filter", "name=gpt345-"], text=True).split()
+    reserved = set()
+    if names:
+        for container in json.loads(subprocess.check_output(["docker", "inspect", *names])):
+            for req in container["HostConfig"].get("DeviceRequests") or []:
+                reserved.update(req.get("DeviceIDs") or [])
+    for file in (STUDY / "control").glob("gpu-*.pid"):
+        if Path("/proc", file.read_text().strip()).is_dir():
+            reserved.add(file.stem[4:])
+    info = Path("/proc/meminfo").read_text().splitlines()
+    if int(next(row.split()[1] for row in info if row.startswith("MemAvailable:"))) <= 2 * 1024**2:
+        return []
+    output = subprocess.check_output(
+        ["nvidia-smi", "--query-gpu=index,uuid,memory.free,utilization.gpu", "--format=csv,noheader,nounits"],
+        text=True,
+    )
+    devices = []
+    for row in output.splitlines():
+        index, uuid, free, usage = (x.strip() for x in row.split(","))
+        if index not in reserved and uuid not in reserved and int(free) >= 25_000 and int(usage) < 30:
+            devices.append(index)
+    return devices
+
+
+def dispatch(stage, release):
+    """Keep one trial per available card and record worker failures for recovery."""
+    stream = "core" if stage == "controls" else stage
+    arms = {"controls": ("replay_stored", "once_nodream"), "pilot": ("finetune_nodream",), "dated": METHODS}[
+        stage
+    ]
+    if stage == "dated":
+        gate = json.loads((STUDY / "results/pilot/gate.json").read_text())
+        if not gate["passed"] or not (STUDY / "results/pilot/projected-cost.json").is_file():
+            raise ValueError("The 180-day study requires a passing pilot and published cost projection")
+    if stage in ("pilot", "dated"):
+        receipt = STUDY / "inputs" / stage / "probe-audit.json"
+        while not receipt.is_file():
+            time.sleep(10)
+        if json.loads(receipt.read_text())["verified_answers"] != (560 if stage == "pilot" else 7200):
+            raise ValueError("Dated training requires the complete independently audited probe bank")
+    jobs = [
+        (arm, seed)
+        for seed in (0, 1)
+        for arm in arms
+        if not (STUDY / "runs" / stream / f"seed-{seed}" / arm / "complete.json").exists()
+    ]
+    total = len(jobs)
+    workers, failures = {}, []
+    start = time.monotonic()
+    while jobs or workers:
+        for proc, key in list(workers.items()):
+            code = proc.poll()
+            if code is not None:
+                if code:
+                    failures.append(key)
+                del workers[proc]
+        # A replacement dispatcher can join a campaign with completed and in-flight jobs.
+        ready = []
+        for arm, seed in list(jobs):
+            folder = STUDY / "runs" / stream / f"seed-{seed}" / arm
+            if (folder / "complete.json").exists():
+                jobs.remove((arm, seed))
+                continue
+            worker_lock = folder / ".worker.lock"
+            if worker_lock.exists():
+                with worker_lock.open("a") as current:
+                    try:
+                        fcntl.flock(current, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    except BlockingIOError:
+                        continue
+            ready.append((arm, seed))
+        with (STUDY / "control/gpu-launch.lock").open("a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            for gpu, (arm, seed) in zip(free_devices() if ready else (), ready):
+                jobs.remove((arm, seed))
+                with (STUDY / "control" / f"{stream}-{seed}-{arm}.log").open("a") as log:
+                    proc = subprocess.Popen(
+                        [
+                            "nice",
+                            "-n",
+                            "10",
+                            sys.executable,
+                            "-u",
+                            str(release / "scripts/experiment345_worker.py"),
+                            stream,
+                            arm,
+                            str(seed),
+                            gpu,
+                        ],
+                        stdout=log,
+                        stderr=subprocess.STDOUT,
+                    )
+                (STUDY / "control" / f"gpu-{gpu}.pid").write_text(str(proc.pid))
+                workers[proc] = (arm, seed)
+                print(f"Started {arm} seed {seed} on GPU {gpu}", flush=True)
+        done = total - len(jobs) - len(workers)
+        elapsed = time.monotonic() - start
+        print(
+            f"{stage} [{done}/{total}] {len(workers)} running, {len(jobs)} queued,"
+            f" ETA {round(elapsed / done * (total - done) / 60, 1) if done else 'pending'} min",
+            flush=True,
+        )
+        if jobs or workers:
+            time.sleep(20)
+    if failures:
+        raise RuntimeError(f"Failed {stage} workers: {failures}")
+
+
+if __name__ == "__main__":
+    dispatch(sys.argv[1], Path(sys.argv[2]).resolve())

@@ -3,6 +3,7 @@ from dataclasses import replace
 import io
 import json
 from pathlib import Path
+from random import Random
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
@@ -16,9 +17,11 @@ from dreaming_transformer.checkpoints import Checkpoints, write_json
 from dreaming_transformer.data import DOMAINS, Stream, fixture_stream
 from dreaming_transformer.dreams import score_pool, write_dreams
 from dreaming_transformer.evaluation import KLReference
+from dreaming_transformer.facts import FactBank, score_choices
 from dreaming_transformer.models import ModelFamily, load_learner
 from dreaming_transformer.parallel import Parallel
 from dreaming_transformer.randomness import DayRandomness, generator
+from dreaming_transformer.reservoir import WindowReservoir
 from dreaming_transformer.schedule import TINY
 from dreaming_transformer.snapshots import snapshot
 from dreaming_transformer.trainer import RunOptions, Trainer
@@ -31,16 +34,96 @@ EMA = "day_whole_ema_2day"
 
 
 class TrainingTests(unittest.TestCase):
+    def test_resume_before_first_published_checkpoint(self):
+        from dreaming_transformer.__main__ import _parser, _run
+
+        with TemporaryDirectory() as tmp, redirect_stdout(io.StringIO()):
+            root = Path(tmp)
+
+            def run(label, extra):
+                args = _parser().parse_args(
+                    [
+                        "run",
+                        "--arm",
+                        "once_nodream",
+                        "--device",
+                        "cpu",
+                        "--days",
+                        "2",
+                        "--checkpoint-every",
+                        "2",
+                        "--record-batches",
+                        "--output",
+                        str(root / label),
+                        *extra,
+                    ]
+                )
+                _run(args)
+
+            run("reference", [])
+            run("interrupted", ["--until-night", "1"])
+            self.assertFalse((root / "interrupted/checkpoints/latest.json").exists())
+            run("interrupted", ["--resume"])
+            for label in ("reference", "interrupted"):
+                self.assertTrue((root / label / "checkpoints/latest.json").is_file())
+            observed, expected = (
+                json.loads((root / label / "records.json").read_text())
+                for label in ("interrupted", "reference")
+            )
+            self.assertEqual(observed[-1]["eval"], expected[-1]["eval"])
+            for n in (1, 2):
+                trace = Path("batches") / f"night-{n:04d}.json"
+                self.assertEqual(
+                    (root / "interrupted" / trace).read_bytes(), (root / "reference" / trace).read_bytes()
+                )
+
+    def test_fact_likelihood_and_resume(self):
+        family = ModelFamily.create("tiny", None)
+        parallel = Parallel(torch.device("cpu"))
+
+        def learner():
+            return load_learner(family, parallel, bfloat16=False, initialization_seed=0)
+
+        examples = [[([2, 3, 4, 5 + i], 2) for i in range(4)], [([1, 4, 6 + i], 2) for i in range(4)]]
+        model = learner()
+        values = score_choices(model, examples)
+        for i, options in enumerate(examples):
+            for j, (tokens, cut) in enumerate(options):
+                ids = torch.tensor(tokens)
+                reference = model.network(ids[None, :-1]).logits[0, cut - 1 :].log_softmax(-1)
+                expected = reference.gather(-1, ids[cut:, None]).sum()
+                self.assertAlmostEqual(values[i, j].item(), expected.item(), places=5)
+        bank = FactBank.__new__(FactBank)
+        bank.questions = [{"id": "a", "gold": 0}, {"id": "b", "gold": 3}]
+        bank.encoded, bank.by_night, bank.period = examples, {1: [0], 2: [1]}, "test"
+        stream = fixture_stream(TINY, family.vocab)
+        stream.facts = bank
+        opts = RunOptions("finetune_nodream", 0, 3e-5, 8, 1, colab=True, record_batches=True)
+        with TemporaryDirectory() as tmp:
+            uninterrupted, resumed = (Path(tmp) / p for p in ("uninterrupted", "resumed"))
+            for p in (uninterrupted, resumed):
+                p.mkdir()
+            Trainer(learner(), stream, uninterrupted, opts).run(2, resume_existing=False)
+            Trainer(learner(), stream, resumed, opts).run(1, resume_existing=False)
+            Trainer(learner(), stream, resumed, opts).run(2, resume_existing=True)
+            for path in (
+                "facts/base-0000.jsonl.gz",
+                "facts/pre-0002.jsonl.gz",
+                "facts/night-0002.jsonl.gz",
+                "batches/night-0002.json",
+            ):
+                self.assertEqual((uninterrupted / path).read_bytes(), (resumed / path).read_bytes())
+
     @classmethod
     def setUpClass(cls):
         torch.set_num_threads(2)
 
-    def run_arm(self, root, name, arm, days, *, live=False, cadence=0, resume=False, batches=False):
+    def run_arm(self, root, name, arm, days, *, live=False, cadence=0, resume=False, batches=False, colab=False):
         path = root / name
         path.mkdir(exist_ok=True)
         family = ModelFamily.create("tiny", None)
         module = load_learner(family, Parallel(torch.device("cpu")), bfloat16=False, initialization_seed=0)
-        options = RunOptions(arm, 0, 3e-5, 8, cadence, live_fixed_targets=live, record_batches=batches)
+        options = RunOptions(arm, 0, 3e-5, 8, cadence, colab=colab, live_fixed_targets=live, record_batches=batches)
         trainer = Trainer(module, fixture_stream(TINY, family.vocab), path, options)
         with warnings.catch_warnings(), redirect_stdout(io.StringIO()):
             warnings.filterwarnings("ignore", message="torch.distributed is disabled")
@@ -76,6 +159,54 @@ class TrainingTests(unittest.TestCase):
             self.assertEqual(sorted(order), sorted(list(range(TINY.training_windows)) * 3))
             kinds = [kind for kind, _, _ in trace["updates"]]
             self.assertEqual(kinds, ["text", "dream"] * (3 * TINY.arrivals) + ["block_dream"] * TINY.block_steps)
+
+    def test_exp3_pairs_match_real_orders_and_recover(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            for arm, reference in (("replay_stored", "finetune_free"),
+                                   ("once_nodream", "day_whole_morning_evening_once")):
+                self.run_arm(root, reference, reference, 2, colab=True, batches=True)
+                rows = self.run_arm(root, arm, arm, 2, colab=True, batches=True, cadence=1)
+                self.run_arm(root, arm+"-resume", arm, 1, colab=True, batches=True, cadence=1)
+                resumed = self.run_arm(root, arm+"-resume", arm, 2, colab=True, batches=True, cadence=1, resume=True)
+                self.assertEqual(rows[-1]["eval"], resumed[-1]["eval"])
+                for night in (1, 2):
+                    trace = Path("batches") / f"night-{night:04d}.json"
+                    self.assertEqual((root/arm/trace).read_bytes(), (root/(arm+"-resume")/trace).read_bytes())
+                    observed, expected = (json.loads((root/name/trace).read_text()) for name in (arm, reference))
+                    self.assertEqual(observed["current_windows"], expected["current_windows"])
+                    self.assertEqual([u for u in observed["updates"] if u[0]=="text"],
+                                     [u for u in expected["updates"] if u[0]=="text"])
+                    if arm == "replay_stored":
+                        old = observed["reservoir_windows"]
+                        self.assertEqual(len(old), (night-1)*TINY.training_windows)
+                        self.assertTrue(set(map(tuple,old)).isdisjoint(map(tuple,observed["current_windows"])))
+                        self.assertEqual(rows[night]["replay_batches"], 0 if night==1 else 3*TINY.arrivals+TINY.block_steps)
+                        for kind, _, ids in observed["updates"]:
+                            if kind in ("replay","block_replay"):
+                                self.assertEqual(len(set(ids)),TINY.batch_size)
+                                self.assertTrue(all(0 <= i < len(old) for i in ids))
+
+    def test_reservoir_replacement_matches_algorithm_r(self):
+        stream = fixture_stream(TINY, 64)
+        store = WindowReservoir.empty(TINY.text_length+1, capacity=5)
+        oracle = []
+        seen = 0
+        for night in (1, 2, 3):
+            day = stream.day(night, generator(0, night, "split"))
+            store = store.admit(day, Random(night))
+            rng = Random(night)
+            for tokens in day.train.tolist():
+                seen += 1
+                if len(oracle) < 5:
+                    oracle.append(tokens)
+                else:
+                    slot = rng.randrange(seen)
+                    if slot < 5:
+                        oracle[slot] = tokens
+            self.assertEqual(store.tokens.tolist(), oracle)
+            self.assertEqual(store.seen, seen)
+            store = WindowReservoir.restore(store.checkpoint(), TINY.text_length+1)
 
     def test_uniform_replay_resumes_with_the_same_old_passages_and_optimizer(self):
         family = ModelFamily.create("tiny", None)
@@ -268,3 +399,26 @@ class TrainingTests(unittest.TestCase):
                     trainer.run(3, resume_existing=False)
             published = json.loads((root / "records.json").read_text())
             self.assertEqual([row["night"] for row in published], [0, 1, 2])
+
+    def test_reservoir_alert_checks_the_current_population_before_updating(self):
+        with TemporaryDirectory() as folder:
+            family = ModelFamily.create("tiny", None)
+            learner = load_learner(
+                family, Parallel(torch.device("cpu")), bfloat16=False, initialization_seed=0
+            )
+            stream = fixture_stream(TINY, family.vocab)
+            trainer = Trainer(learner, stream, Path(folder), RunOptions("replay_stored", 0, 3e-5, 8, 1))
+            day = stream.day(1, torch.Generator().manual_seed(0))
+            trainer.reservoir = trainer.reservoir.admit(day, Random(0))
+            trainer.loss_history["replay"] = [0.2, 1]
+            with patch("dreaming_transformer.trainer.cross_entropy", return_value=0.8) as evaluate:
+                trainer._check_loss(1.25, "replay", 2)
+                evaluate.assert_called_once_with(learner, trainer.reservoir.tokens, TINY.batch_size)
+                with self.assertRaises(FloatingPointError):
+                    trainer._check_loss(3.0, "replay", 2)
+                with self.assertRaises(FloatingPointError):
+                    trainer._check_loss(float("nan"), "replay", 2)
+            audits = [
+                json.loads(s) for s in (Path(folder) / "stability-checks.jsonl").read_text().splitlines()
+            ]
+            self.assertEqual([r["confirmed_stable"] for r in audits], [True, False])

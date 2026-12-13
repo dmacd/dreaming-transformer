@@ -65,6 +65,7 @@ class Arm:
     schedule: Literal["night", "bunched", "once", "spread", "rolling", "uniform_replay"]
     anchor: Literal["none", "fixed", "ema"]
     adapter_rank: int = 0
+    stored_replay: bool = False
 
 
 LORA_RANKS = (8, 16, 32, 64)
@@ -81,6 +82,8 @@ ARMS = {
     **{name: Arm("night", anchor, rank) for rank in LORA_RANKS
        for name, anchor in zip(lora_arm_names(rank), ("fixed", "none"), strict=True)},
     "uniform_replay": Arm("uniform_replay", "none"),
+    "replay_stored": Arm("night", "none", stored_replay=True),
+    "once_nodream": Arm("once", "none"),
     "finetune_nodream": Arm("night", "none"),
     "finetune_free": Arm("night", "fixed"),
     "day_whole_morning_evening_dawn": Arm("bunched", "fixed"),
@@ -159,7 +162,7 @@ def _updates(arm: Arm, stretch: int, windows: tuple[int, ...]) -> Iterator[Event
 
 def events(protocol: Protocol, arm: Arm, text_order: Order, evening_order: Order, *,
            recent_days: int = 0, prior_arrivals: int = 0, replay_rng: Random | None = None,
-           replay_ppm: int = EXPERIMENT1_REPLAY_PPM) -> Iterator[Event]:
+           replay_ppm: int = EXPERIMENT1_REPLAY_PPM, reservoir_size: int = 0) -> Iterator[Event]:
     """Plan one day. Rolling indices address today, yesterday, then the preceding day."""
     rolling = arm.schedule == "rolling"
     if recent_days not in (0, 1, 2) or (recent_days and not rolling):
@@ -179,14 +182,22 @@ def events(protocol: Protocol, arm: Arm, text_order: Order, evening_order: Order
             yield Event("text", prior, tuple(range(boundary, boundary + batch)))
         return
     if arm.schedule == "night":
+        if reservoir_size and (not arm.stored_replay or replay_rng is None or reservoir_size < protocol.batch_size):
+            raise ValueError("Stored replay needs a sampleable reservoir from earlier days")
         if arm.anchor == "fixed":
             yield Event("pool", count=protocol.dreams)
         yield Event("probe", mark="0")
         for windows in _passes(protocol, 3, text_order):
             yield from _updates(arm, 0, windows)
+            if reservoir_size:
+                yield Event("replay", windows=tuple(replay_rng.sample(range(reservoir_size), protocol.batch_size)))
         if arm.anchor == "fixed":
             for _ in range(protocol.block_steps):
                 yield Event("dream", block=True)
+        if reservoir_size:
+            for _ in range(protocol.block_steps):
+                yield Event("replay", block=True,
+                            windows=tuple(replay_rng.sample(range(reservoir_size), protocol.batch_size)))
         return
 
     once = arm.schedule == "once"
@@ -222,7 +233,8 @@ def events(protocol: Protocol, arm: Arm, text_order: Order, evening_order: Order
         if once:
             for windows in _passes(protocol, 2, evening_order):
                 yield from _updates(arm, index, windows)
-        for _ in range(blocks[index]):
-            yield Event("dream", index, block=True)
+        if arm.anchor != "none":
+            for _ in range(blocks[index]):
+                yield Event("dream", index, block=True)
     yield Event("probe", mark="1")
 

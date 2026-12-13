@@ -1,0 +1,150 @@
+"""Run an isolated, resumable GPT-2 job on one cluster GPU and account for its time."""
+
+import argparse
+import datetime
+import fcntl
+import json
+import os
+from pathlib import Path
+import subprocess
+import time
+
+
+STUDY = Path("/data/dreaming-gpt2-exp345")
+PHASE0 = Path.home() / "dreaming-transformer-phase0"
+REVISION = "6dcaa7a952f72f9298047fd5137cd6e4f05f41da"
+CORE = (
+    "finetune_free",
+    "finetune_nodream",
+    "day_whole_morning_evening_dawn",
+    "day_whole_morning_evening_once",
+    "day_whole_ema_2day",
+)
+
+
+def run(arm, seed, gpu, stream):
+    """Launch or resume exactly one named condition with its frozen release and image."""
+    release = Path(__file__).resolve().parents[1]
+    folder = STUDY / "runs" / stream / f"seed-{seed}" / arm
+    folder.mkdir(parents=True, exist_ok=True)
+    base_data = PHASE0 / "data/gpt2-medium-colab-rebuilt"
+    days = {"core": 38, "pilot": 14, "dated": 180}[stream]
+    with (folder / ".worker.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if (folder / "complete.json").is_file():
+            return
+        image = subprocess.check_output(
+            ["docker", "image", "inspect", "--format={{.Id}}", "dreaming-transformer:phase0-verified"],
+            text=True,
+        ).strip()
+        cmd = [
+            "docker",
+            "run",
+            "--rm",
+            "--network=none",
+            "--gpus",
+            f"device={gpu}",
+            "--cpus=4",
+            "--cpu-shares=256",
+            "--memory=28g",
+            "--shm-size=2g",
+            "--user",
+            f"{os.getuid()}:{os.getgid()}",
+            "--name",
+            f"gpt345-{stream}-{seed}-{arm}",
+            "-e",
+            "PYTHONPATH=/work/src",
+            "-e",
+            "HF_HOME=/cache",
+            "-e",
+            "HF_HUB_OFFLINE=1",
+            "-e",
+            "OMP_NUM_THREADS=4",
+            "-e",
+            f"DREAMING_IMAGE_ID={image}",
+            "-v",
+            f"{release}:/work:ro",
+            "-v",
+            f"{PHASE0}/cache:/cache:ro",
+            "-v",
+            f"{base_data}:/data:ro",
+            "-v",
+            f"{folder}:/result",
+        ]
+        if stream != "core":
+            cmd.extend(["-v", f"{STUDY}/inputs/{stream}:/dated:ro"])
+        cmd.extend(
+            [
+                image,
+                "nice",
+                "-n",
+                "10",
+                "python",
+                "-u",
+                "-m",
+                "dreaming_transformer",
+                "run",
+                "--model",
+                "openai-community/gpt2-medium",
+                "--revision",
+                REVISION,
+                "--profile",
+                "colab",
+                "--device",
+                "cuda",
+                "--data",
+                "/data",
+                "--lr",
+                "3e-5",
+                "--seed",
+                str(seed),
+                "--arm",
+                arm,
+                "--days",
+                str(days),
+                "--record-batches",
+                "--output",
+                "/result",
+                "--checkpoint-every",
+                "2",
+            ]
+        )
+        if stream == "core" and seed == 0 and arm in CORE:
+            nights = ([0] if arm == "finetune_free" else []) + [12, 26, 38]
+            cmd.extend(["--snapshot-nights", *map(str, nights)])
+        if stream != "core":
+            cmd.extend(["--dated-stream", "/dated"])
+        if stream == "dated":
+            cmd.extend(["--snapshot-nights", *map(str, range(30, 181, 30))])
+        if (folder / "manifest.json").exists():
+            cmd.append("--resume")
+        start = time.monotonic()
+        receipt = {
+            "started_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            "gpu": gpu,
+            "image": image,
+            "release": str(release),
+            "command": cmd,
+        }
+        with (folder / "worker.log").open("a") as log:
+            result = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT)
+        receipt.update(seconds=time.monotonic() - start, exit_code=result.returncode)
+        with (folder / "attempts.jsonl").open("a") as out:
+            print(json.dumps(receipt), file=out)
+        result.check_returncode()
+        records = json.loads((folder / "records.json").read_text())
+        if [r["night"] for r in records] != list(range(days + 1)):
+            raise ValueError(f"Incomplete nightly records in {folder}")
+        tmp = folder / ".complete.tmp"
+        tmp.write_text(json.dumps({"days": days, "arm": arm, "seed": seed}, indent=2) + "\n")
+        tmp.replace(folder / "complete.json")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("stream", choices=("core", "pilot", "dated"))
+    parser.add_argument("arm")
+    parser.add_argument("seed", type=int, choices=(0, 1))
+    parser.add_argument("gpu")
+    args = parser.parse_args()
+    run(args.arm, args.seed, args.gpu, args.stream)

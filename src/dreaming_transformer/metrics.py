@@ -25,7 +25,8 @@ def summarize(records: list[dict]) -> dict:
         "dutch_lost": end["dutch"] - learned["dutch"], "french_lost": end["french"] - learned["french"],
         "drift": records[-1]["drift"], "kl_bed": mean(row["kl_bed"]["0"] for row in records[1:]),
         "taught": taught,
-        "optimizer_steps": mean(row["text_batches"] + row["dream_batches"] + row["rem_batches"] for row in records[1:]),
+        "optimizer_steps": mean(row["text_batches"] + row["dream_batches"] + row["rem_batches"]
+                                + row.get("replay_batches", 0) for row in records[1:]),
         "seconds_per_day": mean(row.get("seconds_total", row["seconds"]) for row in records[1:]),
         "peak_memory_gb": max(row["peak_mem_gb"] for row in records[1:]),
     }

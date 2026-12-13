@@ -4,8 +4,10 @@ from collections import Counter, defaultdict
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 from itertools import chain
+import json
 import math
 from pathlib import Path
+from random import Random
 from time import perf_counter
 
 import torch
@@ -13,7 +15,7 @@ from torch import Tensor
 import torch.distributed as dist
 
 from .checkpoints import Checkpoints, write_json
-from .data import DOMAINS, Day, Stream, tensor_sha256
+from .data import Day, Stream, tensor_sha256
 from .dreams import DreamPool, cache_distance, fp16_writer_for, live_targets, score_pool, write_dreams
 from .evaluation import DreamClassifier, KLReference, cross_entropy
 from .lora import bedtime_snapshot, install_adapter
@@ -21,6 +23,7 @@ from .models import CausalModel, FrozenTeacher, writer_for
 from .objectives import Targets, dream_cross_entropy, text_cross_entropy
 from .parallel import PairedParallel
 from .randomness import DayRandomness, generator
+from .reservoir import WindowReservoir
 from .schedule import ARMS, Event, events, replay_batch_count
 from .snapshots import snapshot
 from .uniform_replay import ReplayArchive
@@ -107,6 +110,7 @@ class Trainer:
         if (self.arm.schedule == "uniform_replay") != (archive is not None):
             raise ValueError("The replay trainer needs the verified reference archive")
         self.archive = archive
+        self.reservoir = WindowReservoir.empty(self.protocol.text_length + 1) if self.arm.stored_replay else None
         self.recent_days: tuple[RetainedDay, ...] = ()
         self.output = output
         if self.protocol.batch_size % self.parallel.size or self.protocol.held_dreams % self.parallel.size:
@@ -126,7 +130,7 @@ class Trainer:
         self.ema = FrozenTeacher(learner, tau=options.ema_tau) if self.arm.anchor == "ema" else None
         self.checkpoints = Checkpoints(output, self.parallel)
         self.loss_history = {"text": [0.0, 0], "dream": [0.0, 0]}
-        if self.archive is not None:
+        if self.archive is not None or self.arm.stored_replay:
             self.loss_history["replay"] = [0.0, 0]
         self.ref_dtype = torch.float32 if options.colab else torch.float16
         self.local_batch = self.protocol.batch_size // self.parallel.size
@@ -207,6 +211,13 @@ class Trainer:
     def _evaluate(self) -> dict:
         return {name: {"ce": self._ce(name)} for name in self.stream.data.evaluation}
 
+    def _dated_holdout(self, night: int) -> dict:
+        """Measure the date's real held-out passages separately for every available source."""
+        return {
+            name: {"ce": cross_entropy(self.learner, windows, self.protocol.batch_size), "windows": len(windows)}
+            for name, windows in self.stream.daily_holdouts[night - 1].items()
+        }
+
     def _draw(
         self, writer: CausalModel, event: Event, rng: DayRandomness, record: DayRecord,
     ) -> tuple[Tensor, Tensor]:
@@ -272,8 +283,39 @@ class Trainer:
 
     def _check_loss(self, mean: float, kind: str, night: int) -> None:
         previous_sum, previous_count = self.loss_history[kind]
-        if not math.isfinite(mean) or (previous_count and mean > 3 * previous_sum / previous_count):
+        if not math.isfinite(mean):
             raise FloatingPointError(f"Night {night} {kind} loss {mean} violates the stability check")
+        if not previous_count or mean <= 3 * previous_sum / previous_count:
+            return
+        if kind == "replay" and self.reservoir is not None:
+            # A single early draw can be an unrepresentative estimate of the fixed
+            # pool. Check against its exact mean at the same weights before updating.
+            start = perf_counter()
+            pool = self.reservoir.tokens
+            population = cross_entropy(self.learner, pool, self.protocol.batch_size)
+            passes = math.isfinite(population) and mean <= 3 * population
+            if self.parallel.primary:
+                with (self.output / "stability-checks.jsonl").open("a") as file:
+                    print(
+                        json.dumps(
+                            {
+                                "night": night,
+                                "batch_loss": mean,
+                                "prior_batches": previous_count,
+                                "prior_mean": previous_sum / previous_count,
+                                "reservoir_windows": len(pool),
+                                "population_mean": population if math.isfinite(population) else None,
+                                "confirmed_stable": passes,
+                                "seconds": perf_counter() - start,
+                            }
+                        ),
+                        file=file,
+                    )
+            if passes:
+                batch_equivalents = len(pool) / self.protocol.batch_size
+                self.loss_history[kind] = [population * batch_equivalents, batch_equivalents]
+                return
+        raise FloatingPointError(f"Night {night} {kind} loss {mean} violates the stability check")
 
     def _apply_gradients(self, mean: float, kind: str) -> tuple[float, float]:
         gradient = self.parallel.clip_gradients(self.params, 1.0)
@@ -302,13 +344,14 @@ class Trainer:
     ) -> tuple[float, float]:
         if event.kind in ("text", "replay"):
             if self.options.record_batches and self.parallel.primary:
-                record.batches.append([event.kind, None, list(event.windows)])
+                record.batches.append(["block_replay" if event.block else event.kind, None, list(event.windows)])
             if event.kind == "replay":
-                training_tokens = training_tokens[:event.stretch * self.protocol.batch_size]
+                training_tokens = (self.reservoir.tokens if self.reservoir is not None
+                                   else training_tokens[:event.stretch * self.protocol.batch_size])
             rows = self.parallel.local(torch.tensor(event.windows))
             batch = training_tokens[rows].to(self.parallel.device)
-            if self.arm.adapter_rank and self.arm.anchor == "none":
-                # Colab shuffles the next real pass with the same RNG used for dream minibatches.
+            if event.kind == "text" and ((self.arm.adapter_rank and self.arm.anchor == "none") or self.arm.stored_replay):
+                # The nightly dreamer consumes this draw before shuffling the next real pass.
                 torch.randperm(self.protocol.dreams, generator=rng.text)
             return self._optimize_batch(batch, None, event.kind, night)
         pool = record.pools[event.stretch]
@@ -338,6 +381,10 @@ class Trainer:
             expected_replay = sum(replay_batch_count(n, self.archive.ppm) for n in range((night - 1) * text, night * text))
             if record.steps["replay"] != expected_replay:
                 raise RuntimeError(f"Expected {expected_replay} replay updates on day {night}")
+        if self.reservoir is not None:
+            expected_replay = text + cfg.block_steps if self.reservoir.seen else 0
+            if record.steps["replay"] != expected_replay:
+                raise RuntimeError(f"Expected {expected_replay} stored-replay updates on day {night}")
         actual = (record.steps["text"], record.steps["dream"], record.steps["rem"], sum(record.pool_sizes.values()))
         expected = (text, 0, 0, 0) if self.arm.anchor == "none" else (text, text, cfg.block_steps, cfg.dreams)
         if actual != expected or record.held is None:
@@ -366,6 +413,8 @@ class Trainer:
                 lambda length: torch.randperm(length, generator=rng.text).tolist(),
                 lambda length: torch.randperm(length, generator=rng.shuffle).tolist(),
                 recent_days=len(self.recent_days),
+                reservoir_size=len(self.reservoir.rows) if self.reservoir is not None else 0,
+                replay_rng=Random(f"{self.options.seed}/{night}/draw") if self.reservoir is not None else None,
             )
         record = DayRecord()
         teacher = self.ema.model if self.ema is not None else None
@@ -411,7 +460,7 @@ class Trainer:
                         "changed_indices": changed_indices, "max_probability_difference": max_error,
                     })
                 check_targets = False
-            key = "rem" if event.block else event.kind
+            key = "rem" if event.block and event.kind == "dream" else event.kind
             record.steps[key] += 1
             if event.block:
                 record.blocks[event.stretch] += 1
@@ -428,6 +477,11 @@ class Trainer:
             kl_bed = record.held.compare(self.learner, self.local_batch)
             drift = base.compare(self.learner, self.drift_batch)
         result = self._record(night, day, record, evaluation, kl_bed, drift, perf_counter() - start)
+        if self.reservoir is not None:
+            self.reservoir = self.reservoir.admit(day, Random(f"{self.options.seed}/{night}/admit"))
+            result["reservoir"] = {"seen": self.reservoir.seen, "windows": len(self.reservoir.rows),
+                                   "bytes": sum(t.numel() * t.element_size() for t in
+                                                (self.reservoir.tokens, self.reservoir.sources, self.reservoir.rows))}
         if self.arm.schedule == "rolling":
             current = RetainedDay(night, day.train, day.train_sources, day.source_rows)
             self.recent_days = (current, *self.recent_days[:1])
@@ -452,14 +506,17 @@ class Trainer:
             history = {}
             if self.archive is not None:
                 history["window_indexing"] = "zero-based positions in all current_windows concatenated in day order"
+            if self.reservoir is not None:
+                history["reservoir_windows"] = [[self.stream.source_names[s], r] for s, r in
+                                                zip(self.reservoir.sources.tolist(), self.reservoir.rows.tolist(), strict=True)]
             if self.arm.schedule == "rolling":
                 history["revisit_days"] = [
-                    {"night": d.night, "windows": [[DOMAINS[source], row] for source, row in
+                    {"night": d.night, "windows": [[self.stream.source_names[source], row] for source, row in
                                                     zip(d.sources.tolist(), d.rows.tolist(), strict=True)]}
                     for d in self.recent_days]
             write_json(directory / f"night-{night:04d}.json", {
                 "night": night, "columns": ["update_type", "dream_pool", "window_ids"],
-                "current_windows": [[DOMAINS[source], row] for source, row in
+                "current_windows": [[self.stream.source_names[source], row] for source, row in
                                     zip(day.train_sources.tolist(), day.source_rows.tolist(), strict=True)],
                 **history, "pool_sha256": record.pool_hashes, "updates": record.batches,
             })
@@ -475,7 +532,7 @@ class Trainer:
                 **{name: timing[name] for name in keys if name != "t_eval"},
             },
             "text_batches": counts["text"], "dream_batches": counts["dream"], "rem_batches": counts["rem"],
-            **({"replay_batches": counts["replay"]} if self.archive is not None else {}),
+            **({"replay_batches": counts["replay"]} if self.archive is not None or self.arm.stored_replay else {}),
             "dream_stats": record.dream_stats, "dream_kinds": record.dream_kinds,
             "dream_hashes": record.pool_hashes, "held_hash": record.held_hash,
             "seconds": timing["seconds"] - timing["t_eval"],
@@ -498,6 +555,11 @@ class Trainer:
         base, classifier = self.prepare_baseline()
         ema = self.ema.model.network if self.ema is not None else None
         records = [{"night": 0, "domain": None, "kind": None, "K": 1, "eval": self._evaluate(), "drift": 0.0}]
+        facts = self.stream.facts
+        if facts is not None and not resume_existing:
+            records[0]["fact_base"] = facts.score(self.learner, self.output, "base", 0)
+            if facts.period == "pilot" and self.options.seed == 0:
+                facts.time_scorer(self.learner, self.output)
         if resume_existing:
             metadata = self.checkpoints.restore(self.checkpoint_model, self.optimizer, ema)
             if metadata.get("output", str(self.output)) != str(self.output):
@@ -506,6 +568,8 @@ class Trainer:
             self.loss_history = metadata["loss_history"]
             if self.arm.schedule == "rolling":
                 self.recent_days = tuple(RetainedDay.restore(d) for d in metadata["recent_days"])
+            if self.reservoir is not None:
+                self.reservoir = WindowReservoir.restore(metadata["reservoir"], self.protocol.text_length + 1)
         elif 0 in self.options.snapshot_nights:
             snapshot(self.learner, self.output / "snapshots", 0)
         if self.parallel.primary:
@@ -519,7 +583,20 @@ class Trainer:
                     # Text loss changes scale when the stream changes domain.
                     if records[-1]["domain"] != self.stream.days[night - 1].domain:
                         self.loss_history["text"] = [0.0, 0]
+                    # Yesterday's arrivals change the replay population, sometimes adding
+                    # an entirely new language. Compare losses within one fixed reservoir.
+                    if self.reservoir is not None:
+                        self.loss_history["replay"] = [0.0, 0]
+                    if facts is not None:
+                        pre = facts.score(self.learner, self.output, "pre", night)
+                    if self.stream.daily_holdouts:
+                        pre_holdout = self._dated_holdout(night)
                     record = self.run_day(night, base, classifier, steps, samples)
+                    if self.stream.daily_holdouts:
+                        record["date_holdout"] = {"pre": pre_holdout, "post": self._dated_holdout(night)}
+                    if facts is not None:
+                        record["fact_pre"] = pre
+                        record["fact_night"] = facts.score(self.learner, self.output, "night", night)
                     records.append(record)
                     if night in self.options.snapshot_nights:
                         snapshot(self.learner, self.output / "snapshots", night)
@@ -527,6 +604,8 @@ class Trainer:
                         metadata = {"records": records, "loss_history": self.loss_history, "output": str(self.output)}
                         if self.arm.schedule == "rolling":
                             metadata["recent_days"] = [d.checkpoint() for d in self.recent_days]
+                        if self.reservoir is not None:
+                            metadata["reservoir"] = self.reservoir.checkpoint()
                         self.checkpoints.save(
                             self.checkpoint_model, self.optimizer, ema,
                             metadata,
