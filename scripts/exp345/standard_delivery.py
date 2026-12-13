@@ -41,6 +41,9 @@ def verify(study, original):
     tasks["humaneval-grades"] = tasks["humaneval"]
     selection = json.loads((study / "selection.json").read_text())
     trials = {r["records_sha256"]: r for r in selection["trials"]}
+    earlier_replay = json.loads((original.parent / "experiment1-355m/results.json").read_text())
+    with (study / "core-runs.csv").open() as file:
+        short_arrivals = {int(r["seed"]): r["arrivals_sha256"] for r in csv.DictReader(file)}
     observed_scores = {}
     receipt = {}
     for group, runs, nights in (("pilot", 8, 14), ("restart", 1, 3), ("core", 2, 38),
@@ -58,6 +61,7 @@ def verify(study, original):
             if path.stat().st_size != entry["bytes"] or file_digest(path) != entry["sha256"]:
                 raise ValueError(f"Archive checksum or size mismatch: {path}")
             seen, members, caps = set(), set(), set()
+            arrivals = {}
             with tarfile.open(path, "r|gz") as archive:
                 for member in archive:
                     if not member.isfile():
@@ -74,6 +78,10 @@ def verify(study, original):
                         if source_scores != trial["sources"] or score != trial["score"]:
                             raise ValueError(f"Pilot decision differs from {member.name}")
                         observed_scores[trial["ppm"], trial["seed"]] = score
+                    elif group == "core" and name.parent.name == "batches" and name.name.startswith("night-"):
+                        n = int(name.stem.split("-")[1])
+                        windows = json.load(archive.extractfile(member))["current_windows"]
+                        arrivals[n] = json.dumps(windows, separators=(",", ":")).encode() + b"\n"
                     elif name.parent.name == "facts" and name.name.endswith(".jsonl.gz"):
                         phase, n = name.name.split(".")[0].split("-")
                         key = phase, int(n)
@@ -91,6 +99,11 @@ def verify(study, original):
                         totals["isolated_grades" if task == "humaneval-grades" else "benchmark_scores"] += len(ids)
             if seen != set(expected) or len(members) != entry["files"]:
                 raise ValueError(f"Incomplete native output: {path}")
+            if group == "core":
+                seed = int(path.name.split("-")[1])
+                digest = sha256(b"".join(arrivals[n] for n in range(1, nights + 1))).hexdigest()
+                if digest != short_arrivals[seed] or (seed == 0 and digest != earlier_replay["archive_sha256"]):
+                    raise ValueError(f"Incoming passages differ from the archived replay comparisons: {path}")
             if group == "capabilities" and caps != {(n, t) for n in range(30, 181, 30) for t in tasks}:
                 raise ValueError(f"Incomplete capability milestones: {path}")
         receipt[group] = {"archives": runs, **totals, "max_factual_logp_error": maximum}
@@ -101,6 +114,7 @@ def verify(study, original):
     if best != selection["fraction_ppm"]:
         raise ValueError("The published fraction differs from the eight native validation scores")
     receipt["pilot"]["verified_fraction_ppm"] = best
+    receipt["core"]["experiment1_seed_0_arrivals_sha256"] = short_arrivals[0]
     for group in ("core", "dated"):
         with (study / f"{group}-weights.csv").open() as file:
             rows = list(csv.DictReader(file))

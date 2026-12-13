@@ -8,6 +8,8 @@ The 14-day acquisition pilot passed its registered criterion. Trained gain was 3
 
 The 16 capability checkpoints produced 499,296 scored items. At night 38 the nightly dreamer changed HellaSwag by −1.28 percentage points [−1.84, −0.73] and ordinary training by +1.33 [+0.69, +1.97] from base. The nightly dreamer passed two HumanEval problems, up from zero, and scored 275/500 on labeled PubMedQA at both checkpoints. [All checkpoint changes and 95% intervals](core-capabilities.csv) · [Context coverage](context-coverage.csv) · [Reload checks](core-reload-validation.csv) · [Per-item evidence](evidence/capabilities-core/archives.json)
 
+The standard replay follow-up uses both frozen streams and seeds. It mixes 16 fresh passages with a sample of 0.2% of previously arrived training passages in each update after the first. Both seeds selected that fraction on a separate December pilot. [Batch-mixed replay controls](../standard-replay-355m/README.md)
+
 ## What the 180-day learners retained
 
 All ten fits finished. The first three columns below measure how much correct-answer log probability increased from immediately before each lesson, subtracting the change on questions from date- and source-matched held-out documents. Positive values favor trained facts. Age 90 covers the first 90 lessons. The final night includes all 180 lessons at ages 0–179. The last column compares final predictions on trained facts directly with the shared pretrained model. Values are nats, shown as seed 0 / seed 1. [Per-date and age measurements](dated-by-exposure-day.csv) · [Paired estimates and 95% intervals](dated-paired-factual-effects.csv) · [Per-seed likelihood and accuracy curves](dated-summary.json)

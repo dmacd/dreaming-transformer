@@ -21,6 +21,18 @@ Both seeds selected **0.2%**. The source means used 259 Rust, 129 VOA and 60 abs
 
 The independent audit reproduced all 4,256 optimizer batches across the eight pilot fits. A separate process exited after night 2 at seed 1 and reloaded its optimizer and reconstructed archive. On night 3 it reproduced all 38 losses and gradient norms, all nine evaluation-bank losses and all 160 factual scores. [Pilot samples, tokens and time](pilot-runs.csv) · [Pilot evidence archives](evidence/pilot/archives.json) · [Recovery comparison](restart.json)
 
+## 38-day results
+
+Standard replay and nightly dreaming ended within 0.004 nats/token of one another at each seed on the same five held-out subject banks. Dutch stopped arriving after night 20. Over the next 18 nights standard replay improved on unseen Dutch by another 0.109 and 0.108 nats, while nightly dreaming lost 0.204 and 0.182 nats. Standard replay learned less during the first teaching phase and produced somewhat more general-English drift. Paired entries below give seeds 0 and 1. [Daily losses](core-losses.csv) · [Per-subject losses](core-subjects.csv) · [Archived comparison schedules](../experiment345-355m/conditions.csv)
+
+| Schedule | First-phase gain ↑ | Day-38 loss ↓ | Dutch loss change, nights 20–38 ↓ | WikiText loss change ↓ |
+|---|---:|---:|---:|---:|
+| Standard replay | 0.688 / 0.705 | 2.8998 / 2.9029 | −0.109 / −0.108 | +0.125 / +0.118 |
+| Nightly dreaming | 0.799 / 0.774 | 2.9033 / 2.9009 | +0.204 / +0.182 | +0.095 / +0.089 |
+| Earlier 4,096-passage reservoir | 2.221 / 2.187 | 5.4959 / 5.5012 | +2.784 / +2.810 | +2.993 / +3.140 |
+
+Each standard fit took 0.319 L40S GPU-hours. It used 1,444 optimizer steps, 23,104 fresh passages and 34,057 historical passages, with 14,633,216 target tokens processed. The final update contained 16 fresh and 47 historical passages. Each seed used 4,087 physical batches. The first contained the initial arrival, and the other 4,086 contained both fresh and historical passages. At seed 0 the earlier time-matched uniform replay and Replay on Demand scored 4.1114 and 3.1285 on the same incoming passage order. [Training counts and costs](core-runs.csv) · [Mixed batches by night](core-batches.csv) · [Native histories](evidence/core/archives.json) · [Earlier replay results](../experiment1-355m/results.json)
+
 ## Reproducing the study
 
 The training release is `244fe04`. The campaign script runs the eight trials, checks a real optimizer restart, locks the fraction, launches two 38-day and two 180-day controls and evaluates the twelve 30-night milestones. All fits use the project’s pinned GPT-2 medium checkpoint `6dcaa7a952f72f9298047fd5137cd6e4f05f41da`, the Colab profile, and learning rate `3e-5`. Frozen streams, factual questions, benchmark prompts and earlier comparison runs are shared with Experiments 3–5. The short stream at seed 0 also supplies the comparison with the earlier time-matched uniform replay and Replay on Demand. Both used the same incoming passages. [Original evidence and manifests](../experiment345-355m/README.md) · [Earlier replay study](../experiment1-355m/report.pdf)
