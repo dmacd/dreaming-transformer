@@ -3,8 +3,10 @@
 from collections import Counter, defaultdict
 import csv
 import gzip
+from hashlib import sha256
 import json
 from pathlib import Path
+from statistics import mean
 import sys
 import tarfile
 
@@ -37,6 +39,9 @@ def verify(study, original):
             if task in ("hellaswag", "humaneval", "pubmedqa"):
                 tasks[task] = {r["id"] for r in scores(archive, member)}
     tasks["humaneval-grades"] = tasks["humaneval"]
+    selection = json.loads((study / "selection.json").read_text())
+    trials = {r["records_sha256"]: r for r in selection["trials"]}
+    observed_scores = {}
     receipt = {}
     for group, runs, nights in (("pilot", 8, 14), ("restart", 1, 3), ("core", 2, 38),
                                ("dated", 2, 180), ("capabilities", 2, 180)):
@@ -61,7 +66,15 @@ def verify(study, original):
                         raise ValueError(f"Repeated member: {member.name}")
                     members.add(member.name)
                     name = Path(member.name)
-                    if name.parent.name == "facts" and name.name.endswith(".jsonl.gz"):
+                    if group == "pilot" and name.name == "records.json":
+                        raw = archive.extractfile(member).read()
+                        trial = trials[sha256(raw).hexdigest()]
+                        source_scores = json.loads(raw)[-1]["all_dates_holdout"]
+                        score = mean(r["ce"] for r in source_scores.values())
+                        if source_scores != trial["sources"] or score != trial["score"]:
+                            raise ValueError(f"Pilot decision differs from {member.name}")
+                        observed_scores[trial["ppm"], trial["seed"]] = score
+                    elif name.parent.name == "facts" and name.name.endswith(".jsonl.gz"):
                         phase, n = name.name.split(".")[0].split("-")
                         key = phase, int(n)
                         count, error = check_factual_scores(archive, member, gold, expected[key])
@@ -81,6 +94,13 @@ def verify(study, original):
             if group == "capabilities" and caps != {(n, t) for n in range(30, 181, 30) for t in tasks}:
                 raise ValueError(f"Incomplete capability milestones: {path}")
         receipt[group] = {"archives": runs, **totals, "max_factual_logp_error": maximum}
+    fractions = (125, 500, 2000, 8000)
+    if set(observed_scores) != {(f, s) for f in fractions for s in (0, 1)}:
+        raise ValueError("Incomplete fraction selection")
+    best = min(fractions, key=lambda f: (mean(observed_scores[f, s] for s in (0, 1)), f))
+    if best != selection["fraction_ppm"]:
+        raise ValueError("The published fraction differs from the eight native validation scores")
+    receipt["pilot"]["verified_fraction_ppm"] = best
     for group in ("core", "dated"):
         with (study / f"{group}-weights.csv").open() as file:
             rows = list(csv.DictReader(file))

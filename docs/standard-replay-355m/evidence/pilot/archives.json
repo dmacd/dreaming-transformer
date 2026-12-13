@@ -1,0 +1,50 @@
+[
+  {
+    "archive": "seed-0-standard_replay-125ppm.tar.gz",
+    "files": 51,
+    "bytes": 438755,
+    "sha256": "92a67481293b2f6b3e0d87208198648ab3998bf86c5bf03e66582a397c44c4c3"
+  },
+  {
+    "archive": "seed-0-standard_replay-2000ppm.tar.gz",
+    "files": 51,
+    "bytes": 452792,
+    "sha256": "aa8c433771466be731462fa8219c387a44ebdb03749d1984413565ae98742135"
+  },
+  {
+    "archive": "seed-0-standard_replay-500ppm.tar.gz",
+    "files": 51,
+    "bytes": 442356,
+    "sha256": "9b5bff6c58d0e948d1bdced9ee5e620e6b506ecb170e03a568d7bbd951ac5d47"
+  },
+  {
+    "archive": "seed-0-standard_replay-8000ppm.tar.gz",
+    "files": 51,
+    "bytes": 487344,
+    "sha256": "89b9bcce09d287d6e1a13f4ea0c8b30cb6b3483804ec23aa8c9a6c79a244287d"
+  },
+  {
+    "archive": "seed-1-standard_replay-125ppm.tar.gz",
+    "files": 50,
+    "bytes": 438845,
+    "sha256": "72764e148a6783b5b391b49d8a741d529f490de1f1fd429a935d4be7931c79da"
+  },
+  {
+    "archive": "seed-1-standard_replay-2000ppm.tar.gz",
+    "files": 50,
+    "bytes": 452345,
+    "sha256": "53484957fb6d8b5330d306f48e45e0b3e92039d81703cdb8fcf3cbaf4a2e7c2e"
+  },
+  {
+    "archive": "seed-1-standard_replay-500ppm.tar.gz",
+    "files": 50,
+    "bytes": 441834,
+    "sha256": "05c320f3b141489224432254da28d184b04c14d280d6a4527a0eb954261111b3"
+  },
+  {
+    "archive": "seed-1-standard_replay-8000ppm.tar.gz",
+    "files": 50,
+    "bytes": 487172,
+    "sha256": "b48a910d26769b82697304079b022f5265257487fc08f039be9d18ad06ad2637"
+  }
+]

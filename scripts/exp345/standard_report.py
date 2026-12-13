@@ -215,6 +215,10 @@ def build(out, original):
     p.table(["Stream","Seed","Updates","Fresh","Historical","Physical M tokens","Archive MiB","GPU-h"],
             tab,[64,34,56,71,84,80,71,60],size=9.4,pad=4)
     p.p(f"The pilot grid occupied {costs['pilot']:.2f} GPU-hours, restart validation {costs['restart']:.2f}, the 38-day controls {costs['core']:.2f}, the 180-day controls {costs['dated']:.2f}, and capability evaluation {costs['capabilities']:.2f}. Concurrent device time is additive. Archive size counts retained token tensors. Physical tokens count all optimizer forwards, including any repeated fractional-weight fresh passages.")
+    long_r = csv_rows(out/"dated-runs.csv")[0]
+    old_r = next(r for r in csv_rows(original/"dated-resources.csv") if r["arm"] == OLD and r["seed"] == "0")
+    old_passages = int(old_r["stored_target_tokens"]) // 256
+    p.p(f"Over 180 days each standard replay fit drew {int(long_r['historical']):,} historical passages, {100*int(long_r['historical'])/old_passages:.1f}% of the earlier reservoir’s {old_passages:,}. The optimizers took {int(long_r['updates']):,} and {int(old_r['optimizer_updates']):,} steps, respectively. Standard replay admitted the complete history and presented fresh text once. The earlier control stored at most 4,096 passages and trained on each fresh passage three times.",size=10.5,gap=6)
     p.p("Every post-first update and every constituent physical batch passed the mixed-input audit. All historical draws reconstructed from the seed, and the incoming passages matched the archived same-seed order. Reloading the second-night 355M checkpoint reproduced the next night’s 38 optimizer losses and gradient norms and 160 factual scores.")
     p.end("core-batches.csv · dated-batches.csv · capability-costs.csv · checkpoint hashes and score verification")
 

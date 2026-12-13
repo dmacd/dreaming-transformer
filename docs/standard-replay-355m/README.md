@@ -19,6 +19,8 @@ Both seeds selected **0.2%**. The source means used 259 Rust, 129 VOA and 60 abs
 | 0.2% | **2.42865** | **2.42583** | **2.42724** |
 | 0.8% | 2.47776 | 2.47531 | 2.47653 |
 
+The independent audit reproduced all 4,256 optimizer batches across the eight pilot fits. A separate process exited after night 2 at seed 1 and reloaded its optimizer and reconstructed archive. On night 3 it reproduced all 38 losses and gradient norms, all nine evaluation-bank losses and all 160 factual scores. [Pilot samples, tokens and time](pilot-runs.csv) · [Pilot evidence archives](evidence/pilot/archives.json) · [Recovery comparison](restart.json)
+
 ## Reproducing the study
 
 The training release is `244fe04`. The campaign script runs the eight trials, checks a real optimizer restart, locks the fraction, launches two 38-day and two 180-day controls and evaluates the twelve 30-night milestones. All fits use the project’s pinned GPT-2 medium checkpoint `6dcaa7a952f72f9298047fd5137cd6e4f05f41da`, the Colab profile, and learning rate `3e-5`. Frozen streams, factual questions, benchmark prompts and earlier comparison runs are shared with Experiments 3–5. The short stream at seed 0 also supplies the comparison with the earlier time-matched uniform replay and Replay on Demand. Both used the same incoming passages. [Original evidence and manifests](../experiment345-355m/README.md) · [Earlier replay study](../experiment1-355m/report.pdf)
