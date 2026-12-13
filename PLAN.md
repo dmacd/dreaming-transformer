@@ -1,5 +1,11 @@
 # Research roadmap
 
+## Standard replay on GPT-2 355M
+
+Each arrival contributes 16 fresh passages once. With `H` earlier passages, draw `ceil(f × H)` uniformly without replacement, including eligible earlier arrivals from the current day. The first arrival has no history. Every subsequent optimizer step and every physical gradient-accumulation batch includes fresh and historical examples. Average the token loss across the logical batch and clip and update Adam once. When very large batches require additional forwards of a fresh passage, divide its contribution across those forwards. Record the physical work separately. The archive contains only previously arrived training text.
+
+Tune 125, 500, 2,000 and 8,000 parts per million (0.0125%, 0.05%, 0.2% and 0.8%) on December 1–14, 2023 at seeds 0 and 1. Select the lowest final next-token loss over the 448 withheld windows, averaging the three source means and both seeds equally. An exact tie goes to the smaller fraction. The January–June stream, the 38-day results and the factual questions do not enter this choice. Check a real two-night process exit against the uninterrupted third night, lock one fraction and rerun the 38- and 180-day stored controls at both seeds. Score the frozen factual bank and the twelve long-run capability checkpoints. Compare with the published reservoir, time-matched replay and dreaming schedules, noting their different numbers of fresh presentations and optimizer steps.
+
 ## Experiments 3–5 on GPT-2 medium
 
 Experiment 4 is complete. The five seed-0 trajectories and two missing seed-1 dreaming comparators finished all 38 nights. Both archived same-seed histories reproduced every recorded loss. The 16 seed-0 weights yielded 499,296 paired capability item scores, including 2,624 isolated HumanEval grades. Across 128 reloaded bank losses the largest discrepancy from the training record was 0.00261 nats. At night 38, nightly dreams reduced HellaSwag by 1.28 percentage points from base (95% paired interval −1.84 to −0.73), while ordinary nightly training gained 1.33 points (+0.69 to +1.97). [Paired changes and intervals](docs/experiment345-355m/core-capabilities.csv) · [Raw scores](docs/experiment345-355m/evidence/capabilities-core/archives.json)

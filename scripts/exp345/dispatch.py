@@ -73,6 +73,12 @@ def dispatch(stage, release):
         for arm in arms
         if not (STUDY / "runs" / stream / f"seed-{seed}" / arm / "complete.json").exists()
     ]
+    script = str(release / "scripts/experiment345_worker.py")
+    run_fits(stream, jobs, lambda arm, seed, gpu: [script, stream, arm, str(seed), gpu])
+
+
+def run_fits(stream, jobs, command):
+    """Reserve one GPU for each worker and join the completed fit receipts on restart."""
     total = len(jobs)
     workers, failures = {}, []
     start = time.monotonic()
@@ -110,11 +116,7 @@ def dispatch(stage, release):
                             "10",
                             sys.executable,
                             "-u",
-                            str(release / "scripts/experiment345_worker.py"),
-                            stream,
-                            arm,
-                            str(seed),
-                            gpu,
+                            *command(arm, seed, gpu),
                         ],
                         stdout=log,
                         stderr=subprocess.STDOUT,
@@ -125,14 +127,14 @@ def dispatch(stage, release):
         done = total - len(jobs) - len(workers)
         elapsed = time.monotonic() - start
         print(
-            f"{stage} [{done}/{total}] {len(workers)} running, {len(jobs)} queued,"
+            f"{stream} [{done}/{total}] {len(workers)} running, {len(jobs)} queued,"
             f" ETA {round(elapsed / done * (total - done) / 60, 1) if done else 'pending'} min",
             flush=True,
         )
         if jobs or workers:
             time.sleep(20)
     if failures:
-        raise RuntimeError(f"Failed {stage} workers: {failures}")
+        raise RuntimeError(f"Failed {stream} workers: {failures}")
 
 
 if __name__ == "__main__":

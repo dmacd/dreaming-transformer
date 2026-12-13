@@ -112,7 +112,7 @@ def job(kind, key, gpu):
             "/bank",
             "/result",
         ]
-        if group == "dated":
+        if group in ("dated", "standard-dated"):
             commands.append("--reduced")
     start = time.monotonic()
     with (output / f"{kind}.log").open("a") as log:

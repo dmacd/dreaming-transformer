@@ -22,10 +22,11 @@ from .lora import bedtime_snapshot, install_adapter
 from .models import CausalModel, FrozenTeacher, writer_for
 from .objectives import Targets, dream_cross_entropy, text_cross_entropy
 from .parallel import PairedParallel
-from .randomness import DayRandomness, generator
+from .randomness import DayRandomness, day_split_generator, generator
 from .reservoir import WindowReservoir
-from .schedule import ARMS, Event, events, replay_batch_count
+from .schedule import ARMS, Event, events, historical_passages, replay_batch_count
 from .snapshots import snapshot
+from .standard_replay import mixed_batches
 from .uniform_replay import ReplayArchive
 
 
@@ -44,8 +45,13 @@ class RunOptions:
     fp16_dreams: bool = False
     record_batches: bool = False
     record_finite_spikes: bool = False
+    standard_replay_ppm: int | None = None
 
     def __post_init__(self) -> None:
+        if (self.arm == "standard_replay") != (self.standard_replay_ppm is not None):
+            raise ValueError("Specify a historical sampling fraction for standard replay")
+        if self.standard_replay_ppm is not None:
+            historical_passages(0, self.standard_replay_ppm)
         if not math.isfinite(self.learning_rate) or self.learning_rate <= 0:
             raise ValueError("The learning rate must be positive and finite")
         if self.generation_batch < 1 or self.checkpoint_every < 0:
@@ -77,6 +83,9 @@ class DayRecord:
     loss_sums: Counter = field(default_factory=Counter)
     gradient_sum: float = 0.0
     batches: list = field(default_factory=list)
+    history_samples: int = 0
+    physical_batches: int = 0
+    fresh_computations: int = 0
 
 
 @dataclass(frozen=True)
@@ -113,6 +122,9 @@ class Trainer:
         self.archive = archive
         self.reservoir = WindowReservoir.empty(self.protocol.text_length + 1) if self.arm.stored_replay else None
         self.recent_days: tuple[RetainedDay, ...] = ()
+        self.history_days: list[Tensor] = []
+        if options.standard_replay_ppm is not None and self.parallel.size != 1:
+            raise ValueError("Standard replay uses one device per independent fit")
         self.output = output
         if self.protocol.batch_size % self.parallel.size or self.protocol.held_dreams % self.parallel.size:
             raise ValueError("Optimizer batches and held-KL windows must divide across ranks")
@@ -346,10 +358,41 @@ class Trainer:
         loss.backward()
         return self._apply_gradients(mean, kind)
 
+    def _mixed_update(self, tokens: Tensor, event: Event, record: DayRecord, night: int) -> tuple[float, float]:
+        """Accumulate the mean token loss over one combined batch, then clip and step once."""
+        fresh, old = event.windows, event.history
+        boundary = fresh[0]
+        if any(i < 0 or i >= boundary for i in old):
+            raise ValueError("Historical samples must precede the current arrival")
+        denominator = len(fresh) + len(old)
+        self.optimizer.zero_grad(set_to_none=True)
+        mean = torch.zeros((), device=self.parallel.device)
+        layout = []
+        for chunk in mixed_batches(fresh, old):
+            rows = chunk.fresh + chunk.history
+            batch = tokens[list(rows)].to(self.parallel.device)
+            per_token = text_cross_entropy(self.learner.logits(batch), batch, reduction="none")
+            per_window = per_token.view(len(rows), -1).mean(1)
+            weights = per_window.new_tensor(chunk.fresh_weights + (1.0,) * len(chunk.history))
+            loss = (per_window * weights).sum() / denominator
+            loss.backward()
+            mean += loss.detach()
+            layout.append((len(chunk.fresh), len(chunk.history)))
+        value = mean.item()
+        self._check_loss(value, "text", night)
+        record.history_samples += len(old)
+        record.physical_batches += len(layout)
+        record.fresh_computations += sum(a for a, _ in layout)
+        if self.options.record_batches:
+            record.batches.append(["mixed", list(fresh), list(old), layout])
+        return self._apply_gradients(value, "text")
+
     def _update(
         self, training_tokens: Tensor, event: Event, rng: DayRandomness, record: DayRecord,
         teacher: CausalModel | None, night: int,
     ) -> tuple[float, float]:
+        if self.options.standard_replay_ppm is not None:
+            return self._mixed_update(training_tokens, event, record, night)
         if event.kind in ("text", "replay"):
             if self.options.record_batches and self.parallel.primary:
                 record.batches.append(["block_replay" if event.block else event.kind, None, list(event.windows)])
@@ -384,6 +427,12 @@ class Trainer:
         cfg = self.protocol
         passes = 1 + len(self.recent_days) if self.arm.schedule == "rolling" else 3
         text = passes * cfg.arrivals
+        if self.options.standard_replay_ppm is not None:
+            text = cfg.arrivals
+            starts = range((night - 1) * cfg.training_windows, night * cfg.training_windows, cfg.batch_size)
+            expected = sum(historical_passages(n, self.options.standard_replay_ppm) for n in starts)
+            if record.history_samples != expected:
+                raise RuntimeError(f"Expected {expected} mixed historical samples on day {night}")
         if self.archive is not None:
             text = cfg.arrivals
             expected_replay = sum(replay_batch_count(n, self.archive.ppm) for n in range((night - 1) * text, night * text))
@@ -410,7 +459,14 @@ class Trainer:
         day = self.stream.day(night, rng.split)
         if self.arm.schedule == "rolling" and tuple(d.night for d in self.recent_days) != tuple(range(night - 1, max(0, night - 3), -1)):
             raise ValueError(f"The recent training buffer does not cover the preceding days for night {night}")
-        if self.archive is not None:
+        if self.options.standard_replay_ppm is not None:
+            training_tokens = torch.cat([*self.history_days, day.train])
+            plan = events(
+                self.protocol, self.arm, range, range, prior_arrivals=(night - 1) * self.protocol.arrivals,
+                replay_rng=Random(f"{self.options.seed}/{night}/standard-replay"),
+                replay_ppm=self.options.standard_replay_ppm,
+            )
+        elif self.archive is not None:
             training_tokens = self.archive.tokens[:night * self.protocol.training_windows]
             plan = iter(self.archive.days[night - 1])
         else:
@@ -485,6 +541,15 @@ class Trainer:
             kl_bed = record.held.compare(self.learner, self.local_batch)
             drift = base.compare(self.learner, self.drift_batch)
         result = self._record(night, day, record, evaluation, kl_bed, drift, perf_counter() - start)
+        if self.options.standard_replay_ppm is not None:
+            self.history_days.append(day.train)
+            result["standard_replay"] = {
+                "fresh_samples": len(day.train), "historical_samples": record.history_samples,
+                "physical_batches": record.physical_batches, "fresh_computations": record.fresh_computations,
+                "stored_windows": len(training_tokens),
+                "stored_token_bytes": training_tokens.numel() * training_tokens.element_size(),
+                "admitted_sha256": [tensor_sha256(t) for t in (day.train, day.train_sources, day.source_rows)],
+            }
         if self.reservoir is not None:
             self.reservoir = self.reservoir.admit(day, Random(f"{self.options.seed}/{night}/admit"))
             result["reservoir"] = {"seen": self.reservoir.seen, "windows": len(self.reservoir.rows),
@@ -512,6 +577,9 @@ class Trainer:
             directory = self.output / "batches"
             directory.mkdir(exist_ok=True)
             history = {}
+            if self.options.standard_replay_ppm is not None:
+                history["window_indexing"] = "zero-based positions in current_windows in arrival order across days"
+                history["columns"] = ["update_type", "fresh_ids", "historical_ids", "physical_fresh_and_old_counts"]
             if self.archive is not None:
                 history["window_indexing"] = "zero-based positions in all current_windows concatenated in day order"
             if self.reservoir is not None:
@@ -574,6 +642,14 @@ class Trainer:
                 raise ValueError("The recovery checkpoint belongs to a different run")
             records = metadata["records"]
             self.loss_history = metadata["loss_history"]
+            if self.options.standard_replay_ppm is not None:
+                for row in records[1:]:
+                    n = row["night"]
+                    admitted = self.stream.day(n, day_split_generator(self.options.seed, n, colab=self.options.colab))
+                    hashes = [tensor_sha256(t) for t in (admitted.train, admitted.train_sources, admitted.source_rows)]
+                    if hashes != row["standard_replay"]["admitted_sha256"]:
+                        raise ValueError(f"Replay archive differs from its checkpoint on night {n}")
+                    self.history_days.append(admitted.train)
             if self.arm.schedule == "rolling":
                 self.recent_days = tuple(RetainedDay.restore(d) for d in metadata["recent_days"])
             if self.reservoir is not None:
@@ -602,6 +678,18 @@ class Trainer:
                     record = self.run_day(night, base, classifier, steps, samples)
                     if self.stream.daily_holdouts:
                         record["date_holdout"] = {"pre": pre_holdout, "post": self._dated_holdout(night)}
+                        if self.options.standard_replay_ppm is not None and night == len(self.stream.days):
+                            by_source = defaultdict(list)
+                            for holdout in self.stream.daily_holdouts:
+                                for source, windows in holdout.items():
+                                    by_source[source].append(windows)
+                            record["all_dates_holdout"] = {}
+                            for source, parts in by_source.items():
+                                windows = torch.cat(parts)
+                                record["all_dates_holdout"][source] = {
+                                    "ce": cross_entropy(self.learner, windows, self.protocol.batch_size),
+                                    "windows": len(windows),
+                                }
                     if facts is not None:
                         record["fact_pre"] = pre
                         record["fact_night"] = facts.score(self.learner, self.output, "night", night)

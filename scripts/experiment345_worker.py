@@ -22,13 +22,21 @@ CORE = (
 )
 
 
-def run(arm, seed, gpu, stream):
+def run(arm, seed, gpu, stream, *, ppm=None, restart_check=False, until=None):
     """Launch or resume exactly one named condition with its frozen release and image."""
     release = Path(__file__).resolve().parents[1]
-    folder = STUDY / "runs" / stream / f"seed-{seed}" / arm
+    group = stream
+    condition = arm
+    if ppm is not None:
+        if arm != "standard_replay":
+            raise ValueError("This campaign tunes the standard replay fraction")
+        group = "standard-restart" if restart_check else f"standard-{stream}"
+        if stream == "pilot":
+            condition = f"{arm}-{ppm}ppm"
+    folder = STUDY / "runs" / group / f"seed-{seed}" / condition
     folder.mkdir(parents=True, exist_ok=True)
     base_data = PHASE0 / "data/gpt2-medium-colab-rebuilt"
-    days = {"core": 38, "pilot": 14, "dated": 180}[stream]
+    days = 3 if restart_check else {"core": 38, "pilot": 14, "dated": 180}[stream]
     with (folder / ".worker.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         if (folder / "complete.json").is_file():
@@ -51,7 +59,7 @@ def run(arm, seed, gpu, stream):
             "--user",
             f"{os.getuid()}:{os.getgid()}",
             "--name",
-            f"gpt345-{stream}-{seed}-{arm}",
+            f"gpt345-{group}-{seed}-{condition}",
             "-e",
             "PYTHONPATH=/work/src",
             "-e",
@@ -117,6 +125,12 @@ def run(arm, seed, gpu, stream):
             cmd.extend(["--dated-stream", "/dated"])
         if stream == "dated":
             cmd.extend(["--snapshot-nights", *map(str, range(30, 181, 30))])
+        if ppm is not None:
+            cmd.extend(["--replay-ppm", str(ppm)])
+            if stream == "core":
+                cmd.extend(["--snapshot-nights", "38"])
+        if until is not None:
+            cmd.extend(["--until-night", str(until)])
         if (folder / "manifest.json").exists():
             cmd.append("--resume")
         start = time.monotonic()
@@ -134,8 +148,10 @@ def run(arm, seed, gpu, stream):
             print(json.dumps(receipt), file=out)
         result.check_returncode()
         records = json.loads((folder / "records.json").read_text())
-        if [r["night"] for r in records] != list(range(days + 1)):
+        if [r["night"] for r in records] != list(range((until or days) + 1)):
             raise ValueError(f"Incomplete nightly records in {folder}")
+        if until is not None and until < days:
+            return
         tmp = folder / ".complete.tmp"
         tmp.write_text(json.dumps({"days": days, "arm": arm, "seed": seed}, indent=2) + "\n")
         tmp.replace(folder / "complete.json")
@@ -147,5 +163,9 @@ if __name__ == "__main__":
     parser.add_argument("arm")
     parser.add_argument("seed", type=int, choices=(0, 1))
     parser.add_argument("gpu")
+    parser.add_argument("--replay-ppm", type=int)
+    parser.add_argument("--restart-check", action="store_true")
+    parser.add_argument("--until-night", type=int)
     args = parser.parse_args()
-    run(args.arm, args.seed, args.gpu, args.stream)
+    run(args.arm, args.seed, args.gpu, args.stream, ppm=args.replay_ppm,
+        restart_check=args.restart_check, until=args.until_night)

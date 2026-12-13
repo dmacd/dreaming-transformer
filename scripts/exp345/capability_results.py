@@ -73,7 +73,7 @@ def summarize(root, output, group):
     result_root = root / "results/capabilities"
     prompt_root = root / "inputs/capabilities"
     task_names = [p.name.split(".")[0] for p in sorted(prompt_root.glob("*.jsonl.gz"))]
-    if group == "dated":
+    if group in ("dated", "standard-dated"):
         task_names = ["hellaswag", "pubmedqa", "humaneval"]
     bank = {
         name: {
@@ -96,7 +96,7 @@ def summarize(root, output, group):
             for k, v in hist.items()
         )
     files = sorted((result_root / group).glob("seed-*/*/night-*/complete.json"))
-    if len(files) != (16 if group == "core" else 60):
+    if len(files) != {"core": 16, "dated": 60, "standard-dated": 12}[group]:
         raise ValueError(f"Missing checkpoints for {group}: {len(files)}")
     for f in files:
         folder = f.parent
@@ -161,7 +161,7 @@ def summarize(root, output, group):
         (group + "-reload-validation", reloads),
         (group + "-checkpoint-index", snapshots),
     ):
-        if group == "dated" and name == "context-coverage":
+        if group != "core" and name == "context-coverage":
             continue
         with (output / (name + ".csv")).open("w") as f:
             writer = csv.DictWriter(f, fieldnames=data[0].keys())
@@ -173,6 +173,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("root", type=Path)
     p.add_argument("output", type=Path)
-    p.add_argument("group", choices=("core", "dated"))
+    p.add_argument("group", choices=("core", "dated", "standard-dated"))
     args = p.parse_args()
     summarize(args.root, args.output, args.group)

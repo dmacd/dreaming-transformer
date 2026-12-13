@@ -12,7 +12,7 @@ from random import Random
 import re
 import tomllib
 
-from .schedule import ARMS, EXPERIMENT1_REPLAY_PPM, Protocol, TINY, events, replay_batch_count
+from .schedule import ARMS, EXPERIMENT1_REPLAY_PPM, Protocol, TINY, events, historical_passages, replay_batch_count
 
 
 def _model_arguments(parser: argparse.ArgumentParser, *, required: bool) -> None:
@@ -31,6 +31,7 @@ def _parser() -> argparse.ArgumentParser:
     plan = commands.add_parser("plan", help="print the optimizer and pool counts for a simulated day")
     plan.add_argument("--arm", choices=ARMS, required=True)
     plan.add_argument("--tiny", action="store_true")
+    plan.add_argument("--replay-ppm", type=int, help="historical fraction in millionths per new batch")
 
     data = commands.add_parser("build-data", help="tokenize pinned datasets into a verified bundle")
     _model_arguments(data, required=True)
@@ -90,8 +91,18 @@ def _day_counts(arm: str, protocol: Protocol, recent_days: int, *, reservoir_siz
     }
 
 
-def _plan(arm: str, protocol: Protocol) -> None:
-    if arm == "uniform_replay":
+def _plan(arm: str, protocol: Protocol, ppm: int | None = None) -> None:
+    if arm == "standard_replay":
+        if ppm is None:
+            raise ValueError("Specify --replay-ppm for the standard replay plan")
+        counts = {"arm": arm, "fraction": ppm / 1_000_000, "fresh_per_update": protocol.batch_size,
+                  "updates_per_day": protocol.arrivals,
+                  "old_samples_on_last_arrival": {
+                      days: historical_passages(days * protocol.training_windows - protocol.batch_size, ppm)
+                      for days in (1, 14, 38, 180)}}
+    elif ppm is not None:
+        raise ValueError("An explicit plan fraction applies to standard replay")
+    elif arm == "uniform_replay":
         counts = {"arm": arm, "fraction_of_previous_windows": 0.013734, "fresh_batches_per_day": protocol.arrivals,
                   "replay_batches_by_day": [sum(map(replay_batch_count, range(day * protocol.arrivals,
                       (day + 1) * protocol.arrivals))) for day in range(38)]}
@@ -133,6 +144,7 @@ def _run(args: argparse.Namespace) -> None:
         fp16_dreams=args.fp16_dream_generation,
         record_batches=args.record_batches,
         record_finite_spikes=args.record_finite_spikes,
+        standard_replay_ppm=args.replay_ppm if args.arm == "standard_replay" else None,
     )
     family = ModelFamily.create(args.model, args.revision)
     if colab and family.config.model_type != "gpt2":
@@ -170,8 +182,8 @@ def _run(args: argparse.Namespace) -> None:
         raise ValueError("Snapshot nights must lie within the planned run")
     if (args.arm == "uniform_replay") != (args.reference_batches is not None):
         raise ValueError("Uniform replay requires the reference run's batch directory")
-    if args.replay_ppm is not None and args.arm != "uniform_replay":
-        raise ValueError("Only uniform replay uses an archive sampling fraction")
+    if args.replay_ppm is not None and args.arm not in ("uniform_replay", "standard_replay"):
+        raise ValueError("A historical sampling fraction requires an archive replay schedule")
     if args.arm == "uniform_replay" and colab and args.replay_ppm is None:
         raise ValueError("Use the replay fraction calibrated on the Colab model")
 
@@ -280,7 +292,7 @@ def main() -> None:
     args = parser.parse_args()
     try:
         if args.command == "plan":
-            _plan(args.arm, TINY if args.tiny else Protocol())
+            _plan(args.arm, TINY if args.tiny else Protocol(), args.replay_ppm)
             return
         _pinned_revision(args.model, args.revision)
         if args.command == "run":

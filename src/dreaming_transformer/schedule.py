@@ -62,7 +62,7 @@ TINY = Protocol(
 
 @dataclass(frozen=True)
 class Arm:
-    schedule: Literal["night", "bunched", "once", "spread", "rolling", "uniform_replay"]
+    schedule: Literal["night", "bunched", "once", "spread", "rolling", "uniform_replay", "standard_replay"]
     anchor: Literal["none", "fixed", "ema"]
     adapter_rank: int = 0
     stored_replay: bool = False
@@ -82,6 +82,7 @@ ARMS = {
     **{name: Arm("night", anchor, rank) for rank in LORA_RANKS
        for name, anchor in zip(lora_arm_names(rank), ("fixed", "none"), strict=True)},
     "uniform_replay": Arm("uniform_replay", "none"),
+    "standard_replay": Arm("standard_replay", "none"),
     "replay_stored": Arm("night", "none", stored_replay=True),
     "once_nodream": Arm("once", "none"),
     "finetune_nodream": Arm("night", "none"),
@@ -136,6 +137,7 @@ class Event:
     count: int = 0
     block: bool = False
     mark: str = ""
+    history: tuple[int, ...] = ()
 
 
 Order = Callable[[int], Sequence[int]]
@@ -145,6 +147,13 @@ EXPERIMENT1_REPLAY_PPM = 13_734
 def replay_batch_count(prior_arrivals: int, ppm: int = EXPERIMENT1_REPLAY_PPM) -> int:
     """Round the preregistered share of prior minibatches to the nearest whole minibatch."""
     return (ppm * prior_arrivals + 500_000) // 1_000_000
+
+
+def historical_passages(seen: int, ppm: int) -> int:
+    """Round a positive fraction of historical windows up to a whole passage."""
+    if seen < 0 or not 0 < ppm <= 1_000_000:
+        raise ValueError("Standard replay needs a positive fraction of available history")
+    return (seen * ppm + 999_999) // 1_000_000
 
 
 def _passes(protocol: Protocol, count: int, order: Order) -> Iterator[tuple[int, ...]]:
@@ -168,6 +177,15 @@ def events(protocol: Protocol, arm: Arm, text_order: Order, evening_order: Order
     if recent_days not in (0, 1, 2) or (recent_days and not rolling):
         raise ValueError("Only the rolling schedule can revisit up to two earlier training days")
     yield Event("held", count=protocol.held_dreams)
+    if arm.schedule == "standard_replay":
+        if replay_rng is None:
+            raise ValueError("Standard replay needs its seeded historical sampler")
+        yield Event("probe", mark="0")
+        for arrival in range(prior_arrivals, prior_arrivals + protocol.arrivals):
+            start = arrival * protocol.batch_size
+            old = replay_rng.sample(range(start), historical_passages(start, replay_ppm))
+            yield Event("text", arrival, tuple(range(start, start + protocol.batch_size)), history=tuple(old))
+        return
     if arm.schedule == "uniform_replay":
         if replay_rng is None and prior_arrivals:
             raise ValueError("The replay sampler must continue across arrivals")

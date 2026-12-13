@@ -22,9 +22,9 @@ from dreaming_transformer.models import ModelFamily, load_learner
 from dreaming_transformer.parallel import Parallel
 from dreaming_transformer.randomness import DayRandomness, generator
 from dreaming_transformer.reservoir import WindowReservoir
-from dreaming_transformer.schedule import TINY
+from dreaming_transformer.schedule import Event, TINY
 from dreaming_transformer.snapshots import snapshot
-from dreaming_transformer.trainer import RunOptions, Trainer
+from dreaming_transformer.trainer import DayRecord, RunOptions, Trainer
 from dreaming_transformer.uniform_replay import ReplayArchive
 
 
@@ -118,17 +118,60 @@ class TrainingTests(unittest.TestCase):
     def setUpClass(cls):
         torch.set_num_threads(2)
 
-    def run_arm(self, root, name, arm, days, *, live=False, cadence=0, resume=False, batches=False, colab=False):
+    def run_arm(self, root, name, arm, days, *, live=False, cadence=0, resume=False, batches=False, colab=False,
+                ppm=None):
         path = root / name
         path.mkdir(exist_ok=True)
         family = ModelFamily.create("tiny", None)
         module = load_learner(family, Parallel(torch.device("cpu")), bfloat16=False, initialization_seed=0)
-        options = RunOptions(arm, 0, 3e-5, 8, cadence, colab=colab, live_fixed_targets=live, record_batches=batches)
+        options = RunOptions(arm, 0, 3e-5, 8, cadence, colab=colab, live_fixed_targets=live,
+                             record_batches=batches, standard_replay_ppm=ppm)
         trainer = Trainer(module, fixture_stream(TINY, family.vocab), path, options)
         with warnings.catch_warnings(), redirect_stdout(io.StringIO()):
             warnings.filterwarnings("ignore", message="torch.distributed is disabled")
             warnings.filterwarnings("ignore", message="TypedStorage is deprecated")
             return trainer.run(days, resume_existing=resume)
+
+    def test_mixed_history_resumes_and_every_batch_contains_fresh_rows(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            options = dict(cadence=1, batches=True, ppm=500_000, colab=True)
+            full = self.run_arm(root, "full", "standard_replay", 3, **options)
+            self.run_arm(root, "resume", "standard_replay", 2, **options)
+            resumed = self.run_arm(root, "resume", "standard_replay", 3, resume=True, **options)
+            self.assertEqual(full[3]["eval"], resumed[3]["eval"])
+            self.assertEqual(full[3]["standard_replay"], resumed[3]["standard_replay"])
+            for night in (1, 2, 3):
+                path = f"batches/night-{night:04d}.json"
+                self.assertEqual((root/"full"/path).read_bytes(), (root/"resume"/path).read_bytes())
+                trace = json.loads((root/"full"/path).read_text())
+                for kind, fresh, old, physical in trace["updates"]:
+                    self.assertEqual(kind, "mixed")
+                    self.assertEqual(fresh, list(range(fresh[0], fresh[0] + TINY.batch_size)))
+                    self.assertEqual(len(set(old)), (fresh[0] + 1) // 2)
+                    self.assertTrue(all(0 <= j < fresh[0] for j in old))
+                    self.assertTrue(all(a >= 1 and (b >= 1 or not fresh[0]) for a, b in physical))
+                    self.assertEqual(sum(b for _, b in physical), len(old))
+
+    def test_mixed_gradient_matches_one_joint_loss_at_large_history_ratio(self):
+        with TemporaryDirectory() as tmp:
+            family = ModelFamily.create("tiny", None)
+            stream = fixture_stream(TINY, family.vocab)
+            options = RunOptions("standard_replay", 0, 3e-5, 8, 0, standard_replay_ppm=500000)
+            def trainer():
+                learner = load_learner(family, Parallel(torch.device("cpu")), bfloat16=False,
+                                       initialization_seed=0)
+                return Trainer(learner, stream, Path(tmp), options)
+            mixed, joint = trainer(), trainer()
+            tokens = torch.randint(family.vocab, (19, 9), generator=torch.Generator().manual_seed(1))
+            event = Event("text", windows=(17, 18), history=tuple(range(17)))
+            record = DayRecord()
+            actual = mixed._mixed_update(tokens, event, record, 1)
+            expected = joint._optimize_batch(tokens, None, "text", 1)
+            torch.testing.assert_close(torch.tensor(actual), torch.tensor(expected), atol=1e-6, rtol=1e-5)
+            self.assertGreater(record.fresh_computations, 2)
+            for a, b in zip(mixed.params, joint.params, strict=True):
+                torch.testing.assert_close(a.grad, b.grad, atol=1e-6, rtol=1e-5)
 
     def test_t4_metrics_and_t5_pool_hashes_on_day_one(self):
         with TemporaryDirectory() as folder:
