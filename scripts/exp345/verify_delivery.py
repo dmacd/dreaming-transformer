@@ -5,6 +5,7 @@ from collections import Counter, defaultdict
 import gzip
 from hashlib import sha256
 import json
+import math
 from pathlib import Path
 import tarfile
 
@@ -35,11 +36,14 @@ def verify(study, complete):
         archives = json.loads(register.read_text())
         counts, checkpoints, factual = Counter(), Counter(), Counter()
         expected = {}
+        gold = {}
+        max_logp_error = 0.0
         if group in ("pilot", "dated"):
             by_date = defaultdict(set)
             with gzip.open(study / f"inputs/{group}-probes.jsonl.gz", "rt") as file:
                 for q in map(json.loads, file):
                     by_date[q["date"]].add(q["id"])
+                    gold[q["id"]] = q["gold"]
             available = set()
             for i, date in enumerate(sorted(by_date), 1):
                 available = available.union(by_date[date])
@@ -73,9 +77,16 @@ def verify(study, complete):
                         phase, n = name.name.split(".")[0].split("-")
                         seen = set()
                         for r in scores(archive, member):
-                            if len(r["ll"]) != 4 or r["id"] in seen:
+                            ll, key = r["ll"], r["id"]
+                            if len(ll) != 4 or key in seen or key not in gold or not all(map(math.isfinite, ll)):
                                 raise ValueError(f"Invalid four-option score: {member.name} {r['id']}")
-                            seen.add(r["id"])
+                            best = max(ll)
+                            normalized = ll[gold[key]] - best - math.log(sum(math.exp(x - best) for x in ll))
+                            error = abs(normalized - r["gold_logp"])
+                            if not math.isfinite(error) or error > 1e-10 or r["correct"] != (ll.index(best) == gold[key]):
+                                raise ValueError(f"Factual likelihood or accuracy mismatch: {member.name} {key}")
+                            max_logp_error = max(max_logp_error, error)
+                            seen.add(key)
                         if seen != expected[phase, int(n)]:
                             raise ValueError(f"Scored a different factual item set: {member.name}")
                         factual[phase] += len(seen)
@@ -94,6 +105,8 @@ def verify(study, complete):
             if len(archives) != runs or factual != want:
                 raise ValueError(f"Incomplete nightly factual record: {group}")
         index[group] = {"files_in_index": len(archives), "archive_bytes": byte_count, **counts, **factual}
+        if expected:
+            index[group]["max_recomputed_gold_logp_error"] = max_logp_error
     if complete and set(index) != GROUPS:
         raise ValueError(f"Missing or unexpected evidence groups: {GROUPS.symmetric_difference(index)}")
     out = study / "evidence/verified-delivery.json"

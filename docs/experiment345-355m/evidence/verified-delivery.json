@@ -23,7 +23,8 @@
     "archive_bytes": 954720,
     "base": 1120,
     "night": 8400,
-    "pre": 1120
+    "pre": 1120,
+    "max_recomputed_gold_logp_error": 8.881784197001252e-16
   },
   "pilot-inputs": {
     "files_in_index": 1,

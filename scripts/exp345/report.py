@@ -42,6 +42,26 @@ def long_run_pages(p, out):
     result = json.loads((out / "dated-summary.json").read_text())
     by = {(r["arm"], r["seed"], r["phase"], r["split"]): r["metrics"] for r in result["curves"]}
     audit = json.loads((out / "inputs/dated-probe-audit.json").read_text())
+    stream = json.loads((out / "inputs/dated-stream.json").read_text())
+    p.start("Experiment 5", "What each learner read and when it was tested")
+    p.img(out / "dated-timeline.png", 278)
+    p.cap(
+        "The top panel shows the source of every date’s training windows. Each row in the lower panel is a 40-question set. The base scores all rows. The orange diagonal marks the pre- and post-lesson measurements, and the green region contains the subsequent nightly scores. Vertical lines mark the six capability checkpoints."
+    )
+    rows = []
+    for date in ("2024-01-01", "2024-04-01", "2024-06-28"):
+        volume = stream["volume"][date]
+        rows.append([date, *[volume[source][split] for split in ("train", "holdout") for source in ("code", "news", "science")]])
+    p.table(["UTC date", "Train Rust", "Train VOA", "Train abstracts", "Held Rust", "Held VOA", "Held abstracts"],
+            rows, [83, 66, 67, 88, 65, 65, 86], size=9.1, pad=3)
+    p.p(
+        "Within a date, source and document-family split, consecutive GPT-2 tokens form 257-token windows. A training window supplies 256 next-token targets. The learner receives 608 training windows. Another 32 windows measure same-date loss, and 32 windows per source and month form fixed evaluation banks."
+    )
+    p.p(
+        "Training and held-out probes share the same source counts within a date. On January 1 the daily holdout contained only Rust. Both groups’ 20 factual questions therefore came from Rust, while the learner also read news and science."
+    )
+    p.end("dated-timeline.png · dated-stream.json · dated-probe-audit.json · indexed source windows")
+
     p.start("Experiment 5", "Factual memory through 180 days")
     p.img(out / "dated-retention.png", 260)
     p.cap(
@@ -51,7 +71,7 @@ def long_run_pages(p, out):
         f"The ten learners read the same 109,440 real training windows from January 1 through June 28. The independent auditor located all {audit['verified_answers']:,} keyed answers in their selected windows. Each learner scored 3,600 trained and 3,600 held-out questions before their dates and on every subsequent night."
     )
     p.p(
-        "Rust accounts for 91.5% of training windows. The news and science supplies vary by UTC date. Across training dates, 20.5% of windows contain a 32-token span seen earlier, which allows genuine re-exposure to some material. The document and sequence checks exclude such overlap across the protected training and evaluation splits."
+        "Rust accounts for 91.5% of training windows. Its date identifies a crate release. Individual lines can be older. Across training dates, 20.5% of windows contain a 32-token span seen earlier. The protected splits shared zero such spans. Different documents can still express the same fact."
     )
     review = json.loads((out / "inputs/dated-question-review.json").read_text())
     quality = review["counts"]
@@ -119,8 +139,12 @@ def long_run_pages(p, out):
          for arm in LONG_METHODS if arm != "finetune_nodream"],
         [127, 131, 131, 131], size=9.5, pad=4,
     )
+    lengths = audit["answer_length_and_position_by_source_split"].values()
+    total = sum(r["questions"] for r in lengths)
+    correct_length = sum(r["gold_tokens"] for r in lengths) / total
+    other_length = sum(r["distractor_tokens"] for r in lengths) / (3 * total)
     p.cap(
-        "For this table, a positive difference means a method gained more evidence specific to trained documents than ordinary training did. Accuracy differences, individual seeds, pre-exposure differences and changes since the end of the lesson are available in the accompanying table. " + REPLAY_NOTE
+        f"A positive difference means a method gained more evidence specific to trained documents than ordinary training did. Correct options averaged {correct_length:.2f} GPT-2 tokens and distractors {other_length:.2f}. Every within-question change compares the same four strings. The accompanying data include accuracy, both seeds and changes since the lesson. " + REPLAY_NOTE
     )
     p.end("dated-paired-factual-effects.csv · dated-by-exposure-day.csv")
 
@@ -193,7 +217,15 @@ def long_run_pages(p, out):
     p.p(
         "GPU-hours include training, ordinary evaluations, checkpoint publication and factual scoring within the fit. Nightly factual scoring is part of that total. External capability evaluation and question generation appear in the full campaign accounting."
     )
-    p.end("dated-source-month-losses.csv · dated-source-question-outcomes.csv · costs.json")
+    resources = csv_rows(out / "dated-resources.csv")
+    replays = csv_rows(out / "dated-paired-traces.csv")
+    p.p(
+        f"The ten fits performed {sum(int(r['optimizer_updates']) for r in resources):,} optimizer updates. "
+        f"The replay controls matched {sum(int(r['matching_current_batches']) for r in replays):,} current minibatches to their nightly-dreaming comparators. "
+        f"All {sum(int(r['replay_batches_reconstructed']) for r in replays):,} prior-passage draws reproduced independently. "
+        f"The workers logged {sum(int(r['recorded_finite_spikes']) for r in resources):,} finite spikes under the amended monitoring rule."
+    )
+    p.end("dated-resources.csv · dated-paired-traces.csv · dated-source-month-losses.csv · costs.json")
 
 
 def build(out):
@@ -598,7 +630,13 @@ def build(out):
     if (out / "dated-summary.json").exists():
         paid = costs["gpu_hours"]
         long_cost = sum(paid[k] for k in ("dated training", "180-day probe generation", "180-day capability evaluation"))
-        p.p(f"The official 180-day study occupied {long_cost:.2f} L40S GPU-hours across the ten fits, question generation and capability evaluation.", size=10.25)
+        fits = json.loads((out / "dated-summary.json").read_text())["measured_cost"].values()
+        nightly = sum(r["nightly_scoring_seconds"] for r in fits) / 3600
+        p.p(
+            f"The official 180-day study occupied {long_cost:.2f} L40S GPU-hours across the ten fits, question generation and capability evaluation. "
+            f"The 6,516,000 nightly question scores actually took {nightly:.2f} hours including their score-file writes.",
+            size=10.25,
+        )
     p.end("costs.json · conditions.csv · projected-cost.json")
 
     p.start("Interpretation", "Reconstruction and terms")

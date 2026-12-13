@@ -66,10 +66,13 @@ def save(fig, path):
     plt.close(fig)
 
 
-def timeline(out):
+def timeline(out, period="pilot"):
     """Show daily window supply and exactly when the closed-book probes are scored."""
-    stream = json.loads((out / "inputs/pilot-stream.json").read_text())
+    stream = json.loads((out / f"inputs/{period}-stream.json").read_text())
     dates = stream["dates"]
+    n = len(dates)
+    long = period == "dated"
+    marks = [1, 31, 60, 91, 121, 152, 180] if long else list(range(1, n + 1))
     fig, axes = plt.subplots(2, 1, figsize=(8.3, 5.4), layout="constrained", height_ratios=[1, 1.65])
     days = np.arange(1, len(dates) + 1)
     bottom = np.zeros(len(days))
@@ -80,18 +83,17 @@ def timeline(out):
             values,
             bottom=bottom,
             color=SOURCES[s],
-            width=0.81,
+            width=1.0 if long else 0.81,
             label={"news": "VOA", "science": "Europe PMC", "code": "Rust"}[s],
         )
         bottom += values
-    axes[0].set(
-        ylabel="Training windows", xticks=days, xlim=(0.35, 14.65), ylim=(0, 670), yticks=[0, 300, 608]
-    )
+    axes[0].set(ylabel="Training windows", xticks=marks, xlim=(0.35, n + 0.65), ylim=(0, 670), yticks=[0, 300, 608])
     axes[0].legend(ncol=3, frameon=False, loc="upper center", bbox_to_anchor=(0.5, 1.36))
-    axes[0].set_title("A   Each December UTC date supplies 608 training windows", loc="left", fontsize=11)
-    nights = np.arange(15)
-    grid = np.zeros((14, 15), dtype=int)
-    for i in range(14):
+    span = "January–June" if long else "December"
+    axes[0].set_title(f"A   Each {span} UTC date supplies 608 training windows", loc="left", fontsize=11)
+    nights = np.arange(n + 1)
+    grid = np.zeros((n, n + 1), dtype=int)
+    for i in range(n):
         grid[i, 0] = 1
         grid[i, i + 1] = 2
         grid[i, i + 2 :] = 3
@@ -107,15 +109,20 @@ def timeline(out):
     ax.set(
         xlabel="Checkpoint night (0 is the shared pretrained model)",
         ylabel="Date of source windows",
-        xticks=nights,
-        yticks=[0, 3, 6, 9, 13],
-        yticklabels=["Dec 1", "Dec 4", "Dec 7", "Dec 10", "Dec 14"],
+        xticks=[0, 30, 60, 90, 120, 150, 180] if long else nights,
+        yticks=[0, 30, 59, 90, 120, 151, 179] if long else [0, 3, 6, 9, 13],
+        yticklabels=["Jan 1", "Jan 31", "Feb 29", "Mar 31", "Apr 30", "May 31", "Jun 28"] if long else ["Dec 1", "Dec 4", "Dec 7", "Dec 10", "Dec 14"],
     )
     ax.set_title("B   Every row contains 20 training and 20 held-out questions", loc="left", fontsize=11)
-    ax.set_xticks(np.arange(-0.5, 15), minor=True)
-    ax.set_yticks(np.arange(-0.5, 14), minor=True)
-    ax.grid(which="minor", color="white", linewidth=0.75)
-    ax.tick_params(which="minor", length=0)
+    if long:
+        ax.plot(days, days - 1, color="#cc8641", linewidth=1.0)
+        for night in range(30, 181, 30):
+            ax.axvline(night, color="#ffffff", linewidth=0.65, alpha=0.7)
+    else:
+        ax.set_xticks(np.arange(-0.5, 15), minor=True)
+        ax.set_yticks(np.arange(-0.5, 14), minor=True)
+        ax.grid(which="minor", color="white", linewidth=0.75)
+        ax.tick_params(which="minor", length=0)
     for tone, label in (
         ("#9daab9", "Base"),
         ("#cc8641", "Pre- and post-lesson"),
@@ -123,7 +130,7 @@ def timeline(out):
     ):
         ax.scatter([], [], c=tone, marker="s", s=58, label=label)
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.24), ncol=3, frameon=False)
-    save(fig, out / "pilot-timeline.png")
+    save(fig, out / f"{period}-timeline.png")
 
 
 def core_curves(out):
@@ -300,6 +307,8 @@ def acquisition(out, period):
 def main(out):
     plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False})
     timeline(out)
+    if (out / "inputs/dated-probe-audit.json").exists():
+        timeline(out, "dated")
     if (out / "daily-losses.csv").exists():
         core_curves(out)
     if (out / "core-capabilities.csv").exists():
