@@ -8,7 +8,7 @@ The 14-day acquisition pilot passed its registered criterion. Trained gain was 3
 
 The 16 capability checkpoints produced 499,296 scored items. At night 38 the nightly dreamer changed HellaSwag by −1.28 percentage points [−1.84, −0.73] and ordinary training by +1.33 [+0.69, +1.97] from base. The nightly dreamer passed two HumanEval problems, up from zero, and scored 275/500 on labeled PubMedQA at both checkpoints. [All checkpoint changes and 95% intervals](core-capabilities.csv) · [Context coverage](context-coverage.csv) · [Reload checks](core-reload-validation.csv) · [Per-item evidence](evidence/capabilities-core/archives.json)
 
-The standard replay follow-up uses both frozen streams and seeds. It mixes 16 fresh passages with a sample of 0.2% of previously arrived training passages in each update after the first. Both seeds selected that fraction on a separate December pilot. [Batch-mixed replay controls](../standard-replay-355m/README.md)
+The stored-replay arm in this report used a 4,096-passage reservoir and separate historical-only updates. The standard replay follow-up uses both frozen streams and seeds. Each update after the first mixes 16 fresh passages with 0.2% of earlier passages, the fraction selected by both seeds on a separate December pilot. [Batch-mixed replay controls](../standard-replay-355m/README.md)
 
 ## What the 180-day learners retained
 

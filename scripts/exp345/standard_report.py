@@ -104,6 +104,7 @@ def draw(out, original, effects, ppm):
                                 [scale*float(r["high_95"]) for r in rows], color=COLOR[arm], alpha=.16)
         ax.axhline(0, lw=.7, color="#777777")
         ax.set_xscale("symlog", linthresh=1)
+        ax.set_xlim(-.12, 105)
         ax.set(xticks=ages, xticklabels=phases, xlabel="Nights since exposure (log scale after 1)", ylabel=unit,
                title="Correct-answer log probability" if scale==1 else "Four-choice accuracy")
         ax.spines[["top","right"]].set_visible(False)
@@ -138,6 +139,9 @@ def build(out, original):
              for g in ("pilot","restart","core","dated")}
     cap_cost = csv_rows(out/"capability-costs.csv")
     costs["capabilities"] = sum(float(r["gpu_hours"]) for r in cap_cost)
+    allocation = {"gpu": "NVIDIA L40S", "gpu_hours": costs, "total_gpu_hours": sum(costs.values()),
+                  "isolated_cpu_grader_elapsed_hours": sum(float(r["cpu_grader_hours"]) for r in cap_cost)}
+    (out/"costs.json").write_text(json.dumps(allocation, indent=2, allow_nan=False) + "\n")
     p = Paper(out/"report.pdf")
     p.c.setTitle("Standard replay in the 38- and 180-day GPT-2 medium streams")
     p.c.setSubject("Joint fresh and historical training, tuned on disjoint pilot data")
@@ -145,8 +149,9 @@ def build(out, original):
     p.p("The earlier stored-replay control alternated current-text updates with updates on earlier text and ended each night with 160 consecutive historical updates. Its final loss rose sharply on unseen text. Here each optimizer step receives 16 new passages once and a uniform sample from the growing archive. We tested whether the learner could retain earlier material while continuing to learn on arrival.")
     p.p(f"Eight December pilot fits selected <b>{pct} of historical passages per new batch</b>. We locked that fraction and trained the same 355M pretrained model on the original 38-day curriculum and the January–June 180-day stream at seeds 0 and 1. Adam used a learning rate of 0.00003 throughout.")
     p.p(f"On the 38-day stream the five-subject held-out loss was <b>{core_pair(NEW,'end')}</b> nats per token for standard replay, {core_pair(OLD,'end')} for the earlier reservoir and {core_pair(DREAM,'end')} for nightly dreaming. Lower values predict unseen text more accurately. Paired numbers give seeds 0 and 1 in that order.")
-    p.p(f"On the 180-day stream, standard replay’s final correct-answer log probability on trained-document questions changed by <b>{pair(NEW,'train','endpoint','from_base_logp')}</b> nats from the pretrained model. The earlier reservoir changed by {pair(OLD,'train','endpoint','from_base_logp')} nats and nightly dreaming by {pair(DREAM,'train','endpoint','from_base_logp')}. Standard replay’s four-choice accuracy reached {100*raw(NEW,0,'endpoint','train','accuracy'):.1f}% and {100*raw(NEW,1,'endpoint','train','accuracy'):.1f}%, compared with 22.1% for the pretrained model.")
-    p.p(f"After subtracting the gain on matched held-out questions, the day-180 difference in retained improvement was {interval(effect(OLD,'endpoint'))} nats against the earlier reservoir and {interval(effect(DREAM,'endpoint'))} against nightly dreaming. Intervals resample whole dates with seeds and questions kept together.")
+    p.p(f"On the 180-day stream, standard replay’s final correct-answer log probability on trained-document questions changed by <b>{pair(NEW,'train','endpoint','from_base_logp')}</b> nats from the pretrained model. The earlier reservoir changed by {pair(OLD,'train','endpoint','from_base_logp')} nats and nightly dreaming by {pair(DREAM,'train','endpoint','from_base_logp')}. Standard replay’s four-choice accuracy reached {100*raw(NEW,0,'endpoint','train','accuracy'):.1f}% and {100*raw(NEW,1,'endpoint','train','accuracy'):.1f}%. The pretrained model scored 22.1% and random choice would average 25%.")
+    p.p(f"We also measured how much more the trained questions improved than matched held-out questions, starting just before each lesson. At day 180, standard replay minus the earlier reservoir on this measure was {interval(effect(OLD,'endpoint'))} nats. Standard replay minus nightly dreaming was {interval(effect(DREAM,'endpoint'))}. The 95% intervals resample whole dates and keep both seeds together.")
+    p.p(f"The time course differed. Standard replay gained {abs(float(effect(DREAM,'0')['mean'])):.3f} fewer nats than dreaming during the lesson. After 90 nights, its gain exceeded dreaming by {interval(effect(DREAM,'90'))} nats. Standard replay could continue drawing passages from that lesson throughout those 90 nights.")
     p.p(f"The complete replay follow-up consumed {sum(costs.values()):.2f} L40S GPU-hours. The two 180-day fits accounted for {costs['dated']:.2f} hours including factual scoring. The archived baselines were reused.")
     p.end("Selection receipt · per-seed conditions · paired factual estimates · measured GPU allocations")
 
@@ -162,6 +167,8 @@ def build(out, original):
     p.table(["Historical share","Seed 0","Seed 1","Mean ↓","Rust","VOA","Abstracts"],tab,[100,64,64,72,69,72,79],size=9.4)
     counts = trials[0]["sources"]
     p.p(f"The selection score was the day-14 next-token loss on 448 unseen windows, covering {counts['code']['windows']} Rust, {counts['news']['windows']} VOA and {counts['science']['windows']} abstract windows. Each source and seed carried equal weight. All four fractions used the same date splits. The fraction comparison covers this grid and this pilot.")
+    holdout = read(out/"verified-delivery.json")["dated"]["endpoint_text_holdout"]
+    p.p(f"At the end of the 180-day stream, the locked fraction scored {holdout['0']['source_balanced_ce']:.3f} and {holdout['1']['source_balanced_ce']:.3f} nats/token at seeds 0 and 1 on the 5,760 official daily holdouts, with the same equal weighting across sources.")
     all_fits = [r for g in ("pilot", "core", "dated") for r in csv_rows(out/f"{g}-runs.csv")]
     repeated_tokens = sum(int(r["physical_target_tokens"])-int(r["effective_target_tokens"]) for r in all_fits)
     p.p("Within an arrival, historical rows are distinct and each selected passage has the same token weight. Physical batches hold at most 17 passages and always contain both kinds once history exists. Adam clips and steps once after the combined gradient. " +
@@ -184,6 +191,7 @@ def build(out, original):
     historical = read(original.parent/"experiment1-355m/results.json")
     previous = historical["day38_loss"]["Five-subject mean"]
     p.p(f"At seed 0, the earlier time-matched uniform replay scored {previous['Uniform replay']:.3f} and streaming Replay on Demand scored {previous['Streaming RoD']:.3f} on the same incoming passages. The former selected its fraction for a wall-clock budget and applied separate historical-only steps. Standard replay used one joint step per arrival. The dreaming and reservoir controls made three passes over current text.")
+    p.p(f"Standard replay took {core_pair(NEW,'gpu_hours')} L40S GPU-hours at seeds 0 and 1. Nightly dreaming took {core_pair(DREAM,'all_attempt_gpu_hours')} on the same stream.")
     p.end("core-runs.csv · core-subjects.csv · core-losses.csv · historical 355M replay results")
 
     p.start("180-day control", "What remained from each lesson?")
@@ -191,8 +199,9 @@ def build(out, original):
     p.cap("Each measure subtracts the held-out gain from the trained gain since the start of the lesson. Shading gives standard replay’s paired 95% interval over dates. Age 90 covers the first 90 dates. The final-night comparison below covers all 180.")
     tab = []
     for a in ("", PLAIN, DREAM, OLD):
-        tab.append([LABEL.get(a,"Standard replay alone"),*[interval(effect(a,phase)) for phase in ("0","90","endpoint")]])
-    p.table(["Standard replay minus","End of lesson","Age 90","Final night"],tab,[137,128,128,127],size=9,pad=4)
+        label = "Standard replay" if not a else f"Minus {LABEL[a].lower()}"
+        tab.append([label,*[interval(effect(a,phase)) for phase in ("0","90","endpoint")]])
+    p.table(["Factual gain","End of lesson","Age 90","Final night"],tab,[137,128,128,127],size=9,pad=4)
     p.p("Entries are nats of correct-answer log probability. The first row reports standard replay’s own trained-minus-held-out gain. Other rows subtract the comparison schedule’s gain on the same dates. The 95% intervals use 20,000 paired date resamples for the two observed training seeds.")
     tab=[]
     for a in ARMS:
@@ -215,7 +224,8 @@ def build(out, original):
             vals.append(" / ".join(f"{100*float(r['delta']):+.2f}" for r in rr))
         tab.append([n,*vals])
     p.table(["Night","HellaSwag","Labeled PubMedQA","Greedy HumanEval"],tab,[70,150,150,150],size=9.8,pad=3)
-    p.cap("Percentage-point changes from the shared pretrained checkpoint at seeds 0 / 1. Each checkpoint scored 10,042 HellaSwag items, 500 PubMedQA items and 164 HumanEval programs. The benchmark table contains paired 95% item intervals and the generated answers were graded in isolation.")
+    base_hits = {r["task"]: int(r["base_correct"]) for r in caps if r["coverage"] == "all"}
+    p.cap(f"Percentage-point changes from pretrained at seeds 0 / 1. Base scores were {base_hits['hellaswag']:,}/10,042 on HellaSwag, {base_hits['pubmedqa']}/500 on labeled PubMedQA and {base_hits['humaneval']}/164 on HumanEval. The benchmark CSV gives paired 95% item intervals. Generated programs were graded in isolation.")
     tab=[]
     for period in ("core","dated"):
         for r in csv_rows(out/f"{period}-runs.csv"):
@@ -226,9 +236,12 @@ def build(out, original):
             tab,[64,34,56,71,84,80,71,60],size=9.4,pad=4)
     p.p(f"The pilot grid occupied {costs['pilot']:.2f} GPU-hours, restart validation {costs['restart']:.2f}, the 38-day controls {costs['core']:.2f}, the 180-day controls {costs['dated']:.2f}, and capability evaluation {costs['capabilities']:.2f}. Concurrent device time is additive. Archive size counts retained token tensors. Physical tokens count all optimizer forwards, including any repeated fractional-weight fresh passages.")
     long_r = csv_rows(out/"dated-runs.csv")[0]
-    old_r = next(r for r in csv_rows(original/"dated-resources.csv") if r["arm"] == OLD and r["seed"] == "0")
+    prior_costs = {(r["arm"], int(r["seed"])): r for r in csv_rows(original/"dated-resources.csv")}
+    old_r = prior_costs[OLD, 0]
     old_passages = int(old_r["stored_target_tokens"]) // 256
-    p.p(f"Over 180 days each standard replay fit drew {int(long_r['historical']):,} historical passages, {100*int(long_r['historical'])/old_passages:.1f}% of the earlier reservoir’s {old_passages:,}. The optimizers took {int(long_r['updates']):,} and {int(old_r['optimizer_updates']):,} steps, respectively. Standard replay admitted the complete history and presented fresh text once. The earlier control stored at most 4,096 passages and trained on each fresh passage three times.",size=10.5,gap=6)
+    def prior_hours(arm):
+        return " / ".join(f"{float(prior_costs[arm,s]['measured_gpu_hours']):.2f}" for s in SEEDS)
+    p.p(f"Over 180 days each standard replay fit drew {int(long_r['historical']):,} historical passages, {100*int(long_r['historical'])/old_passages:.1f}% of the earlier reservoir’s {old_passages:,}. The optimizers took {int(long_r['updates']):,} and {int(old_r['optimizer_updates']):,} steps, respectively. The earlier reservoir took {prior_hours(OLD)} GPU-hours per seed and nightly dreaming took {prior_hours(DREAM)}. Both made three passes over fresh text.",size=10.5,gap=6)
     p.p("Every post-first update and every constituent physical batch passed the mixed-input audit. All historical draws reconstructed from the seed, and the incoming passages matched the archived same-seed order. Reloading the second-night 355M checkpoint reproduced the next night’s 38 optimizer losses and gradient norms and 160 factual scores.")
     p.end("core-batches.csv · dated-batches.csv · capability-costs.csv · checkpoint hashes and score verification")
 

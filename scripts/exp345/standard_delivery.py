@@ -5,6 +5,7 @@ import csv
 import gzip
 from hashlib import sha256
 import json
+from math import isfinite
 from pathlib import Path
 from statistics import mean
 import sys
@@ -44,8 +45,11 @@ def verify(study, original):
     earlier_replay = json.loads((original.parent / "experiment1-355m/results.json").read_text())
     with (study / "core-runs.csv").open() as file:
         short_arrivals = {int(r["seed"]): r["arrivals_sha256"] for r in csv.DictReader(file)}
+    stream = json.loads((inputs / "dated-stream.json").read_text())
+    holdout_counts = {s: sum(day[s]["holdout"] for day in stream["volume"].values()) for s in stream["sources"]}
     observed_scores = {}
     dutch_gap = {}
+    endpoint_holdouts = {}
     receipt = {}
     for group, runs, nights in (("pilot", 8, 14), ("restart", 1, 3), ("core", 2, 38),
                                ("dated", 2, 180), ("capabilities", 2, 180)):
@@ -80,6 +84,14 @@ def verify(study, original):
                         if source_scores != trial["sources"] or score != trial["score"]:
                             raise ValueError(f"Pilot decision differs from {member.name}")
                         observed_scores[trial["ppm"], trial["seed"]] = score
+                    elif group == "dated" and name.name == "records.json":
+                        source_scores = json.load(archive.extractfile(member))[-1]["all_dates_holdout"]
+                        if ({s: r["windows"] for s, r in source_scores.items()} != holdout_counts
+                                or any(not isfinite(r["ce"]) for r in source_scores.values())):
+                            raise ValueError(f"Incorrect final held-out text coverage: {path}")
+                        seed = int(path.name.split("-")[1])
+                        endpoint_holdouts[seed] = {"source_balanced_ce": mean(r["ce"] for r in source_scores.values()),
+                                                   "sources": source_scores}
                     elif group == "core" and name.parent.name == "batches" and name.name.startswith("night-"):
                         n = int(name.stem.split("-")[1])
                         trace = json.load(archive.extractfile(member))
@@ -129,6 +141,9 @@ def verify(study, original):
     receipt["pilot"]["verified_fraction_ppm"] = best
     receipt["core"]["experiment1_seed_0_arrivals_sha256"] = short_arrivals[0]
     receipt["core"]["dutch_during_nights_21_to_38"] = dutch_gap
+    if set(endpoint_holdouts) != {0, 1}:
+        raise ValueError("Missing an endpoint held-out text measurement")
+    receipt["dated"]["endpoint_text_holdout"] = endpoint_holdouts
     for group in ("core", "dated"):
         with (study / f"{group}-weights.csv").open() as file:
             rows = list(csv.DictReader(file))

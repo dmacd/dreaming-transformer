@@ -1,0 +1,12 @@
+{
+  "gpu": "NVIDIA L40S",
+  "gpu_hours": {
+    "pilot": 0.8331800417160977,
+    "restart": 0.033188891135570074,
+    "core": 0.6371619942034077,
+    "dated": 7.753327506026512,
+    "capabilities": 0.45865690677931226
+  },
+  "total_gpu_hours": 9.7155153398609,
+  "isolated_cpu_grader_elapsed_hours": 0.01739607298035278
+}

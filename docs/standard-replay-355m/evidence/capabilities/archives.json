@@ -1,0 +1,14 @@
+[
+  {
+    "archive": "seed-0.tar.gz",
+    "files": 78,
+    "bytes": 919777,
+    "sha256": "526b5ad0f6530d28f60eda42eeceb1d6136ff378834b019ec9bd6cf1c01bd04b"
+  },
+  {
+    "archive": "seed-1.tar.gz",
+    "files": 78,
+    "bytes": 922217,
+    "sha256": "24221e4fe87dd8424391685b25da6c138d00ecbb6d67e7b9be1fb85c1f6a9c6e"
+  }
+]
