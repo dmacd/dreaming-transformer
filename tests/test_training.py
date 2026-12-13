@@ -422,3 +422,27 @@ class TrainingTests(unittest.TestCase):
                 json.loads(s) for s in (Path(folder) / "stability-checks.jsonl").read_text().splitlines()
             ]
             self.assertEqual([r["confirmed_stable"] for r in audits], [True, False])
+
+    def test_recorded_finite_spike_preserves_the_optimizer_update(self):
+        with TemporaryDirectory() as folder:
+            family = ModelFamily.create("tiny", None)
+            parallel = Parallel(torch.device("cpu"))
+            stream = fixture_stream(TINY, family.vocab)
+            batch = stream.day(1, torch.Generator().manual_seed(0)).train[:8].long()
+            models = []
+            for force_spike in (False, True):
+                learner = load_learner(family, parallel, bfloat16=False, initialization_seed=0)
+                trainer = Trainer(learner, stream, Path(folder), RunOptions(
+                    "replay_stored", 0, 3e-5, 8, 1, record_finite_spikes=force_spike
+                ))
+                if force_spike:
+                    trainer.loss_history["replay"] = [0.01, 1]
+                trainer._optimize_batch(batch, None, "replay", 1)
+                models.append(learner.network.state_dict())
+            for key in models[0]:
+                torch.testing.assert_close(models[0][key], models[1][key], rtol=0, atol=0)
+            event = json.loads((Path(folder) / "finite-loss-spikes.jsonl").read_text())
+            self.assertGreater(event["batch_loss"], 3 * event["prior_mean"])
+            for value in (float("nan"), float("inf")):
+                with self.assertRaises(FloatingPointError):
+                    trainer._check_loss(value, "replay", 1)

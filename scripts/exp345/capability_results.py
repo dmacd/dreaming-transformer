@@ -84,7 +84,7 @@ def summarize(root, output, group):
     }
     base_dir = result_root / "core/seed-0/finetune_free/night-0000"
     base = collect(base_dir, bank)
-    rows, coverage, reloads = [], [], []
+    rows, coverage, reloads, snapshots = [], [], [], []
     evaluator = json.loads((base_dir / "checkpoint.json").read_text())["evaluator_sha256"]
     bank_hashes = {
         n: json.loads((prompt_root / (n + ".json")).read_text())["prompt_sha256"] for n in task_names
@@ -103,6 +103,17 @@ def summarize(root, output, group):
         settings = json.loads((folder / "checkpoint.json").read_text())
         if settings["evaluator_sha256"] != evaluator or any(settings["reload"].values()):
             raise ValueError(f"Evaluator or weight reload differs at {folder}")
+        seed_dir, arm = folder.parent.parent.name, folder.parent.name
+        night = int(folder.name.split("-")[1])
+        storage = root / "runs" / group / seed_dir / arm / "snapshots"
+        if json.loads((storage / "index.json").read_text())[str(night)] != settings["snapshot"]:
+            raise ValueError(f"The retained snapshot index differs from the evaluated weights at {folder}")
+        weights = storage / settings["snapshot"] / "model.safetensors"
+        snapshots.append({
+            "group": group, "seed": int(seed_dir.split("-")[1]), "arm": arm, "night": night,
+            "path_from_study_root": str(weights.relative_to(root)), "bytes": weights.stat().st_size,
+            "sha256_at_evaluation": settings["weights_sha256"],
+        })
         for name in task_names:
             receipt = json.loads((folder / (name + ".json")).read_text())
             if receipt["prompt_sha256"] != bank_hashes[name]:
@@ -148,6 +159,7 @@ def summarize(root, output, group):
         (group + "-capabilities", rows),
         ("context-coverage", coverage),
         (group + "-reload-validation", reloads),
+        (group + "-checkpoint-index", snapshots),
     ):
         if group == "dated" and name == "context-coverage":
             continue

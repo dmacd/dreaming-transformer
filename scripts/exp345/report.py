@@ -197,6 +197,8 @@ def build(out):
         p.p(
             f"At the end of the 180-day stream, trained-question log probability was {signed(final_gain('finetune_free'))} nats above its pre-lesson level with nightly dreams, {signed(final_gain('finetune_nodream'))} with ordinary training and {signed(final_gain('replay_stored'))} with stored replay. The endpoint spans lessons of different ages. The age-specific tables compare each question with its own score just after acquisition."
         )
+    elif gate["passed"]:
+        p.cap("The official January–June study is underway. This edition reports the completed 38-night comparisons and December pilot.")
     p.p(
         "The evidence directory contains native nightly records, real-passage orders, per-item likelihoods and generated responses. The inputs directory records the exact questions, demonstrations, document versions and token windows used."
     )
@@ -263,7 +265,7 @@ def build(out):
         f"Across the two seeds, stored replay changed Dutch loss by {signed(avg('replay_stored', 'dutch_lost'))} nats over the 18-night gap. Nightly dreaming changed it by {signed(avg('finetune_free', 'dutch_lost'))}. Evening review changed it by {signed(avg('day_whole_morning_evening_once', 'dutch_lost'))} with dreams and {signed(avg('once_nodream', 'dutch_lost'))} without."
     )
     p.p(
-        "The starting losses for those gaps are in subject-losses.csv. A smaller rise can follow weaker first-phase learning. The acquisition and night-38 columns make the two effects visible separately."
+        f"Stored replay’s larger first-lesson gains came from a worse starting point. Its mean held-out loss before first exposure was {fmt(avg('replay_stored', 'learned') + avg('replay_stored', 'acquisition'))}, compared with {fmt(avg('finetune_free', 'learned') + avg('finetune_free', 'acquisition'))} for nightly dreaming. It still finished the first teaching phases at higher loss. On night 37 the seed-0 model predicted its stored passages at 0.132 nats per token, while its predictions on unseen subject text had deteriorated."
     )
     p.end("daily-losses.csv · subject-losses.csv · 38 paired nightly traces per condition")
 
@@ -526,14 +528,21 @@ def build(out):
         size=10.25,
         gap=4,
     )
-    for stage, value in costs["gpu_hours"].items():
-        p.p(
-            f"{stage.capitalize()} used <b>{value:.2f} L40S GPU-hours</b> across the measured allocations.",
-            size=10.4,
-            gap=3,
-        )
+    repeated = sum(int(by["replay_stored", s]["reproduced_pre_stop_updates"]) for s in (0, 1))
+    spikes = sum(int(by["replay_stored", s]["recorded_finite_spikes"]) for s in (0, 1))
     p.p(
-        f"Total measured GPU allocation was <b>{costs['total_gpu_hours']:.2f} hours</b>. Isolated CPU grading took {costs['cpu_grader_wall_hours']:.2f} worker-hours. Shared comparator runs are charged once. Training time includes routine loss measurements and checkpoint publication."
+        f"Seed 0 originally stopped on night 37 at a finite replay loss of 0.678, versus a 216-batch mean of 0.202 and a full-reservoir mean of 0.132. The study owner authorized continuing at 0.00003 through finite spikes. The rerun reproduced {repeated} pre-stop optimizer updates, with identical losses and gradient norms. The amended short controls logged {spikes} finite spikes.",
+        size=10.25, gap=4,
+    )
+    p.end("conditions.csv · replay step traces · finite-spike decision and tests")
+    p.start("Resources", "Measured cost and the pilot forecast")
+    p.table(
+        ["Completed allocation", "L40S GPU-hours"],
+        [[stage.capitalize(), fmt(value, 2)] for stage, value in costs["gpu_hours"].items()],
+        [345, 175], size=10.0, pad=3.5,
+    )
+    p.p(
+        f"Total measured GPU allocation was <b>{costs['total_gpu_hours']:.2f} hours</b> through {costs['measured_at_utc'][:19].replace('T',' ')} UTC. Isolated CPU grading took {costs['cpu_grader_wall_hours']:.2f} worker-hours. Shared comparators are charged once. Training time includes routine loss measurements and checkpoint publication."
     )
     p.p(
         f"The scorer processed {price['early_questions_per_second']:.0f} questions/s at 40 questions and {price['late_questions_per_second']:.0f}/s at 7,200, cycling the frozen pilot questions for the larger timing test. The 6,516,000 nightly scores project to {price['nightly_scorer_gpu_hours']:.2f} GPU-hours. Pre-exposure and repeated base scores add {price['pre_exposure_scorer_gpu_hours'] + price['repeated_base_scorer_gpu_hours']:.2f} hours. The timing excludes score-file I/O."

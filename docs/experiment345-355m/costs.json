@@ -1,0 +1,348 @@
+{
+  "device": "NVIDIA L40S",
+  "measured_at_utc": "2026-12-13T04:24:11.549600+00:00",
+  "gpu_hours": {
+    "core training": 9.846062600045569,
+    "interrupted training": 0.1937785741191409,
+    "pilot training": 0.301220501314383,
+    "180-day probe generation": 1.8323354147381097,
+    "pilot probe generation": 0.3512731825064919,
+    "interrupted capability evaluation": 0.14427480534495163,
+    "pilot probe drafting": 0.053251391226399894,
+    "38-night capability evaluation": 2.3565159265491338
+  },
+  "total_gpu_hours": 15.07871239584418,
+  "cpu_grader_wall_hours": 0.023099243408198366,
+  "intervals": [
+    {
+      "stage": "core training",
+      "run": "runs/core/seed-0/day_whole_ema_2day",
+      "success": true,
+      "gpu": "4",
+      "seconds": 4341.585401758086
+    },
+    {
+      "stage": "core training",
+      "run": "runs/core/seed-0/day_whole_morning_evening_dawn",
+      "success": true,
+      "gpu": "2",
+      "seconds": 3709.6250702529214
+    },
+    {
+      "stage": "core training",
+      "run": "runs/core/seed-0/day_whole_morning_evening_once",
+      "success": true,
+      "gpu": "3",
+      "seconds": 3708.633289411664
+    },
+    {
+      "stage": "core training",
+      "run": "runs/core/seed-0/finetune_free",
+      "success": true,
+      "gpu": "0",
+      "seconds": 3759.486792879179
+    },
+    {
+      "stage": "core training",
+      "run": "runs/core/seed-0/finetune_nodream",
+      "success": true,
+      "gpu": "1",
+      "seconds": 1431.3115595611744
+    },
+    {
+      "stage": "core training",
+      "run": "runs/core/seed-0/once_nodream",
+      "success": true,
+      "gpu": "7",
+      "seconds": 1598.4261827776209
+    },
+    {
+      "stage": "core training",
+      "run": "runs/core/seed-0/replay_stored",
+      "success": false,
+      "gpu": "1",
+      "seconds": 960.4495309889317
+    },
+    {
+      "stage": "core training",
+      "run": "runs/core/seed-0/replay_stored",
+      "success": false,
+      "gpu": "3",
+      "seconds": 2725.048255270347
+    },
+    {
+      "stage": "core training",
+      "run": "runs/core/seed-0/replay_stored",
+      "success": true,
+      "gpu": "4",
+      "seconds": 233.4694378869608
+    },
+    {
+      "stage": "core training",
+      "run": "runs/core/seed-1/day_whole_morning_evening_once",
+      "success": true,
+      "gpu": "6",
+      "seconds": 3722.762739358004
+    },
+    {
+      "stage": "core training",
+      "run": "runs/core/seed-1/finetune_free",
+      "success": true,
+      "gpu": "5",
+      "seconds": 3759.4949098140933
+    },
+    {
+      "stage": "core training",
+      "run": "runs/core/seed-1/once_nodream",
+      "success": true,
+      "gpu": "1",
+      "seconds": 1592.3432920039631
+    },
+    {
+      "stage": "core training",
+      "run": "runs/core/seed-1/replay_stored",
+      "success": false,
+      "gpu": "7",
+      "seconds": 2452.0104730259627
+    },
+    {
+      "stage": "core training",
+      "run": "runs/core/seed-1/replay_stored",
+      "success": true,
+      "gpu": "1",
+      "seconds": 1451.1784251751378
+    },
+    {
+      "stage": "interrupted training",
+      "run": "runs/interrupted/core-v1/seed-0/replay_stored",
+      "success": false,
+      "gpu": "7",
+      "seconds": 697.6028668289073
+    },
+    {
+      "stage": "pilot training",
+      "run": "runs/pilot/seed-0/finetune_nodream",
+      "success": true,
+      "gpu": "6",
+      "seconds": 557.1420945739374
+    },
+    {
+      "stage": "pilot training",
+      "run": "runs/pilot/seed-1/finetune_nodream",
+      "success": true,
+      "gpu": "0",
+      "seconds": 527.2517101578414
+    },
+    {
+      "stage": "180-day probe generation",
+      "run": "inputs/dated-part-01",
+      "success": true,
+      "gpu": "0",
+      "seconds": 1221.4005112666637
+    },
+    {
+      "stage": "180-day probe generation",
+      "run": "inputs/dated-part-02",
+      "success": true,
+      "gpu": "2",
+      "seconds": 1091.0472768791951
+    },
+    {
+      "stage": "180-day probe generation",
+      "run": "inputs/dated-part-03",
+      "success": true,
+      "gpu": "4",
+      "seconds": 1048.8915538238361
+    },
+    {
+      "stage": "180-day probe generation",
+      "run": "inputs/dated-part-04",
+      "success": true,
+      "gpu": "5",
+      "seconds": 1103.627234367188
+    },
+    {
+      "stage": "180-day probe generation",
+      "run": "inputs/dated-part-05",
+      "success": true,
+      "gpu": "6",
+      "seconds": 1096.0022424831986
+    },
+    {
+      "stage": "180-day probe generation",
+      "run": "inputs/dated-part-06",
+      "success": true,
+      "gpu": "7",
+      "seconds": 1035.4386742371134
+    },
+    {
+      "stage": "pilot probe generation",
+      "run": "inputs/pilot",
+      "success": false,
+      "gpu": "1",
+      "seconds": 811.4806722919457
+    },
+    {
+      "stage": "pilot probe generation",
+      "run": "inputs/pilot",
+      "success": true,
+      "gpu": "2",
+      "seconds": 407.5361988521181
+    },
+    {
+      "stage": "pilot probe generation",
+      "run": "inputs/pilot",
+      "success": true,
+      "gpu": "0",
+      "seconds": 25.84031148487702
+    },
+    {
+      "stage": "pilot probe generation",
+      "run": "inputs/pilot",
+      "success": true,
+      "gpu": "2",
+      "seconds": 9.852460237685591
+    },
+    {
+      "stage": "pilot probe generation",
+      "run": "inputs/pilot",
+      "success": true,
+      "gpu": "6",
+      "seconds": 9.87381415674463
+    },
+    {
+      "stage": "interrupted capability evaluation",
+      "run": "calibration/benchmark-reader-v1/seed-0/finetune_free/night-0000",
+      "success": false,
+      "gpu": "7",
+      "seconds": 428.49479062110186
+    },
+    {
+      "stage": "interrupted capability evaluation",
+      "run": "calibration/benchmark-reader-v1/seed-0/finetune_free/night-0012",
+      "success": false,
+      "gpu": "7",
+      "seconds": 90.89450862072408
+    },
+    {
+      "stage": "pilot probe drafting",
+      "run": "calibration/pilot-probes-v1",
+      "success": false,
+      "gpu": "1",
+      "seconds": 191.70500841503963
+    },
+    {
+      "stage": "38-night capability evaluation",
+      "run": "results/capabilities/core/seed-0/day_whole_ema_2day/night-0012",
+      "success": true,
+      "gpu": "5",
+      "seconds": 527.2033560960554
+    },
+    {
+      "stage": "38-night capability evaluation",
+      "run": "results/capabilities/core/seed-0/day_whole_ema_2day/night-0026",
+      "success": true,
+      "gpu": "5",
+      "seconds": 526.0486106136814
+    },
+    {
+      "stage": "38-night capability evaluation",
+      "run": "results/capabilities/core/seed-0/day_whole_ema_2day/night-0038",
+      "success": true,
+      "gpu": "5",
+      "seconds": 525.3063619667664
+    },
+    {
+      "stage": "38-night capability evaluation",
+      "run": "results/capabilities/core/seed-0/day_whole_morning_evening_dawn/night-0012",
+      "success": true,
+      "gpu": "2",
+      "seconds": 524.0601228917949
+    },
+    {
+      "stage": "38-night capability evaluation",
+      "run": "results/capabilities/core/seed-0/day_whole_morning_evening_dawn/night-0026",
+      "success": true,
+      "gpu": "2",
+      "seconds": 536.9580964320339
+    },
+    {
+      "stage": "38-night capability evaluation",
+      "run": "results/capabilities/core/seed-0/day_whole_morning_evening_dawn/night-0038",
+      "success": true,
+      "gpu": "1",
+      "seconds": 533.0254485057667
+    },
+    {
+      "stage": "38-night capability evaluation",
+      "run": "results/capabilities/core/seed-0/day_whole_morning_evening_once/night-0012",
+      "success": true,
+      "gpu": "6",
+      "seconds": 535.9277019328438
+    },
+    {
+      "stage": "38-night capability evaluation",
+      "run": "results/capabilities/core/seed-0/day_whole_morning_evening_once/night-0026",
+      "success": true,
+      "gpu": "6",
+      "seconds": 531.8612710507587
+    },
+    {
+      "stage": "38-night capability evaluation",
+      "run": "results/capabilities/core/seed-0/day_whole_morning_evening_once/night-0038",
+      "success": true,
+      "gpu": "2",
+      "seconds": 526.9837752869353
+    },
+    {
+      "stage": "38-night capability evaluation",
+      "run": "results/capabilities/core/seed-0/finetune_free/night-0000",
+      "success": true,
+      "gpu": "6",
+      "seconds": 524.1165603632107
+    },
+    {
+      "stage": "38-night capability evaluation",
+      "run": "results/capabilities/core/seed-0/finetune_free/night-0012",
+      "success": true,
+      "gpu": "0",
+      "seconds": 534.5692826290615
+    },
+    {
+      "stage": "38-night capability evaluation",
+      "run": "results/capabilities/core/seed-0/finetune_free/night-0026",
+      "success": true,
+      "gpu": "0",
+      "seconds": 531.3165573971346
+    },
+    {
+      "stage": "38-night capability evaluation",
+      "run": "results/capabilities/core/seed-0/finetune_free/night-0038",
+      "success": true,
+      "gpu": "0",
+      "seconds": 533.0813562250696
+    },
+    {
+      "stage": "38-night capability evaluation",
+      "run": "results/capabilities/core/seed-0/finetune_nodream/night-0012",
+      "success": true,
+      "gpu": "5",
+      "seconds": 536.4049113281071
+    },
+    {
+      "stage": "38-night capability evaluation",
+      "run": "results/capabilities/core/seed-0/finetune_nodream/night-0026",
+      "success": true,
+      "gpu": "4",
+      "seconds": 525.5258644600399
+    },
+    {
+      "stage": "38-night capability evaluation",
+      "run": "results/capabilities/core/seed-0/finetune_nodream/night-0038",
+      "success": true,
+      "gpu": "4",
+      "seconds": 531.0680583976209
+    }
+  ],
+  "scope": "GPU-worker container launch through exit, including startup, scoring and checkpoint I/O. Training fits shared across experiments appear once. Concurrent GPU seconds are additive."
+}

@@ -2,6 +2,8 @@
 
 The training backbone is the project's pinned GPT-2 medium at revision `6dcaa7a952f72f9298047fd5137cd6e4f05f41da`. Every fit uses the Colab stream settings, FP32 Adam state, BF16 compute, a batch of 16, and a learning rate of 0.00003. Schedules and results are identified by seed, night and input hashes. Large recovery states live in `/data/dreaming-gpt2-exp345` on `snet-cluster`.
 
+The matched 38-night controls finished at both seeds. Stored replay ended at 5.496 and 5.501 nats per token on unseen text from five subjects, versus 2.903 and 2.901 for nightly dreaming. The larger first-lesson gain with replay arose from a much worse pre-lesson starting point. With evening review, dreams reduced final loss from 3.148 to 2.897 at seed 0 and from 3.142 to 2.901 at seed 1. All 17,328 current minibatches across the four pairs and all 20,276 stored-replay draws were independently reconstructed. [Report](report.pdf) · [Per-seed costs and outcomes](conditions.csv) · [Per-subject outcomes](subject-losses.csv) · [Minibatch verification](paired-traces.csv)
+
 The 14-day acquisition pilot passed its registered criterion. Trained gain was 3.040 nats of correct-answer log probability, held-out gain was 0.071 and their difference was 2.969 [2.215, 3.816] with dates resampled jointly. The difference was 2.922 at seed 0 and 3.016 at seed 1. Trained four-choice accuracy increased 4.11 percentage points. The 180-day forecast published before official generation was 53.37 L40S GPU-hours, including 2.62 for the nightly factual scores. [Pilot decision](pilot-gate.json) · [Per-date results](pilot-by-exposure-day.csv) · [Compute forecast](projected-cost.json)
 
 The 16 capability checkpoints produced 499,296 scored items. At night 38 the nightly dreamer changed HellaSwag by −1.28 percentage points [−1.84, −0.73] and ordinary training by +1.33 [+0.69, +1.97] from base. The nightly dreamer passed two HumanEval problems, up from zero, and scored 275/500 on labeled PubMedQA at both checkpoints. [All checkpoint changes and 95% intervals](core-capabilities.csv) · [Context coverage](context-coverage.csv) · [Reload checks](core-reload-validation.csv) · [Per-item evidence](evidence/capabilities-core/archives.json)
@@ -9,6 +11,8 @@ The 16 capability checkpoints produced 499,296 scored items. At night 38 the nig
 ## Replay and evening review
 
 Compare each control to its own seed's dreaming trajectory. Stored replay retains up to 4,096 earlier real passages and therefore violates the paper's no-stored-data constraint. Each day's 608 training passages enter the reservoir once, after its last update. Evening review without dreams sees each arriving batch once and makes two shuffled evening passes. The historical time-matched uniform replay uses its original schedule and unrestricted archive. [Specification, sections 9.2–9.4](../Dreaming_Transformers_8B_Specification.pdf) · [Earlier replay study](../experiment1-355m/report.pdf)
+
+Seed-0 stored replay encountered a finite loss of 0.67839 on night 37, after 216 replay batches averaging 0.20224. The exact same-weight loss over the 4,096 stored passages was 0.13196. The original monitor stopped before the flagged update. The study owner instructed the campaign to record finite loss spikes and continue. The resumed short fit and the official dated fits keep the same optimizer and learning rate and stop on nonfinite losses or gradients. The recovery record preserves the prior trace, checkpoint identity and amended configuration. [Decision, source patches and regression checks](evidence/stability-policy/finite-spike-decision.tar.gz)
 
 ## Capability evaluation
 
@@ -36,7 +40,7 @@ The independent auditor retokenized all 115,776 selected windows from their vers
 
 ## Reproducing the comparisons
 
-The cluster study directory has `inputs`, `runs`, `results`, `releases` and `reference` subdirectories. The original text stream is the Colab reconstruction under `~/dreaming-transformer-phase0/data/gpt2-medium-colab-rebuilt`. Each fit's manifest records the training source hash, model and input revisions, package versions, precision and optimizer settings. Each checkpoint index maps a night to its reloadable weight directory. The four-choice scores preserve the likelihood of every answer option.
+The cluster study directory has `inputs`, `runs`, `results`, `releases` and `reference` subdirectories. The original text stream is the Colab reconstruction under `~/dreaming-transformer-phase0/data/gpt2-medium-colab-rebuilt`. Each fit's manifest records the training source hash, model and input revisions, package versions, precision and optimizer settings. Each checkpoint index maps a night to its reloadable weight directory. The paths and byte sizes of the 16 core snapshots are paired with their SHA-256 checksums at scoring time. [Retained core weights](core-checkpoint-index.csv) The four-choice scores preserve the likelihood of every answer option.
 
 Run the following commands from the repository with `STUDY` set to the absolute study directory. The frozen-request check covers 31,206 items across 66 task files and preserves all 103 MMLU management items, including embedded Unicode line separators. [Frozen request verification](evidence/frozen-request-check.json)
 

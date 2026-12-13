@@ -43,6 +43,7 @@ class RunOptions:
     snapshot_nights: tuple[int, ...] = ()
     fp16_dreams: bool = False
     record_batches: bool = False
+    record_finite_spikes: bool = False
 
     def __post_init__(self) -> None:
         if not math.isfinite(self.learning_rate) or self.learning_rate <= 0:
@@ -286,6 +287,13 @@ class Trainer:
         if not math.isfinite(mean):
             raise FloatingPointError(f"Night {night} {kind} loss {mean} violates the stability check")
         if not previous_count or mean <= 3 * previous_sum / previous_count:
+            return
+        if self.options.record_finite_spikes:
+            if self.parallel.primary:
+                event = {"night": night, "kind": kind, "batch_loss": mean, "prior_batches": previous_count,
+                         "prior_mean": previous_sum / previous_count}
+                with (self.output / "finite-loss-spikes.jsonl").open("a") as file:
+                    print(json.dumps(event, allow_nan=False), file=file)
             return
         if kind == "replay" and self.reservoir is not None:
             # A single early draw can be an unrepresentative estimate of the fixed

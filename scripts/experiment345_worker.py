@@ -96,6 +96,7 @@ def run(arm, seed, gpu, stream):
                 "/data",
                 "--lr",
                 "3e-5",
+                "--record-finite-spikes",
                 "--seed",
                 str(seed),
                 "--arm",

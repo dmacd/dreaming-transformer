@@ -1,6 +1,7 @@
 """Add measured single-GPU allocation intervals without double counting shared trajectories."""
 
 from collections import Counter
+from datetime import datetime, timezone
 import json
 from pathlib import Path
 import sys
@@ -30,9 +31,16 @@ def measure(root):
             if path.name not in ("questions-attempts.jsonl", "capabilities-attempts.jsonl"):
                 continue
             if path.name.startswith("questions"):
-                stage = "probe drafting" if parent.name == "calibration" else "probe generation"
+                if parent.name == "calibration":
+                    stage = "pilot probe drafting"
+                else:
+                    stage = "pilot probe generation" if path.parent.name == "pilot" else "180-day probe generation"
             else:
-                stage = "interrupted capability evaluation" if parent.name == "calibration" else "capability evaluation"
+                if parent.name == "calibration":
+                    stage = "interrupted capability evaluation"
+                else:
+                    period = path.relative_to(parent).parts[0]
+                    stage = "38-night capability evaluation" if period == "core" else "180-day capability evaluation"
             for entry in receipts(path):
                 charges.append(
                     {
@@ -52,6 +60,7 @@ def measure(root):
     )
     result = {
         "device": "NVIDIA L40S",
+        "measured_at_utc": datetime.now(timezone.utc).isoformat(),
         "gpu_hours": dict(hours),
         "total_gpu_hours": sum(hours.values()),
         "cpu_grader_wall_hours": cpu / 3600,

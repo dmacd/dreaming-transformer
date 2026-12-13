@@ -32,6 +32,29 @@ def csv_file(path, rows):
         writer.writerows(rows)
 
 
+def check_continuation(run):
+    """Compare the uninterrupted optimizer-step prefix with its rerun at the approved boundary."""
+    recovery = run / "recovery/finite-spike"
+    if not (recovery / "decision.json").is_file():
+        return 0
+    decision = load(recovery / "decision.json")
+    start = decision["resume_after_night"] + 1
+    end = decision["stopped_night"]
+    previous = max(recovery.glob("before-steps-from-*.csv"))
+
+    def steps(path):
+        with path.open() as file:
+            rows = csv.reader(file)
+            next(rows)
+            return [r for r in rows if start <= int(r[0]) <= end]
+
+    original = steps(previous)
+    resumed = steps(run / f"steps-from-{start:04d}.csv")
+    if not original or resumed[:len(original)] != original:
+        raise ValueError(f"Optimizer steps before the original alert differ after recovery: {run}")
+    return len(original)
+
+
 def verify_pair(directory, seed, arm, days=38):
     control = directory / f"seed-{seed}" / arm
     reference = directory / f"seed-{seed}" / PAIRS[arm]
@@ -164,6 +187,9 @@ def summarize_all(root, repository, output):
                 "replay_diagnostic_reads": len(diagnostics),
                 "replay_diagnostic_target_tokens": sum(r["reservoir_windows"] * 256 for r in diagnostics),
                 "replay_diagnostic_seconds": sum(r["seconds"] for r in diagnostics),
+                "reproduced_pre_stop_updates": check_continuation(p.parent),
+                "recorded_finite_spikes": sum(1 for line in (p.parent / "finite-loss-spikes.jsonl").read_text().splitlines() if line)
+                if (p.parent / "finite-loss-spikes.jsonl").is_file() else 0,
                 "dreams_sampled_training": sum(sum(r["day"]["pools"]) for r in rows[1:]),
                 "max_persistent_replay_bytes": max(r.get("reservoir", {}).get("bytes", 0) for r in rows),
                 "weights_bytes_fp32": parameters * 4,

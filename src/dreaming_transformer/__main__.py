@@ -57,6 +57,8 @@ def _parser() -> argparse.ArgumentParser:
     run.add_argument("--precision", choices=("bf16", "fp32"))
     run.add_argument("--lr", type=float, default=3e-5)
     run.add_argument("--ema-tau", type=int, default=776, help="moving teacher time constant in optimizer steps")
+    run.add_argument("--record-finite-spikes", action="store_true",
+                     help="log finite loss spikes and stop training on nonfinite losses or gradients")
     run.add_argument("--days", type=int)
     run.add_argument("--until-night", type=int)
     run.add_argument("--first-day-domain", help="use a single-domain first day for a novelty probe")
@@ -130,6 +132,7 @@ def _run(args: argparse.Namespace) -> None:
         snapshot_nights=tuple(sorted(set(args.snapshot_nights))),
         fp16_dreams=args.fp16_dream_generation,
         record_batches=args.record_batches,
+        record_finite_spikes=args.record_finite_spikes,
     )
     family = ModelFamily.create(args.model, args.revision)
     if colab and family.config.model_type != "gpt2":

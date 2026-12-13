@@ -1,0 +1,68 @@
+[
+  {
+    "archive": "seed-0-day_whole_ema_2day.tar.gz",
+    "files": 49,
+    "bytes": 855375,
+    "sha256": "c83183961e6997fdf86071f48f8c2d9fb915ee7b1d907043d6f0a9a543b83b5e"
+  },
+  {
+    "archive": "seed-0-day_whole_morning_evening_dawn.tar.gz",
+    "files": 49,
+    "bytes": 754251,
+    "sha256": "6cf53409fa0a9f6bac01fd52e3c5f51a78d56adf2e5bfb33daf848aa7ab10367"
+  },
+  {
+    "archive": "seed-0-day_whole_morning_evening_once.tar.gz",
+    "files": 49,
+    "bytes": 837815,
+    "sha256": "0a0d9d19cc68c0b014efdc376ab883e5f301b4d4cc47aae4ce7c76a26eb9bb0c"
+  },
+  {
+    "archive": "seed-0-finetune_free.tar.gz",
+    "files": 50,
+    "bytes": 832155,
+    "sha256": "b31d8db35b3e5167a2e6687fd737d6e47f009affe99728671cc7bf338afe3555"
+  },
+  {
+    "archive": "seed-0-finetune_nodream.tar.gz",
+    "files": 49,
+    "bytes": 290816,
+    "sha256": "6f9dde8a1531fbea94459dc375ac2769f1b5476ccd25b7ed73989154ce245a43"
+  },
+  {
+    "archive": "seed-0-once_nodream.tar.gz",
+    "files": 45,
+    "bytes": 297100,
+    "sha256": "0fe663cf3183d4792627f6814ff32f0cb395525b1567a41b73084ce3b8580776"
+  },
+  {
+    "archive": "seed-0-replay_stored.tar.gz",
+    "files": 60,
+    "bytes": 1440461,
+    "sha256": "7c2ac6803be1f0cbdf145dd7a2f34fdb40ef4abe19ee10132d43aba758e8f98f"
+  },
+  {
+    "archive": "seed-1-day_whole_morning_evening_once.tar.gz",
+    "files": 45,
+    "bytes": 837039,
+    "sha256": "5dbda28fac278d469851e062091a4b11d8efd04e29a1ed90654f59ddc599b5d0"
+  },
+  {
+    "archive": "seed-1-finetune_free.tar.gz",
+    "files": 45,
+    "bytes": 831302,
+    "sha256": "9f0d8c92aef626ae9eb1b51c7848cd8d154408e03f7ad47d17196fcb047af068"
+  },
+  {
+    "archive": "seed-1-once_nodream.tar.gz",
+    "files": 45,
+    "bytes": 296786,
+    "sha256": "65167900ba8471bdfebc4e0604e67a1b015c61b6df2b87f3a5ae69ea94aa87af"
+  },
+  {
+    "archive": "seed-1-replay_stored.tar.gz",
+    "files": 49,
+    "bytes": 1266639,
+    "sha256": "a82870e6709bd42ae620c19bfbffa672681ef1f58192d0c5b6066da8b18f71d9"
+  }
+]
