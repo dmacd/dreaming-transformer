@@ -155,6 +155,41 @@ def long_run_pages(p, out):
     )
     p.end("dated-paired-factual-effects.csv · dated-by-exposure-day.csv")
 
+    p.start("Experiment 5", "What could the final models answer?")
+    base_values = {}
+    for split in ("train", "holdout"):
+        m = by["finetune_free", 0, "endpoint", split]
+        base_values[split] = m["gold_logp"] - m["from_base_logp"], m["accuracy"] - m["from_base_acc"]
+    p.p(
+        f"The shared base model assigned a mean gold log probability of {fmt(base_values['train'][0], 2)} on the 3,600 trained-document questions and {fmt(base_values['holdout'][0], 2)} on the 3,600 held-out questions. Its four-choice accuracies were {100*base_values['train'][1]:.1f}% and {100*base_values['holdout'][1]:.1f}%, respectively."
+    )
+    tab = []
+    for arm in LONG_METHODS:
+        for seed in (0, 1):
+            pre = by[arm, seed, "pre", "train"]
+            trained, held = [by[arm, seed, "endpoint", split] for split in ("train", "holdout")]
+            tab.append([
+                ARMS[arm], seed, signed(pre["from_base_logp"], 2), signed(trained["from_base_logp"], 2),
+                fmt(trained["gold_logp"], 2), f"{100*trained['accuracy']:.1f}%",
+                signed(held["from_base_logp"], 2), f"{100*held['accuracy']:.1f}%",
+            ])
+    p.table(
+        ["Schedule", "Seed", "Train pre − base", "Train end − base", "Train end log prob.", "Train end correct", "Held end − base", "Held end correct"],
+        tab, [122, 34, 61, 59, 62, 66, 61, 55], size=9.1, pad=3.8,
+    )
+    p.cap(
+        "All likelihood columns are nats. Higher values assign more probability to the correct answer among the four choices. Absolute endpoint accuracy counts how often the correct continuation ranks first. The same bank and answer strings were used in every row. " + REPLAY_NOTE
+    )
+    def average(arm, phase, metric):
+        return mean(by[arm, s, phase, "train"][metric] for s in (0, 1))
+    p.p(
+        f"Before exposure, stored replay averaged {signed(average('replay_stored', 'pre', 'from_base_logp'), 2)} nats relative to base on training-document questions. Its day-180 difference from base was {signed(average('replay_stored', 'endpoint', 'from_base_logp'), 2)}. For nightly dreaming the corresponding values were {signed(average('finetune_free', 'pre', 'from_base_logp'), 2)} and {signed(average('finetune_free', 'endpoint', 'from_base_logp'), 2)}. Replay gained more from its own starting point and ended with lower absolute correct-answer probabilities."
+    )
+    p.p(
+        f"The rolling teacher had the largest endpoint gain over the shared base on trained questions, averaging {signed(average('day_whole_ema_rolling', 'endpoint', 'from_base_logp'), 2)} nats. It read each lesson over three dates. Its trained-question accuracy averaged {100 * average('day_whole_ema_rolling', 'endpoint', 'accuracy'):.1f}% on the four options."
+    )
+    p.end("dated-summary.json · frozen base, pre-exposure and night-180 per-item likelihoods")
+
     for metric, label, factor, digits in (
         ("logp", "Correct-answer log probability", 1, 3),
         ("acc", "Four-choice accuracy", 100, 1),
@@ -177,7 +212,7 @@ def long_run_pages(p, out):
                     ])
             p.table(
                 ["Method", "Seed", "Pre − base", "Lesson", "Age 1", "Age 7", "Age 30", "Age 90", "Endpoint"],
-                tab, [120, 28, 52, 53, 47, 47, 47, 50, 76], size=8.8, pad=2.25,
+                tab, [120, 34, 52, 53, 47, 47, 47, 50, 70], size=8.8, pad=2.25,
             )
         p.cap(
             "Each exposure group has 3,600 questions. Ages 1, 7, 30 and 90 include 179, 173, 150 and 90 lesson dates, with 20 questions per date. The endpoint includes all dates and mixes ages 0–179."
@@ -230,6 +265,11 @@ def long_run_pages(p, out):
             f"{TASKS[task]} changed by {signed(a[0], 1)} and {signed(a[1], 1)} points at the final nightly dreaming checkpoints. Ordinary training changed it by {signed(b[0], 1)} and {signed(b[1], 1)} points at the same seeds.",
             size=10.5, gap=5,
         )
+    reloads = csv_rows(out / "dated-reload-validation.csv")
+    largest = max(reloads, key=lambda r: abs(float(r["delta"])))
+    p.cap(
+        f"The 60 BF16 weight exports were checked against {len(reloads)} training-record losses. The largest difference was {abs(float(largest['delta'])):.4f} nats per token, on {largest['bank']} at night {largest['night']} for {ARMS[largest['arm']]} seed {largest['seed']}."
+    )
     p.end("dated-capabilities.csv · dated-reload-validation.csv · isolated HumanEval grades")
 
     p.start("Experiment 5", "Source losses and compute at day 180")
@@ -315,9 +355,18 @@ def build(out):
         paired = {(r["phase"], r["change_from"]): r for r in effects
                   if (r["arm"], r["subtract_arm"]) == ("finetune_free", "finetune_nodream")}
         endpoint = paired["endpoint", "pre"]
+        curves = json.loads((out / "dated-summary.json").read_text())["curves"]
+        absolute = {
+            a: mean(r["metrics"]["from_base_logp"] for r in curves if (r["arm"], r["phase"], r["split"]) == (a, "endpoint", "train"))
+            for a in ("finetune_free", "replay_stored")
+        }
         p.p(
             f"At day 180, trained-question improvement over pre-lesson exceeded matched held-out improvement by {fmt(final_gain['finetune_free'])} nats for nightly dreaming, {fmt(final_gain['finetune_nodream'])} for ordinary training and {fmt(final_gain['replay_stored'])} for stored replay. "
             f"Relative to ordinary training, the dreaming effect was {signed(paired['0', 'pre']['mean'], 2)} nats during acquisition and {signed(paired['endpoint', 'post']['mean'], 2)} on subsequent change. The endpoint difference was {signed(endpoint['mean'], 2)} nats [95% date interval {signed(endpoint['low_95'], 2)}, {signed(endpoint['high_95'], 2)}]."
+        )
+        p.p(
+            f"Starting levels mattered. On trained questions, the final stored-replay models averaged {signed(absolute['replay_stored'], 2)} nats relative to the shared pretrained model. Nightly dreaming averaged {signed(absolute['finetune_free'], 2)}. Replay’s larger change during exposure coexisted with worse final predictions.",
+            size=10.7, gap=6,
         )
     elif gate["passed"]:
         p.cap("The official January–June study is underway. This edition reports the completed 38-night comparisons and December pilot.")
@@ -653,7 +702,7 @@ def build(out):
     repeated = sum(int(by["replay_stored", s]["reproduced_pre_stop_updates"]) for s in (0, 1))
     spikes = sum(int(by["replay_stored", s]["recorded_finite_spikes"]) for s in (0, 1))
     p.p(
-        f"Seed 0 originally stopped on night 37 at a finite replay loss of 0.678, versus a 216-batch mean of 0.202 and a full-reservoir mean of 0.132. The study owner authorized continuing at 0.00003 through finite spikes. The rerun reproduced {repeated} pre-stop optimizer updates, with identical losses and gradient norms. The amended short controls logged {spikes} finite spikes.",
+        f"Seed 0 originally stopped on night 37 at a finite replay loss of 0.678, versus a 216-batch mean of 0.202 and a full-reservoir mean of 0.132. The study owner authorized continuing at 0.00003 through finite spikes. The rerun reproduced {repeated} pre-stop optimizer updates, with identical losses and gradient norms. The finite-spike count across the completed short controls was {spikes}.",
         size=10.25, gap=4,
     )
     p.end("conditions.csv · replay step traces · finite-spike decision and tests")

@@ -1,0 +1,62 @@
+[
+  {
+    "archive": "seed-0-day_whole_ema_rolling.tar.gz",
+    "files": 78,
+    "bytes": 949899,
+    "sha256": "bb8e86e60c71ed807dadc51e36b7fee4d441139db75b6394d14d438f28c99e8f"
+  },
+  {
+    "archive": "seed-0-day_whole_morning_evening_once.tar.gz",
+    "files": 78,
+    "bytes": 924570,
+    "sha256": "953035bbdeafe13108e525b175def440888f2ac52ecc5519924dcae5318e212a"
+  },
+  {
+    "archive": "seed-0-finetune_free.tar.gz",
+    "files": 78,
+    "bytes": 928862,
+    "sha256": "f8dd4e5723ce0df0c8cf9055b40cb566b565e39139e73e619eb5c08e76dad4fe"
+  },
+  {
+    "archive": "seed-0-finetune_nodream.tar.gz",
+    "files": 78,
+    "bytes": 964592,
+    "sha256": "771b04737101b47d6e0880d8f0f369c4b7898e8966184a23b76e662cea6a1ce0"
+  },
+  {
+    "archive": "seed-0-replay_stored.tar.gz",
+    "files": 78,
+    "bytes": 1019850,
+    "sha256": "dba0c608e7a40aedc47d30ea01d63a88061d83991c0db65bedb9a093ee80457b"
+  },
+  {
+    "archive": "seed-1-day_whole_ema_rolling.tar.gz",
+    "files": 78,
+    "bytes": 944142,
+    "sha256": "4c0e2be43f61e740cb3e8ed27f264fe6eaabf32ad46de31b02d69706520d2fd3"
+  },
+  {
+    "archive": "seed-1-day_whole_morning_evening_once.tar.gz",
+    "files": 78,
+    "bytes": 917443,
+    "sha256": "2b79a7bd97eb1f1bac155130bb898a75e6f962a7db16bd7650811bb773df2be0"
+  },
+  {
+    "archive": "seed-1-finetune_free.tar.gz",
+    "files": 78,
+    "bytes": 920428,
+    "sha256": "a3adfa3db3347d5658801402f02720f8b371e29d172524058645b21e7e37c2fe"
+  },
+  {
+    "archive": "seed-1-finetune_nodream.tar.gz",
+    "files": 78,
+    "bytes": 954206,
+    "sha256": "6841c13a496a900823faa012b65696b46ec4034f159d8e45be861a85b869a2a8"
+  },
+  {
+    "archive": "seed-1-replay_stored.tar.gz",
+    "files": 78,
+    "bytes": 1023231,
+    "sha256": "dd8515bd12b16c137b0b5d52aaaa6feff4724aae8a9eab87380d011f67a5d38d"
+  }
+]

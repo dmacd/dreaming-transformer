@@ -1,18 +1,21 @@
 {
   "device": "NVIDIA L40S",
-  "measured_at_utc": "2026-12-13T04:24:11.549600+00:00",
+  "measured_at_utc": "2026-12-13T13:36:21.284948+00:00",
   "gpu_hours": {
     "core training": 9.846062600045569,
+    "dated training": 50.7364547807418,
     "interrupted training": 0.1937785741191409,
     "pilot training": 0.301220501314383,
-    "180-day probe generation": 1.8323354147381097,
+    "restart-validation training": 0.046013942601857705,
+    "180-day probe generation": 3.6288700945239465,
     "pilot probe generation": 0.3512731825064919,
     "interrupted capability evaluation": 0.14427480534495163,
     "pilot probe drafting": 0.053251391226399894,
-    "38-night capability evaluation": 2.3565159265491338
+    "38-night capability evaluation": 2.3565159265491338,
+    "180-day capability evaluation": 2.313966583076398
   },
-  "total_gpu_hours": 15.07871239584418,
-  "cpu_grader_wall_hours": 0.023099243408198366,
+  "total_gpu_hours": 69.97168238205008,
+  "cpu_grader_wall_hours": 0.10311346831537473,
   "intervals": [
     {
       "stage": "core training",
@@ -113,6 +116,76 @@
       "seconds": 1451.1784251751378
     },
     {
+      "stage": "dated training",
+      "run": "runs/dated/seed-0/day_whole_ema_rolling",
+      "success": true,
+      "gpu": "3",
+      "seconds": 23384.550010134
+    },
+    {
+      "stage": "dated training",
+      "run": "runs/dated/seed-0/day_whole_morning_evening_once",
+      "success": true,
+      "gpu": "2",
+      "seconds": 20516.350277571008
+    },
+    {
+      "stage": "dated training",
+      "run": "runs/dated/seed-0/finetune_free",
+      "success": true,
+      "gpu": "0",
+      "seconds": 19391.892939715646
+    },
+    {
+      "stage": "dated training",
+      "run": "runs/dated/seed-0/finetune_nodream",
+      "success": true,
+      "gpu": "1",
+      "seconds": 8437.407902437262
+    },
+    {
+      "stage": "dated training",
+      "run": "runs/dated/seed-0/replay_stored",
+      "success": true,
+      "gpu": "4",
+      "seconds": 19601.19854800962
+    },
+    {
+      "stage": "dated training",
+      "run": "runs/dated/seed-1/day_whole_ema_rolling",
+      "success": true,
+      "gpu": "6",
+      "seconds": 23429.968737438787
+    },
+    {
+      "stage": "dated training",
+      "run": "runs/dated/seed-1/day_whole_morning_evening_once",
+      "success": true,
+      "gpu": "7",
+      "seconds": 20495.069029262755
+    },
+    {
+      "stage": "dated training",
+      "run": "runs/dated/seed-1/finetune_free",
+      "success": true,
+      "gpu": "5",
+      "seconds": 19425.61103288224
+    },
+    {
+      "stage": "dated training",
+      "run": "runs/dated/seed-1/finetune_nodream",
+      "success": true,
+      "gpu": "6",
+      "seconds": 8426.510240569245
+    },
+    {
+      "stage": "dated training",
+      "run": "runs/dated/seed-1/replay_stored",
+      "success": true,
+      "gpu": "1",
+      "seconds": 19542.678492649924
+    },
+    {
       "stage": "interrupted training",
       "run": "runs/interrupted/core-v1/seed-0/replay_stored",
       "success": false,
@@ -132,6 +205,20 @@
       "success": true,
       "gpu": "0",
       "seconds": 527.2517101578414
+    },
+    {
+      "stage": "restart-validation training",
+      "run": "runs/restart-validation/seed-1/finetune_nodream",
+      "success": true,
+      "gpu": "0",
+      "seconds": 102.22736540483311
+    },
+    {
+      "stage": "restart-validation training",
+      "run": "runs/restart-validation/seed-1/finetune_nodream",
+      "success": true,
+      "gpu": "0",
+      "seconds": 63.42282796185464
     },
     {
       "stage": "180-day probe generation",
@@ -174,6 +261,69 @@
       "success": true,
       "gpu": "7",
       "seconds": 1035.4386742371134
+    },
+    {
+      "stage": "180-day probe generation",
+      "run": "inputs/dated-part-07",
+      "success": true,
+      "gpu": "3",
+      "seconds": 1075.1877664630301
+    },
+    {
+      "stage": "180-day probe generation",
+      "run": "inputs/dated-part-08",
+      "success": true,
+      "gpu": "1",
+      "seconds": 1120.8377810432576
+    },
+    {
+      "stage": "180-day probe generation",
+      "run": "inputs/dated-part-08",
+      "success": true,
+      "gpu": "0",
+      "seconds": 9.432187936734408
+    },
+    {
+      "stage": "180-day probe generation",
+      "run": "inputs/dated-part-09",
+      "success": true,
+      "gpu": "7",
+      "seconds": 1004.3105709259398
+    },
+    {
+      "stage": "180-day probe generation",
+      "run": "inputs/dated-part-10",
+      "success": true,
+      "gpu": "2",
+      "seconds": 1077.5500010130927
+    },
+    {
+      "stage": "180-day probe generation",
+      "run": "inputs/dated-part-10",
+      "success": true,
+      "gpu": "1",
+      "seconds": 12.921386579051614
+    },
+    {
+      "stage": "180-day probe generation",
+      "run": "inputs/dated-part-11",
+      "success": true,
+      "gpu": "6",
+      "seconds": 1019.4445325308479
+    },
+    {
+      "stage": "180-day probe generation",
+      "run": "inputs/dated-part-12",
+      "success": true,
+      "gpu": "5",
+      "seconds": 1135.2707653548568
+    },
+    {
+      "stage": "180-day probe generation",
+      "run": "inputs/dated-part-12",
+      "success": true,
+      "gpu": "2",
+      "seconds": 12.56985538220033
     },
     {
       "stage": "pilot probe generation",
@@ -342,6 +492,426 @@
       "success": true,
       "gpu": "4",
       "seconds": 531.0680583976209
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-0/day_whole_ema_rolling/night-0030",
+      "success": true,
+      "gpu": "5",
+      "seconds": 139.5492606679909
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-0/day_whole_ema_rolling/night-0060",
+      "success": true,
+      "gpu": "4",
+      "seconds": 142.08997473213822
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-0/day_whole_ema_rolling/night-0090",
+      "success": true,
+      "gpu": "7",
+      "seconds": 136.6924601760693
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-0/day_whole_ema_rolling/night-0120",
+      "success": true,
+      "gpu": "7",
+      "seconds": 139.03741296799853
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-0/day_whole_ema_rolling/night-0150",
+      "success": true,
+      "gpu": "5",
+      "seconds": 134.4220772990957
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-0/day_whole_ema_rolling/night-0180",
+      "success": true,
+      "gpu": "0",
+      "seconds": 139.37628225330263
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-0/day_whole_morning_evening_once/night-0030",
+      "success": true,
+      "gpu": "0",
+      "seconds": 141.86351465899497
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-0/day_whole_morning_evening_once/night-0060",
+      "success": true,
+      "gpu": "5",
+      "seconds": 139.54638856695965
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-0/day_whole_morning_evening_once/night-0090",
+      "success": true,
+      "gpu": "4",
+      "seconds": 137.05709706479684
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-0/day_whole_morning_evening_once/night-0120",
+      "success": true,
+      "gpu": "4",
+      "seconds": 139.87375508714467
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-0/day_whole_morning_evening_once/night-0150",
+      "success": true,
+      "gpu": "0",
+      "seconds": 137.75977945607156
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-0/day_whole_morning_evening_once/night-0180",
+      "success": true,
+      "gpu": "7",
+      "seconds": 140.5850546900183
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-0/finetune_free/night-0030",
+      "success": true,
+      "gpu": "0",
+      "seconds": 139.58251950377598
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-0/finetune_free/night-0060",
+      "success": true,
+      "gpu": "4",
+      "seconds": 141.42404293315485
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-0/finetune_free/night-0090",
+      "success": true,
+      "gpu": "0",
+      "seconds": 141.2290662699379
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-0/finetune_free/night-0120",
+      "success": true,
+      "gpu": "0",
+      "seconds": 139.8367364667356
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-0/finetune_free/night-0150",
+      "success": true,
+      "gpu": "7",
+      "seconds": 140.5977503862232
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-0/finetune_free/night-0180",
+      "success": true,
+      "gpu": "5",
+      "seconds": 140.1621962049976
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-0/finetune_nodream/night-0030",
+      "success": true,
+      "gpu": "5",
+      "seconds": 136.25770285818726
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-0/finetune_nodream/night-0060",
+      "success": true,
+      "gpu": "0",
+      "seconds": 143.66191200120375
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-0/finetune_nodream/night-0090",
+      "success": true,
+      "gpu": "5",
+      "seconds": 142.6481928071007
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-0/finetune_nodream/night-0120",
+      "success": true,
+      "gpu": "5",
+      "seconds": 140.6526528610848
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-0/finetune_nodream/night-0150",
+      "success": true,
+      "gpu": "2",
+      "seconds": 140.61794597562402
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-0/finetune_nodream/night-0180",
+      "success": true,
+      "gpu": "4",
+      "seconds": 139.6833469052799
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-0/replay_stored/night-0030",
+      "success": true,
+      "gpu": "4",
+      "seconds": 139.14710969803855
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-0/replay_stored/night-0060",
+      "success": true,
+      "gpu": "0",
+      "seconds": 133.98312074597925
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-0/replay_stored/night-0090",
+      "success": true,
+      "gpu": "2",
+      "seconds": 133.37846038583666
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-0/replay_stored/night-0120",
+      "success": true,
+      "gpu": "2",
+      "seconds": 137.48900090390816
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-0/replay_stored/night-0150",
+      "success": true,
+      "gpu": "4",
+      "seconds": 139.42798693897203
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-0/replay_stored/night-0180",
+      "success": true,
+      "gpu": "2",
+      "seconds": 139.08481225417927
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-1/day_whole_ema_rolling/night-0030",
+      "success": true,
+      "gpu": "0",
+      "seconds": 135.71197523735464
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-1/day_whole_ema_rolling/night-0060",
+      "success": true,
+      "gpu": "5",
+      "seconds": 140.16346096992493
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-1/day_whole_ema_rolling/night-0090",
+      "success": true,
+      "gpu": "7",
+      "seconds": 139.2375304112211
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-1/day_whole_ema_rolling/night-0120",
+      "success": true,
+      "gpu": "0",
+      "seconds": 136.13096968177706
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-1/day_whole_ema_rolling/night-0150",
+      "success": true,
+      "gpu": "0",
+      "seconds": 138.77785627916455
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-1/day_whole_ema_rolling/night-0180",
+      "success": true,
+      "gpu": "0",
+      "seconds": 133.4668898852542
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-1/day_whole_morning_evening_once/night-0030",
+      "success": true,
+      "gpu": "4",
+      "seconds": 137.9274116018787
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-1/day_whole_morning_evening_once/night-0060",
+      "success": true,
+      "gpu": "0",
+      "seconds": 136.1355566107668
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-1/day_whole_morning_evening_once/night-0090",
+      "success": true,
+      "gpu": "4",
+      "seconds": 136.0614294190891
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-1/day_whole_morning_evening_once/night-0120",
+      "success": true,
+      "gpu": "4",
+      "seconds": 145.96065699029714
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-1/day_whole_morning_evening_once/night-0150",
+      "success": true,
+      "gpu": "0",
+      "seconds": 140.84779360797256
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-1/day_whole_morning_evening_once/night-0180",
+      "success": true,
+      "gpu": "7",
+      "seconds": 141.82427162583917
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-1/finetune_free/night-0030",
+      "success": true,
+      "gpu": "0",
+      "seconds": 145.30797371733934
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-1/finetune_free/night-0060",
+      "success": true,
+      "gpu": "5",
+      "seconds": 140.7406608411111
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-1/finetune_free/night-0090",
+      "success": true,
+      "gpu": "0",
+      "seconds": 137.36013336619362
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-1/finetune_free/night-0120",
+      "success": true,
+      "gpu": "0",
+      "seconds": 138.39889485295862
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-1/finetune_free/night-0150",
+      "success": true,
+      "gpu": "7",
+      "seconds": 137.40646313596517
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-1/finetune_free/night-0180",
+      "success": true,
+      "gpu": "5",
+      "seconds": 138.64956719102338
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-1/finetune_nodream/night-0030",
+      "success": true,
+      "gpu": "5",
+      "seconds": 136.66112266713753
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-1/finetune_nodream/night-0060",
+      "success": true,
+      "gpu": "4",
+      "seconds": 137.17115589790046
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-1/finetune_nodream/night-0090",
+      "success": true,
+      "gpu": "5",
+      "seconds": 137.8142660916783
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-1/finetune_nodream/night-0120",
+      "success": true,
+      "gpu": "5",
+      "seconds": 138.19783698394895
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-1/finetune_nodream/night-0150",
+      "success": true,
+      "gpu": "2",
+      "seconds": 139.30947803799063
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-1/finetune_nodream/night-0180",
+      "success": true,
+      "gpu": "4",
+      "seconds": 139.05159438587725
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-1/replay_stored/night-0030",
+      "success": true,
+      "gpu": "5",
+      "seconds": 138.60108365816996
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-1/replay_stored/night-0060",
+      "success": true,
+      "gpu": "4",
+      "seconds": 137.10143715981394
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-1/replay_stored/night-0090",
+      "success": true,
+      "gpu": "2",
+      "seconds": 138.33867891924456
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-1/replay_stored/night-0120",
+      "success": true,
+      "gpu": "0",
+      "seconds": 138.5536132599227
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-1/replay_stored/night-0150",
+      "success": true,
+      "gpu": "0",
+      "seconds": 137.11857573781163
+    },
+    {
+      "stage": "180-day capability evaluation",
+      "run": "results/capabilities/dated/seed-1/replay_stored/night-0180",
+      "success": true,
+      "gpu": "0",
+      "seconds": 135.53374712960795
     }
   ],
   "scope": "GPU-worker container launch through exit, including startup, scoring and checkpoint I/O. Training fits shared across experiments appear once. Concurrent GPU seconds are additive."

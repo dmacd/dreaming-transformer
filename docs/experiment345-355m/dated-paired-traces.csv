@@ -1,0 +1,3 @@
+arm,seed,reference,nights,matching_current_batches,current_windows,replay_batches_reconstructed,pair_sha256
+replay_stored,0,finetune_free,180,20520,109440,49046,49d137f1b79f0aec0843514d22de732f27b6e030de288a37ebe4c5707ac06038
+replay_stored,1,finetune_free,180,20520,109440,49046,33a7c7b1b8a0ccef73e52bd630709086e02e897970914946beda1658e66b4612

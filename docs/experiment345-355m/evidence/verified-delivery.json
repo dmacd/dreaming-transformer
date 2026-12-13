@@ -12,9 +12,24 @@
     "verified_frozen_task_files": 66,
     "verified_frozen_requests": 31206
   },
+  "capabilities-dated": {
+    "files_in_index": 10,
+    "archive_bytes": 9547223,
+    "isolated_humaneval_grades": 9840,
+    "checkpoints": 60,
+    "item_scores": 642360
+  },
   "core": {
     "files_in_index": 11,
     "archive_bytes": 8539739
+  },
+  "dated": {
+    "files_in_index": 10,
+    "archive_bytes": 485601929,
+    "base": 72000,
+    "night": 6516000,
+    "pre": 72000,
+    "max_recomputed_gold_logp_error": 1.4210854715202004e-14
   },
   "dated-inputs": {
     "files_in_index": 1,

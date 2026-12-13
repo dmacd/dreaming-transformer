@@ -1,0 +1,15 @@
+{
+  "verified_at_utc": "2026-12-13T13:36:33.445638+00:00",
+  "groups": {
+    "core": {
+      "verified_weights": 16,
+      "bytes": 13001651328,
+      "index_sha256": "779c8b114cbb95109a7f956991a0cbfac3b8823036110df38d8a4e32a3941d6e"
+    },
+    "dated": {
+      "verified_weights": 60,
+      "bytes": 48756192480,
+      "index_sha256": "5f5f1f788d837e12fe8024b916542b7aa95f38f2e75a20f23c405552ba75eb3f"
+    }
+  }
+}
