@@ -60,6 +60,10 @@ def long_run_pages(p, out):
     p.p(
         "Training and held-out probes share the same source counts within a date. On January 1 the daily holdout contained only Rust. Both groups’ 20 factual questions therefore came from Rust, while the learner also read news and science."
     )
+    p.p(
+        "The rolling teacher revisits each day’s passages on the next two days. Its age-1 result includes a scheduled rereading. Stored replay can present an old passage again at any age. Retention thus measures the memory available under each training schedule.",
+        size=10.5, gap=5,
+    )
     p.end("dated-timeline.png · dated-stream.json · dated-probe-audit.json · indexed source windows")
 
     p.start("Experiment 5", "Factual memory through 180 days")
@@ -219,11 +223,13 @@ def long_run_pages(p, out):
     )
     resources = csv_rows(out / "dated-resources.csv")
     replays = csv_rows(out / "dated-paired-traces.csv")
+    weight_bytes = sum(int(row["bytes"]) for row in csv_rows(out / "dated-checkpoint-index.csv"))
     p.p(
         f"The ten fits performed {sum(int(r['optimizer_updates']) for r in resources):,} optimizer updates. "
         f"The replay controls matched {sum(int(r['matching_current_batches']) for r in replays):,} current minibatches to their nightly-dreaming comparators. "
         f"All {sum(int(r['replay_batches_reconstructed']) for r in replays):,} prior-passage draws reproduced independently. "
-        f"The workers logged {sum(int(r['recorded_finite_spikes']) for r in resources):,} finite spikes under the amended monitoring rule."
+        f"The workers logged {sum(int(r['recorded_finite_spikes']) for r in resources):,} finite spikes. "
+        f"The 60 retained capability weight files occupy {weight_bytes / 2**30:.1f} GiB."
     )
     p.end("dated-resources.csv · dated-paired-traces.csv · dated-source-month-losses.csv · costs.json")
 
@@ -657,7 +663,11 @@ def build(out):
         ),
         (
             "Daytime and evening schedules",
-            "Daytime repeats revisit batches soon after arrival. Evening review makes two shuffled passes after one daytime reading. The moving teacher takes an exponential average of learner weights with a 776-update time constant.",
+            "Daytime repeats revisit batches soon after arrival. Evening review makes two shuffled passes after one daytime reading. Ordinary nightly training makes three real-text passes at the end of the day.",
+        ),
+        (
+            "Moving and rolling teachers",
+            "The teacher takes an exponential average of learner weights with a 776-update time constant. The 38-night moving-teacher schedule rereads batches on their arrival date. The 180-day rolling schedule spreads the two rereadings over the following two dates.",
         ),
         (
             "Reservoir",

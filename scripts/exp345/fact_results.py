@@ -29,8 +29,21 @@ def write_json(path, data):
     tmp.replace(path)
 
 
-def analyze(root, period):
+def analyze(root, period, single_arm=None):
+    arms = (
+        ["finetune_nodream"]
+        if period == "pilot"
+        else [
+            "finetune_free", "finetune_nodream", "day_whole_morning_evening_once",
+            "day_whole_ema_rolling", "replay_stored",
+        ]
+    )
     folder = root / "results" / period
+    if single_arm is not None:
+        if period != "dated" or single_arm not in arms:
+            raise ValueError("Individual method reports require a registered 180-day condition")
+        arms = [single_arm]
+        folder = root / "results/by-method" / period / single_arm
     folder.mkdir(exist_ok=True, parents=True)
     stream = root / "inputs" / period
     manifest = json.loads((stream / "stream.json").read_text())
@@ -47,17 +60,6 @@ def analyze(root, period):
             current_ids[day].update((source, i) for i in range(starts[source], starts[source] + count))
             starts[source] += count
     day_of = {d: i for i, d in enumerate(calendar, 1)}
-    arms = (
-        ["finetune_nodream"]
-        if period == "pilot"
-        else [
-            "finetune_free",
-            "finetune_nodream",
-            "day_whole_morning_evening_once",
-            "day_whole_ema_rolling",
-            "replay_stored",
-        ]
-    )
     results = []
     loss_rows = []
     source_rows = []
@@ -354,5 +356,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("root", type=Path)
     p.add_argument("period", choices=("pilot", "dated"))
+    p.add_argument("--arm", help="Analyze one completed official seed pair under results/by-method")
     args = p.parse_args()
-    analyze(args.root, args.period)
+    analyze(args.root, args.period, args.arm)

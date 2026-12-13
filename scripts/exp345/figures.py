@@ -206,7 +206,8 @@ def capabilities(out):
 
 def facts(out, period):
     """Show gold-answer likelihood changes by exposure age, with both training seeds."""
-    chosen = ("finetune_nodream",) if period == "pilot" else LONG_METHODS
+    long = period == "dated"
+    chosen = LONG_METHODS if long else ("finetune_nodream",)
     groups = defaultdict(lambda: defaultdict(lambda: [0.0, 0]))
     with (out / f"{period}-by-exposure-day.csv").open() as file:
         for r in csv.DictReader(file):
@@ -215,14 +216,15 @@ def facts(out, period):
                 cell[0] += float(r["delta_pre_logp"])
                 cell[1] += 1
     fig, axes = plt.subplots(
-        1,
-        len(chosen),
-        figsize=(7.6 if period == "pilot" else 13, 3.4),
+        2 if long else 1,
+        3 if long else 1,
+        figsize=(8.6, 4.65) if long else (7.6, 3.4),
         squeeze=False,
         sharey=True,
+        sharex=long,
         layout="constrained",
     )
-    for ax, arm in zip(axes[0], chosen):
+    for i, (ax, arm) in enumerate(zip(axes.flat, chosen)):
         for split, color in (("train", "#246775"), ("holdout", "#ad6d35")):
             for seed, style in (("0", "-"), ("1", "--")):
                 group = groups[arm, seed, split]
@@ -236,10 +238,20 @@ def facts(out, period):
                     label=f"{split}, seed {seed}",
                 )
         ax.axhline(0, color="#363b40", lw=0.9)
-        ax.set(xlabel="Nights after lesson", title=ARMS[arm])
+        ax.set_title(ARMS[arm], fontsize=10 if long else None)
+        if not long or i >= 3:
+            ax.set_xlabel("Nights after lesson")
+        if long:
+            ax.set(xlim=(-2, 181), xticks=(0, 60, 120, 180))
         ax.grid(axis="y", alpha=0.2)
-    axes[0, 0].set_ylabel("Gold-answer log probability\nminus pre-lesson value (nats)")
-    fig.legend(*axes[0, 0].get_legend_handles_labels(), loc="outside lower center", ncol=4, frameon=False)
+    handles, labels = axes[0, 0].get_legend_handles_labels()
+    if long:
+        fig.supylabel("Gold-answer log probability minus pre-lesson value (nats)", fontsize=10)
+        axes[-1, -1].axis("off")
+        axes[-1, -1].legend(handles, labels, loc="center left", frameon=False)
+    else:
+        axes[0, 0].set_ylabel("Gold-answer log probability\nminus pre-lesson value (nats)")
+        fig.legend(handles, labels, loc="outside lower center", ncol=4, frameon=False)
     save(fig, out / f"{period}-retention.png")
 
 

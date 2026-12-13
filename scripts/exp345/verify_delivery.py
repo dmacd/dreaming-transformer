@@ -21,12 +21,62 @@ def scores(archive, member):
         yield from map(json.loads, file)
 
 
-def file_digest(path):
+def content_digest(file):
     h = sha256()
-    with path.open("rb") as file:
-        while part := file.read(1024 * 1024):
-            h.update(part)
+    while part := file.read(1024 * 1024):
+        h.update(part)
     return h.hexdigest()
+
+
+def file_digest(path):
+    with path.open("rb") as file:
+        return content_digest(file)
+
+
+def verify_inputs(study, period):
+    inputs = study / "inputs"
+    manifest = inputs / f"{period}-stream.json"
+    hashes = json.loads(manifest.read_text())["files"]
+    audit = json.loads((inputs / f"{period}-probe-audit.json").read_text())
+    receipt = json.loads((inputs / f"{period}-probes.json").read_text())
+    stream_sha = file_digest(manifest)
+    probe_sha = file_digest(inputs / f"{period}-probes.jsonl.gz")
+    if {audit["manifest_sha256"], receipt["stream_sha256"]} != {stream_sha} or {audit["probe_sha256"], receipt["sha256"]} != {probe_sha}:
+        raise ValueError(f"The {period} stream or factual bank differs from its frozen receipt")
+    observed = {}
+    if period == "dated":
+        observed["documents.jsonl.gz"] = file_digest(inputs / "dated-documents.jsonl.gz")
+    with tarfile.open(inputs / f"{period}-windows.tar.gz", "r|gz") as archive:
+        for member in archive:
+            if member.name in hashes:
+                observed[member.name] = content_digest(archive.extractfile(member))
+    if observed != hashes:
+        raise ValueError(f"The {period} source documents or token windows differ from the manifest")
+    return {"stream_sha256": stream_sha, "probe_sha256": probe_sha, "verified_corpus_files": observed}
+
+
+def verify_requests(study):
+    receipts, hashes, counts = {}, {}, {}
+    with tarfile.open(study / "inputs/capability-requests.tar.gz", "r|gz") as archive:
+        for member in archive:
+            name = Path(member.name).name
+            if name.endswith(".json"):
+                receipts[name[:-5]] = json.load(archive.extractfile(member))["prompt_sha256"]
+            elif name.endswith(".jsonl.gz"):
+                task = name[:-9]
+                h = sha256()
+                ids = set()
+                with gzip.open(archive.extractfile(member), "rb") as file:
+                    for line in file:
+                        h.update(line)
+                        key = json.loads(line)["id"]
+                        if key in ids:
+                            raise ValueError(f"Duplicate frozen capability request: {task}/{key}")
+                        ids.add(key)
+                hashes[task], counts[task] = h.hexdigest(), len(ids)
+    if hashes != receipts or len(counts) != 66 or sum(counts.values()) != 31_206:
+        raise ValueError("Delivered capability requests differ from the frozen task manifests")
+    return {"verified_frozen_task_files": len(counts), "verified_frozen_requests": sum(counts.values())}
 
 
 def verify(study, complete):
@@ -107,6 +157,10 @@ def verify(study, complete):
         index[group] = {"files_in_index": len(archives), "archive_bytes": byte_count, **counts, **factual}
         if expected:
             index[group]["max_recomputed_gold_logp_error"] = max_logp_error
+        if group in ("pilot-inputs", "dated-inputs"):
+            index[group].update(verify_inputs(study, group.split("-")[0]))
+        if group == "capabilities-core":
+            index[group].update(verify_requests(study))
     if complete and set(index) != GROUPS:
         raise ValueError(f"Missing or unexpected evidence groups: {GROUPS.symmetric_difference(index)}")
     out = study / "evidence/verified-delivery.json"

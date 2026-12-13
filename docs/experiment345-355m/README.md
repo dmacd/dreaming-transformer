@@ -40,6 +40,8 @@ The independent auditor retokenized all 115,776 selected windows from their vers
 
 The official factual analysis pairs changes on trained and held-out questions for each exposure date and seed. It measures pre-exposure change from the pretrained model, retained gains over pre-exposure, and change since the end of the lesson. The method comparisons subtract the ordinary-nightly effect on the same dates, seeds and questions. Intervals resample whole dates jointly 20,000 times and describe date variability for these two observed training seeds. The analysis reproduced the published pilot difference and its interval before official training began. [Paired analysis](../../scripts/exp345/paired_facts.py)
 
+The five official methods are nightly dreaming, ordinary nightly training, evening review with dreams, rolling rereading with dreams, and stored reservoir replay. Rolling rereading visits each day’s passages on arrival and again on the next two dates. Its moving teacher has a 776-optimizer-update time constant, selected from the earlier 355M comparison. Age 1 includes a scheduled revisit for this method. The reservoir can draw an earlier passage throughout the stream. [355M moving-teacher comparison](../experiment2-355m-report.pdf)
+
 The official bank contains 20 trained-document and 20 held-out-document questions on each of the 180 dates. Each exposure group has 1,501 Rust questions, 1,297 VOA questions and 802 Europe PMC questions. The independent audit matched every selected answer to its source window. A score-blind reading of 36 stems, choices and windows found 22 with identifiable, supported answers, seven missing identifying context, six with wording or relationship problems, and one with incomplete visible evidence. All questions contribute to the official results. [Frozen bank](inputs/dated-probes.jsonl.gz) · [Bank manifest](inputs/dated-probes.json) · [Window audit](inputs/dated-probe-audit.json) · [36 question assessments](inputs/dated-question-review.json) · [Generation journals](evidence/dated-inputs/archives.json)
 
 ## Reproducing the comparisons
@@ -54,5 +56,17 @@ Run the following commands from the repository with `STUDY` set to the absolute 
 PYTHONPATH=src python scripts/exp345/core_results.py "$STUDY" "$STUDY/reference" "$STUDY/results/core"
 python scripts/exp345/capability_results.py "$STUDY" "$STUDY/results/core" core
 python scripts/exp345/fact_results.py "$STUDY" pilot
+python scripts/exp345/fact_results.py "$STUDY" dated
+python scripts/exp345/capability_results.py "$STUDY" "$STUDY/results/dated" dated
+PYTHONPATH=src python scripts/exp345/dated_resources.py "$STUDY/runs/dated" "$STUDY/results/dated"
 python scripts/exp345/costs.py "$STUDY"
+```
+
+The dated analysis can also verify both seeds of a completed method while other methods train. For example, adding `--arm finetune_nodream` to the dated factual analysis writes the ordinary pair under `results/by-method/dated/finetune_nodream`. The complete comparison checks all ten pretrained score files for equality.
+
+With the published files in this directory, run the following commands from the repository root to verify the archive hashes, recompute every factual likelihood and accuracy from its four native scores, and rebuild the report and figures.
+
+```bash
+python scripts/exp345/verify_delivery.py docs/experiment345-355m --complete
+python scripts/exp345/report.py docs/experiment345-355m
 ```
