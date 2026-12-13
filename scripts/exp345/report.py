@@ -149,6 +149,10 @@ def long_run_pages(p, out):
     p.cap(
         f"A positive difference means a method gained more evidence specific to trained documents than ordinary training did. Correct options averaged {correct_length:.2f} GPT-2 tokens and distractors {other_length:.2f}. Every within-question change compares the same four strings. The accompanying data include accuracy, both seeds and changes since the lesson. " + REPLAY_NOTE
     )
+    p.p(
+        f"Directly pairing stored replay with nightly dreaming gave an endpoint difference of {paired('replay_stored', 'endpoint', 'finetune_free')} nats, in the order replay minus dreams. This secondary interval was added after the first seed finished.",
+        size=10.25, gap=4,
+    )
     p.end("dated-paired-factual-effects.csv · dated-by-exposure-day.csv")
 
     for metric, label, factor, digits in (

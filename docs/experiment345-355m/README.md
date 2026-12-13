@@ -42,6 +42,8 @@ The official factual analysis pairs changes on trained and held-out questions fo
 
 The five official methods are nightly dreaming, ordinary nightly training, evening review with dreams, rolling rereading with dreams, and stored reservoir replay. Rolling rereading visits each day’s passages on arrival and again on the next two dates. Its moving teacher has a 776-optimizer-update time constant, selected from the earlier 355M comparison. Age 1 includes a scheduled revisit for this method. The reservoir can draw an earlier passage throughout the stream. [355M moving-teacher comparison](../experiment2-355m-report.pdf)
 
+The paired-effect data also include a direct stored-replay minus nightly-dreaming interval on the dated stream. This secondary comparison was added after the first seed finished and before the second stored-replay endpoint was available.
+
 The official bank contains 20 trained-document and 20 held-out-document questions on each of the 180 dates. Each exposure group has 1,501 Rust questions, 1,297 VOA questions and 802 Europe PMC questions. The independent audit matched every selected answer to its source window. A score-blind reading of 36 stems, choices and windows found 22 with identifiable, supported answers, seven missing identifying context, six with wording or relationship problems, and one with incomplete visible evidence. All questions contribute to the official results. [Frozen bank](inputs/dated-probes.jsonl.gz) · [Bank manifest](inputs/dated-probes.json) · [Window audit](inputs/dated-probe-audit.json) · [36 question assessments](inputs/dated-question-review.json) · [Generation journals](evidence/dated-inputs/archives.json)
 
 ## Reproducing the comparisons
