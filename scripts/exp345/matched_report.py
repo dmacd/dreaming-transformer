@@ -88,14 +88,15 @@ def cost_components(resources, selections):
 
 def plots(effects, selections, output):
     fig, axes = plt.subplots(1, 2, figsize=(8.6, 3.8), sharey=True, constrained_layout=True)
-    labels = ["0", "1", "7", "30", "90"]
+    ages = (0, 1, 7, 30, 90)
     for ax, arms in zip(axes, ([DREAM, PLAIN, EVENING, ROLL], [DREAM, RES, STANDARD, MATCH]), strict=True):
         for arm in arms:
             estimates = [lookup(effects, phase=p, change_from="pre", arm=arm, subtract_arm="", metric="gold_logp")
-                         for p in labels]
-            ax.plot(range(5), [float(e["mean"]) for e in estimates], marker="o", ms=4, lw=1.8,
+                         for p in ages]
+            ax.plot(ages, [float(e["mean"]) for e in estimates], marker="o", ms=4, lw=1.8,
                     color=COLORS[arm], label=LABEL[arm])
-        ax.set_xticks(range(5), labels); ax.set_xlabel("Nights since the lesson")
+        ax.set_xscale("symlog", linthresh=1)
+        ax.set_xticks(ages, [str(age) for age in ages]); ax.set_xlabel("Nights since the lesson")
         ax.legend(frameon=False, fontsize=8); ax.grid(axis="y", alpha=.18)
         ax.spines[["top","right"]].set_visible(False)
     axes[0].set_ylabel("Trained minus held-out gain (nats)")
@@ -174,14 +175,15 @@ def build():
               facts(a,"accuracy",scale=100,n=1)] for a in LABEL], [122,88,98,108,104], size=9, pad=4)
     p.p(f"The offline model’s trained-fact gain differed from dreaming by {ci(between(IID,DREAM))} nats. "
         f"Its selected checkpoints came after {pair((selections[str(s)]['best']['updates']/6840 for s in (0,1)),1)} passes. "
-        "The held-out gain shows how much a prediction can improve through training on other documents. Four-choice accuracy gives a second measure in units of questions answered correctly.")
+        f"The pretrained model answered {base_accuracy('train'):.1f}% of training-document questions correctly. "
+        f"The pooled checkpoints answered {facts(IID,'accuracy',scale=100,n=1)}% correctly, against a 25% chance level.")
     p.cap("All endpoint contrasts use 180 paired dates. Brackets give 95% date-bootstrap intervals with both seeds kept together. The estimates describe variation across these dates.")
     p.end("Endpoint item scores · paired changes from base · per-seed resources")
 
     p.start("Exposure and retention", "What survived after a lesson?")
     p.p("Each date contributed 20 training-passage questions and 20 source-matched held-out questions. For each set, measure the change from immediately before the lesson and subtract the held-out change from the trained change. Higher values indicate a larger advantage specific to the passages used in training.")
     p.img(OUT/"retention.png",245)
-    p.cap("Each point averages both seeds. The five ages cover 180, 179, 173, 150 and 90 lessons, respectively. Historical replay can revisit earlier lessons throughout these intervals.")
+    p.cap("Each point averages both seeds. The five ages cover 180, 179, 173, 150 and 90 lessons. The time axis is logarithmic after night 1. Replay can revisit earlier lessons throughout these intervals.")
     p.table(["Online schedule","Pre-exposure gain¹","Lesson gain²","Age 90²","Endpoint²"],
             [[LABEL[a],pair([next(r["metrics"]["from_base_logp"] for r in curves if r["arm"]==a and r["seed"]==s and r["phase"]=="pre" and r["split"]=="train") for s in (0,1)]),
               *[pair(online(a,k)[f"seed_{s}"] for s in (0,1)) for k in ("0","90","endpoint")]] for a in ONLINE],
@@ -203,10 +205,10 @@ def build():
               resource(a,"fit_gpu_hours"),pair(sum(float(lookup(resources,arm=a,seed=s)[key]) for key in
                                     ("capability_gpu_hours","independent_holdout_gpu_hours")) for s in (0,1))]
              for a in LABEL], [121,85,92,75,66,81], size=8.5,pad=4)
-    p.cap("¹ Peak passage storage, including identity tensors where the schedule stores them. This excludes model, teacher, optimizer and study input files.  ² Frozen capability scoring and the independent daily-window endpoint test. HumanEval grading used separate CPU isolation.")
+    p.cap("¹ Peak reusable text and stored passage IDs. Pooled IID counts its full training pool. Model, teacher and optimizer storage are separate.  ² Frozen capability scoring and the independent endpoint test. Isolated HumanEval grading ran on CPUs.")
     p.head("Where the extra replay went")
     b=budget["replay"]
-    p.p(f"Standard replay chose 0.2% on a disjoint 14-day pilot. The larger fraction was selected using only timing from the two existing 180-day replay runs. Both replay controls made 6,840 optimizer updates. Historical draws increased from 751,854 to {b['historical_draws']:,}. The last arrival mixed 16 fresh passages with {b['final_update_historical']} earlier ones, compared with 219 at 0.2%.")
+    p.p(f"A 14-day pilot selected 0.2% replay. Timing from both 180-day replay runs set the larger fraction. Each replay fit made 6,840 updates, one per fresh batch. Dreaming made three passes over each day’s fresh text. Historical replay draws increased from 751,854 to {b['historical_draws']:,}. The last arrival mixed 16 fresh passages with {b['final_update_historical']} earlier ones, compared with 219 at 0.2%.")
     p.p("All passages in an update have equal weight. Large batches split into smaller batches containing both sources. Repeated fresh rows share their original weight. "
         f"Training, generation and teacher computation took {learning[DREAM]} GPU-hours for dreaming, {learning[STANDARD]} for pilot-selected replay and {learning[MATCH]} for matched replay.")
     p.p(f"The pilot-selected fraction used {100*relative_cost(STANDARD,DREAM):.1f}% of dreaming’s GPU time. "
@@ -247,6 +249,13 @@ def build():
             [["Pretrained",*[r["base_correct"] for r in first]]]+[[LABEL[a],
               *[pair((endpoint_cap(a,s,t)["correct"] for s in (0,1)),0) for t in ("hellaswag","pubmedqa","humaneval")]]
               for a in LABEL],[145,145,120,110],size=9,pad=3)
+    hellaswag = []
+    for s in (0, 1):
+        score = endpoint_cap(MATCH, s, "hellaswag")
+        delta, low, high = (signed(100*float(score[k])) for k in ("delta", "delta_low", "delta_high"))
+        hellaswag.append(f"{delta} [{low}, {high}]")
+    p.p(f"Matched replay changed HellaSwag accuracy from base by {hellaswag[0]} percentage points at seed 0 "
+        f"and {hellaswag[1]} at seed 1. The brackets give 95% intervals over paired questions.")
     p.cap("Entries give seeds 0 / 1. The accompanying all-capabilities table contains each observed milestone, paired changes from base, item counts, 95% intervals and separate requested-shot and reduced-shot results. HumanEval used greedy decoding and isolation for generated code.")
     p.end("Independent per-window scores · endpoint evaluation banks · all capability results")
 
