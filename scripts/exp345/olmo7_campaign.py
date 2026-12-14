@@ -14,6 +14,7 @@ import time
 
 from dispatch import STUDY, free_devices
 from isolated_grade import grade
+from verify_delivery import file_digest
 
 RELEASE = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(RELEASE / "scripts"), str(RELEASE / "src")]
@@ -168,10 +169,34 @@ def inventory():
             path = ORIGINAL / f"seed-{s}" / arm / "records.json"
             if [r["night"] for r in read(path)] != list(range(39)):
                 raise ValueError(f"Incomplete 7B comparator: {path}")
+            if file_digest(path) != read(path.parent / "verified.json")["records_sha256"]:
+                raise ValueError(f"The historical measurement file changed: {path}")
     write(
         ROOT / "results/historical-checkpoints.json",
         {"model": MODEL, "revision": REVISION, "learning_rate": RATE, "image": IMAGE, "checkpoints": out},
     )
+
+
+def freeze_weights():
+    inventory()
+    path = ROOT / "results/historical-shards.json"
+    checkpoints = read(ROOT / "results/historical-checkpoints.json")["checkpoints"]
+    if path.exists():
+        saved = read(path)
+        if saved["revision"] != REVISION or set(saved["checkpoints"]) != {Path(c["path"]).name for c in checkpoints}:
+            raise ValueError("The historical weight manifest names different checkpoints")
+        return
+    def hash_checkpoint(c):
+        directory = Path(c["path"])
+        shards = sorted(directory.glob("*.safetensors"))
+        before = [(p.stat().st_size, p.stat().st_mtime_ns) for p in shards]
+        hashes = {p.name: file_digest(p) for p in shards}
+        if before != [(p.stat().st_size, p.stat().st_mtime_ns) for p in shards]:
+            raise ValueError(f"Historical checkpoint changed while hashing: {directory}")
+        return directory.name, {"arm":c["arm"], "night":c["night"], "shards_sha256":hashes, "bytes":c["bytes"]}
+    with ThreadPoolExecutor(2) as workers:
+        frozen = dict(workers.map(hash_checkpoint, checkpoints))
+    write(path, {"revision":REVISION,"checkpoints":frozen})
 
 
 def preflight():
@@ -328,12 +353,16 @@ def capability(key):
                 evaluation=True,
                 memory="48g",
             )
+        if group == "core":
+            frozen = read(ROOT / "results/historical-shards.json")["checkpoints"][snapshot.name]
+            if read(out / "checkpoint.json")["shards_sha256"] != frozen["shards_sha256"]:
+                raise ValueError(f"Evaluated weights differ from the frozen historical checkpoint: {snapshot}")
         grade(out, bank)
         write(out / "complete.json", {"group": group, "arm": arm, "seed": seed, "night": night})
 
 
 def capabilities():
-    inventory()
+    freeze_weights()
     checkpoints = read(ROOT / "results/historical-checkpoints.json")["checkpoints"]
     keys = [("core", 0, c["arm"], c["night"]) for c in sorted(checkpoints, key=lambda c: c["night"])]
     with ThreadPoolExecutor(8) as pool:
@@ -457,6 +486,8 @@ if __name__ == "__main__":
     mode, *args = sys.argv[1:]
     if mode == "inventory":
         inventory()
+    elif mode == "freeze-weights":
+        freeze_weights()
     elif mode == "preflight":
         preflight()
     elif mode == "prompts":
