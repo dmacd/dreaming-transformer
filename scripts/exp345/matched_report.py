@@ -127,11 +127,12 @@ def build():
     p.p("The earlier 38-day study found similar final subject loss for standard replay and nightly dreaming. "
         "Across 180 days, the amount of historical text that replay can revisit grows with its archive. "
         "We trained GPT-2 medium on news, abstracts and Rust releases and asked whether extra replay changes factual retention when the GPU budget matches dreaming. A pooled offline model had access to the entire training set from its first update.")
+    direction = "more" if float(between(MATCH,DREAM)["mean"]) > 0 else "less"
     p.p(f"At a fixed {budget['replay']['ppm']/10000:.4f}% of the growing archive, replay took "
         f"<b>{resource(MATCH,'fit_gpu_hours')} L40S hours</b> for seeds 0 and 1. Dreaming took {resource(DREAM,'fit_gpu_hours')}. "
         f"{'Both fits met' if matched else 'At least one fit missed'} the prespecified 2% tolerance. "
-        f"On questions drawn from training passages, the endpoint improvement over the shared base differed by "
-        f"<b>{ci(between(MATCH,DREAM))} nats</b> for matched replay minus dreaming. "
+        f"On questions drawn from training passages, replay improved {direction} from the shared base than dreaming did. "
+        f"The signed endpoint difference was <b>{ci(between(MATCH,DREAM))} nats</b>. "
         f"The corresponding contrast after subtracting the gain on held-out questions was {ci(between(MATCH,DREAM,'trained_minus_heldout'))} nats.")
     p.table(["Schedule", "Fit GPU-hours\nseed 0 / 1", "Trained fact gain\nfrom base, nats", "Held-out fact gain\nfrom base, nats",
              "Trained accuracy\n%, seed 0 / 1"],
@@ -171,6 +172,8 @@ def build():
     b=budget["replay"]
     p.p(f"Standard replay chose 0.2% on a disjoint 14-day pilot. The larger fraction was selected using only timing from the two existing 180-day replay runs. Both replay controls made 6,840 optimizer updates. Historical draws increased from 751,854 to {b['historical_draws']:,}. The last arrival mixed 16 fresh passages with {b['final_update_historical']} earlier ones, compared with 219 at 0.2%.")
     p.p("All passages in an optimizer update have equal weight. Large mixed batches split into smaller physical batches containing both sources. When a fresh row must be processed twice, each occurrence carries part of its original weight. The physical-target count includes that additional work. GPU time also captures dream generation and teacher inference.")
+    p.p(f"Compared with pilot-selected replay at 0.2%, the extra replay changed final trained-question improvement by "
+        f"{ci(between(MATCH,STANDARD))} nats and the age-90 trained-minus-held-out gain by {ci(online(MATCH,'90',STANDARD))} nats.")
     p.cap(f"Measured replay deviations from same-seed dreaming were {resource(MATCH,'difference_percent')}%. Across all sixteen fits, the individual GPU allocations sum to {sum(float(r['fit_gpu_hours']) for r in resources):.2f} hours.")
     p.end("Locked timing model · per-night batch audit · worker, benchmark and testing receipts")
 
