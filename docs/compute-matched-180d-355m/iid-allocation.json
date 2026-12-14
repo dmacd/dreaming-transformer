@@ -1,0 +1,7 @@
+{
+  "primary_budget": "same-seed observed whole-fit L40S allocation in budget.json",
+  "first_boundary": "the corresponding dreamer's text, dream, generation, target and writer timer sum",
+  "continuation": "If validation has not stopped the fit at the first boundary, resume the most recent optimizer weights and continue training up to the whole-fit allocation. Count the first segment, its evaluations and any restart against that allocation.",
+  "early_stop": "two successive scheduled monthly validation losses above the best; retain the best observed checkpoint",
+  "selection_information": "This allocation clarification precedes the first half-epoch validation on either seed."
+}
