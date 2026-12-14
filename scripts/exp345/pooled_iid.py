@@ -101,9 +101,17 @@ def fit(args, parallel, started):
                 "budget_sha256": sha256(BUDGET.read_bytes()).hexdigest(), "image": os.environ.get("DREAMING_IMAGE_ID"),
                 "script_sha256": sha256(Path(__file__).read_bytes()).hexdigest()}
     path = args.output / "manifest.json"
-    if path.exists() and identity != json.loads(path.read_text()):
-        raise ValueError("Pooled control configuration changed during recovery")
-    write_json(path, identity)
+    if path.exists():
+        saved_identity = json.loads(path.read_text())
+        expected = dict(identity)
+        if args.extend_allocation:
+            expected["script_sha256"] = "b39769c7ffbe5c6ac06cc1f859f506a735cedbe9d7289ee166ce60d613f64aed"
+        if expected != saved_identity:
+            raise ValueError("Pooled control configuration changed during recovery")
+    else:
+        if args.extend_allocation:
+            raise ValueError("The whole-allocation continuation needs the original fit")
+        write_json(path, identity)
     learner = load_learner(family, parallel, bfloat16=True, initialization_seed=seed)
     trainer = Trainer(learner, stream, args.output, RunOptions("finetune_nodream", seed, limits["lr"], 512, 1,
                                                               colab=True, record_finite_spikes=True))
@@ -112,6 +120,24 @@ def fit(args, parallel, started):
     if (trainer.checkpoints.root / "latest.json").exists():
         state = trainer.checkpoints.restore(trainer.checkpoint_model, trainer.optimizer, None)
         trainer.loss_history = state["loss_history"]
+        if args.extend_allocation and not state.get("extension"):
+            if state["stop"] != "learning_budget":
+                raise ValueError("Only a training-time budget stop can enter the continuation")
+            prior = json.loads((args.output / "selection.json").read_text())
+            write_json(args.output / "training-budget-selection.json", prior)
+            records = json.loads((args.output / "records.json").read_text())
+            records[-1]["role"] = "training_budget_selection"
+            state["records"] = records
+            state["stop"], state["extension"] = None, True
+            if state["updates"] % every:
+                scheduled = [p for p in state["validation"] if p["updates"] % every == 0]
+                best_scheduled = min(p["loss"] for p in scheduled)
+                state["above_best"] = 0
+                for point in reversed(scheduled):
+                    if point["loss"] <= best_scheduled:
+                        break
+                    state["above_best"] += 1
+            checkpoint(trainer, state)
     else:
         tick = monotonic()
         validate_step(trainer, state)
@@ -122,10 +148,11 @@ def fit(args, parallel, started):
     last_epoch = None
     while not state["stop"]:
         step, seconds = state["updates"], state["learning_seconds"]
-        remaining = min(cap - seconds, whole - (monotonic() - started + args.prior_seconds)
-                        - state["final_reserve_seconds"])
+        remaining = whole - (monotonic() - started + args.prior_seconds) - state["final_reserve_seconds"]
+        if not args.extend_allocation:
+            remaining = min(cap - seconds, remaining)
         if remaining <= 0:
-            state["stop"] = "learning_budget" if seconds >= cap else "allocation_budget"
+            state["stop"] = "learning_budget" if not args.extend_allocation and seconds >= cap else "allocation_budget"
             break
         epoch, offset = divmod(step, steps_per_epoch)
         if epoch != last_epoch:
@@ -171,6 +198,7 @@ def fit(args, parallel, started):
         "windows_presented": state["updates"] * width, "distinct_windows_seen": min(size, state["updates"] * width),
         "epochs_sha256": state["epochs"], "learning_seconds": state["learning_seconds"],
         "learning_budget_seconds": cap, "allocation_budget_seconds": whole,
+        "full_allocation_continuation": args.extend_allocation,
         "peak_allocated_gpu_bytes": torch.cuda.max_memory_allocated(parallel.device),
     })
 
@@ -183,6 +211,7 @@ if __name__ == "__main__":
     parser.add_argument("--stream", type=Path, default=Path("/dated"))
     parser.add_argument("--output", type=Path, default=Path("/result"))
     parser.add_argument("--prior-seconds", type=float, default=0.0)
+    parser.add_argument("--extend-allocation", action="store_true")
     args = parser.parse_args()
     os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
     torch.set_float32_matmul_precision("high")

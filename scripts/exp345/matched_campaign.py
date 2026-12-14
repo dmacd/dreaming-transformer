@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 import sys
+import time
 
 from dispatch import run_fits
 from dispatch import STUDY
@@ -40,6 +41,28 @@ def capabilities(arm):
     run_queue("capabilities", "matched-dated", keys)
 
 
+def close_iid():
+    dirs = [STUDY / "runs/matched-dated" / f"seed-{seed}/pooled_iid" for seed in (0, 1)]
+    while not all((p / "complete.json").is_file() for p in dirs):
+        time.sleep(20)
+    extensions = [("pooled_iid", s) for s, p in enumerate(dirs)
+                  if json.loads((p / "selection.json").read_text())["reason"] == "learning_budget"]
+    if extensions:
+        worker = str(ROOT / "scripts/experiment345_worker.py")
+        run_fits("iid-allocation", list(extensions), lambda arm, seed, gpu:
+                 [worker, "dated", arm, str(seed), gpu, "--compute-matched", "--extend-iid"])
+    for p in dirs:
+        result = json.loads((p / "selection.json").read_text())
+        if result["reason"] not in ("allocation_budget", "validation"):
+            raise ValueError("Pooled fit stopped before its full allocation")
+        receipt = p / "allocation-complete.json"
+        receipt.write_text(json.dumps({"reason": result["reason"], "selected_index": result["selected_index"]}) + "\n")
+    if extensions:
+        keys = [("matched-dated", s, arm, json.loads((dirs[s] / "selection.json").read_text())["selected_index"])
+                for arm, s in extensions]
+        run_queue("capabilities", "matched-dated", keys)
+
+
 if __name__ == "__main__":
     mode, = sys.argv[1:]
     if mode == "replay":
@@ -49,5 +72,7 @@ if __name__ == "__main__":
         capabilities("pooled_iid")
     elif mode == "replay-benchmarks":
         capabilities("compute_replay")
+    elif mode == "close-iid":
+        close_iid()
     else:
         raise ValueError(mode)

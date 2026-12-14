@@ -22,7 +22,8 @@ CORE = (
 )
 
 
-def run(arm, seed, gpu, stream, *, ppm=None, restart_check=False, until=None, compute_matched=False):
+def run(arm, seed, gpu, stream, *, ppm=None, restart_check=False, until=None, compute_matched=False,
+        extend_iid=False):
     """Launch or resume exactly one named condition with its frozen release and image."""
     release = Path(__file__).resolve().parents[1]
     group = stream
@@ -48,7 +49,9 @@ def run(arm, seed, gpu, stream, *, ppm=None, restart_check=False, until=None, co
     days = 3 if restart_check else {"core": 38, "pilot": 14, "dated": 180}[stream]
     with (folder / ".worker.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        if (folder / "complete.json").is_file():
+        if extend_iid and (arm != "pooled_iid" or not (folder / "complete.json").is_file()):
+            raise ValueError("An allocation continuation needs a completed pooled fit")
+        if (folder / "complete.json").is_file() and not extend_iid:
             return
         image = subprocess.check_output(
             ["docker", "image", "inspect", "--format={{.Id}}", "dreaming-transformer:phase0-verified"],
@@ -147,6 +150,10 @@ def run(arm, seed, gpu, stream, *, ppm=None, restart_check=False, until=None, co
             already_spent = sum(json.loads(line)["seconds"] for line in attempts.read_text().splitlines()) if attempts.exists() else 0
             cmd[cmd.index(image):] = [image, "nice", "-n", "10", "python", "-u", "/work/scripts/exp345/pooled_iid.py",
                                       "--seed", str(seed), "--prior-seconds", str(already_spent)]
+            if extend_iid:
+                if json.loads((folder / "selection.json").read_text())["reason"] != "learning_budget":
+                    return
+                cmd.append("--extend-allocation")
         start = time.monotonic()
         receipt = {
             "started_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
@@ -186,7 +193,9 @@ if __name__ == "__main__":
     parser.add_argument("--replay-ppm", type=int)
     parser.add_argument("--restart-check", action="store_true")
     parser.add_argument("--compute-matched", action="store_true")
+    parser.add_argument("--extend-iid", action="store_true")
     parser.add_argument("--until-night", type=int)
     args = parser.parse_args()
     run(args.arm, args.seed, args.gpu, args.stream, ppm=args.replay_ppm,
-        restart_check=args.restart_check, until=args.until_night, compute_matched=args.compute_matched)
+        restart_check=args.restart_check, until=args.until_night, compute_matched=args.compute_matched,
+        extend_iid=args.extend_iid)
