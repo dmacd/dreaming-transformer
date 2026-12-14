@@ -110,6 +110,29 @@ def forecast_long(standard):
     write(path, forecast)
 
 
+def higher_fraction(selected, goal, predict):
+    lo, hi = selected, min(1_000_000, 2 * selected)
+    if predict(lo) >= goal:
+        return (
+            None,
+            "The selected fraction already reaches or exceeds the dreaming allocation.",
+        )
+    while hi < 1_000_000 and predict(hi) < goal:
+        hi = min(1_000_000, hi * 2)
+    if predict(hi) < goal:
+        return None, "Even the entire historical archive falls below the allocation."
+    while hi - lo > 1:
+        mid = (hi + lo) // 2
+        if predict(mid) < goal:
+            lo = mid
+        else:
+            hi = mid
+    ppm = min((lo, hi), key=lambda n: abs(predict(n) - goal))
+    if ppm == selected:
+        return None, "The timing resolution does not support a higher matched fraction."
+    return ppm, None
+
+
 def lock_budget():
     path = ROOT / "results/standard-replay/selection.json"
     selected = read(path)["fraction_ppm"]
@@ -142,38 +165,21 @@ def lock_budget():
             for name in ("attempts.jsonl", "records.json")
         )
     slope, intercept = linear_regression(x, y)
-    if slope <= 0:
-        raise ValueError(
-            "The timing traces do not identify a positive marginal replay cost"
-        )
 
     def predict(ppm):
         return 8 * (mean(extra) + 180 * intercept + slope * replay_work(ppm)[0]) / 3600
 
-    goal = mean(target.values())
-    lo, hi = selected, min(1_000_000, 2 * selected)
-    if predict(lo) >= goal:
-        raise ValueError(
-            "The selected 7B replay fraction already consumes the dreaming budget; it cannot be increased to match it"
+    ppm, reason = (
+        higher_fraction(selected, mean(target.values()), predict)
+        if slope > 0
+        else (
+            None,
+            "The native timing traces do not identify a positive marginal replay cost.",
         )
-    while hi < 1_000_000 and predict(hi) < goal:
-        hi = min(1_000_000, hi * 2)
-    if predict(hi) < goal:
-        raise ValueError(
-            "Even replaying the entire historical archive cannot reach the target"
-        )
-    while hi - lo > 1:
-        mid = (hi + lo) // 2
-        if predict(mid) < goal:
-            lo = mid
-        else:
-            hi = mid
-    ppm = min((lo, hi), key=lambda n: abs(predict(n) - goal))
-    if ppm <= selected:
-        raise ValueError(
-            "The timing resolution cannot distinguish an increased replay fraction"
-        )
-    micro, historical, final = replay_work(ppm)
+    )
+    micro, historical, final = (
+        replay_work(ppm) if ppm is not None else (None, None, None)
+    )
     budget = {
         "model": MODEL,
         "revision": REVISION,
@@ -184,7 +190,9 @@ def lock_budget():
         "replay": {
             "ppm": ppm,
             "pilot_ppm": selected,
-            "predicted_gpu_hours": predict(ppm),
+            "predicted_gpu_hours": predict(ppm) if ppm is not None else None,
+            "selected_fraction_gpu_hours": predict(selected),
+            "unavailable_reason": reason,
             "historical_draws": historical,
             "final_update_historical": final,
             "mixed_forwards": micro,
@@ -374,6 +382,9 @@ def official():
         ("compute_replay", "matched-dated"),
         ("pooled_iid", "matched-dated"),
     ]:
+        if arm == "compute_replay" and calibrated is None:
+            write(ROOT / "results/compute-replay-decision.json", read(BUDGET)["replay"])
+            continue
         for seed in SEEDS:
             if not (ROOT / f"runs/{group}/seed-{seed}/{arm}/complete.json").exists():
                 ensure_room(arm)
@@ -388,6 +399,16 @@ def official():
                     milestones=NIGHTS,
                 )
             score_and_retain(group, arm, seed)
+    if calibrated is None:
+        write(
+            ROOT / "results/dated-decision.json",
+            {
+                "status": "awaiting a feasible replay comparison",
+                "completed_other_fits": 12,
+                "reason": read(BUDGET)["replay"]["unavailable_reason"],
+            },
+        )
+        return
     observed = {}
     budget = read(BUDGET)
     for seed in SEEDS:
@@ -417,9 +438,14 @@ def official():
                 cpus=4,
                 memory="28g",
             )
-    run_container("all-method-factual-results", ROOT / "control/dated-summary",
-                  ["python", "-u", "/work/scripts/exp345/matched_results.py", "/study", "olmo7"],
-                  [(ROOT, "/study", False)], cpus=4, memory="28g")
+    run_container(
+        "all-method-factual-results",
+        ROOT / "control/dated-summary",
+        ["python", "-u", "/work/scripts/exp345/matched_results.py", "/study", "olmo7"],
+        [(ROOT, "/study", False)],
+        cpus=4,
+        memory="28g",
+    )
     write(
         ROOT / "results/dated-completed.json",
         {

@@ -15,6 +15,12 @@ mixed_batches = import_module("dreaming_transformer.standard_replay").mixed_batc
 
 
 class SameCompute(unittest.TestCase):
+    def test_only_an_increased_fraction_qualifies_for_the_second_replay_condition(self):
+        ppm, reason = study.higher_fraction(2000, 4.0, lambda p: p / 400)
+        self.assertIsNone(ppm)
+        self.assertIn("already reaches", reason)
+        self.assertEqual(study.higher_fraction(2000, 6.0, lambda p: p / 400)[0], 2400)
+
     def test_native_counts_and_two_seed_calibration(self):
         for n in range(513):
             self.assertEqual(
