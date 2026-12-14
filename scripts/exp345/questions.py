@@ -238,7 +238,28 @@ def focused_requests(items, accepted, used, processed, matched, tok):
         yield work
 
 
-def build(root, batch_size):
+def supported_prior(items, prior):
+    manifest = json.loads((prior / "probes.json").read_text())
+    path = prior / "probes.jsonl.gz"
+    if (sha256(path.read_bytes()).hexdigest() != manifest["sha256"] or
+            sha256((prior / "stream.json").read_bytes()).hexdigest() != manifest["stream_sha256"]):
+        raise ValueError("Prior probe bank does not match its frozen stream")
+    by_doc = defaultdict(list)
+    for (day, split), candidates_for_day in items.items():
+        for candidate in candidates_for_day:
+            by_doc[day, split, candidate["source"], candidate["doc"]].append(candidate)
+    retained = []
+    with gzip.open(path, "rt") as f:
+        for q in map(json.loads, f):
+            matches = by_doc[q["date"], q["split"], q["source"], q["doc"]]
+            for m in matches:
+                if q["evidence"] in m["text"] and q["options"][q["gold"]].casefold() in q["evidence"].casefold():
+                    retained.append({**q,"window":m["window"],"prior_window":q["window"]})
+                    break
+    return manifest["sha256"], retained
+
+
+def build(root, batch_size, prior=None):
     manifest = json.loads((root / "stream.json").read_text())
     output = root / "probes.jsonl.gz"
     if (root / "probes.json").exists():
@@ -283,6 +304,11 @@ def build(root, batch_size):
             used[q["window"]].add(q["evidence"])
             questions.add(q["question"].casefold())
 
+    prior_sha, inherited = (None, []) if prior is None else supported_prior(items, prior)
+    if inherited:
+        screen(inherited)
+        for i, q in enumerate(inherited, 1):
+            ingest({"date":q["date"],"split":q["split"],"i":-i,"probe":q})
     if journal.exists():
         past = list(map(json.loads, journal.read_text().splitlines()))
         screen([r["probe"] for r in past if r["probe"]])
@@ -346,7 +372,8 @@ def build(root, batch_size):
     def publish():
         if not all(matched(d) >= 20 for d in manifest["dates"]):
             return False
-        write_rows(output, [q for d in manifest["dates"] for q in select(d)])
+        selected = [q for d in manifest["dates"] for q in select(d)]
+        write_rows(output, selected)
         receipt = {
             "model": QWEN,
             "revision": REV,
@@ -354,6 +381,9 @@ def build(root, batch_size):
             "generator_prompt": SYSTEM,
             "verifier_prompt": CHECK,
             "quality_prompt": QUALITY,
+            "prior_probe_sha256": prior_sha,
+            "prior_questions_with_evidence_in_actual_windows": len(inherited),
+            "retained_prior_questions": sum("prior_window" in q for q in selected),
             "quality_decisions_sha256": sha256(quality_path.read_bytes()).hexdigest(),
             "review_exclusions_sha256": sha256(review_path.read_bytes()).hexdigest()
             if review_path.exists()
@@ -424,5 +454,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("root", type=Path)
     p.add_argument("--batch-size", type=int, default=24)
+    p.add_argument("--prior-bank", type=Path)
     a = p.parse_args()
-    build(a.root, a.batch_size)
+    build(a.root, a.batch_size, a.prior_bank)

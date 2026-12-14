@@ -118,12 +118,16 @@ def summarize(root, output, group):
         storage = root / "runs" / group / seed_dir / arm / "snapshots"
         if json.loads((storage / "index.json").read_text())[str(night)] != settings["snapshot"]:
             raise ValueError(f"The retained snapshot index differs from the evaluated weights at {folder}")
-        weights = storage / settings["snapshot"] / "model.safetensors"
-        snapshots.append({
-            "group": group, "seed": int(seed_dir.split("-")[1]), "arm": arm, "night": night,
-            "path_from_study_root": str(weights.relative_to(root)), "bytes": weights.stat().st_size,
-            "sha256_at_evaluation": settings["weights_sha256"],
-        })
+        shards = settings.get("shards_sha256", {"model.safetensors": settings["weights_sha256"]})
+        for name, digest in shards.items():
+            if Path(name).name != name:
+                raise ValueError(f"Invalid shard path in {folder}")
+            weights = storage / settings["snapshot"] / name
+            snapshots.append({
+                "group": group, "seed": int(seed_dir.split("-")[1]), "arm": arm, "night": night,
+                "path_from_study_root": str(weights.relative_to(root)), "bytes": weights.stat().st_size,
+                "sha256_at_evaluation": digest,
+            })
         for name in task_names:
             receipt = json.loads((folder / (name + ".json")).read_text())
             if receipt["prompt_sha256"] != bank_hashes[name]:

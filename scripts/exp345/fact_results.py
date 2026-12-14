@@ -203,7 +203,7 @@ def analyze(root, period, single_arm=None):
                 seed_daily[arm, seed] = gains
                 attempts = [json.loads(line) for line in (run / "attempts.jsonl").read_text().splitlines()]
                 rates[arm, seed] = {
-                    "gpu_hours": sum(r["seconds"] for r in attempts) / 3600,
+                    "gpu_hours": sum(r["seconds"] * r.get("gpu_count", 1) for r in attempts) / 3600,
                     "nightly_scoring_seconds": sum(r["fact_night"]["seconds"] for r in records[1:]),
                     "pre_scoring_seconds": sum(r["fact_pre"]["seconds"] for r in records[1:]),
                     "base_scoring_seconds": records[0]["fact_base"]["seconds"],
@@ -275,6 +275,17 @@ def analyze(root, period, single_arm=None):
             for name, arr in (("train", train), ("holdout", held), ("difference", train - held))
         }
     passed = all(estimates["logp"][k]["low"] > 0 for k in ("train", "difference"))
+    gate = {
+        "passed": passed, "days": len(calendar), "seeds": [0, 1], "scores": estimates,
+        "bootstrap_replicates": 20000,
+        "unit": "UTC lesson date; same resampled days for both exposure groups, seeds averaged within each day",
+        "primary": "change in gold log probability across four full answer continuations",
+        "rule": "Both trained acquisition and trained minus held-out acquisition have lower 95% bounds above zero.",
+    }
+    if manifest.get("model") == "allenai/OLMo-2-1124-7B":
+        write_json(folder / "gate.json", gate)
+        print(json.dumps(gate, indent=2))
+        return
     timing = json.loads((root / "runs/pilot/seed-0" / arm / "scorer-timing.json").read_text())
     early, late = (median(r["seconds"]) for r in timing)
     # Interpolate total seconds per nightly bank; pricing by endpoints keeps fixed call overhead.
@@ -345,16 +356,6 @@ def analyze(root, period, single_arm=None):
             raise ValueError("A different pilot supplied the published cost projection")
     else:
         write_json(price, estimate)
-    gate = {
-        "passed": passed,
-        "days": len(calendar),
-        "seeds": [0, 1],
-        "scores": estimates,
-        "bootstrap_replicates": 20000,
-        "unit": "UTC lesson date; same resampled days for both exposure groups, seeds averaged within each day",
-        "primary": "change in gold log probability across four full answer continuations",
-        "rule": "Both trained acquisition and trained minus held-out acquisition have lower 95% bounds above zero.",
-    }
     write_json(folder / "gate.json", gate)
     print(json.dumps(gate, indent=2))
 

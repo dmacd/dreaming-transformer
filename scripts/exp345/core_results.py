@@ -55,9 +55,9 @@ def check_continuation(run):
     return len(original)
 
 
-def verify_pair(directory, seed, arm, days=38):
+def verify_pair(directory, seed, arm, days=38, *, reference_root=None):
     control = directory / f"seed-{seed}" / arm
-    reference = directory / f"seed-{seed}" / PAIRS[arm]
+    reference = (directory if reference_root is None else reference_root) / f"seed-{seed}" / PAIRS[arm]
     reservoir = []
     known = set()
     verified = 0

@@ -274,7 +274,11 @@ def _run(args: argparse.Namespace) -> None:
         if args.checkpoint_workspace:
             trainer.checkpoints = Checkpoints(args.checkpoint_workspace, parallel)
         restore = args.resume
-        if restore and not (trainer.checkpoints.root / "latest.json").exists():
+        available = (trainer.checkpoints.root / "latest.json").exists()
+        if restore and available and args.checkpoint_workspace:
+            saved = json.loads((trainer.checkpoints.latest() / "run.json").read_text())
+            available = saved.get("output", str(args.output)) == str(args.output)
+        if restore and not available:
             records_path = args.output / "records.json"
             completed = json.loads(records_path.read_text())[-1]["night"] if records_path.exists() else 0
             if not options.checkpoint_every:

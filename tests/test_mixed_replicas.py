@@ -11,7 +11,7 @@ class MixedReplicas(unittest.TestCase):
         fresh = tuple(range(16))
         for size in (1, 2, 4, 8):
             for n in (0, 1, 7, 16, 47, 219, 356):
-                history = tuple(range(16, 16+n))
+                history = tuple(range(16, 16 + n))
                 mass = defaultdict(float)
                 for chunk in mixed_batches(fresh, history):
                     seen = []
@@ -23,7 +23,7 @@ class MixedReplicas(unittest.TestCase):
                         seen.extend(rows)
                         for i, w in zip(rows, weights, strict=True):
                             mass[i] += w
-                    self.assertEqual(sum(counts),len(seen))
+                    self.assertEqual(sum(counts), len(seen))
                 self.assertEqual(set(mass), set(fresh + history))
                 for value in mass.values():
-                    self.assertAlmostEqual(value,1)
+                    self.assertAlmostEqual(value, 1)

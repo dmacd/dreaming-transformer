@@ -4,14 +4,12 @@ import csv
 import json
 from pathlib import Path
 import shutil
-from statistics import mean
 import sys
 from tempfile import TemporaryDirectory
 
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-import numpy as np
 
 from paired_facts import paired_effects
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))

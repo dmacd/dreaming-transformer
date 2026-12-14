@@ -73,12 +73,12 @@ def verify_restart():
                   "fraction_ppm": 2000, "identical_factual_scores": 160, "identical_evaluation_banks": len(a["eval"])})
 
 
-def choose():
+def choose(root=STUDY, output=OUT):
     """Use the final held-out loss on all fourteen dates with the same weight per source and seed."""
     rows = []
     for ppm in FRACTIONS:
         for seed in SEEDS:
-            folder = run_dir("pilot", condition(ppm), seed)
+            folder = root / "runs/standard-pilot" / f"seed-{seed}" / condition(ppm)
             if not (folder / "complete.json").is_file():
                 raise ValueError(f"Incomplete pilot condition: {folder}")
             path = folder / "records.json"
@@ -95,8 +95,9 @@ def choose():
     decision = {"date_range": ["2023-12-01", "2023-12-14"], "fraction_ppm": winner,
                 "metric": "mean endpoint held-out nats/token, equal sources then seeds",
                 "tie_break": "smaller fraction", "trials": rows,
-                "stream_sha256": sha256((STUDY / "inputs/pilot/stream.json").read_bytes()).hexdigest()}
-    path = OUT / "selection.json"
+                "stream_sha256": sha256((root / "inputs/pilot/stream.json").read_bytes()).hexdigest()}
+    path = output / "selection.json"
+    output.mkdir(exist_ok=True, parents=True)
     if path.exists():
         saved = read(path)
         saved.pop("locked_at_utc")
