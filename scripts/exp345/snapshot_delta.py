@@ -29,7 +29,11 @@ def file_info(file):
     cursor = 0
     for name, value in order:
         lo, hi = value["data_offsets"]
-        if value["dtype"] != "BF16" or lo != cursor or hi - lo != 2 * int(np.prod(value["shape"])):
+        if (
+            value["dtype"] != "BF16"
+            or lo != cursor
+            or hi - lo != 2 * int(np.prod(value["shape"]))
+        ):
             raise ValueError(f"Invalid BF16 tensor layout for {name}")
         cursor = hi
     return prefix + header, order
@@ -73,12 +77,29 @@ def decode(block, reference):
     return (diff + np.frombuffer(reference, "<u2")).astype("<u2", copy=False).tobytes()
 
 
+def copy_metadata(source, stage, names, expected=None):
+    checksums = {}
+    for name in sorted(names):
+        if Path(name).name != name:
+            raise ValueError("Invalid checkpoint metadata name")
+        dest = stage / name
+        shutil.copyfile(source / name, dest)
+        checksums[name] = sha256(dest.read_bytes()).hexdigest()
+    if expected is not None and checksums != expected:
+        raise ValueError("Archived tokenizer or checkpoint metadata has changed")
+    return checksums
+
+
 def transform(source, destination, ref, *, reverse):
     """Write a shard or verify it in memory. The digest always names the original HF bytes."""
     digest = sha256()
     with ExitStack() as stack:
         incoming = stack.enter_context(source.open("rb"))
-        outgoing = stack.enter_context(destination.open("xb")) if destination is not None else None
+        outgoing = (
+            stack.enter_context(destination.open("xb"))
+            if destination is not None
+            else None
+        )
         header, records = file_info(incoming)
         digest.update(header)
         if outgoing:
@@ -146,15 +167,22 @@ def pack(target, base, output):
 
         with ThreadPoolExecutor(min(4, len(paths))) as jobs:
             shards = dict(jobs.map(shard, paths))
-        for path in target.iterdir():
-            if path.is_file() and path.suffix != ".safetensors":
-                shutil.copyfile(path, stage / path.name)
+        metadata = copy_metadata(
+            target,
+            stage,
+            [
+                p.name
+                for p in target.iterdir()
+                if p.is_file() and p.suffix != ".safetensors"
+            ],
+        )
         manifest = {
             "format": FORMAT,
             "chunk_bytes": BLOCK,
             "base": base.name,
             "snapshot": target.name,
             "shards": shards,
+            "metadata_sha256": metadata,
         }
         (stage / "delta.json").write_text(json.dumps(manifest, indent=2) + "\n")
         stage.rename(output)
@@ -163,7 +191,11 @@ def pack(target, base, output):
 
 def restore(archive, base, output):
     receipt = json.loads((archive / "delta.json").read_text())
-    if receipt["format"] != FORMAT or receipt["chunk_bytes"] != BLOCK or receipt["base"] != base.name:
+    if (
+        receipt["format"] != FORMAT
+        or receipt["chunk_bytes"] != BLOCK
+        or receipt["base"] != base.name
+    ):
         raise ValueError("Different base checkpoint or archive format")
     ref = base_index(base)
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -179,13 +211,18 @@ def restore(archive, base, output):
             path = stage / name
             h = transform(archive / (name + ".delta"), path, ref, reverse=True)
             if h != saved["sha256"] or path.stat().st_size != saved["bytes"]:
-                raise ValueError(f"Restored checkpoint differs from the evaluated shard {name}")
+                raise ValueError(
+                    f"Restored checkpoint differs from the evaluated shard {name}"
+                )
 
         with ThreadPoolExecutor(min(4, len(receipt["shards"]))) as jobs:
             list(jobs.map(unpack, receipt["shards"].items()))
-        for path in archive.iterdir():
-            if path.is_file() and path.name != "delta.json" and path.suffix != ".delta":
-                shutil.copyfile(path, stage / path.name)
+        copy_metadata(
+            archive,
+            stage,
+            receipt["metadata_sha256"],
+            expected=receipt["metadata_sha256"],
+        )
         stage.rename(output)
 
 
