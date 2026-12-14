@@ -417,6 +417,9 @@ def official():
                 cpus=4,
                 memory="28g",
             )
+    run_container("all-method-factual-results", ROOT / "control/dated-summary",
+                  ["python", "-u", "/work/scripts/exp345/matched_results.py", "/study", "olmo7"],
+                  [(ROOT, "/study", False)], cpus=4, memory="28g")
     write(
         ROOT / "results/dated-completed.json",
         {

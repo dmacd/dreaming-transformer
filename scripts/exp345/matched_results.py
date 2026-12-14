@@ -11,7 +11,7 @@ import numpy as np
 
 from capability_results import summarize as summarize_capabilities
 from endpoint_holdout import GROUPS
-from export import package
+from export import merge_tables, package
 from fact_results import analyze, read_rows
 from standard_results import audit, read, table
 from verify_delivery import file_digest
@@ -40,7 +40,7 @@ def validate_scores(path, questions):
 def endpoint_contrasts(per_date, output):
     rows = []
     draws = np.random.default_rng(3452026).integers(180, size=(20_000, 180))
-    for arm in GROUPS:
+    for arm in dict.fromkeys(a for a, s in per_date):
         sample = np.stack([per_date[arm, s] for s in (0, 1)], axis=1)  # date, seed, split, metric
         comparisons = [""] + ([DREAM] if arm != DREAM else [])
         if arm in (MIXED, IID):
@@ -63,9 +63,10 @@ def endpoint_contrasts(per_date, output):
 
 
 def collect(root, output):
-    budget = read(BUDGET)
     stream = root / "inputs/dated"
     meta = read(stream / "stream.json")
+    olmo = meta.get("model") == "allenai/OLMo-2-1124-7B"
+    budget = read(root / "results/matched-budget.json" if olmo else BUDGET)
     questions = {q["id"]: q for q in read_rows(stream / "probes.jsonl.gz")}
     if len(questions) != 7200:
         raise ValueError("Wrong official question bank")
@@ -83,6 +84,8 @@ def collect(root, output):
     raw, resources, bank_rows, test_rows, test_archives, iid_archives, caps_archives = [], [], [], [], [], [], []
     daily_changes, iid_curves, selections = {}, [], {}
     for arm, group in GROUPS.items():
+        if olmo and arm == "replay_stored":
+            continue
         for s in (0, 1):
             fit = root / "runs" / group / f"seed-{s}" / arm
             if not (fit / "complete.json").exists():
@@ -93,9 +96,9 @@ def collect(root, output):
             if manifest["data"]["facts_sha256"] != file_digest(stream / "probes.jsonl.gz"):
                 raise ValueError(f"Changed questions: {fit}")
             if arm == IID:
-                if not (fit / "allocation-complete.json").is_file():
-                    raise ValueError(f"Pending whole-allocation decision for {fit}")
                 selected = read(fit / "selection.json")
+                if (olmo and not selected.get("whole_fit_from_start")) or (not olmo and not (fit / "allocation-complete.json").is_file()):
+                    raise ValueError(f"Pending whole-allocation decision for {fit}")
                 selections[s] = selected
                 slot, recordings = selected["selected_index"], [(r, "pooled") for r in records]
                 base_name = "pooled-0000.jsonl.gz"
@@ -133,7 +136,7 @@ def collect(root, output):
                 fields = [r["standard_replay"] for r in history]
                 hist = sum(r["historical_samples"] for r in fields)
                 tokens = (109440 + hist) * 256
-                physical = (sum(r["fresh_computations"] for r in fields) + hist) * 256
+                physical = sum(r["fresh_computations"] + r.get("history_computations", r["historical_samples"]) for r in fields) * 256
                 archive = fields[-1]["stored_token_bytes"]
             else:
                 text = sum(r["text_batches"] for r in history)
@@ -144,15 +147,16 @@ def collect(root, output):
                 archive = max(r.get("reservoir", {}).get("bytes", 0) for r in history)
                 if arm == "day_whole_ema_rolling":
                     archive = 1216 * (257 * 4 + 4 + 8)
-            fit_hours = sum(json.loads(l)["seconds"] for l in (fit / "attempts.jsonl").read_text().splitlines()) / 3600
+            fit_hours = allocation([fit / "attempts.jsonl"], "seconds")
             benchmark_dir = root / "results/capabilities" / group / f"seed-{s}" / arm
-            benchmark_attempts = sorted(benchmark_dir.glob("night-*/capabilities-attempts.jsonl"))
-            benchmark_hours = sum(json.loads(l)["elapsed"] for p in benchmark_attempts for l in p.read_text().splitlines()) / 3600
+            benchmark_attempts = sorted(benchmark_dir.glob("night-*/attempts.jsonl" if olmo else "night-*/capabilities-attempts.jsonl"))
+            benchmark_hours = allocation(benchmark_attempts, "elapsed")
             target = budget["whole_fit_hours"][str(s)]
-            endpoint = root / f"runs/matched-heldout/seed-{s}" / arm
+            endpoint = root / ("results/endpoint-holdout" if olmo else "runs/matched-heldout") / f"seed-{s}" / arm
             receipt = read(endpoint / "complete.json")
             check = read(benchmark_dir / f"night-{slot:04d}/checkpoint.json")
-            if receipt["slot"] != slot or receipt["weights_sha256"] != check["weights_sha256"]:
+            weights = receipt["shard_sha256"] if olmo else receipt["weights_sha256"]
+            if receipt["slot"] != slot or weights != check["shards_sha256" if olmo else "weights_sha256"]:
                 raise ValueError(f"Independent endpoint and capability weights disagree: {fit}")
             testing = read_rows(endpoint / "items.jsonl.gz")
             if len(testing) != 5760 or {w["id"]:(w["date"], w["source"]) for w in testing} != windows:
@@ -164,7 +168,7 @@ def collect(root, output):
             for (month, source), losses in sorted(by_source.items()):
                 test_rows.append({"arm": arm, "seed": s, "month": month, "source": source, "windows": len(losses),
                                   "ce": mean(losses)})
-            test_hours = sum(json.loads(l)["elapsed"] for l in (endpoint / "attempts.jsonl").read_text().splitlines()) / 3600
+            test_hours = allocation([endpoint / "attempts.jsonl"], "elapsed")
             resources.append({"arm": arm, "seed": s, "optimizer_updates": steps, "effective_target_tokens": tokens,
                               "physical_target_tokens": physical, "stored_passage_bytes": archive,
                               "fit_gpu_hours": fit_hours, "dream_target_hours": target,
@@ -177,8 +181,8 @@ def collect(root, output):
             archive_name = f"seed-{s}-{arm}.tar.gz"
             test_archives.append(package(output / "evidence/endpoint-holdout" / archive_name,
                                          endpoint.parent.parent, [endpoint / n for n in
-                                         ("complete.json", "items.jsonl.gz", "attempts.jsonl", "worker.log")]))
-            if group == "matched-dated":
+                                         ("complete.json", "items.jsonl.gz", "attempts.jsonl")] + list(endpoint.glob("*.log"))))
+            if group == "matched-dated" or olmo:
                 caps_archives.append(package(output / "evidence/capabilities" / archive_name,
                                              benchmark_dir.parent.parent, benchmark_dir.rglob("*")))
     table(output / "endpoint-facts.csv", raw)
@@ -193,7 +197,44 @@ def collect(root, output):
     return resources
 
 
+def allocation(files, seconds_key):
+    rows = (json.loads(line) for f in files for line in f.read_text().splitlines())
+    return sum(r["gpu_hours"] if "gpu_hours" in r else r[seconds_key]/3600 for r in rows)
+
+
+def olmo_summary(root):
+    from paired_facts import paired_effects
+    common = root / "results"
+    out = common / "full-180d"
+    out.mkdir(exist_ok=True, parents=True)
+    if read(root / "inputs/dated/stream.json")["model"] != "allenai/OLMo-2-1124-7B":
+        raise ValueError("Expected the model-native 7B factual stream")
+    periods = ("dated", "standard-dated", "matched-dated")
+    for name in ("by-exposure-day.csv", "source-question-outcomes.csv", "source-month-losses.csv"):
+        merge_tables([common / g / name for g in periods], out / name)
+    paired_effects(out / "by-exposure-day.csv", out / "all-chronological-effects.csv")
+    merge_tables([common / g / f"{g}-capabilities.csv" for g in periods], out / "all-capabilities.csv")
+    audit(root, "dated", common / "standard-replay")
+    audit(root, "dated", out, matched_ppm=read(common / "matched-budget.json")["replay"]["ppm"])
+    results = collect(root, out)
+    if len(results) != 14:
+        raise ValueError(f"Expected fourteen completed 7B fits, found {len(results)}")
+    evidence = []
+    dated = root / "runs/dated"
+    for completed in sorted(dated.glob("seed-*/*/complete.json")):
+        run = completed.parent
+        native = (p for p in run.rglob("*") if not {"checkpoints","snapshots","snapshot-deltas"}.intersection(p.parts)
+                  and not p.name.startswith("."))
+        evidence.append(package(out / "evidence/dated" / f"{run.parent.name}-{run.name}.tar.gz", dated, native))
+    inputs = root / "inputs/dated"
+    evidence.append(package(out / "evidence/dated-inputs.tar.gz", inputs.parent, inputs.glob("*")))
+    (out / "native-evidence.json").write_text(json.dumps(evidence, indent=2) + "\n")
+
+
 if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[2] == "olmo7":
+        olmo_summary(Path(sys.argv[1]))
+        sys.exit(0)
     root = Path(sys.argv[1]); out = root / "results/compute-matched-180d-355m"
     out.mkdir(exist_ok=True, parents=True)
     cfg = read(BUDGET)

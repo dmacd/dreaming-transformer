@@ -3,7 +3,6 @@
 import csv
 import json
 from pathlib import Path
-import shutil
 import sys
 from tempfile import TemporaryDirectory
 
@@ -12,6 +11,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 from paired_facts import paired_effects
+from export import merge_tables
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from report_seven_comparison import Paper
 
@@ -57,19 +57,6 @@ def ci(row):
     return f"{signed(row['mean'])} [{signed(row['low_95'])}, {signed(row['high_95'])}]"
 
 
-def merge(inputs, out):
-    with out.open("wb") as dest:
-        for i, source in enumerate(inputs):
-            with source.open("rb") as f:
-                header = f.readline()
-                if not i:
-                    first = header
-                    dest.write(header)
-                elif header.rstrip() != first.rstrip():
-                    raise ValueError(f"Incompatible columns in {source}")
-                shutil.copyfileobj(f, dest)
-
-
 def plots(effects, selections, output):
     fig, axes = plt.subplots(1, 2, figsize=(8.6, 3.8), sharey=True, constrained_layout=True)
     labels = ["0", "1", "7", "30", "90"]
@@ -100,10 +87,12 @@ def plots(effects, selections, output):
 def build():
     with TemporaryDirectory() as scratch:
         combined = Path(scratch) / "online.csv"
-        merge([OLD/"dated-by-exposure-day.csv", STD/"by-exposure-day.csv", OUT/"by-exposure-day.csv"], combined)
+        merge_tables([OLD/"dated-by-exposure-day.csv", STD/"by-exposure-day.csv", OUT/"by-exposure-day.csv"], combined)
         paired_effects(combined, OUT/"all-chronological-effects.csv")
-    merge([OLD/"dated-capabilities.csv", STD/"standard-dated-capabilities.csv", OUT/"matched-dated-capabilities.csv"],
+    merge_tables([OLD/"dated-capabilities.csv", STD/"standard-dated-capabilities.csv", OUT/"matched-dated-capabilities.csv"],
           OUT/"all-capabilities.csv")
+    for name in ("source-month-losses.csv", "source-question-outcomes.csv"):
+        merge_tables([OLD/("dated-"+name), STD/name, OUT/name], OUT/("all-chronological-"+name))
     resources, ends, contrasts, effects, caps, tests, banks = [rows(OUT / f) for f in (
         "all-resources.csv","endpoint-facts.csv","endpoint-paired-changes-from-base.csv","all-chronological-effects.csv",
         "all-capabilities.csv","independent-heldout-by-month.csv","endpoint-evaluation-banks.csv")]
@@ -116,6 +105,9 @@ def build():
         return lookup(contrasts, arm=arm, subtract_arm=other, split=split, metric="correct_answer_logp")
     def resource(arm, field, n=2):
         return pair((lookup(resources, arm=arm, seed=s)[field] for s in (0,1)), n)
+    def relative_cost(arm, comparator):
+        return sum(float(lookup(resources, arm=arm, seed=s)["fit_gpu_hours"]) for s in (0,1)) / sum(
+            float(lookup(resources, arm=comparator, seed=s)["fit_gpu_hours"]) for s in (0,1))
     def facts(arm, key, split="train", scale=1, n=2):
         return pair((float(lookup(ends, arm=arm, seed=s, split=split)[key])*scale for s in (0,1)), n)
     def base_accuracy(split):
@@ -156,7 +148,9 @@ def build():
               *[pair(online(a,k)[f"seed_{s}"] for s in (0,1)) for k in ("0","90","endpoint")]] for a in ONLINE],
             [137,104,94,91,94], size=9, pad=3)
     p.cap("¹ Trained questions, pre-lesson minus pretrained log probability.  ² Trained minus held-out gain since pre-lesson. Values are nats and give seeds 0 / 1. The endpoint includes every lesson at ages 0–179.")
-    p.p(f"For matched replay minus dreaming, the lesson contrast was {ci(online(MATCH,'0',DREAM))} nats. "
+    best_age90 = max(ONLINE, key=lambda a: float(online(a,"90")["mean"]))
+    p.p(f"{LABEL[best_age90]} had the largest mean trained-minus-held-out gain at age 90 ({ci(online(best_age90,'90'))} nats). "
+        f"For matched replay minus dreaming, the lesson contrast was {ci(online(MATCH,'0',DREAM))} nats. "
         f"At age 90 it was {ci(online(MATCH,'90',DREAM))}, and on the last night it was {ci(online(MATCH,'endpoint',DREAM))}. "
         "The pooled schedule has no time before exposure to a particular date’s training pool.")
     p.end("Online by-exposure-day tables · all chronological effects · native nightly factual scores")
@@ -175,7 +169,8 @@ def build():
     b=budget["replay"]
     p.p(f"Standard replay chose 0.2% on a disjoint 14-day pilot. The larger fraction was selected using only timing from the two existing 180-day replay runs. Both replay controls made 6,840 optimizer updates. Historical draws increased from 751,854 to {b['historical_draws']:,}. The last arrival mixed 16 fresh passages with {b['final_update_historical']} earlier ones, compared with 219 at 0.2%.")
     p.p("All passages in an optimizer update have equal weight. Large mixed batches split into smaller physical batches containing both sources. When a fresh row must be processed twice, each occurrence carries part of its original weight. The physical-target count includes that additional work. GPU time also captures dream generation and teacher inference.")
-    p.p(f"Compared with pilot-selected replay at 0.2%, the extra replay changed final trained-question improvement by "
+    p.p(f"The pilot-selected fraction used {100*relative_cost(STANDARD,DREAM):.1f}% of dreaming’s GPU time. "
+        f"Compared with that 0.2% fraction, the extra replay changed final trained-question improvement by "
         f"{ci(between(MATCH,STANDARD))} nats and the age-90 trained-minus-held-out gain by {ci(online(MATCH,'90',STANDARD))} nats.")
     p.cap(f"Measured replay deviations from same-seed dreaming were {resource(MATCH,'difference_percent')}%. Across all sixteen fits, the individual GPU allocations sum to {sum(float(r['fit_gpu_hours']) for r in resources):.2f} hours.")
     p.end("Locked timing model · per-night batch audit · worker, benchmark and testing receipts")

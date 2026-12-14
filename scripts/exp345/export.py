@@ -5,7 +5,21 @@ import gzip
 from hashlib import sha256
 import json
 from pathlib import Path
+import shutil
 import tarfile
+
+
+def merge_tables(inputs, out):
+    with out.open("wb") as dest:
+        for i, source in enumerate(inputs):
+            with source.open("rb") as f:
+                header = f.readline()
+                if not i:
+                    first = header
+                    dest.write(header)
+                elif header.rstrip() != first.rstrip():
+                    raise ValueError(f"Incompatible columns in {source}")
+                shutil.copyfileobj(f, dest)
 
 
 def package(destination, base, files):
