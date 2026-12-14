@@ -1,0 +1,14 @@
+[
+  {
+    "archive": "seed-0-compute_replay.tar.gz",
+    "files": 548,
+    "bytes": 48804045,
+    "sha256": "10caeefcebd002f4803faccd6d38bc7f27078167225922f925f515a8079eb03a"
+  },
+  {
+    "archive": "seed-1-compute_replay.tar.gz",
+    "files": 548,
+    "bytes": 48783881,
+    "sha256": "d6d6f5f0204dc164ed06d36c65744e502d0a545a70aabda97663f80a17ce7da2"
+  }
+]

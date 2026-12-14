@@ -1,0 +1,33 @@
+{
+  "replay": {
+    "archives": 2,
+    "scores": {
+      "base": 14400,
+      "night": 1303200,
+      "pre": 14400
+    },
+    "max_recomputed_logp_error": 2.842170943040401e-14
+  },
+  "iid": {
+    "archives": 2,
+    "scores": {
+      "pooled": 43200
+    },
+    "max_recomputed_logp_error": 7.105427357601002e-15
+  },
+  "capabilities": {
+    "archives": 4,
+    "scores": {
+      "hellaswag": 160672,
+      "humaneval-grades": 2624,
+      "humaneval": 2624,
+      "pubmedqa": 8000
+    }
+  },
+  "holdouts": {
+    "archives": 16,
+    "scores": {
+      "window_scores": 92160
+    }
+  }
+}

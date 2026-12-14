@@ -1,0 +1,9 @@
+{
+  "fit_gpu_hours": 71.93163986796952,
+  "capability_gpu_hours": 3.3836449915600113,
+  "independent_holdout_gpu_hours": 0.15021980332559906,
+  "shared_probe_generation_gpu_hours": 3.6288700945239465,
+  "total_official_gpu_hours": 79.09437475737907,
+  "separate_14_day_replay_tuning_gpu_hours": 0.8331800417160977,
+  "scope": "Sixteen official fits, their recorded benchmark evaluations, independent daily-window tests and one shared official probe bank. The disjoint rate sweep, original acquisition pilot and 38-day study are outside the official total."
+}

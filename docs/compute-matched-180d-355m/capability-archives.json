@@ -1,0 +1,26 @@
+[
+  {
+    "archive": "seed-0-compute_replay.tar.gz",
+    "files": 78,
+    "bytes": 933251,
+    "sha256": "691503d9a0ec8d23e7cb9377071ccf61d077a3d8b9751c3922631f6db36da4e0"
+  },
+  {
+    "archive": "seed-1-compute_replay.tar.gz",
+    "files": 78,
+    "bytes": 930367,
+    "sha256": "5920f34d9798fe469e73a39afc95bdbba37876da5899dbc32f1d7732ce180c2c"
+  },
+  {
+    "archive": "seed-0-pooled_iid.tar.gz",
+    "files": 26,
+    "bytes": 296764,
+    "sha256": "06cfe0401f390a0c6fbe3d89e2a9eaa553eb091234b2e0fd1e50edfb30379901"
+  },
+  {
+    "archive": "seed-1-pooled_iid.tar.gz",
+    "files": 26,
+    "bytes": 297437,
+    "sha256": "f849f6c1ce850f3f174aedeb6e977867275dc4cd3beccf151cf4b4916b95282d"
+  }
+]

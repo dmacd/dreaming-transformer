@@ -162,12 +162,11 @@ def build():
     p.p("The earlier 38-day study found similar final subject loss for standard replay and nightly dreaming. "
         "Across 180 days, the amount of historical text that replay can revisit grows with its archive. "
         "We trained GPT-2 medium on news, abstracts and Rust releases and asked whether extra replay changes factual retention when the GPU budget matches dreaming. A pooled offline model had access to the entire training set from its first update.")
-    direction = "more" if float(between(MATCH,DREAM)["mean"]) > 0 else "less"
     p.p(f"At a fixed {budget['replay']['ppm']/10000:.4f}% of the growing archive, replay took "
         f"<b>{resource(MATCH,'fit_gpu_hours')} L40S hours</b> for seeds 0 and 1. Dreaming took {resource(DREAM,'fit_gpu_hours')}. "
         f"{'Both fits met' if matched else 'At least one fit missed'} the prespecified 2% tolerance. "
-        f"On questions drawn from training passages, replay improved {direction} from the shared base than dreaming did. "
-        f"The signed endpoint difference was <b>{ci(between(MATCH,DREAM))} nats</b>. "
+        f"On training-document questions, replay’s final mean correct-answer log probability changed by {facts(MATCH,'gain_logp_from_base')} nats from base. "
+        f"Dreaming gained {facts(DREAM,'gain_logp_from_base')} nats. Replay minus dreaming was <b>{ci(between(MATCH,DREAM))} nats</b>. "
         f"The corresponding contrast after subtracting the gain on held-out questions was {ci(between(MATCH,DREAM,'trained_minus_heldout'))} nats.")
     p.table(["Schedule", "Fit GPU-hours\nseed 0 / 1", "Trained fact gain\nfrom base, nats", "Held-out fact gain\nfrom base, nats",
              "Trained accuracy\n%, seed 0 / 1"],
@@ -177,6 +176,7 @@ def build():
         f"Its selected checkpoints came after {pair((selections[str(s)]['best']['updates']/6840 for s in (0,1)),1)} passes. "
         f"The pretrained model answered {base_accuracy('train'):.1f}% of training-document questions correctly. "
         f"The pooled checkpoints answered {facts(IID,'accuracy',scale=100,n=1)}% correctly, against a 25% chance level.")
+    p.p(f"Ninety nights after a lesson, matched replay retained a larger trained-minus-held-out gain than dreaming by {ci(online(MATCH,'90',DREAM))} nats. This compares each method with its own pre-lesson predictions and allows earlier passages to be sampled again.")
     p.cap("All endpoint contrasts use 180 paired dates. Brackets give 95% date-bootstrap intervals with both seeds kept together. The estimates describe variation across these dates.")
     p.end("Endpoint item scores · paired changes from base · per-seed resources")
 
@@ -227,8 +227,7 @@ def build():
               f"{selections[str(s)]['best']['loss']:.4f}",
               pair([lookup(resources,arm=IID,seed=s)["fit_gpu_hours"],budget["whole_fit_hours"][str(s)]]),"0"]
              for s in (0,1)], [33,100,70,76,85,82,74],size=9)
-    p.p(f"Seeds 0 and 1 each had 109,440 eligible training passages from the start and reached "
-        f"{pair((selections[str(s)]['distinct_windows_seen'] for s in (0,1)),0)} distinct passages before stopping. "
+    p.p("The first shuffled epoch covered all 109,440 training passages at both seeds. "
         f"The pooled-minus-matched-replay contrast on trained questions was {ci(between(IID,MATCH))} nats. "
         "The two schedules differ both in data order and in when earlier and later material is available.")
     p.end("IID allocation rule · validation trajectory · pooled per-item scores and checkpoint indices")
@@ -260,9 +259,9 @@ def build():
     p.end("Independent per-window scores · endpoint evaluation banks · all capability results")
 
     p.start("Methods and terms", "What the comparisons measure")
-    p.img(OLD/"dated-timeline.png",156)
+    p.img(OLD/"dated-timeline.png",183)
     p.p("The stream covers January 1 through June 28, 2024. Each day contributes 608 training and 32 test passages. Each passage predicts 256 tokens. Rust supplies 91.5% of training windows, VOA supplies 6,080 windows and Europe PMC supplies 3,257. Earlier material can recur in a new release. Across training, 20.5% of windows share at least 32 consecutive tokens with an earlier date. No protected partitions shared a 32-token span in the audit.")
-    p.p("A frozen offline Qwen model proposed four-choice questions from the actual windows. GPT-2 saw the question and scored each complete answer string. It normalized the likelihoods over all four choices. "
+    p.p("An offline Qwen model wrote questions from the actual windows. Each 3,600-question split contained 1,501 Rust, 1,297 VOA and 802 abstract questions. GPT-2 normalized the likelihoods of the four complete answer strings. "
         f"The pretrained model answered {base_accuracy('train'):.1f}% of trained and {base_accuracy('holdout'):.1f}% of held-out questions correctly. Uniform guesses average 25%. "
         "The December pilot’s trained-minus-held-out acquisition was 2.97 nats [2.21, 3.82]. A stratified review of 36 official items flagged 14 for scope, wording or incomplete visible support. All 7,200 stayed in the comparison.")
     p.head("Glossary")

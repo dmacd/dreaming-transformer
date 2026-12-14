@@ -1,0 +1,200 @@
+{
+  "0": {
+    "reason": "validation",
+    "selected_index": 2,
+    "best": {
+      "loss": 2.312400947014491,
+      "sources": {
+        "news": 2.5592395265897117,
+        "science": 3.1055973370869956,
+        "code": 1.2723659773667653
+      },
+      "updates": 13680,
+      "learning_seconds": 3066.2172169410624
+    },
+    "validation": [
+      {
+        "loss": 2.940648549132877,
+        "sources": {
+          "news": 2.9103824893633523,
+          "science": 3.2138336102167764,
+          "code": 2.697729547818502
+        },
+        "updates": 0,
+        "learning_seconds": 0.0
+      },
+      {
+        "loss": 2.3498190210925207,
+        "sources": {
+          "news": 2.6016884048779807,
+          "science": 3.106102764606476,
+          "code": 1.341665893793106
+        },
+        "updates": 3420,
+        "learning_seconds": 766.7138236649334
+      },
+      {
+        "loss": 2.318761557340622,
+        "sources": {
+          "news": 2.5675066312154136,
+          "science": 3.0901444951693215,
+          "code": 1.2986335456371307
+        },
+        "updates": 6840,
+        "learning_seconds": 1533.258666398935
+      },
+      {
+        "loss": 2.3233767052491507,
+        "sources": {
+          "news": 2.5715602040290833,
+          "science": 3.10729851325353,
+          "code": 1.2912713984648387
+        },
+        "updates": 10260,
+        "learning_seconds": 2299.5521292835474
+      },
+      {
+        "loss": 2.312400947014491,
+        "sources": {
+          "news": 2.5592395265897117,
+          "science": 3.1055973370869956,
+          "code": 1.2723659773667653
+        },
+        "updates": 13680,
+        "learning_seconds": 3066.2172169410624
+      },
+      {
+        "loss": 2.360702027877172,
+        "sources": {
+          "news": 2.6129683454831443,
+          "science": 3.1669414242108664,
+          "code": 1.302196313937505
+        },
+        "updates": 17100,
+        "learning_seconds": 3833.0494269486517
+      },
+      {
+        "loss": 2.3581941889392004,
+        "sources": {
+          "news": 2.6047783295313516,
+          "science": 3.1704073746999106,
+          "code": 1.2993968625863392
+        },
+        "updates": 20520,
+        "learning_seconds": 4599.722937242594
+      }
+    ],
+    "updates_spent": 20520,
+    "epochs_spent": 3.0,
+    "windows_presented": 328320,
+    "distinct_windows_seen": 109440,
+    "epochs_sha256": {
+      "0": "b3b849207e70856cdc536a6dca0cee26dc178fe3356a000fe14d8a6232ff7a19",
+      "1": "a4e07007642a9c8fe839aad260080e83dfd38e3f85b2d4638c054c46418b4c81",
+      "2": "55f3c2c74e306adbd525684601eed73b16f13f3b8a643522b3b5be098946c9f3"
+    },
+    "learning_seconds": 4599.722937242594,
+    "learning_budget_seconds": 15889.976958564483,
+    "allocation_budget_seconds": 19391.892939715646,
+    "peak_allocated_gpu_bytes": 17076676096
+  },
+  "1": {
+    "reason": "validation",
+    "selected_index": 2,
+    "best": {
+      "loss": 2.313675274451574,
+      "sources": {
+        "news": 2.5574631492296853,
+        "science": 3.107779641946157,
+        "code": 1.2757830321788788
+      },
+      "updates": 13680,
+      "learning_seconds": 3054.983674016781
+    },
+    "validation": [
+      {
+        "loss": 2.940648549132877,
+        "sources": {
+          "news": 2.9103824893633523,
+          "science": 3.2138336102167764,
+          "code": 2.697729547818502
+        },
+        "updates": 0,
+        "learning_seconds": 0.0
+      },
+      {
+        "loss": 2.350072493155797,
+        "sources": {
+          "news": 2.6027031938234964,
+          "science": 3.1068803469340005,
+          "code": 1.340633938709895
+        },
+        "updates": 3420,
+        "learning_seconds": 763.5755366049707
+      },
+      {
+        "loss": 2.315608392159144,
+        "sources": {
+          "news": 2.563222090403239,
+          "science": 3.090221365292867,
+          "code": 1.2933817207813263
+        },
+        "updates": 6840,
+        "learning_seconds": 1527.3818113482557
+      },
+      {
+        "loss": 2.3255539569589825,
+        "sources": {
+          "news": 2.5732057690620422,
+          "science": 3.110993425051371,
+          "code": 1.2924626767635345
+        },
+        "updates": 10260,
+        "learning_seconds": 2291.055404297542
+      },
+      {
+        "loss": 2.313675274451574,
+        "sources": {
+          "news": 2.5574631492296853,
+          "science": 3.107779641946157,
+          "code": 1.2757830321788788
+        },
+        "updates": 13680,
+        "learning_seconds": 3054.983674016781
+      },
+      {
+        "loss": 2.367674549420675,
+        "sources": {
+          "news": 2.6172189315160117,
+          "science": 3.1740017533302307,
+          "code": 1.3118029634157817
+        },
+        "updates": 17100,
+        "learning_seconds": 3818.6880702627823
+      },
+      {
+        "loss": 2.3565959102577634,
+        "sources": {
+          "news": 2.6037713090578714,
+          "science": 3.166511515776316,
+          "code": 1.2995049059391022
+        },
+        "updates": 20520,
+        "learning_seconds": 4582.561739597004
+      }
+    ],
+    "updates_spent": 20520,
+    "epochs_spent": 3.0,
+    "windows_presented": 328320,
+    "distinct_windows_seen": 109440,
+    "epochs_sha256": {
+      "0": "547252f9c88eb6aae8e7cb7cf4c071d8108f64b16e956b8704181a614334dfa1",
+      "1": "7a4937a992f753ac812cdbfadad01814e590dacdc3dff5d3094f09f48b742795",
+      "2": "83289c7a06afeeeb3c0d97fec278d6a6bd0d3523e26452d2d437f397f8933092"
+    },
+    "learning_seconds": 4582.561739597004,
+    "learning_budget_seconds": 15927.635979154147,
+    "allocation_budget_seconds": 19425.61103288224,
+    "peak_allocated_gpu_bytes": 17076676096
+  }
+}

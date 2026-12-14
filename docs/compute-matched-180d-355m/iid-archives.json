@@ -1,0 +1,14 @@
+[
+  {
+    "archive": "seed-0-pooled_iid.tar.gz",
+    "files": 11,
+    "bytes": 1440219,
+    "sha256": "edffff9b728028dfcaa255493913605d955349b022110683b1497fc5cf9162e4"
+  },
+  {
+    "archive": "seed-1-pooled_iid.tar.gz",
+    "files": 11,
+    "bytes": 1439899,
+    "sha256": "4a61d649b5707084142416e92891f96a48c0231a79c146879fdd5b07acd329fb"
+  }
+]

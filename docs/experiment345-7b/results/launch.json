@@ -1,0 +1,123 @@
+{
+  "launch_utc": "2026-12-14T11:25:45Z",
+  "observed_utc": "2026-12-14T11:29:25.962130+00:00",
+  "model": "allenai/OLMo-2-1124-7B",
+  "revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+  "learning_rate": 3e-06,
+  "release": "934e92e",
+  "image": "sha256:1c00ab0a587ae528d0258a6664952876249f29dfe4c06d45810d21951ea90111",
+  "supervisor_pid_at_launch": 1643404,
+  "node": "snet-cluster",
+  "launched_after_355m_report_sha256": "8ef15fc75f927593db75db061a7d8a0ea9f04bbb3d9cfa12abf0e54ae2f7837c",
+  "stage": "Experiment 4 and Experiment 5 native pilot probes",
+  "checkpoints_observed": [
+    {
+      "seed": 0,
+      "arm": "day_whole_ema_2day",
+      "night": 12,
+      "snapshot": "night-0012-271521bf4e874c338bcfa03f46d6db22",
+      "verified_weight_shards": 4,
+      "reload_loss_banks": 8,
+      "max_absolute_reloaded_loss_difference": 0.0007561221718788147,
+      "completed_task_items": {
+        "arc_challenge": 1172,
+        "belebele_deu_Latn": 900,
+        "belebele_fra_Latn": 900,
+        "belebele_nld_Latn": 900
+      }
+    },
+    {
+      "seed": 0,
+      "arm": "day_whole_morning_evening_dawn",
+      "night": 12,
+      "snapshot": "night-0012-2bafd49a97754d4e8a7e5cd7464f1d6d",
+      "verified_weight_shards": 4,
+      "reload_loss_banks": 8,
+      "max_absolute_reloaded_loss_difference": 0.0005288347601890564,
+      "completed_task_items": {
+        "arc_challenge": 1172,
+        "belebele_deu_Latn": 900,
+        "belebele_fra_Latn": 900,
+        "belebele_nld_Latn": 900
+      }
+    },
+    {
+      "seed": 0,
+      "arm": "day_whole_morning_evening_once",
+      "night": 12,
+      "snapshot": "night-0012-28c986fb002a456ab64c1fbb40fe1d80",
+      "verified_weight_shards": 4,
+      "reload_loss_banks": 8,
+      "max_absolute_reloaded_loss_difference": 0.00023217126727104187,
+      "completed_task_items": {
+        "arc_challenge": 1172,
+        "belebele_deu_Latn": 900,
+        "belebele_fra_Latn": 900,
+        "belebele_nld_Latn": 900
+      }
+    },
+    {
+      "seed": 0,
+      "arm": "finetune_free",
+      "night": 0,
+      "snapshot": "night-0000-11540d8a82034454a0a26917697b2fa3",
+      "verified_weight_shards": 4,
+      "reload_loss_banks": 8,
+      "max_absolute_reloaded_loss_difference": 0.0002541420981287956,
+      "completed_task_items": {
+        "arc_challenge": 1172,
+        "belebele_deu_Latn": 900,
+        "belebele_fra_Latn": 900,
+        "belebele_nld_Latn": 900
+      }
+    },
+    {
+      "seed": 0,
+      "arm": "finetune_free",
+      "night": 26,
+      "snapshot": "night-0026-dc747877ceca46ce83e0a05e26f6202d",
+      "verified_weight_shards": 4,
+      "reload_loss_banks": 8,
+      "max_absolute_reloaded_loss_difference": 0.00019690580666065216,
+      "completed_task_items": {
+        "arc_challenge": 1172,
+        "belebele_deu_Latn": 900,
+        "belebele_fra_Latn": 900,
+        "belebele_nld_Latn": 900
+      }
+    },
+    {
+      "seed": 0,
+      "arm": "finetune_nodream",
+      "night": 12,
+      "snapshot": "night-0012-9329b049f1914d67bf4099e9ba8899f1",
+      "verified_weight_shards": 4,
+      "reload_loss_banks": 8,
+      "max_absolute_reloaded_loss_difference": 0.0003891102969646454,
+      "completed_task_items": {
+        "arc_challenge": 1172,
+        "belebele_deu_Latn": 900,
+        "belebele_fra_Latn": 900,
+        "belebele_nld_Latn": 900
+      }
+    },
+    {
+      "seed": 0,
+      "arm": "finetune_nodream",
+      "night": 26,
+      "snapshot": "night-0026-42df94f3a8e64d70a97836843c20865d",
+      "verified_weight_shards": 4,
+      "reload_loss_banks": 8,
+      "max_absolute_reloaded_loss_difference": 0.0007611680775880814,
+      "completed_task_items": {
+        "arc_challenge": 1172,
+        "belebele_deu_Latn": 900,
+        "belebele_fra_Latn": 900,
+        "belebele_nld_Latn": 900
+      }
+    }
+  ],
+  "checkpoint_item_scores": 27104,
+  "pilot_writer_attempt_rows": 594,
+  "pilot_quality_decision_rows": 543
+}
