@@ -22,6 +22,7 @@ class PooledControl(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             model = torch.nn.Linear(1, 1, bias=False)
             trainer = SimpleNamespace(output=Path(tmp), learner=SimpleNamespace(network=model),
+                                      parallel=SimpleNamespace(sharded=False),
                                       stream=SimpleNamespace(source_names=("news", "code", "science")))
             state = {"validation": [], "above_best": 0, "learning_seconds": 0}
             for i, loss in enumerate((5, 3, 4, 2, 3, 4)):

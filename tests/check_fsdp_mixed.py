@@ -10,6 +10,7 @@ from dreaming_transformer.models import ModelFamily, load_learner
 from dreaming_transformer.parallel import Parallel, parallel_session
 from dreaming_transformer.schedule import Event, TINY
 from dreaming_transformer.trainer import Trainer, RunOptions, DayRecord
+from scripts.exp345.pooled_iid import load_best, primary_seconds, save_best
 
 
 if __name__ == "__main__":
@@ -47,8 +48,16 @@ if __name__ == "__main__":
                 )
                 < 2e-5
             )
+        save_best(sharded, 2)
+        reference = sharded.params[0].full_tensor().detach().clone()
+        batch = tokens[parallel.local(torch.arange(4))].to(parallel.device)
+        sharded._optimize_batch(batch, None, "text", 1)
+        assert not torch.equal(reference, sharded.params[0].full_tensor())
+        load_best(sharded, 2)
+        torch.testing.assert_close(reference, sharded.params[0].full_tensor(), rtol=0, atol=0)
+        assert primary_seconds(parallel, 10 + parallel.rank) == 10
         if parallel.primary:
             print(
-                "FSDP matched joint gradients and choice scores, including one-window source tests.",
+                "FSDP matched joint gradients, distributions and short banks. The pooled checkpoint restored exact FP32 weights.",
                 flush=True,
             )

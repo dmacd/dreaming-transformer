@@ -340,6 +340,8 @@ def capabilities():
 
 def fit(group, arm, seed, *, ppm=None, cards_per_fit=8, milestones=(), until=None, planned_days=None):
     condition = f"{arm}-{ppm}ppm" if group == "standard-pilot" else arm
+    if group == "matched-dated" and arm == "standard_replay":
+        condition = "compute_replay"
     out = ROOT / "runs" / group / f"seed-{seed}" / condition
     out.mkdir(exist_ok=True, parents=True)
     period = "pilot" if "pilot" in group else "core" if "core" in group else "dated"

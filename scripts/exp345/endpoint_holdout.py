@@ -16,7 +16,7 @@ GROUPS = {**dict.fromkeys(ORIGINAL, "dated"), "standard_replay": "standard-dated
 def score():
     import torch
     from safetensors.torch import load_file
-    from transformers import AutoModelForCausalLM
+    from transformers import AutoModelForCausalLM, AutoTokenizer
 
     torch.set_float32_matmul_precision("high")
     inputs, out, weights = map(Path, ("/dated", "/out", "/weights"))
@@ -31,6 +31,14 @@ def score():
         raise ValueError("Expected 32 distinct held-out windows on each of 180 dates")
     tensors = load_file(str(inputs / "windows.safetensors"))
     model = AutoModelForCausalLM.from_pretrained(weights, dtype=torch.bfloat16, local_files_only=True).eval().cuda()
+    tokenizer = AutoTokenizer.from_pretrained(weights, local_files_only=True)
+    plain = tokenizer.encode("A short example.", add_special_tokens=False)
+    wrapped = tokenizer.encode("A short example.", add_special_tokens=True)
+    prefix = None
+    if wrapped != plain:
+        prefix = tokenizer.bos_token_id
+        if prefix is None or wrapped != [prefix, *plain]:
+            raise ValueError("Unexpected special tokens in the model's training windows")
     tmp = out / "items.tmp"
     with torch.inference_mode(), tmp.open("wb") as file, gzip.GzipFile(filename="", fileobj=file, mode="wb", mtime=0) as dst:
         for start in range(0, len(meta), 16):
@@ -40,7 +48,10 @@ def score():
                 if sha256(tokens.int().numpy().astype("<i4", copy=False).tobytes()).hexdigest() != row["id"]:
                     raise ValueError("Held-out tokens differ from the frozen manifest")
             batch = batch.cuda()
-            logits = model(batch[:, :-1], use_cache=False).logits.float()
+            model_input = batch[:, :-1]
+            if prefix is not None:
+                model_input = torch.cat((batch.new_full((len(batch), 1), prefix), model_input), dim=1)
+            logits = model(model_input, use_cache=False).logits[:, -(batch.shape[1]-1):].float()
             losses = torch.nn.functional.cross_entropy(logits.transpose(1, 2), batch[:, 1:], reduction="none").mean(1)
             for loss, row in zip(losses.tolist(), rows, strict=True):
                 dst.write((json.dumps({"id": row["id"], "date": row["date"], "source": row["source"], "ce": loss},
