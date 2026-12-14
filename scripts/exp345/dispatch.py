@@ -19,7 +19,7 @@ METHODS = (
 )
 
 
-def free_devices():
+def free_devices(min_free_mib=25_000):
     """Exclude GPUs occupied by this campaign, including during checkpoint I/O."""
     names = subprocess.check_output(["docker", "ps", "-q", "--filter", "name=gpt345-"], text=True).split()
     reserved = set()
@@ -40,7 +40,7 @@ def free_devices():
     devices = []
     for row in output.splitlines():
         index, uuid, free, usage = (x.strip() for x in row.split(","))
-        if index not in reserved and uuid not in reserved and int(free) >= 25_000 and int(usage) < 30:
+        if index not in reserved and uuid not in reserved and int(free) >= min_free_mib and int(usage) < 30:
             devices.append(index)
     return devices
 

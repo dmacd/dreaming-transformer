@@ -1,0 +1,926 @@
+{
+  "mmlu_college_computer_science": {
+    "task": "mmlu_college_computer_science",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 100
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "39c6cf5b3e3919ed4b52a7541c71bc4c00af4ad266373bb4943d49c689d66de0"
+  },
+  "mmlu_high_school_psychology": {
+    "task": "mmlu_high_school_psychology",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 545
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "6a1e31e28b1262a342ff325cd74109c757bb43746c1e38a8333be2c114ddd1e3"
+  },
+  "mmlu_management": {
+    "task": "mmlu_management",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 103
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "d1fb88232316ddf4f57dc9b0a0ad85812b65d9d434d0b11cdf129efa46b639d5"
+  },
+  "mmlu_high_school_geography": {
+    "task": "mmlu_high_school_geography",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 198
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "682b27c162b672eec9e119cbdd893a874a243ed815ef4185bf99fd061203380f"
+  },
+  "humaneval": {
+    "task": "humaneval",
+    "dataset": "openai/openai_humaneval",
+    "revision": "7dce6050a7d6d172f3cc5c32aa97f52fa1a2e544",
+    "requested_shots": 0,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "0": 164
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "039179605cfca19fd6e0d089f9f56b935b80d19a2c780d4c8d24d4eda1c4660d"
+  },
+  "mmlu_high_school_computer_science": {
+    "task": "mmlu_high_school_computer_science",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 100
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "d4c0b4aeab5edb2dfcc4d4056fabf10df0532cf9d6c8cf0b2f32e3ab7f2b8cb5"
+  },
+  "mmlu_high_school_government_and_politics": {
+    "task": "mmlu_high_school_government_and_politics",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 193
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "e6378ac7046e4703339eeab2391e7cf8049814fbeabe5d841efa9f3c7845ed5c"
+  },
+  "mmlu_logical_fallacies": {
+    "task": "mmlu_logical_fallacies",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 163
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "fd5b711f9025aa3df6447c3f21cb940b371dac73e6bf65183394e4189b29b8cf"
+  },
+  "mmlu_high_school_mathematics": {
+    "task": "mmlu_high_school_mathematics",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 270
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "7b9a5ac4493f145f4e3af7f812269e647e155ff7f983326a5a506fcef51773e9"
+  },
+  "mmlu_econometrics": {
+    "task": "mmlu_econometrics",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 114
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "3de299ec75734441070c37dd179c6d4b3ea4e1eb37798a4620dd81f805b9390b"
+  },
+  "mmlu_marketing": {
+    "task": "mmlu_marketing",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 234
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "59652494f25ec6522d49cf0ef09e0efdf8728db43ea4e5f460878ec4278dcf28"
+  },
+  "mmlu_college_biology": {
+    "task": "mmlu_college_biology",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 144
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "09ac19e10332eae6e855e3f275de710eee7f1a23a6c81210183427dcd417f3da"
+  },
+  "mmlu_world_religions": {
+    "task": "mmlu_world_religions",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 171
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "49020b8ec910ab400988ad783f7950cb38de61457bf182deb5d5e9a51b3a75c3"
+  },
+  "mmlu_professional_accounting": {
+    "task": "mmlu_professional_accounting",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 282
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "0f39ece420df20dd6ad4d48b72e52f79b744aed75a385bf77777de66a4f63a36"
+  },
+  "mmlu_high_school_microeconomics": {
+    "task": "mmlu_high_school_microeconomics",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 238
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "12a59d29c09c251297b1bd53a2d1f3c810574bd81acf680c261f4270fe434843"
+  },
+  "mmlu_elementary_mathematics": {
+    "task": "mmlu_elementary_mathematics",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 378
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "8676a5e9e2a5176464939dd245298915383d05193a4c7c7add2c5fb18437394e"
+  },
+  "mmlu_human_sexuality": {
+    "task": "mmlu_human_sexuality",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 131
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "8f38a13b1e4146062beac3f871483af7701dcfe198cce5e0ae53218317ec9662"
+  },
+  "pubmedqa": {
+    "task": "pubmedqa",
+    "dataset": "bigbio/pubmed_qa",
+    "revision": "15578e80ef02c2c9636d33fdd7eb6b05b987ba60",
+    "requested_shots": 0,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "0": 500
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "6e30985a2ab834324d27a9d1065fe5b13bb763b0d99009d7f76f9e9414044a80"
+  },
+  "belebele_deu_Latn": {
+    "task": "belebele_deu_Latn",
+    "dataset": "facebook/belebele",
+    "revision": "c8e56b6fb6e58e7000e648ffb8828375ac7c059b",
+    "requested_shots": 0,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "0": 900
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "950ce033be25208ea2a39fa51442456162be75b1970218ce02605dbf7d54a04a"
+  },
+  "mmlu_anatomy": {
+    "task": "mmlu_anatomy",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 135
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "58e35163566ca11cc7e5426fb7c97ed87a1f620a8ac3f504fef6290ae8835dc6"
+  },
+  "mmlu_high_school_world_history": {
+    "task": "mmlu_high_school_world_history",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 237
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "6cc510e851b7277bb4f401b516b8ecfee4e9ad8f986d5270c069687b5b0292a5"
+  },
+  "mmlu_clinical_knowledge": {
+    "task": "mmlu_clinical_knowledge",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 265
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "4607c6dd61fdbe530935a384efb083572df53752851e63b9b73e272a680d6917"
+  },
+  "mmlu_nutrition": {
+    "task": "mmlu_nutrition",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 306
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "75758a9169a9c66b128da137c9081b5c472e193126cff560aa380b94fcf39b8d"
+  },
+  "mmlu_public_relations": {
+    "task": "mmlu_public_relations",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 110
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "0dae605261da59fc904043a307ffffd8b70a390858a86746a5f7617d695521b5"
+  },
+  "mmlu_human_aging": {
+    "task": "mmlu_human_aging",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 223
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "a04a4faeab134fbb4f453e4926f3158895dae04ccce0d4952addda98a09eea9f"
+  },
+  "mmlu_high_school_macroeconomics": {
+    "task": "mmlu_high_school_macroeconomics",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 390
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "1a26ca4b7ee634ea5d3eab5e17b5c585a3df2da11ac29d722e950f9d212867f9"
+  },
+  "mmlu_college_physics": {
+    "task": "mmlu_college_physics",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 102
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "7f98d3251c06668ec33c89aa4044072925ca46a603522a3e25e946379a6a1715"
+  },
+  "mmlu_high_school_physics": {
+    "task": "mmlu_high_school_physics",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 151
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "ae1a3738834adfe0c59b270c1922305d53388fb7754fc6b1a5a531799fc2fd29"
+  },
+  "belebele_nld_Latn": {
+    "task": "belebele_nld_Latn",
+    "dataset": "facebook/belebele",
+    "revision": "c8e56b6fb6e58e7000e648ffb8828375ac7c059b",
+    "requested_shots": 0,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "0": 900
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "e0f4a40dbc196952c62d5e64f6660698b199dfebb4b576a8336c69bcae5d2ac7"
+  },
+  "mmlu_college_mathematics": {
+    "task": "mmlu_college_mathematics",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 100
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "7c738967e3b8b3797bafb8e49139069df92e66cdef1fa819a3de2f89cebe4317"
+  },
+  "belebele_fra_Latn": {
+    "task": "belebele_fra_Latn",
+    "dataset": "facebook/belebele",
+    "revision": "c8e56b6fb6e58e7000e648ffb8828375ac7c059b",
+    "requested_shots": 0,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "0": 900
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "09b6ec63ef93a970f6081c766f83d95c854f3ee1a68499c8c378f4e6d3809204"
+  },
+  "mmlu_machine_learning": {
+    "task": "mmlu_machine_learning",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 112
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "8136ea08c8728147880324f49ff29006d091de85ca66b1dbd46b759e0840a624"
+  },
+  "mmlu_international_law": {
+    "task": "mmlu_international_law",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 121
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "dd3d912e97889e745b07b15f6e64ea3e8f89ee79da4b7ba3d93fe0fabf3bc471"
+  },
+  "mmlu_security_studies": {
+    "task": "mmlu_security_studies",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 245
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "dfcd323936991692c5caf6a8bc32ca0243c6d4f721caf7fe1c444fdc0fdb6352"
+  },
+  "mmlu_conceptual_physics": {
+    "task": "mmlu_conceptual_physics",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 235
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "4412cb4f94993713e27d2d71cc9082904721841662a4193950f658889f839539"
+  },
+  "winogrande": {
+    "task": "winogrande",
+    "dataset": "allenai/winogrande",
+    "revision": "01e74176c63542e6b0bcb004dcdea22d94fb67b5",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 1267
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "e8a86e0f6c3fd217c0525e3dc7cbb29cec775cd8a161d6e92720223e62b9669a"
+  },
+  "hellaswag": {
+    "task": "hellaswag",
+    "dataset": "Rowan/hellaswag",
+    "revision": "218ec52e09a7e7462a5400043bb9a69a41d06b76",
+    "requested_shots": 0,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "0": 10042
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "8a58b178fec72988226e189f6d64df1c9dafb4f8e5f71de5761a5a51343f3976"
+  },
+  "mmlu_high_school_chemistry": {
+    "task": "mmlu_high_school_chemistry",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 203
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "97caf597ef19880ccdd2e629b216c1502e29c3349f427e0d302b7b1592ffd4e4"
+  },
+  "mmlu_professional_psychology": {
+    "task": "mmlu_professional_psychology",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 612
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "52326dcb6d8c925b3a5909125f3496dd8930f37adf8a282a2c2d1efe2d13f4bf"
+  },
+  "mmlu_jurisprudence": {
+    "task": "mmlu_jurisprudence",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 108
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "ee952e2d9dc1d9b174f42afe9a1adc2a50d80ac9b83a574043772f57ad415fb5"
+  },
+  "mmlu_professional_medicine": {
+    "task": "mmlu_professional_medicine",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 272
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "a2682adc984f7da2067fac942bce522927ff96338bff95a9b0d3067fac7bfc20"
+  },
+  "mmlu_astronomy": {
+    "task": "mmlu_astronomy",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 152
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "d2663a71cce66f3930cd8af6be30f0f4d82edeccf0fa8d9589944537985235c3"
+  },
+  "mmlu_computer_security": {
+    "task": "mmlu_computer_security",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 100
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "f426247b47e62cdddcd192286aae3b59aec27e93418dd1d21fa658b7db7f6dbf"
+  },
+  "mmlu_high_school_statistics": {
+    "task": "mmlu_high_school_statistics",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 216
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "bf095e5c168df0bd89302afc29bb04c535cd3eefc99ecc7400045b1b7b45f672"
+  },
+  "mmlu_virology": {
+    "task": "mmlu_virology",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 166
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "2ab957ace1a624b1bbc5de9121c335d82dfddd2b2cdbc1181ceae9216a9bf2b5"
+  },
+  "mmlu_college_medicine": {
+    "task": "mmlu_college_medicine",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 173
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "5519e55411583ebbcfa37ae8532721634a7721c0dff0698cef4dc48d217f44ec"
+  },
+  "mmlu_sociology": {
+    "task": "mmlu_sociology",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 201
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "60be0425585fe01ebac9484668d46a09dedf9c67056499c1ec0cac7897f98969"
+  },
+  "mmlu_business_ethics": {
+    "task": "mmlu_business_ethics",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 100
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "c69f3f9ecedca72dddee41860d1b1c5d1bead7fb63a3101fd814ae038e96b702"
+  },
+  "mmlu_philosophy": {
+    "task": "mmlu_philosophy",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 311
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "20051576158e96ff242eed5243ab06f80ae5ed0bf98ae6c47db5a4db7787c71f"
+  },
+  "gsm8k": {
+    "task": "gsm8k",
+    "dataset": "openai/gsm8k",
+    "revision": "740312add88f781978c0658806c59bc2815b9866",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 1319
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "4a47ff166fbecce2ffd4bb01c28ad52e21af80e402228b93ca6f48501da330b2"
+  },
+  "mmlu_medical_genetics": {
+    "task": "mmlu_medical_genetics",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 100
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "7ed1896bb4c97549819523ac8c0cf29093b5833b498065a899b3dd17cc1079dd"
+  },
+  "mmlu_abstract_algebra": {
+    "task": "mmlu_abstract_algebra",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 100
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "71c0966261403e18b9fe0886294367a2ee0128b471b701dc4f09f89e97afdd35"
+  },
+  "mmlu_high_school_biology": {
+    "task": "mmlu_high_school_biology",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 310
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "ae98910a3faef41e87a66be363ebcd3ac664c2bb8d1be21764c8c7fe80ca0aca"
+  },
+  "arc_challenge": {
+    "task": "arc_challenge",
+    "dataset": "allenai/ai2_arc",
+    "revision": "210d026faf9955653af8916fad021475a3f00453",
+    "requested_shots": 0,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "0": 1172
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "0b233859154380d2f7a1305ce6d3951ac3ce47bb6e413f47cacd8107b6136df5"
+  },
+  "mmlu_high_school_european_history": {
+    "task": "mmlu_high_school_european_history",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 165
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "ce441c28944c428d1a2d973f0043ddf72baad222419501c71bf1128a85a98f8d"
+  },
+  "mmlu_us_foreign_policy": {
+    "task": "mmlu_us_foreign_policy",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 100
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "09f24f986f29eb5f9016f528edde7af6671f6d40fbbf68d4c331be321f140c1d"
+  },
+  "mmlu_miscellaneous": {
+    "task": "mmlu_miscellaneous",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 783
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "1f874342fcac985e2ead2dda464e93aec6e4af734514b1282139e8b7d1e4fc43"
+  },
+  "mmlu_electrical_engineering": {
+    "task": "mmlu_electrical_engineering",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 145
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "be8fe5d1798687019e71ab98effd415aa34057448f8005645a53aaf3bef0f63f"
+  },
+  "mmlu_moral_scenarios": {
+    "task": "mmlu_moral_scenarios",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 895
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "63f484cafddda9c9e60cbda7a2266aa14cbb0a3b901b022c4c7c0fe2304f1381"
+  },
+  "mmlu_moral_disputes": {
+    "task": "mmlu_moral_disputes",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 346
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "4e6ffef2cf2d919b21316e11aa16c131bb6f704bbe9cdda794b037db7f9954e0"
+  },
+  "mmlu_high_school_us_history": {
+    "task": "mmlu_high_school_us_history",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 204
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "148b344d7a33e4511520e333b627dc9737f1d1d1547a7e83462155c9e5d87aca"
+  },
+  "mmlu_prehistory": {
+    "task": "mmlu_prehistory",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 324
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "8e7cc5fcd1e4733f015268d3393ffdd7fd3070ec6ec549b6fc7bbe220b203f55"
+  },
+  "mmlu_professional_law": {
+    "task": "mmlu_professional_law",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 1534
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "6ca164d7d15f640c1cab49cb4263861442532b4ffb14e782c15f029cbd198243"
+  },
+  "mmlu_formal_logic": {
+    "task": "mmlu_formal_logic",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 126
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "28ccd2f97d16c91f972dff67bd83122af566885d927a4125c69f66458a0034d3"
+  },
+  "mmlu_global_facts": {
+    "task": "mmlu_global_facts",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 100
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "5cd9679277015f6c6fbed30f4b2d7ef12ade3b17bc238ea638e43f30b503fc5b"
+  },
+  "mmlu_college_chemistry": {
+    "task": "mmlu_college_chemistry",
+    "dataset": "cais/mmlu",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "requested_shots": 5,
+    "harness": "0.4.10",
+    "context": 4096,
+    "counts": {
+      "5": 100
+    },
+    "tokenizer": "allenai/OLMo-2-1124-7B",
+    "tokenizer_revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+    "prompt_sha256": "cec1adaeb50d7b2c40f3c0de01d4ebdfbb227522b01ac3eb4408e1b77645ab7d"
+  }
+}

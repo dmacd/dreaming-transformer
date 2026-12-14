@@ -17,6 +17,7 @@ from olmo7_campaign import (
     SEEDS,
     capability,
     fit,
+    measured_fit_memory,
     read,
     reserve,
     run_container,
@@ -25,6 +26,7 @@ from olmo7_campaign import (
 from olmo7_stages import DREAM, EVENING, PLAIN, ROLLING, long_inputs
 from standard_campaign import FRACTIONS
 from olmo7_storage import archive_snapshot, materialized
+from olmo7_cold import ensure_room
 from verify_delivery import file_digest
 
 NIGHTS = tuple(range(30, 181, 30))
@@ -215,7 +217,7 @@ def fit_iid(seed):
         fcntl.flock(lock, fcntl.LOCK_EX)
         if (folder / "complete.json").is_file():
             return
-        with reserve(8) as cards:
+        with reserve(8, measured_fit_memory("pooled_iid")) as cards:
             target = folder.relative_to(ROOT)
             recovery = ROOT / "scratch" / ("recovery-" + "-".join(cards))
             recovery.mkdir(parents=True, exist_ok=True)
@@ -353,6 +355,8 @@ def official():
     long_inputs()
     for arm, group in [(DREAM, "dated"), ("standard_replay", "standard-dated")]:
         for seed in SEEDS:
+            if not (ROOT / f"runs/{group}/seed-{seed}/{arm}/complete.json").exists():
+                ensure_room(arm)
             fit(
                 group,
                 arm,
@@ -370,6 +374,8 @@ def official():
         ("pooled_iid", "matched-dated"),
     ]:
         for seed in SEEDS:
+            if not (ROOT / f"runs/{group}/seed-{seed}/{arm}/complete.json").exists():
+                ensure_room(arm)
             if arm == "pooled_iid":
                 fit_iid(seed)
             else:

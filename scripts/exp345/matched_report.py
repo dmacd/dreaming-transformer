@@ -118,6 +118,9 @@ def build():
         return pair((lookup(resources, arm=arm, seed=s)[field] for s in (0,1)), n)
     def facts(arm, key, split="train", scale=1, n=2):
         return pair((float(lookup(ends, arm=arm, seed=s, split=split)[key])*scale for s in (0,1)), n)
+    def base_accuracy(split):
+        r = lookup(ends, arm=DREAM, seed=0, split=split)
+        return 100 * (float(r["accuracy"]) - float(r["gain_accuracy_from_base"]))
     matched = all(abs(float(lookup(resources, arm=MATCH, seed=s)["difference_percent"])) <=
                   budget["whole_fit_relative_tolerance"]*100 for s in (0,1))
     plots(effects, selections, OUT)
@@ -215,7 +218,9 @@ def build():
     p.start("Methods and terms", "What the comparisons measure")
     p.img(OLD/"dated-timeline.png",156)
     p.p("The stream covers January 1 through June 28, 2024. Each day contributes 608 training and 32 test passages. Each passage predicts 256 tokens. Rust supplies 91.5% of training windows, VOA supplies 6,080 windows and Europe PMC supplies 3,257. Earlier material can recur in a new release. Across training, 20.5% of windows share at least 32 consecutive tokens with an earlier date. No protected partitions shared a 32-token span in the audit.")
-    p.p("A frozen offline Qwen model proposed four-choice questions using a supporting excerpt from the actual window. GPT-2 saw only the question. It scored the complete answer strings and normalized their likelihoods over the four alternatives. The December pilot’s trained-minus-held-out acquisition was 2.97 nats [2.21, 3.82]. A stratified review of 36 official items flagged 14 for scope, wording or incomplete visible support. All 7,200 questions stayed in the comparison. Equal-accuracy guesses would average 25%.")
+    p.p("A frozen offline Qwen model proposed four-choice questions from the actual windows. GPT-2 saw the question and scored each complete answer string. It normalized the likelihoods over all four choices. "
+        f"The pretrained model answered {base_accuracy('train'):.1f}% of trained and {base_accuracy('holdout'):.1f}% of held-out questions correctly. Uniform guesses average 25%. "
+        "The December pilot’s trained-minus-held-out acquisition was 2.97 nats [2.21, 3.82]. A stratified review of 36 official items flagged 14 for scope, wording or incomplete visible support. All 7,200 stayed in the comparison.")
     p.head("Glossary")
     p.table(["Term","Meaning in this study"],[
         ["Lesson and age","One UTC date of training. Age counts subsequent nights after that date."],

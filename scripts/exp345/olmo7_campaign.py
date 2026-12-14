@@ -5,6 +5,7 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 import fcntl
 import json
+import math
 import os
 from pathlib import Path
 import subprocess
@@ -38,14 +39,14 @@ def write(path, value):
 
 
 @contextmanager
-def reserve(count):
+def reserve(count, min_free_mib=25_000):
     """Share the node's existing GPU reservation lock with training and benchmark workers."""
     control = STUDY / "control"
     devices = []
     while len(devices) != count:
         with (control / "gpu-launch.lock").open("a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
-            devices = free_devices()[:count]
+            devices = free_devices(min_free_mib)[:count]
             if len(devices) == count:
                 for card in devices:
                     (control / f"gpu-{card}.pid").write_text(str(os.getpid()))
@@ -310,13 +311,14 @@ def capability(key):
         ]
         if group != "core":
             command.append("--reduced")
-        with reserve(1) as cards:
+        from olmo7_storage import materialized
+        with materialized(fit, night) as ready, reserve(1) as cards:
             run_container(
                 name,
                 out,
                 command,
                 [
-                    (snapshot, f"/weights/{snapshot.name}", True),
+                    (ready, f"/weights/{snapshot.name}", True),
                     (bank, "/bank", True),
                     (ORIGINAL / "data/windows.safetensors", "/reference/windows.safetensors", True),
                     (fit / "records.json", "/reference/records.json", True),
@@ -336,6 +338,14 @@ def capabilities():
     keys = [("core", 0, c["arm"], c["night"]) for c in sorted(checkpoints, key=lambda c: c["night"])]
     with ThreadPoolExecutor(8) as pool:
         list(pool.map(capability, keys))
+
+
+def measured_fit_memory(arm):
+    analog = {"standard_replay": "finetune_nodream", "once_nodream": "finetune_nodream",
+              "pooled_iid": "finetune_nodream", "day_whole_ema_rolling": "day_whole_ema_2day"}
+    reference = analog.get(arm, arm)
+    rows = [r for seed in SEEDS for r in read(ORIGINAL / f"seed-{seed}/{reference}/records.json")[1:]]
+    return math.ceil(max(r["peak_mem_gb"] for r in rows) * 1e9 / 2**20)
 
 
 def fit(group, arm, seed, *, ppm=None, cards_per_fit=8, milestones=(), until=None, planned_days=None):
@@ -361,7 +371,7 @@ def fit(group, arm, seed, *, ppm=None, cards_per_fit=8, milestones=(), until=Non
                 or not (ROOT / "results/pilot/projected-cost-7b.json").exists()
             ):
                 raise ValueError("Official factual runs require both the 7B gate and the measured projection")
-        with reserve(cards_per_fit) as cards:
+        with reserve(cards_per_fit, measured_fit_memory(arm)) as cards:
             scratch = ROOT / "scratch" / ("recovery-" + "-".join(cards))
             scratch.mkdir(parents=True, exist_ok=True)
             target = out.relative_to(ROOT)

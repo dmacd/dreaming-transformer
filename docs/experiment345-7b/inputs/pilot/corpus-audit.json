@@ -1,0 +1,39 @@
+{
+  "period": "pilot",
+  "manifest_sha256": "4c9cf9a1cd7acdc79fafa80729834373b7fa83104e4860f3df105f76993f4b5b",
+  "probe_sha256": null,
+  "dates_checked": 14,
+  "windows_retokenized": {
+    "holdout": 448,
+    "month": 96,
+    "train": 8512
+  },
+  "document_families": 803,
+  "verified_documents": {
+    "code/Apache-2.0": 1469,
+    "code/MIT": 1581,
+    "news/Public-Domain": 220,
+    "science/CC-BY": 292,
+    "science/CC0": 12
+  },
+  "protected_32gram_collisions": 0,
+  "training_windows_sharing_32_tokens_with_an_earlier_training_date": 990,
+  "training_overlap_by_date_source": {
+    "2023-12-03/code": 8,
+    "2023-12-03/news": 2,
+    "2023-12-05/code": 101,
+    "2023-12-06/code": 181,
+    "2023-12-08/code": 32,
+    "2023-12-09/news": 1,
+    "2023-12-10/code": 5,
+    "2023-12-11/code": 24,
+    "2023-12-11/news": 3,
+    "2023-12-12/code": 29,
+    "2023-12-13/code": 303,
+    "2023-12-14/code": 301
+  },
+  "verified_answers": 0,
+  "date_source_question_counts": {},
+  "answer_length_and_position_by_source_split": {},
+  "prior_pilot_32grams_checked": 0
+}

@@ -1,0 +1,10 @@
+{
+  "source": "/home/ubuntu/dreaming-transformer-phase1/experiment1/seed-0/finetune_free/snapshots/night-0012-9f95487d79ff4e0d9b672df2c6a1beef",
+  "base": "/home/ubuntu/dreaming-transformer-phase1/experiment1/seed-0/finetune_free/snapshots/night-0000-11540d8a82034454a0a26917697b2fa3",
+  "identical_files": 11,
+  "uncompressed_bytes": 14606976129,
+  "archived_bytes": 5244016285,
+  "pack_and_verify_seconds": 87.60382162872702,
+  "restore_and_verify_seconds": 23.608046694193035,
+  "format": "bf16-modular-difference-v1"
+}

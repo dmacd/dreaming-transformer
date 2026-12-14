@@ -1,0 +1,120 @@
+{
+  "model": "allenai/OLMo-2-1124-7B",
+  "revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+  "learning_rate": 3e-06,
+  "image": "sha256:1c00ab0a587ae528d0258a6664952876249f29dfe4c06d45810d21951ea90111",
+  "checkpoints": [
+    {
+      "arm": "finetune_nodream",
+      "night": 12,
+      "path": "/home/ubuntu/dreaming-transformer-phase1/experiment1/seed-0/finetune_nodream/snapshots/night-0012-9329b049f1914d67bf4099e9ba8899f1",
+      "parameter_tensors": 355,
+      "bytes": 14597276112
+    },
+    {
+      "arm": "finetune_nodream",
+      "night": 26,
+      "path": "/home/ubuntu/dreaming-transformer-phase1/experiment1/seed-0/finetune_nodream/snapshots/night-0026-42df94f3a8e64d70a97836843c20865d",
+      "parameter_tensors": 355,
+      "bytes": 14597276112
+    },
+    {
+      "arm": "finetune_nodream",
+      "night": 38,
+      "path": "/home/ubuntu/dreaming-transformer-phase1/experiment1/seed-0/finetune_nodream/snapshots/night-0038-a918798fc97f47bea66e8661b191101c",
+      "parameter_tensors": 355,
+      "bytes": 14597276112
+    },
+    {
+      "arm": "finetune_free",
+      "night": 0,
+      "path": "/home/ubuntu/dreaming-transformer-phase1/experiment1/seed-0/finetune_free/snapshots/night-0000-11540d8a82034454a0a26917697b2fa3",
+      "parameter_tensors": 355,
+      "bytes": 14597276112
+    },
+    {
+      "arm": "finetune_free",
+      "night": 12,
+      "path": "/home/ubuntu/dreaming-transformer-phase1/experiment1/seed-0/finetune_free/snapshots/night-0012-9f95487d79ff4e0d9b672df2c6a1beef",
+      "parameter_tensors": 355,
+      "bytes": 14597276112
+    },
+    {
+      "arm": "finetune_free",
+      "night": 26,
+      "path": "/home/ubuntu/dreaming-transformer-phase1/experiment1/seed-0/finetune_free/snapshots/night-0026-dc747877ceca46ce83e0a05e26f6202d",
+      "parameter_tensors": 355,
+      "bytes": 14597276112
+    },
+    {
+      "arm": "finetune_free",
+      "night": 38,
+      "path": "/home/ubuntu/dreaming-transformer-phase1/experiment1/seed-0/finetune_free/snapshots/night-0038-dbea557cb35c43ac85c762d0d611496d",
+      "parameter_tensors": 355,
+      "bytes": 14597276112
+    },
+    {
+      "arm": "day_whole_morning_evening_dawn",
+      "night": 12,
+      "path": "/home/ubuntu/dreaming-transformer-phase1/experiment1/seed-0/day_whole_morning_evening_dawn/snapshots/night-0012-2bafd49a97754d4e8a7e5cd7464f1d6d",
+      "parameter_tensors": 355,
+      "bytes": 14597276112
+    },
+    {
+      "arm": "day_whole_morning_evening_dawn",
+      "night": 26,
+      "path": "/home/ubuntu/dreaming-transformer-phase1/experiment1/seed-0/day_whole_morning_evening_dawn/snapshots/night-0026-4727f2b8ad70483ebd89f4aa839df042",
+      "parameter_tensors": 355,
+      "bytes": 14597276112
+    },
+    {
+      "arm": "day_whole_morning_evening_dawn",
+      "night": 38,
+      "path": "/home/ubuntu/dreaming-transformer-phase1/experiment1/seed-0/day_whole_morning_evening_dawn/snapshots/night-0038-fdeb2b0b5bca4e1c92121a17de8c782d",
+      "parameter_tensors": 355,
+      "bytes": 14597276112
+    },
+    {
+      "arm": "day_whole_morning_evening_once",
+      "night": 12,
+      "path": "/home/ubuntu/dreaming-transformer-phase1/experiment1/seed-0/day_whole_morning_evening_once/snapshots/night-0012-28c986fb002a456ab64c1fbb40fe1d80",
+      "parameter_tensors": 355,
+      "bytes": 14597276112
+    },
+    {
+      "arm": "day_whole_morning_evening_once",
+      "night": 26,
+      "path": "/home/ubuntu/dreaming-transformer-phase1/experiment1/seed-0/day_whole_morning_evening_once/snapshots/night-0026-e04dc564df3a4dd4af4c33cc9136b883",
+      "parameter_tensors": 355,
+      "bytes": 14597276112
+    },
+    {
+      "arm": "day_whole_morning_evening_once",
+      "night": 38,
+      "path": "/home/ubuntu/dreaming-transformer-phase1/experiment1/seed-0/day_whole_morning_evening_once/snapshots/night-0038-881bece9f56e4846b417af4da6b23c07",
+      "parameter_tensors": 355,
+      "bytes": 14597276112
+    },
+    {
+      "arm": "day_whole_ema_2day",
+      "night": 12,
+      "path": "/home/ubuntu/dreaming-transformer-phase1/experiment1/seed-0/day_whole_ema_2day/snapshots/night-0012-271521bf4e874c338bcfa03f46d6db22",
+      "parameter_tensors": 355,
+      "bytes": 14597276112
+    },
+    {
+      "arm": "day_whole_ema_2day",
+      "night": 26,
+      "path": "/home/ubuntu/dreaming-transformer-phase1/experiment1/seed-0/day_whole_ema_2day/snapshots/night-0026-03fc644ae7764be3b08f900fda7b3f04",
+      "parameter_tensors": 355,
+      "bytes": 14597276112
+    },
+    {
+      "arm": "day_whole_ema_2day",
+      "night": 38,
+      "path": "/home/ubuntu/dreaming-transformer-phase1/experiment1/seed-0/day_whole_ema_2day/snapshots/night-0038-2c3ee0f27cfa423cba8f4aaea8dbe240",
+      "parameter_tensors": 355,
+      "bytes": 14597276112
+    }
+  ]
+}

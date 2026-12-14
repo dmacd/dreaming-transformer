@@ -98,6 +98,11 @@ def archive_snapshot(fit, slot, scored):
     receipt = read(archive / "delta.json")
     if receipt["snapshot"] != snapshot.name or receipt["base"] != base_snapshot().name:
         raise ValueError("The stored difference belongs to a different checkpoint")
+    evaluated = read(scored.parent / "checkpoint.json")
+    if evaluated["snapshot"] != snapshot.name or evaluated["shards_sha256"] != {
+        n: d["sha256"] for n, d in receipt["shards"].items()
+    }:
+        raise ValueError("The retained checkpoint differs from the evaluated weights")
     for name, info in receipt["shards"].items():
         if Path(name).name != name or not name.endswith(".safetensors"):
             raise ValueError("Invalid generated shard name")
@@ -120,9 +125,14 @@ def materialized(fit, slot):
     if not archive.exists():
         yield snapshot
         return
-    with TemporaryDirectory(dir=ROOT / "scratch", prefix="hydrated-") as tmp:
+    from olmo7_cold import temporary_source
+
+    with (
+        TemporaryDirectory(dir=ROOT / "scratch", prefix="hydrated-") as tmp,
+        temporary_source(archive) as source,
+    ):
         restored = Path(tmp) / snapshot.name
-        transform("restore", archive, restored)
+        transform("restore", source, restored)
         yield restored
 
 
