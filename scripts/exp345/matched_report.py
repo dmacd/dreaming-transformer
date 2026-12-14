@@ -4,6 +4,7 @@ import csv
 import json
 from pathlib import Path
 import sys
+import tarfile
 from tempfile import TemporaryDirectory
 
 import matplotlib
@@ -57,6 +58,34 @@ def ci(row):
     return f"{signed(row['mean'])} [{signed(row['low_95'])}, {signed(row['high_95'])}]"
 
 
+def cost_components(resources, selections):
+    results = []
+    for arm in LABEL:
+        archive = OUT if arm in (MATCH, IID) else STD if arm == STANDARD else OLD
+        for seed in (0, 1):
+            prefix = f"seed-{seed}/{arm}"
+            with tarfile.open(archive/"evidence/dated"/f"seed-{seed}-{arm}.tar.gz") as source:
+                records = json.load(source.extractfile(prefix+"/records.json"))
+            if arm == IID:
+                selection = selections[str(seed)]
+                training = selection["learning_seconds"]
+                facts = sum(r["facts"]["seconds"] for r in records)
+                memory = selection["peak_allocated_gpu_bytes"]/1e9
+            else:
+                training = sum(r["day"][t] for r in records[1:]
+                               for t in ("t_text","t_dreams","t_gen","t_targets","t_writer"))
+                facts = records[0]["fact_base"]["seconds"] + sum(
+                    r[key]["seconds"] for r in records[1:] for key in ("fact_pre","fact_night"))
+                memory = max(r["peak_mem_gb"] for r in records[1:])
+            whole = float(lookup(resources, arm=arm, seed=seed)["fit_gpu_hours"])
+            results.append({"arm":arm,"seed":seed,"whole_fit_gpu_hours":whole,
+                            "learning_gpu_hours":training/3600,"in_fit_factual_scoring_gpu_hours":facts/3600,
+                            "other_fit_gpu_hours":whole-(training+facts)/3600,"peak_allocated_gpu_gb":memory})
+    with (OUT/"all-cost-components.csv").open("w") as f:
+        writer=csv.DictWriter(f,fieldnames=results[0]);writer.writeheader();writer.writerows(results)
+    return {a:pair(r["learning_gpu_hours"] for r in results if r["arm"]==a) for a in LABEL}
+
+
 def plots(effects, selections, output):
     fig, axes = plt.subplots(1, 2, figsize=(8.6, 3.8), sharey=True, constrained_layout=True)
     labels = ["0", "1", "7", "30", "90"]
@@ -97,6 +126,7 @@ def build():
         "all-resources.csv","endpoint-facts.csv","endpoint-paired-changes-from-base.csv","all-chronological-effects.csv",
         "all-capabilities.csv","independent-heldout-by-month.csv","endpoint-evaluation-banks.csv")]
     selections, budget = read(OUT/"iid-selection.json"), read(OUT/"budget.json")
+    learning = cost_components(resources, selections)
     curves = [r for path in (OLD/"dated-summary.json", STD/"summary.json", OUT/"summary.json")
               for r in read(path)["curves"]]
     def online(arm, phase, other="", ref="pre", metric="gold_logp"):
@@ -168,7 +198,8 @@ def build():
     p.head("Where the extra replay went")
     b=budget["replay"]
     p.p(f"Standard replay chose 0.2% on a disjoint 14-day pilot. The larger fraction was selected using only timing from the two existing 180-day replay runs. Both replay controls made 6,840 optimizer updates. Historical draws increased from 751,854 to {b['historical_draws']:,}. The last arrival mixed 16 fresh passages with {b['final_update_historical']} earlier ones, compared with 219 at 0.2%.")
-    p.p("All passages in an optimizer update have equal weight. Large mixed batches split into smaller physical batches containing both sources. When a fresh row must be processed twice, each occurrence carries part of its original weight. The physical-target count includes that additional work. GPU time also captures dream generation and teacher inference.")
+    p.p("All passages in an update have equal weight. Large batches split into smaller batches containing both sources. Repeated fresh rows share their original weight. "
+        f"Training, generation and teacher computation took {learning[DREAM]} GPU-hours for dreaming, {learning[STANDARD]} for pilot-selected replay and {learning[MATCH]} for matched replay.")
     p.p(f"The pilot-selected fraction used {100*relative_cost(STANDARD,DREAM):.1f}% of dreaming’s GPU time. "
         f"Compared with that 0.2% fraction, the extra replay changed final trained-question improvement by "
         f"{ci(between(MATCH,STANDARD))} nats and the age-90 trained-minus-held-out gain by {ci(online(MATCH,'90',STANDARD))} nats.")
