@@ -12,7 +12,9 @@ All twelve previously completed endpoints have now scored the independent 5,760-
 
 The two-rank CPU scorer and the two-GPU FSDP gradient/score check passed. The original training suite passed its 17 enabled tests. The native December OLMo pilot contains 8,512 training, 448 daily test and 96 monthly validation windows. The 7B replay conditions use within-arrival mixing. Preserve the completed 355M reservoir results in the report as a separate historical condition. The 7B official fits and capability scores follow publication of the 355M report.
 
-All 66 OLMo benchmark task groups now have frozen 4,096-token prompts and item-level shot counts. The 180-day replication will retain every milestone as a reversible BF16 difference from the existing base export. The archive test reproduces every byte of a checkpoint whose weights were split into different files from the base. Measure the disk requirement and restoration time on an actual 7B checkpoint.
+All 66 OLMo benchmark task groups have frozen 4,096-token prompts and item-level shot counts. A historical 7B checkpoint of 14,606,976,129 bytes occupied 5,244,016,285 bytes as a reversible difference from base. All eleven files matched byte for byte after a 23.6-second restore. Packing and its first verification took 87.6 seconds on four CPU cores. The distributed pooled-control preflight recovered the exact selected FP32 parameters. Its clock, fresh batches and validation decisions are shared across the eight training ranks.
+
+The 7B runner now covers both 38-day controls, the 16 capability checkpoints, and the 14 gated full-sequence fits. It prices longer runs from the December measurements and calibrates the extra replay using the two completed 7B dreamers and both selected 180-day replay timing traces. The two-seed timing calibration recovered a known fraction in a test and the replay batch auditor reproduced both archived 355M short controls. The four 355M control fits are still in progress.
 
 ## Standard replay on GPT-2 355M
 

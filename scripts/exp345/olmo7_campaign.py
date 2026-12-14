@@ -15,7 +15,7 @@ from dispatch import STUDY, free_devices
 from isolated_grade import grade
 
 RELEASE = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(RELEASE / "scripts"))
+sys.path[:0] = [str(RELEASE / "scripts"), str(RELEASE / "src")]
 from run_experiment1 import CORE, IMAGE, MODEL, RATE, REVISION, snapshot_shapes
 
 ROOT = STUDY / "olmo7"

@@ -33,6 +33,8 @@ def analyze(root, period, single_arm=None):
     group = period
     if group in ("standard-dated", "matched-dated"):
         period = "dated"
+    stream = root / "inputs" / period
+    manifest = json.loads((stream / "stream.json").read_text())
     arms = (
         ["finetune_nodream"]
         if period == "pilot"
@@ -45,6 +47,8 @@ def analyze(root, period, single_arm=None):
         arms = ["standard_replay"]
     elif group == "matched-dated":
         arms = ["compute_replay"]
+    elif group == "dated" and manifest.get("model") == "allenai/OLMo-2-1124-7B":
+        arms.remove("replay_stored")
     folder = root / "results" / group
     if single_arm is not None:
         if period != "dated" or single_arm not in arms:
@@ -52,8 +56,6 @@ def analyze(root, period, single_arm=None):
         arms = [single_arm]
         folder = root / "results/by-method" / period / single_arm
     folder.mkdir(exist_ok=True, parents=True)
-    stream = root / "inputs" / period
-    manifest = json.loads((stream / "stream.json").read_text())
     calendar = manifest["dates"]
     bank = {r["id"]: r for r in read_rows(stream / "probes.jsonl.gz")}
     stream_sha = sha256((stream / "stream.json").read_bytes()).hexdigest()

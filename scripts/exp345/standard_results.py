@@ -27,7 +27,7 @@ def table(path, rows):
         writer.writerows(rows)
 
 
-def audit(root, group, output, *, matched_ppm=None):
+def audit(root, group, output, *, matched_ppm=None, reference_root=None):
     period = "pilot" if group == "restart" else group
     days = {"pilot": 14, "restart": 3, "core": 38, "dated": 180}[group]
     base_arm = "finetune_free" if period != "pilot" else "finetune_nodream"
@@ -56,18 +56,21 @@ def audit(root, group, output, *, matched_ppm=None):
         if (ppm, seed) not in required or (ppm, seed) in observed or run.parent.name != f"seed-{seed}":
             raise ValueError(f"Run differs from its registered fraction and seed: {run}")
         observed.add((ppm, seed))
-        if (config["revision"] != "6dcaa7a952f72f9298047fd5137cd6e4f05f41da"
-                or config["options"]["learning_rate"] != 3e-5 or config["arm"] != "standard_replay"
+        expected = {"openai-community/gpt2-medium": ("6dcaa7a952f72f9298047fd5137cd6e4f05f41da", 3e-5, 1),
+                    "allenai/OLMo-2-1124-7B": ("7df9a82518afdecae4e8c026b27adccc8c1f0032", 3e-6, 8)}
+        ranks = config["world_size"]
+        if ((config["revision"], config["options"]["learning_rate"], ranks) != expected[config["model"]]
+                or config["arm"] != "standard_replay"
                 or not config["options"]["record_finite_spikes"] or len(records) != days + 1):
             raise ValueError(f"Unexpected run configuration: {run}")
-        ref = root / "runs" / period / run.parent.name / base_arm
+        ref = (reference_root or root / "runs" / period) / run.parent.name / base_arm
         reference_manifest = read(ref / "manifest.json")
         if any(config[k] != reference_manifest[k] for k in ("data_hashes", "data")):
             raise ValueError(f"Input manifests or tensors differ from {ref}")
         if period != "core":
             if file_digest(run / "facts/base-0000.jsonl.gz") != file_digest(ref / "facts/base-0000.jsonl.gz"):
                 raise ValueError("The frozen factual scores differ from the original study")
-        seen = total_old = total_physical = total_fresh_forward = 0
+        seen = total_old = total_physical = total_fresh_forward = total_old_forward = 0
         arrival_hash = sha256()
         step_counts = {}
         for log in sorted(run.glob("steps-from-*.csv")):
@@ -91,28 +94,33 @@ def audit(root, group, output, *, matched_ppm=None):
             if len(updates) != 38 or step_counts.get(night) != 38:
                 raise ValueError(f"Missing mixed optimizer steps in {run}/{name}")
             rng = Random(f"{seed}/{night}/standard-replay")
-            day_old = physical = fresh_work = 0
+            day_old = physical = fresh_work = old_work = 0
             for kind, fresh, old, layout in updates:
                 k = (seen * ppm + 999_999) // 1_000_000
                 if (kind != "mixed" or fresh != list(range(seen, seen + 16))
                         or old != rng.sample(range(seen), k)):
                     raise ValueError(f"Different fresh or sampled historical IDs at arrival {seen // 16}")
-                if (not layout or any(a < 1 or b < int(seen > 0) or a + b > 17 for a, b in layout)
-                        or sum(b for _, b in layout) != k
-                        or sum(a for a, _ in layout) != max(16, len(layout))):
+                groups = max(1, (16 + k + 16) // 17, (k + 15) // 16)
+                nf, ef = divmod(max(groups, 16), groups)
+                no, eo = divmod(k, groups)
+                expected_layout = [[max(ranks, nf + (i < ef)), max(ranks, no + (i >= groups-eo)) if k else 0]
+                                   for i in range(groups)]
+                if layout != expected_layout:
                     raise ValueError(f"Incorrect physical mixing at arrival {seen // 16}")
                 day_old += k
                 physical += len(layout)
                 fresh_work += sum(a for a, _ in layout)
+                old_work += sum(b for _, b in layout)
                 seen += 16
             row = records[night]
             native = row["standard_replay"]
             if (native["historical_samples"], native["physical_batches"], native["fresh_computations"],
-                    native["stored_windows"]) != (day_old, physical, fresh_work, seen):
+                    native["stored_windows"]) != (day_old, physical, fresh_work, seen) or native.get("history_computations", day_old) != old_work:
                 raise ValueError(f"Training counters differ from traced inputs in {run}/{name}")
             total_old += day_old
             total_physical += physical
             total_fresh_forward += fresh_work
+            total_old_forward += old_work
             daily.append({"group": group, "seed": seed, "ppm": ppm, "night": night, "optimizer_steps": 38,
                           "fresh": 608, "historical": day_old, "old_in_first_update": len(updates[0][2]),
                           "old_in_last_update": len(updates[-1][2]), "microbatches": physical,
@@ -122,12 +130,12 @@ def audit(root, group, output, *, matched_ppm=None):
         spikes = run / "finite-loss-spikes.jsonl"
         result = {"group": group, "seed": seed, "ppm": ppm, "days": days, "updates": seen // 16,
                   "fresh": seen, "historical": total_old, "effective_target_tokens": (seen + total_old) * 256,
-                  "physical_target_tokens": (total_fresh_forward + total_old) * 256,
+                  "physical_target_tokens": (total_fresh_forward + total_old_forward) * 256,
                   "microbatches": total_physical, "archive_token_bytes": native["stored_token_bytes"],
-                  "gpu_hours": sum(a["seconds"] for a in attempts) / 3600,
+                  "gpu_hours": sum(a.get("gpu_hours", a["seconds"] / 3600) for a in attempts),
                   "peak_gpu_gb": max(r["peak_mem_gb"] for r in records[1:]),
                   "finite_spikes": len(spikes.read_text().splitlines()) if spikes.exists() else 0,
-                  "arrivals_sha256": arrival_hash.hexdigest(), "input_reference": str(ref.relative_to(root))}
+                  "arrivals_sha256": arrival_hash.hexdigest(), "input_reference": str(ref.relative_to(root) if ref.is_relative_to(root) else ref)}
         if group == "core":
             m = summarize(records)
             result.update(acquisition=-mean(m["taught"].values()),
@@ -147,16 +155,29 @@ def audit(root, group, output, *, matched_ppm=None):
         index = run / "snapshots/index.json"
         if index.exists():
             for n, token in sorted(read(index).items(), key=lambda x: int(x[0])):
-                model = index.parent / token / "model.safetensors"
-                digest = file_digest(model)
+                path = index.parent / token
+                packed = run / "snapshot-deltas" / token
+                if packed.exists():
+                    saved = read(packed / "delta.json")["shards"]
+                    shards = {k: s["sha256"] for k,s in saved.items()}
+                    size = sum(s["bytes"] for s in saved.values())
+                    model = packed
+                else:
+                    files = sorted(path.glob("*.safetensors"))
+                    if not files:
+                        raise ValueError(f"Missing retained weights at {path}")
+                    shards = {f.name: file_digest(f) for f in files}
+                    size = sum(f.stat().st_size for f in files)
+                    model = files[0] if len(files) == 1 else path
+                digest = next(iter(shards.values())) if len(shards) == 1 else sha256(json.dumps(shards, sort_keys=True).encode()).hexdigest()
                 if group == "dated":
                     evaluated = root / "results/capabilities" / campaign / run.parent.name / run.name
                     checkpoint = read(evaluated / f"night-{int(n):04d}/checkpoint.json")
                     if digest != checkpoint["weights_sha256"]:
                         raise ValueError(f"Retained weight hash differs at {model}")
                 weights.append({"period": group, "seed": seed, "night": int(n), "path": str(model.relative_to(root)),
-                                "bytes": model.stat().st_size, "sha256": digest})
-        evidence = (p for p in run.rglob("*") if "checkpoints" not in p.parts and "snapshots" not in p.parts
+                                "bytes": size, "sha256": digest})
+        evidence = (p for p in run.rglob("*") if not {"checkpoints", "snapshots", "snapshot-deltas"}.intersection(p.parts)
                     and not p.name.startswith("."))
         archives.append(package(output / "evidence" / group / f"{run.parent.name}-{run.name}.tar.gz",
                                 run_root, evidence))
@@ -192,10 +213,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("group", choices=("pilot", "restart", "core", "dated", "capabilities"))
+    parser.add_argument("--reference-root", type=Path)
     args = parser.parse_args()
     out = args.root / "results/standard-replay"
     out.mkdir(exist_ok=True, parents=True)
     if args.group == "capabilities":
         capability_archives(args.root, out / "evidence/capabilities")
     else:
-        audit(args.root, args.group, out)
+        audit(args.root, args.group, out, reference_root=args.reference_root)

@@ -106,8 +106,12 @@ def summarize(root, output, group):
                   for f in files}
         if actual != expected:
             raise ValueError(f"Missing or unexpected matched-control checkpoints: {expected ^ actual}")
-    elif len(files) != {"core": 16, "dated": 60, "standard-dated": 12}[group]:
-        raise ValueError(f"Missing checkpoints for {group}: {len(files)}")
+    else:
+        counts = {"core": 16, "dated": 60, "standard-dated": 12}
+        if group == "dated" and json.loads((root / "inputs/dated/stream.json").read_text()).get("model") == "allenai/OLMo-2-1124-7B":
+            counts["dated"] = 48
+        if len(files) != counts[group]:
+            raise ValueError(f"Missing checkpoints for {group}: {len(files)}")
     for f in files:
         folder = f.parent
         settings = json.loads((folder / "checkpoint.json").read_text())
@@ -123,9 +127,18 @@ def summarize(root, output, group):
             if Path(name).name != name:
                 raise ValueError(f"Invalid shard path in {folder}")
             weights = storage / settings["snapshot"] / name
+            if weights.is_file():
+                size = weights.stat().st_size
+            else:
+                packed = storage.parent / "snapshot-deltas" / settings["snapshot"]
+                info = json.loads((packed / "delta.json").read_text())["shards"][name]
+                if info["sha256"] != digest:
+                    raise ValueError(f"Archived weights differ from evaluation at {packed}")
+                size = info["bytes"]
+                weights = packed / (name + ".delta")
             snapshots.append({
                 "group": group, "seed": int(seed_dir.split("-")[1]), "arm": arm, "night": night,
-                "path_from_study_root": str(weights.relative_to(root)), "bytes": weights.stat().st_size,
+                "path_from_study_root": str(weights.relative_to(root)), "bytes": size,
                 "sha256_at_evaluation": digest,
             })
         for name in task_names:
