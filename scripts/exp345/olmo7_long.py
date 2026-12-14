@@ -346,6 +346,7 @@ def official():
     if (
         not (ROOT / "results/pilot/projected-cost-7b.json").exists()
         or not (ROOT / "results/pilot/restart-verification.json").exists()
+        or not (ROOT / "results/standard-replay/restart-verification.json").exists()
     ):
         raise ValueError(
             "The measured cost forecast and verified three-night restart precede official training"

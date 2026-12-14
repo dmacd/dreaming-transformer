@@ -2,6 +2,7 @@
 
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
+import csv
 import json
 from statistics import median
 import sys
@@ -129,13 +130,24 @@ def price_pilot():
     return gate
 
 
-def verify_restart():
-    arm, seed = PLAIN, 1
-    fit("restart-pilot", arm, seed, planned_days=3, until=2)
-    fit("restart-pilot", arm, seed, planned_days=3)
-    check, original = [
-        ROOT / "runs" / g / f"seed-{seed}" / arm for g in ("restart-pilot", "pilot")
-    ]
+def verify_restart(ppm=None):
+    arm, seed = (PLAIN if ppm is None else "standard_replay"), 1
+    group = "restart-pilot" if ppm is None else "standard-restart-pilot"
+    output = ROOT / (
+        "results/pilot/restart-verification.json"
+        if ppm is None
+        else "results/standard-replay/restart-verification.json"
+    )
+    if output.exists():
+        return
+    fit(group, arm, seed, planned_days=3, until=2, ppm=ppm)
+    fit(group, arm, seed, planned_days=3, ppm=ppm)
+    check = ROOT / f"runs/{group}/seed-{seed}/{arm}"
+    original = ROOT / (
+        f"runs/pilot/seed-{seed}/{arm}"
+        if ppm is None
+        else f"runs/standard-pilot/seed-{seed}/{arm}-{ppm}ppm"
+    )
     if not (check / "steps-from-0003.csv").is_file():
         raise ValueError(
             "The pilot verification did not resume from the published second night"
@@ -156,9 +168,31 @@ def verify_restart():
     for name in ("eval", "sameday", "date_holdout", "losses"):
         if lhs[name] != rhs[name]:
             raise ValueError(f"Restart changed third-night {name}")
+
+    def step_rows(folder):
+        # A later restart log supersedes previous rows for the same night.
+        chosen = []
+        for p in sorted(folder.glob("steps-from-*.csv")):
+            with p.open() as file:
+                rows = [r for r in csv.DictReader(file) if int(r["night"]) == 3]
+            if rows:
+                chosen = rows
+        return chosen
+
+    steps = step_rows(check)
+    if not steps or steps != step_rows(original):
+        raise ValueError(
+            "The resumed third night changed an optimizer loss or gradient norm"
+        )
     write(
-        ROOT / "results/pilot/restart-verification.json",
-        {"seed": seed, "night": 3, "sha256": hashes},
+        output,
+        {
+            "seed": seed,
+            "night": 3,
+            "ppm": ppm,
+            "optimizer_updates": len(steps),
+            "sha256": hashes,
+        },
     )
 
 
@@ -178,6 +212,7 @@ def short_training(pilot_ready):
         for seed in SEEDS:
             fit("standard-pilot", "standard_replay", seed, ppm=ppm)
     selected = choose(ROOT, ROOT / "results/standard-replay")
+    verify_restart(selected)
     for seed in SEEDS:
         fit("standard-core", "standard_replay", seed, ppm=selected, milestones=(38,))
     # The archive auditor also reconstructs all 1,444 online history draws per seed.
