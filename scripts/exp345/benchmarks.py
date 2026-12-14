@@ -14,7 +14,7 @@ from huggingface_hub import hf_hub_download
 import lm_eval
 from lm_eval.api.task import ConfigurableTask
 from lm_eval.utils import load_yaml_config
-from transformers import AutoTokenizer
+from transformers import AutoConfig, AutoTokenizer
 
 
 REVISIONS = {
@@ -95,7 +95,7 @@ def length(tok, text):
     return len(tok.encode(text, add_special_tokens=False, verbose=False))
 
 
-def items(task, name, shots, tok):
+def items(task, name, shots, tok, context_limit):
     for i, doc in enumerate(task.eval_docs):
         for k in range(shots, -1, -1):
             # Python sample() produces the same prefix at these small k; resetting also
@@ -115,7 +115,7 @@ def items(task, name, shots, tok):
                     max_new=256,
                     prompt_tokens=size,
                 )
-                fits = size + 256 <= 1024
+                fits = size + 256 <= context_limit
             else:
                 pairs = [r.args for r in requests]
                 size = max(length(tok, a + b) for a, b in pairs)
@@ -130,14 +130,14 @@ def items(task, name, shots, tok):
                     gold=int(gold),
                     prompt_tokens=size,
                 )
-                fits = size <= 1024
+                fits = size <= context_limit
             if fits or k == 0:
                 entry["fits"] = fits
                 yield entry
                 break
 
 
-def humaneval(tok):
+def humaneval(tok, context_limit):
     repo = "openai/openai_humaneval"
     data = Dataset.from_parquet(frozen_file(repo, "openai_humaneval/test-00000-of-00001.parquet"))
     for doc in data:
@@ -151,17 +151,20 @@ def humaneval(tok):
             "prompt": doc["prompt"],
             "until": ["\nclass", "\ndef", "\n#", "\nif", "\nprint"],
             "prompt_tokens": size,
-            "max_new": min(1024, 1024 - size),
-            "fits": size < 1024,
+            "max_new": min(1024, context_limit - size),
+            "fits": size < context_limit,
             "entry_point": doc["entry_point"],
             "test": doc["test"],
         }
 
 
-def freeze(name, source, shots, rows, root):
+def freeze(name, source, shots, rows, root, model, revision, context_limit):
     path = root / f"{name}.jsonl.gz"
     receipt = root / f"{name}.json"
     if receipt.exists():
+        saved = json.loads(receipt.read_text())
+        if (saved["tokenizer_revision"], saved["context"]) != (revision, context_limit):
+            raise ValueError(f"Prompt bank was created for a different model: {receipt}")
         return
     hist = Counter()
     digest = sha256()
@@ -179,9 +182,10 @@ def freeze(name, source, shots, rows, root):
         "revision": REVISIONS[source],
         "requested_shots": shots,
         "harness": importlib.metadata.version("lm_eval"),
-        "context": 1024,
+        "context": context_limit,
         "counts": hist,
-        "tokenizer_revision": REVISION,
+        "tokenizer": model,
+        "tokenizer_revision": revision,
         "prompt_sha256": digest.hexdigest(),
     }
     tmp = receipt.with_suffix(".tmp")
@@ -194,20 +198,28 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--group", choices=("mmlu", "other"), required=True)
+    parser.add_argument("--model", default=MODEL)
+    parser.add_argument("--revision", default=REVISION)
     args = parser.parse_args()
     root = args.output
     root.mkdir(parents=True, exist_ok=True)
-    tok = AutoTokenizer.from_pretrained(
-        MODEL, revision=REVISION, cache_dir="/cache/hub", local_files_only=True
-    )
+    kwargs = dict(revision=args.revision, cache_dir="/cache/hub", local_files_only=True)
+    tok = AutoTokenizer.from_pretrained(args.model, **kwargs)
+    context_limit = AutoConfig.from_pretrained(args.model, **kwargs).max_position_embeddings
+    settings = (root, args.model, args.revision, context_limit)
     if args.group == "other":
-        freeze("humaneval", "openai/openai_humaneval", 0, humaneval(tok), root)
+        freeze("humaneval", "openai/openai_humaneval", 0, humaneval(tok, context_limit), *settings)
     for name, path, shots in task_files():
-        if name.startswith("mmlu_") != (args.group == "mmlu") or (root / f"{name}.json").exists():
+        if name.startswith("mmlu_") != (args.group == "mmlu"):
+            continue
+        if (root / f"{name}.json").exists():
+            saved = json.loads((root / f"{name}.json").read_text())
+            if (saved["tokenizer_revision"], saved["context"]) != (args.revision, context_limit):
+                raise ValueError(f"Stale prompt bank for {name}")
             continue
         config = load_yaml_config(yaml_path=str(path))
         task = FrozenTask(config=config)
-        freeze(name, config["dataset_path"], shots, items(task, name, shots, tok), root)
+        freeze(name, config["dataset_path"], shots, items(task, name, shots, tok, context_limit), *settings)
 
 
 if __name__ == "__main__":

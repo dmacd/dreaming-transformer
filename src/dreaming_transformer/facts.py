@@ -12,19 +12,19 @@ import torch
 from .checkpoints import write_json
 
 
-def answer_tokens(tokenizer, question, options):
+def answer_tokens(tokenizer, question, options, context_limit=1024):
     prompt = f"Question: {question.strip()}\nAnswer:"
     context = tokenizer.encode(prompt, add_special_tokens=False)
     pairs = []
     for answer in options:
         joined = tokenizer.encode(prompt + " " + answer.strip(), add_special_tokens=False)
-        if joined[: len(context)] != context or not len(context) < len(joined) <= 1024:
+        if joined[: len(context)] != context or not len(context) < len(joined) <= context_limit:
             raise ValueError("Invalid complete answer continuation")
         pairs.append((joined, len(context)))
     return pairs
 
 
-@torch.inference_mode()
+@torch.no_grad()
 def score_choices(model, examples, *, batch_size=128):
     """Sum conditional token log likelihoods only on complete answer continuations."""
     device = model.parallel.device
@@ -33,8 +33,12 @@ def score_choices(model, examples, *, batch_size=128):
     result = torch.empty((len(examples), 4), dtype=torch.float64)
     network = model.network
     for k in range(0, len(pairs), batch_size):
-        batch = pairs[k : k + batch_size]
-        width = len(batch[-1][2]) - 1
+        global_batch = pairs[k : k + batch_size]
+        sizes = model.parallel.sizes(len(global_batch))
+        lo = sum(sizes[:model.parallel.rank])
+        count = sizes[model.parallel.rank]
+        batch = global_batch[lo:lo+count] or global_batch[-1:]
+        width = len(global_batch[-1][2]) - 1
         tokens = torch.zeros((len(batch), width), dtype=torch.long)
         row_ids, positions, targets, ends = [], [], [], []
         for n, (_, _, ids, cut) in enumerate(batch):
@@ -44,22 +48,32 @@ def score_choices(model, examples, *, batch_size=128):
             row_ids.extend([n] * (len(ids) - cut))
             ends.append(len(targets))
         with torch.autocast(device.type, dtype=torch.bfloat16, enabled=model.bfloat16):
-            hidden = network.transformer(tokens.to(device), use_cache=False).last_hidden_state
-            selected = hidden[torch.tensor(row_ids, device=device), torch.tensor(positions, device=device)]
-            logits = network.lm_head(selected)
+            coordinates = (torch.tensor(row_ids, device=device), torch.tensor(positions, device=device))
+            if model.parallel.sharded:
+                # Enter through the FSDP root so the embedding and vocabulary head are unsharded safely.
+                logits = network(input_ids=tokens.to(device), use_cache=False).logits[coordinates]
+            else:
+                hidden = network.base_model(tokens.to(device), use_cache=False).last_hidden_state
+                logits = network.lm_head(hidden[coordinates])
         nll = torch.nn.functional.cross_entropy(
             logits.float(), torch.tensor(targets, device=device), reduction="none"
         )
         values = (-nll).double().cpu()
         start = 0
-        for (i, j, _, _), end in zip(batch, ends, strict=True):
-            result[i, j] = values[start:end].sum()
+        totals = []
+        for end in ends:
+            totals.append(values[start:end].sum())
             start = end
+        scores = torch.stack(totals)[:count]
+        if model.parallel.size > 1:
+            scores = model.parallel.collect(scores.to(device), len(global_batch)).cpu()
+        for (i, j, _, _), value in zip(global_batch, scores, strict=True):
+            result[i, j] = value
     return result
 
 
 class FactBank:
-    def __init__(self, root, calendar, windows, tokenizer):
+    def __init__(self, root, calendar, windows, tokenizer, context_limit=1024):
         receipt = json.loads((root / "probes.json").read_text())
         bank = root / "probes.jsonl.gz"
         if (
@@ -80,7 +94,7 @@ class FactBank:
                 seen.add(q["id"])
                 self.by_night[calendar.index(q["date"]) + 1].append(len(self.questions))
                 self.questions.append(q)
-                self.encoded.append(answer_tokens(tokenizer, q["question"], q["options"]))
+                self.encoded.append(answer_tokens(tokenizer, q["question"], q["options"], context_limit))
         for night in range(1, len(calendar) + 1):
             splits = [self.questions[i]["split"] for i in self.by_night[night]]
             if len(splits) != 40 or splits.count("train") != 20 or splits.count("holdout") != 20:
@@ -99,6 +113,9 @@ class FactBank:
         scores = score_choices(model, [self.encoded[i] for i in ids])
         prob = scores.log_softmax(-1)
         predictions = scores.argmax(-1).tolist()
+        if not model.parallel.primary:
+            model.parallel.barrier()
+            return {"questions": len(ids), "seconds": perf_counter() - start}
         name = f"{phase}-{night:04d}"
         tmp = folder / (name + ".tmp")
         with tmp.open("wb") as file, gzip.GzipFile(filename="", fileobj=file, mode="wb", mtime=0) as out:
@@ -112,6 +129,7 @@ class FactBank:
                 }
                 out.write((json.dumps(row, allow_nan=False) + "\n").encode())
         tmp.replace(folder / (name + ".jsonl.gz"))
+        model.parallel.barrier()
         return {"questions": len(ids), "seconds": perf_counter() - start}
 
     def time_scorer(self, model, output):
@@ -128,4 +146,6 @@ class FactBank:
                 model.parallel.synchronize()
                 elapsed.append(perf_counter() - start)
             measurements.append({"questions": size, "seconds": elapsed})
-        write_json(output / "scorer-timing.json", measurements)
+        if model.parallel.primary:
+            write_json(output / "scorer-timing.json", measurements)
+        model.parallel.barrier()

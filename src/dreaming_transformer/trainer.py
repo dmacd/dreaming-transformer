@@ -26,7 +26,7 @@ from .randomness import DayRandomness, day_split_generator, generator
 from .reservoir import WindowReservoir
 from .schedule import ARMS, Event, events, historical_passages, replay_batch_count
 from .snapshots import snapshot
-from .standard_replay import mixed_batches
+from .standard_replay import mixed_batches, rank_rows
 from .uniform_replay import ReplayArchive
 
 
@@ -86,6 +86,7 @@ class DayRecord:
     history_samples: int = 0
     physical_batches: int = 0
     fresh_computations: int = 0
+    history_computations: int = 0
 
 
 @dataclass(frozen=True)
@@ -123,8 +124,6 @@ class Trainer:
         self.reservoir = WindowReservoir.empty(self.protocol.text_length + 1) if self.arm.stored_replay else None
         self.recent_days: tuple[RetainedDay, ...] = ()
         self.history_days: list[Tensor] = []
-        if options.standard_replay_ppm is not None and self.parallel.size != 1:
-            raise ValueError("Standard replay uses one device per independent fit")
         self.output = output
         if self.protocol.batch_size % self.parallel.size or self.protocol.held_dreams % self.parallel.size:
             raise ValueError("Optimizer batches and held-KL windows must divide across ranks")
@@ -369,20 +368,24 @@ class Trainer:
         mean = torch.zeros((), device=self.parallel.device)
         layout = []
         for chunk in mixed_batches(fresh, old):
-            rows = chunk.fresh + chunk.history
-            batch = tokens[list(rows)].to(self.parallel.device)
+            rows, masses, counts = rank_rows(chunk, self.parallel.rank, self.parallel.size)
+            batch = tokens[rows].to(self.parallel.device)
             per_token = text_cross_entropy(self.learner.logits(batch), batch, reduction="none")
             per_window = per_token.view(len(rows), -1).mean(1)
-            weights = per_window.new_tensor(chunk.fresh_weights + (1.0,) * len(chunk.history))
+            weights = per_window.new_tensor(masses)
             loss = (per_window * weights).sum() / denominator
+            if self.parallel.size > 1:
+                # FSDP averages gradients over ranks. Sum the global weighted example losses.
+                loss = loss * self.parallel.size
             loss.backward()
             mean += loss.detach()
-            layout.append((len(chunk.fresh), len(chunk.history)))
-        value = mean.item()
+            layout.append(tuple(counts))
+        value = self.parallel.reduce(mean).item() / self.parallel.size
         self._check_loss(value, "text", night)
         record.history_samples += len(old)
         record.physical_batches += len(layout)
         record.fresh_computations += sum(a for a, _ in layout)
+        record.history_computations += sum(b for _, b in layout)
         if self.options.record_batches:
             record.batches.append(["mixed", list(fresh), list(old), layout])
         return self._apply_gradients(value, "text")
@@ -546,6 +549,7 @@ class Trainer:
             result["standard_replay"] = {
                 "fresh_samples": len(day.train), "historical_samples": record.history_samples,
                 "physical_batches": record.physical_batches, "fresh_computations": record.fresh_computations,
+                "history_computations": record.history_computations,
                 "stored_windows": len(training_tokens),
                 "stored_token_bytes": training_tokens.numel() * training_tokens.element_size(),
                 "admitted_sha256": [tensor_sha256(t) for t in (day.train, day.train_sources, day.source_rows)],

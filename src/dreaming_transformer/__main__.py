@@ -169,8 +169,8 @@ def _run(args: argparse.Namespace) -> None:
         stream_days = (day,)
     if args.dated_stream:
         from .dated import DatedStream
-        if not colab or not args.data or args.first_day_domain:
-            raise ValueError("Dated runs require the Colab model, English references and full daily stream")
+        if args.profile not in ("colab", "pdf") or not args.data or args.first_day_domain:
+            raise ValueError("Dated runs require verified English references and the full daily stream")
         stream = DatedStream(args.dated_stream, protocol, data, family)
     else:
         stream = Stream(protocol, data, stream_days)
@@ -192,8 +192,8 @@ def _run(args: argparse.Namespace) -> None:
         raise ValueError("The PDF adapter profile requires OLMo 2")
     session = paired_session if paired else parallel_session
     with session(args.device) as parallel, run_lock(args.output, parallel):
-        if args.dated_stream and parallel.size != 1:
-            raise ValueError("Dated factual scoring uses one device per independent fit")
+        if args.dated_stream and paired:
+            raise ValueError("Use the full-weight learner for the dated comparison")
         path = args.output / "manifest.json"
         bf16 = parallel.device.type == "cuda" if args.precision is None else args.precision == "bf16"
         checkpoint_activations = args.checkpoint_activations or parallel.sharded or paired

@@ -11,6 +11,23 @@ class MixedBatch:
     fresh_weights: tuple[float, ...]
 
 
+def rank_rows(chunk, rank, size):
+    """Give every data rank both populations while preserving each window's global weight."""
+    ids, weights, counts = [], [], []
+    for values, mass in ((chunk.fresh, chunk.fresh_weights), (chunk.history, (1.0,) * len(chunk.history))):
+        if not values:
+            counts.append(0)
+            continue
+        n = len(values)
+        slots = max(size, n)
+        counts.append(slots)
+        for i in range(rank, slots, size):
+            j = i % n
+            ids.append(values[j])
+            weights.append(mass[j] / ((slots - 1 - j) // n + 1))
+    return ids, weights, counts
+
+
 def mixed_batches(fresh, history):
     """Keep both kinds in each forward pass and give each unique passage unit total weight."""
     width = len(fresh)

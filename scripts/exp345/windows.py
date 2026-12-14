@@ -5,6 +5,7 @@ from collections import Counter, defaultdict
 import gzip
 from hashlib import sha256
 import json
+from pathlib import Path
 
 import numpy as np
 from safetensors import safe_open
@@ -104,8 +105,17 @@ def read_candidates(root, date, source, *, complete=False):
     return {split: [w for w in rows if w["role"] == split] for split in ("train", "holdout", "month")}
 
 
-def freeze(period, root, tok):
+def freeze(period, root, tok, model=MODEL, revision=REVISION):
     calendar = dates(period)
+    identity = root / "candidate-tokenizer.json"
+    tokenizer_id = {"model": model, "revision": revision}
+    root.mkdir(exist_ok=True, parents=True)
+    if identity.exists() and json.loads(identity.read_text()) != tokenizer_id:
+        raise ValueError("Candidate windows belong to a different tokenizer")
+    if not identity.exists():
+        if any((root / p).exists() for p in ("candidates", "complete-candidates")) and model != MODEL:
+            raise ValueError("A different tokenizer needs its own window candidate directory")
+        identity.write_text(json.dumps(tokenizer_id, indent=2) + "\n")
     for date in calendar:
         for source in SOURCES:
             candidates(root, date, source, tok)
@@ -231,8 +241,8 @@ def freeze(period, root, tok):
         "period": period,
         "dates": calendar,
         "sources": SOURCES,
-        "model": MODEL,
-        "revision": REVISION,
+        "model": model,
+        "revision": revision,
         "width": WIDTH,
         "files": files,
         "volume": volume,
@@ -257,8 +267,11 @@ def freeze(period, root, tok):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("period", choices=("pilot", "dated"))
+    p.add_argument("--output-root", type=Path, default=RAW.parent)
+    p.add_argument("--model", default=MODEL)
+    p.add_argument("--revision", default=REVISION)
     args = p.parse_args()
     tokenizer = AutoTokenizer.from_pretrained(
-        MODEL, revision=REVISION, cache_dir="/cache/hub", local_files_only=True
+        args.model, revision=args.revision, cache_dir="/cache/hub", local_files_only=True
     )
-    freeze(args.period, RAW.parent, tokenizer)
+    freeze(args.period, args.output_root, tokenizer, args.model, args.revision)

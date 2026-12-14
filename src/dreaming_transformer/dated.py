@@ -77,7 +77,7 @@ class DatedStream:
                         or doc_roles.setdefault((w["source"], span["family"]), w["role"]) != w["role"]
                     ):
                         raise ValueError("A source family or passage crosses exposure groups")
-        self.facts = FactBank(root, self.calendar, by_id, family.tokenizer)
+        self.facts = FactBank(root, self.calendar, by_id, family.tokenizer, family.config.max_position_embeddings)
         monthly = {k: v for k, v in self.tensors.items() if k.startswith("month/")}
         evaluation = {
             **monthly,

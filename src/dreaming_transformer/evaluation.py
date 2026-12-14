@@ -15,10 +15,12 @@ from .objectives import text_cross_entropy
 def cross_entropy(model: CausalModel, windows: Tensor, batch_size: int) -> float:
     total = torch.zeros((), device=model.parallel.device, dtype=torch.float64)
     for batch in windows.split(batch_size):
-        if len(batch) % model.parallel.size:
-            raise ValueError("Each evaluation batch must divide evenly across ranks")
         local = model.parallel.local(batch).to(model.parallel.device)
-        total.add_(text_cross_entropy(model.logits(local), local, reduction="sum"))
+        if len(local):
+            total.add_(text_cross_entropy(model.logits(local), local, reduction="sum"))
+        else:
+            # Every FSDP rank participates in the forward, even for a one-window source bank.
+            model.logits(batch[:1].to(model.parallel.device))
     total = model.parallel.reduce(total)
     return total.item() / (len(windows) * (windows.shape[1] - 1))
 

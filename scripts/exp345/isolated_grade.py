@@ -89,11 +89,12 @@ def sandbox(items):
     return results
 
 
-def grade(folder):
+def grade(folder, bank=None):
     target = folder / "humaneval-grades.jsonl.gz"
     if target.exists():
         return
-    with gzip.open(ROOT / "inputs/capabilities/humaneval.jsonl.gz", "rt") as f:
+    bank = ROOT / "inputs/capabilities" if bank is None else bank
+    with gzip.open(bank / "humaneval.jsonl.gz", "rt") as f:
         problems = {r["id"]: r for r in map(json.loads, f)}
     with gzip.open(folder / "humaneval.jsonl.gz", "rt") as f:
         generations = list(map(json.loads, f))

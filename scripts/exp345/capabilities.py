@@ -1,4 +1,4 @@
-"""Score one exported GPT-2 checkpoint against the immutable harness requests."""
+"""Score one exported causal language model against immutable harness requests."""
 
 import argparse
 import gzip
@@ -61,7 +61,8 @@ def greedy(network, tok, rows, batch_size):
         for start in range(0, len(pending), batch_size):
             batch = pending[start : start + batch_size]
             width = max(len(prompt) + len(old) for _, prompt, old in batch)
-            budget = min(1024 - width, min(r["max_new"] - len(old) for r, _, old in batch))
+            budget = min(network.config.max_position_embeddings - width,
+                         min(r["max_new"] - len(old) for r, _, old in batch))
             if budget <= 0:
                 raise ValueError("Empty generation budget for a scoreable item")
             inputs = torch.full((len(batch), width), pad, device=network.device, dtype=torch.long)
@@ -109,7 +110,7 @@ def generated_scores(model, tok, rows, batch_size):
 
 
 @torch.inference_mode()
-def check_reload(network, weights, reduced):
+def check_reload(network, weights, reduced, tokenizer):
     """Re-score the original held-out passages from exported BF16 weights at their indexed night."""
     night = int(weights.name.split("-")[1])
     records = json.loads(Path("/reference/records.json").read_text())
@@ -126,7 +127,13 @@ def check_reload(network, weights, reduced):
             total = 0.0
             for batch in windows.split(16):
                 batch = batch.to(network.device, dtype=torch.long)
-                logits = network(batch[:, :-1], use_cache=False).logits.float()
+                inputs = batch[:, :-1]
+                if tokenizer.num_special_tokens_to_add(pair=False):
+                    if tokenizer.build_inputs_with_special_tokens([1, 2]) != [tokenizer.bos_token_id, 1, 2]:
+                        raise ValueError("Unexpected prefix in the reference scoring protocol")
+                    prefix = inputs.new_full((len(inputs), 1), tokenizer.bos_token_id)
+                    inputs = torch.cat((prefix, inputs), dim=1)
+                logits = network(inputs, use_cache=False).logits[:, -(batch.shape[1]-1):].float()
                 loss = torch.nn.functional.cross_entropy(
                     logits.flatten(0, 1), batch[:, 1:].reshape(-1), reduction="sum"
                 )
@@ -138,6 +145,21 @@ def check_reload(network, weights, reduced):
                 "training_record": original[name]["ce"],
                 "delta": fresh - original[name]["ce"],
             }
+    return result
+
+
+def weight_digests(weights):
+    shards = weights / "model.safetensors.index.json"
+    names = sorted(set(json.loads(shards.read_text())["weight_map"].values())) if shards.exists() else ["model.safetensors"]
+    result = {}
+    for name in names:
+        if Path(name).name != name:
+            raise ValueError(f"Invalid weight shard name in {weights}")
+        digest = sha256()
+        with (weights / name).open("rb") as f:
+            for block in iter(lambda: f.read(8 << 20), b""):
+                digest.update(block)
+        result[name] = digest.hexdigest()
     return result
 
 
@@ -157,27 +179,33 @@ def evaluate(weights, bank, output, reduced, batch_size):
     network.eval()
     if any(loading.get(k) for k in ("missing_keys", "unexpected_keys", "mismatched_keys", "error_msgs")):
         raise ValueError(f"Incomplete capability snapshot reload: {loading}")
-    if network.config.max_position_embeddings != 1024 or network.config.vocab_size != len(tok):
-        raise ValueError("Unexpected GPT-2 tokenizer or context size")
+    limit = network.config.max_position_embeddings
+    if max(tok.get_vocab().values()) >= network.config.vocab_size:
+        raise ValueError("Tokenizer contains IDs outside the model vocabulary")
     model = HFLM(
         pretrained=network,
         tokenizer=tok,
         batch_size=batch_size,
-        max_length=1024,
+        max_length=limit,
         device="cuda",
         backend="causal",
     )
+    shards = weight_digests(weights)
+    digest = next(iter(shards.values())) if len(shards) == 1 else sha256(json.dumps(shards, sort_keys=True).encode()).hexdigest()
     settings = {
         "snapshot": weights.name,
-        "weights_sha256": sha256((weights / "model.safetensors").read_bytes()).hexdigest(),
+        "weights_sha256": digest, "shards_sha256": shards, "context": limit,
         "batch_size": batch_size,
         "precision": "bf16",
         "reduced": reduced,
         "reload": loading,
         "evaluator_sha256": sha256(Path(__file__).read_bytes()).hexdigest(),
     }
-    atomic(output / "checkpoint.json", settings)
-    atomic(output / "reload-losses.json", check_reload(network, weights, reduced))
+    saved = output / "checkpoint.json"
+    if saved.exists() and json.loads(saved.read_text()) != settings:
+        raise ValueError("A different checkpoint or evaluator previously wrote this output")
+    atomic(saved, settings)
+    atomic(output / "reload-losses.json", check_reload(network, weights, reduced, tok))
     selected = [
         f for f in paths if not reduced or f.name.split(".")[0] in ("hellaswag", "pubmedqa", "humaneval")
     ]
@@ -192,7 +220,7 @@ def evaluate(weights, bank, output, reduced, batch_size):
         with gzip.open(f, "rt") as reader:
             data = reader.read()
         receipt = json.loads((bank / (name + ".json")).read_text())
-        if sha256(data.encode()).hexdigest() != receipt["prompt_sha256"]:
+        if receipt["context"] != limit or sha256(data.encode()).hexdigest() != receipt["prompt_sha256"]:
             raise ValueError(f"Prompt bank changed for {name}")
         # U+0085 occurs inside four MMLU management prompt strings. JSON Lines
         # uses LF as its record delimiter and preserves that character as data.
