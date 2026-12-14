@@ -1,0 +1,234 @@
+"""Build the consolidated GPT-2 medium factual-stream report from verified measurements."""
+
+import csv
+import json
+from pathlib import Path
+import shutil
+from statistics import mean
+import sys
+from tempfile import TemporaryDirectory
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+
+from paired_facts import paired_effects
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from report_seven_comparison import Paper
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "docs/compute-matched-180d-355m"
+OLD = ROOT / "docs/experiment345-355m"
+STD = ROOT / "docs/standard-replay-355m"
+DREAM, PLAIN, EVENING, ROLL = "finetune_free", "finetune_nodream", "day_whole_morning_evening_once", "day_whole_ema_rolling"
+RES, STANDARD, MATCH, IID = "replay_stored", "standard_replay", "compute_replay", "pooled_iid"
+LABEL = {DREAM: "Nightly dreaming", PLAIN: "Ordinary nightly", EVENING: "Evening with dreams",
+         ROLL: "Rolling rereading", RES: "4,096-passage reservoir", STANDARD: "Replay 0.2%",
+         MATCH: "Budget-matched replay", IID: "Pooled IID"}
+COLORS = {DREAM: "#164d72", PLAIN: "#a6532b", EVENING: "#05857c", ROLL: "#75612d", RES: "#925689",
+          STANDARD: "#68813d", MATCH: "#00705b"}
+ONLINE = tuple(a for a in LABEL if a != IID)
+
+
+def read(p):
+    return json.loads(p.read_text())
+
+
+def rows(p):
+    with p.open() as f:
+        return list(csv.DictReader(f))
+
+
+def lookup(data, **conditions):
+    found = [x for x in data if all(x[k] == str(v) for k, v in conditions.items())]
+    if len(found) != 1:
+        raise ValueError(f"Expected a single row for {conditions}, found {len(found)}")
+    return found[0]
+
+
+def signed(x, n=2):
+    return f"{float(x):+.{n}f}".replace("-", "−")
+
+
+def pair(values, n=2):
+    return " / ".join(f"{float(v):.{n}f}".replace("-", "−") for v in values)
+
+
+def ci(row):
+    return f"{signed(row['mean'])} [{signed(row['low_95'])}, {signed(row['high_95'])}]"
+
+
+def merge(inputs, out):
+    with out.open("wb") as dest:
+        for i, source in enumerate(inputs):
+            with source.open("rb") as f:
+                header = f.readline()
+                if not i:
+                    first = header
+                    dest.write(header)
+                elif header.rstrip() != first.rstrip():
+                    raise ValueError(f"Incompatible columns in {source}")
+                shutil.copyfileobj(f, dest)
+
+
+def plots(effects, selections, output):
+    fig, axes = plt.subplots(1, 2, figsize=(8.6, 3.8), sharey=True, constrained_layout=True)
+    labels = ["0", "1", "7", "30", "90"]
+    for ax, arms in zip(axes, ([DREAM, PLAIN, EVENING, ROLL], [DREAM, RES, STANDARD, MATCH]), strict=True):
+        for arm in arms:
+            estimates = [lookup(effects, phase=p, change_from="pre", arm=arm, subtract_arm="", metric="gold_logp")
+                         for p in labels]
+            ax.plot(range(5), [float(e["mean"]) for e in estimates], marker="o", ms=4, lw=1.8,
+                    color=COLORS[arm], label=LABEL[arm])
+        ax.set_xticks(range(5), labels); ax.set_xlabel("Nights since the lesson")
+        ax.legend(frameon=False, fontsize=8); ax.grid(axis="y", alpha=.18)
+        ax.spines[["top","right"]].set_visible(False)
+    axes[0].set_ylabel("Trained minus held-out gain (nats)")
+    fig.savefig(output / "retention.png", dpi=180); plt.close(fig)
+    fig, ax = plt.subplots(figsize=(7.8, 2.8), constrained_layout=True)
+    for s, marker, color in ((0, "o", "#14618a"), (1, "s", "#b45931")):
+        selected = selections[str(s)]
+        v = selected["validation"]
+        ax.plot([p["updates"]/6840 for p in v], [p["loss"] for p in v], marker=marker, ms=3.5,
+                color=color, lw=1.5, label=f"Seed {s}")
+        best = selected["best"]
+        ax.scatter(best["updates"]/6840, best["loss"], marker=marker, s=80, facecolors="none", edgecolors=color)
+    ax.set_xlabel("Complete passes through the pooled training set"); ax.set_ylabel("Validation loss (nats/token)")
+    ax.legend(frameon=False); ax.grid(axis="y",alpha=.18); ax.spines[["top","right"]].set_visible(False)
+    fig.savefig(output / "iid-validation.png", dpi=180); plt.close(fig)
+
+
+def build():
+    with TemporaryDirectory() as scratch:
+        combined = Path(scratch) / "online.csv"
+        merge([OLD/"dated-by-exposure-day.csv", STD/"by-exposure-day.csv", OUT/"by-exposure-day.csv"], combined)
+        paired_effects(combined, OUT/"all-chronological-effects.csv")
+    merge([OLD/"dated-capabilities.csv", STD/"standard-dated-capabilities.csv", OUT/"matched-dated-capabilities.csv"],
+          OUT/"all-capabilities.csv")
+    resources, ends, contrasts, effects, caps, tests, banks = [rows(OUT / f) for f in (
+        "all-resources.csv","endpoint-facts.csv","endpoint-paired-changes-from-base.csv","all-chronological-effects.csv",
+        "all-capabilities.csv","independent-heldout-by-month.csv","endpoint-evaluation-banks.csv")]
+    selections, budget = read(OUT/"iid-selection.json"), read(OUT/"budget.json")
+    curves = [r for path in (OLD/"dated-summary.json", STD/"summary.json", OUT/"summary.json")
+              for r in read(path)["curves"]]
+    def online(arm, phase, other="", ref="pre", metric="gold_logp"):
+        return lookup(effects, arm=arm, phase=phase, subtract_arm=other, metric=metric, change_from=ref)
+    def between(arm, other="", split="train"):
+        return lookup(contrasts, arm=arm, subtract_arm=other, split=split, metric="correct_answer_logp")
+    def resource(arm, field, n=2):
+        return pair((lookup(resources, arm=arm, seed=s)[field] for s in (0,1)), n)
+    def facts(arm, key, split="train", scale=1, n=2):
+        return pair((float(lookup(ends, arm=arm, seed=s, split=split)[key])*scale for s in (0,1)), n)
+    matched = all(abs(float(lookup(resources, arm=MATCH, seed=s)["difference_percent"])) <=
+                  budget["whole_fit_relative_tolerance"]*100 for s in (0,1))
+    plots(effects, selections, OUT)
+    p = Paper(OUT/"report.pdf"); p.c.setTitle("Factual memory across 180 days on GPT-2 medium")
+    p.c.setSubject("Eight schedules at 355M, including compute-matched replay and a pooled offline control")
+    p.start("Executive summary", "Factual memory across 180 days")
+    p.p("The earlier 38-day study found similar final subject loss for standard replay and nightly dreaming. "
+        "Across 180 days, the amount of historical text that replay can revisit grows with its archive. "
+        "We trained GPT-2 medium on news, abstracts and Rust releases and asked whether extra replay changes factual retention when the GPU budget matches dreaming. A pooled offline model had access to the entire training set from its first update.")
+    p.p(f"At a fixed {budget['replay']['ppm']/10000:.4f}% of the growing archive, replay took "
+        f"<b>{resource(MATCH,'fit_gpu_hours')} L40S hours</b> for seeds 0 and 1. Dreaming took {resource(DREAM,'fit_gpu_hours')}. "
+        f"{'Both fits met' if matched else 'At least one fit missed'} the prespecified 2% tolerance. "
+        f"On questions drawn from training passages, the endpoint improvement over the shared base differed by "
+        f"<b>{ci(between(MATCH,DREAM))} nats</b> for matched replay minus dreaming. "
+        f"The corresponding contrast after subtracting the gain on held-out questions was {ci(between(MATCH,DREAM,'trained_minus_heldout'))} nats.")
+    p.table(["Schedule", "Fit GPU-hours\nseed 0 / 1", "Trained fact gain\nfrom base, nats", "Held-out fact gain\nfrom base, nats",
+             "Trained accuracy\n%, seed 0 / 1"],
+            [[LABEL[a],resource(a,"fit_gpu_hours"),facts(a,"gain_logp_from_base"),facts(a,"gain_logp_from_base","holdout"),
+              facts(a,"accuracy",scale=100,n=1)] for a in LABEL], [122,88,98,108,104], size=9, pad=4)
+    p.p(f"The offline model’s trained-fact gain differed from dreaming by {ci(between(IID,DREAM))} nats. "
+        f"Its selected checkpoints came after {pair((selections[str(s)]['best']['updates']/6840 for s in (0,1)),1)} passes. "
+        "The held-out gain shows how much a prediction can improve through training on other documents. Four-choice accuracy gives a second measure in units of questions answered correctly.")
+    p.cap("All endpoint contrasts use 180 paired dates. Brackets give 95% date-bootstrap intervals with both seeds kept together. The estimates describe variation across these dates.")
+    p.end("Endpoint item scores · paired changes from base · per-seed resources")
+
+    p.start("Exposure and retention", "What survived after a lesson?")
+    p.p("Each date contributed 20 training-passage questions and 20 source-matched held-out questions. For each set, measure the change from immediately before the lesson and subtract the held-out change from the trained change. Higher values indicate a larger advantage specific to the passages used in training.")
+    p.img(OUT/"retention.png",245)
+    p.cap("Each point averages both seeds. The five ages cover 180, 179, 173, 150 and 90 lessons, respectively. Historical replay can revisit earlier lessons throughout these intervals.")
+    p.table(["Online schedule","Pre-exposure gain¹","Lesson gain²","Age 90²","Endpoint²"],
+            [[LABEL[a],pair([next(r["metrics"]["from_base_logp"] for r in curves if r["arm"]==a and r["seed"]==s and r["phase"]=="pre" and r["split"]=="train") for s in (0,1)]),
+              *[pair(online(a,k)[f"seed_{s}"] for s in (0,1)) for k in ("0","90","endpoint")]] for a in ONLINE],
+            [137,104,94,91,94], size=9, pad=3)
+    p.cap("¹ Trained questions, pre-lesson minus pretrained log probability.  ² Trained minus held-out gain since pre-lesson. Values are nats and give seeds 0 / 1. The endpoint includes every lesson at ages 0–179.")
+    p.p(f"For matched replay minus dreaming, the lesson contrast was {ci(online(MATCH,'0',DREAM))} nats. "
+        f"At age 90 it was {ci(online(MATCH,'90',DREAM))}, and on the last night it was {ci(online(MATCH,'endpoint',DREAM))}. "
+        "The pooled schedule has no time before exposure to a particular date’s training pool.")
+    p.end("Online by-exposure-day tables · all chronological effects · native nightly factual scores")
+
+    p.start("Resource accounting", "How much work did each method use?")
+    p.p("The target is the time each nightly dreamer occupied one L40S across all 180 dates. It includes the fit, in-place factual scoring and recovery writes. Separately dispatched benchmark and independent passage-test jobs have their own measured GPU time.")
+    p.table(["Schedule","Updates per fit\nseed 0 / 1","Physical targets\nmillions, 0 / 1","Past or pooled text¹\nMB","Fit hours\n0 / 1","Other GPU-h²\n0 / 1"],
+            [[LABEL[a],resource(a,"optimizer_updates",0),
+              pair(float(lookup(resources,arm=a,seed=s)["physical_target_tokens"])/1e6 for s in (0,1)),
+              f"{float(lookup(resources,arm=a,seed=0)['stored_passage_bytes'])/1e6:.2f}",
+              resource(a,"fit_gpu_hours"),pair(sum(float(lookup(resources,arm=a,seed=s)[key]) for key in
+                                    ("capability_gpu_hours","independent_holdout_gpu_hours")) for s in (0,1))]
+             for a in LABEL], [121,85,92,75,66,81], size=8.5,pad=4)
+    p.cap("¹ Peak passage storage, including identity tensors where the schedule stores them. This excludes model, teacher, optimizer and study input files.  ² Frozen capability scoring and the independent daily-window endpoint test. HumanEval grading used separate CPU isolation.")
+    p.head("Where the extra replay went")
+    b=budget["replay"]
+    p.p(f"Standard replay chose 0.2% on a disjoint 14-day pilot. The larger fraction was selected using only timing from the two existing 180-day replay runs. Both replay controls made 6,840 optimizer updates. Historical draws increased from 751,854 to {b['historical_draws']:,}. The last arrival mixed 16 fresh passages with {b['final_update_historical']} earlier ones, compared with 219 at 0.2%.")
+    p.p("All passages in an optimizer update have equal weight. Large mixed batches split into smaller physical batches containing both sources. When a fresh row must be processed twice, each occurrence carries part of its original weight. The physical-target count includes that additional work. GPU time also captures dream generation and teacher inference.")
+    p.cap(f"Measured replay deviations from same-seed dreaming were {resource(MATCH,'difference_percent')}%. Across all sixteen fits, the individual GPU allocations sum to {sum(float(r['fit_gpu_hours']) for r in resources):.2f} hours.")
+    p.end("Locked timing model · per-night batch audit · worker, benchmark and testing receipts")
+
+    p.start("Offline control", "When did pooled training stop?")
+    p.p("The offline learner shuffles every training window from all 180 dates before each epoch. A half epoch contains 3,420 optimizer updates of 16 passages. Each check averages the three sources’ validation losses with equal weights. Two successive checks above the best loss permit an early stop. The reported endpoint restores the checkpoint with the lowest observed validation loss.")
+    p.img(OUT/"iid-validation.png",195)
+    p.cap("Open markers show the selected checkpoints. Validation uses 576 monthly windows from separate document families. The independent passage test uses the 5,760 daily holdouts.")
+    p.table(["Seed","Reason","Epochs run","Epoch selected","Best validation\nnats/token","Fit hours /\nbudget","Test windows\nseen in fit"],
+            [[s, {"validation":"Validation rose","allocation_budget":"GPU budget"}[selections[str(s)]["reason"]],
+              f"{selections[str(s)]['epochs_spent']:.2f}", f"{selections[str(s)]['best']['updates']/6840:.2f}",
+              f"{selections[str(s)]['best']['loss']:.4f}",
+              pair([lookup(resources,arm=IID,seed=s)["fit_gpu_hours"],budget["whole_fit_hours"][str(s)]]),"0"]
+             for s in (0,1)], [33,100,70,76,85,82,74],size=9)
+    p.p(f"Seeds 0 and 1 each had 109,440 eligible training passages from the start and reached "
+        f"{pair((selections[str(s)]['distinct_windows_seen'] for s in (0,1)),0)} distinct passages before stopping. "
+        f"The pooled-minus-matched-replay contrast on trained questions was {ci(between(IID,MATCH))} nats. "
+        "The two schedules differ both in data order and in when earlier and later material is available.")
+    p.end("IID allocation rule · validation trajectory · pooled per-item scores and checkpoint indices")
+
+    p.start("Generalization", "Unseen text and external benchmarks")
+    p.p("Every model was tested on the same 5,760 unseen daily passages after training. The three source columns give per-token loss at the selected endpoint in nats. The WikiText column gives the change from the model before training. Lower values favor the model in all four columns.")
+    p.table(["Schedule","VOA news","Europe PMC","Rust","WikiText change"],
+            [[LABEL[a],*[pair(lookup(tests,arm=a,seed=s,month="all",source=source)["ce"] for s in (0,1)) for
+                         source in ("news","science","code")],
+              pair(lookup(banks,arm=a,seed=s,bank="web")["delta_ce"] for s in (0,1))] for a in LABEL],
+            [145,93,95,91,96],size=9,pad=3)
+    def endpoint_cap(a,s,t):
+        n = selections[str(s)]["selected_index"] if a == IID else 180
+        return lookup(caps,arm=a,seed=s,task=t,night=n,coverage="all")
+    first = [endpoint_cap(DREAM,0,t) for t in ("hellaswag","pubmedqa","humaneval")]
+    p.head("Correct answers at the endpoint")
+    p.table(["Schedule",*[f"{name} / {int(r['items']):,}" for name,r in zip(("HellaSwag","PubMedQA","HumanEval"),first)]],
+            [["Pretrained",*[r["base_correct"] for r in first]]]+[[LABEL[a],
+              *[pair((endpoint_cap(a,s,t)["correct"] for s in (0,1)),0) for t in ("hellaswag","pubmedqa","humaneval")]]
+              for a in LABEL],[145,145,120,110],size=9,pad=3)
+    p.cap("Entries give seeds 0 / 1. The accompanying all-capabilities table contains each observed milestone, paired changes from base, item counts, 95% intervals and separate requested-shot and reduced-shot results. HumanEval used greedy decoding and isolation for generated code.")
+    p.end("Independent per-window scores · endpoint evaluation banks · all capability results")
+
+    p.start("Methods and terms", "What the comparisons measure")
+    p.img(OLD/"dated-timeline.png",156)
+    p.p("The stream covers January 1 through June 28, 2024. Each day contributes 608 training and 32 test passages. Each passage predicts 256 tokens. Rust supplies 91.5% of training windows, VOA supplies 6,080 windows and Europe PMC supplies 3,257. Earlier material can recur in a new release. Across training, 20.5% of windows share at least 32 consecutive tokens with an earlier date. No protected partitions shared a 32-token span in the audit.")
+    p.p("A frozen offline Qwen model proposed four-choice questions using a supporting excerpt from the actual window. GPT-2 saw only the question. It scored the complete answer strings and normalized their likelihoods over the four alternatives. The December pilot’s trained-minus-held-out acquisition was 2.97 nats [2.21, 3.82]. A stratified review of 36 official items flagged 14 for scope, wording or incomplete visible support. All 7,200 questions stayed in the comparison. Equal-accuracy guesses would average 25%.")
+    p.head("Glossary")
+    p.table(["Term","Meaning in this study"],[
+        ["Lesson and age","One UTC date of training. Age counts subsequent nights after that date."],
+        ["Ordinary nightly","Three shuffled passes over the day’s fresh training passages."],
+        ["Nightly dreaming","The learner trains on the day’s text and on synthetic continuations with targets supplied by a pre-update teacher."],
+        ["Evening with dreams","Read each arrival once, then reread it twice in the evening and train on dreams."],
+        ["Rolling rereading","Revisit real passages from the last two days and use a moving teacher with a 776-update time constant."],
+        ["Reservoir and mixed replay","The reservoir holds up to 4,096 past passages and has historical-only steps. Mixed replay samples the whole growing archive within each fresh update."],
+        ["Pooled IID","Offline, globally shuffled epochs over the complete training partition. Each window occurs once per completed epoch."],
+        ["Forward transfer and retention","Forward transfer measures pre-lesson improvement over base. Retention measures earlier lessons at later checkpoints."]],
+            [140,380],size=8.7,left=(0,1),pad=3)
+    p.end("Frozen manifests · pilot gate · independent corpus audit · stratified question review")
+    p.c.save()
+
+
+if __name__ == "__main__":
+    build()
