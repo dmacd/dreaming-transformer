@@ -20,7 +20,7 @@ PROMPT = (
 )
 
 
-def draft(folder, review_path):
+def draft(folder, review_path, device="cuda"):
     review = json.loads(review_path.read_text())
     manifest = json.loads((folder / "stream.json").read_text())
     gpt = AutoTokenizer.from_pretrained(
@@ -29,7 +29,7 @@ def draft(folder, review_path):
     windows = {w["window"]: w["text"] for group in candidates(folder, gpt).values() for w in group}
     tok = AutoTokenizer.from_pretrained(QWEN, revision=REV, local_files_only=True, padding_side="left")
     model = AutoModelForCausalLM.from_pretrained(
-        QWEN, revision=REV, local_files_only=True, dtype=torch.bfloat16, device_map={"": "cuda"}
+        QWEN, revision=REV, local_files_only=True, dtype=torch.bfloat16, device_map={"": device}
     ).eval()
     bank = {q["id"]: q for q in map(json.loads, gzip.open(folder / "probes.jsonl.gz", "rt"))}
     drafts, prompts = [], []
@@ -57,7 +57,7 @@ def draft(folder, review_path):
         )
     output = {
         "bank_before": sha256((folder / "probes.jsonl.gz").read_bytes()).hexdigest(),
-        "model": QWEN, "revision": REV, "system_prompt": PROMPT, "instructions": review, "items": rows,
+        "model": QWEN, "revision": REV, "device": device, "system_prompt": PROMPT, "instructions": review, "items": rows,
     }
     (folder / "review-drafts.json").write_text(json.dumps(output, indent=2) + "\n")
 
@@ -95,9 +95,10 @@ if __name__ == "__main__":
     parser.add_argument("folder", type=Path)
     parser.add_argument("--draft", type=Path)
     parser.add_argument("--publish", action="store_true")
+    parser.add_argument("--device", choices=("cuda", "cpu"), default="cuda")
     args = parser.parse_args()
     if args.draft and not args.publish:
-        draft(args.folder, args.draft)
+        draft(args.folder, args.draft, args.device)
     elif args.publish and not args.draft:
         publish(args.folder)
     else:

@@ -1,0 +1,57 @@
+{
+  "881475f6d9122f66da45da89": {
+    "evidence": "Israel ordered residents Saturday to evacuate the center of Gaza's main southern city, Khan Younis, while the dead and wounded are piling up at the overwhelmed Nasser hospital there.",
+    "focus": "Identify the December 2023 southern Gaza evacuation order. Ask which city's center was ordered evacuated and retain the city-name choices.",
+    "reviewed_question": "In VOA's December 2023 account of evacuation orders in southern Gaza, Israel told residents to leave the center of which city?"
+  },
+  "0711ecd963bc941b76a2a4a4": {
+    "evidence": "\"Iran, we believe, is the ultimate party responsible\" for attacks on ships transiting near Red Sea, national security adviser Jake Sullivan said Monday.",
+    "focus": "Explicitly ask for the official's personal name. A job title currently describes the same person as the keyed option and should not also answer the rewritten question.",
+    "reviewed_question": "What is the personal name of the U.S. national security adviser who publicly described Iran as the ultimate party responsible for the Red Sea shipping attacks?"
+  },
+  "56e4d64f2165f213059d1f21": {
+    "evidence": "Thailand now has a new government led by Prime Minister Srettha Thavisin. A new military chief, General Songwit Noonpakdee, was also appointed in October.",
+    "focus": "Identify Thailand under Prime Minister Srettha Thavisin and the October military appointment. Ask for the appointee's name.",
+    "reviewed_question": "Whom did Thailand appoint as its new military chief in October 2023 under Prime Minister Srettha Thavisin?"
+  },
+  "e5c27a8c6da8d6a44f1e2d4c": {
+    "evidence": "Thus, we developed a software tool that can be used by research teams with little or no programming experience to study mechanisms of adaptation in an at-home setting.",
+    "focus": "Identify the comparison of at-home and laboratory sensorimotor adaptation, including savings and spontaneous recovery. Ask what kind of research tool the team developed without naming its type in the question.",
+    "reviewed_question": "In the study comparing at-home and laboratory sensorimotor adaptation, what kind of tool did the team develop to track motor learning on a participant's laptop?"
+  },
+  "8ed7cf1651324d8bec9e0fd5": {
+    "evidence": "Our empirical analysis suggests that mobility patterns in Germany changed significantly due to both autonomous and policy-induced adaption, with potentially weaker effects over time due to decreasing risk signals, diminishing risk perceptions and an erosion of trust in the government.",
+    "focus": "Identify the empirical analysis of German mobility from autumn 2020. Ask which factors the authors suggested might explain weaker effects over time, preserving their stated uncertainty.",
+    "reviewed_question": "In the analysis of German mobility from autumn 2020 onward, which factors did the authors suggest could weaken the effects of behavioral adaptation over time?"
+  },
+  "573052195d38f4d604c51f48": {
+    "evidence": "Phylogenetic maximum-likelihood trees were generated for 84 Brazilian hemagglutinin (HA) gene segments.",
+    "focus": "Name the 2010–2018 Brazilian swine surveillance study to identify the dataset. Keep the same descriptive sample-size question and choices.",
+    "reviewed_question": "In the 2010–2018 Brazilian swine surveillance study, how many Brazilian hemagglutinin gene segments were included in the tree analysis?"
+  },
+  "a30c81ff1493f6ee45e14a4e": {
+    "evidence": "1. The `Client` authenticates with the web backend service. (e.g., by OAuth or some other means)",
+    "focus": "Identify Lightyear's multiplayer netcode and its dedicated-server connection sequence. Ask for the first client action.",
+    "reviewed_question": "In Lightyear's multiplayer netcode protocol, which action begins the client's sequence for joining a dedicated server?"
+  },
+  "f6e5b04ddecf803b26b1974d": {
+    "evidence": "pub struct Function {\n        pub params: Vec<Param>,",
+    "focus": "Identify the SWC ECMAScript visitor's Rust Function structure, ask for the type of its params field and preserve the choices.",
+    "reviewed_question": "In the SWC ECMAScript visitor crate, what is the Rust type of the `params` field in its `Function` structure?"
+  },
+  "6cfaac816d371199587a1a0e": {
+    "evidence": "impl DFMConfig {\n    pub fn load(file: &Path) -> DFMConfig {\n        let fh = File::open(file).unwrap_or_else(|_| {\n            panic!(\n                \"Unexpected error reading {}\",\n                file.to_str().unwrap_or(\".dfm.yml\")\n            )\n        });\n        let reader = BufReader::new(fh);\n        let mut config: DFMConfig = serde_yaml::from_reader(reader).expect(\"Malformed .dfm.yml\");\n        if config.location.is_empty() {\n            config.location = file\n                .parent()\n                .expect(\"Unexpected error getting profile location!\")\n                .to_str()\n                .expect(\"Unexpected error turning profile location to a string!\")\n                .to_string();\n        }",
+    "focus": "Name DFMConfig::load, config.location, and the fallback to the profile file's parent. Ask which method is called on config.location; remove the line-number reference.",
+    "reviewed_question": "In the dfm crate, which Rust method does DFMConfig::load use to check whether the location string has length zero?"
+  },
+  "acad84480461e707ad331378": {
+    "evidence": "pub fn get(&self, k: &K) -> Option<&V> {\n        let h = self.location(k);\n        self.lut.get(h)",
+    "focus": "Identify the pi_phf_map key-lookup method get(&self, k: &K), which calls self.lut.get(h). Ask for its declared return type.",
+    "reviewed_question": "In `pi_phf_map`, what is the declared return type of the key lookup `get(&self, k: &K)` that reads from `self.lut`?"
+  },
+  "f1e555aeacffdcf1755e4525": {
+    "evidence": "Poh::new(zero, Some(5));\n            assert_eq!(poh.target_poh_time(target_ns_per_tick), poh.slot_start_time);\n            poh.tick_number = 2;\n            assert_eq!(\n                poh.target_poh_time(target_ns_per_tick),\n                poh.slot_start_time + Duration::from_nanos(target_ns_per_tick * 2)\n            );\n            poh.num_hashes = 3;",
+    "focus": "Identify the solana-entry Poh target-time test initialized with Some(5). Ask which value is assigned to poh.tick_number before setting poh.num_hashes to 3. Remove the line number.",
+    "reviewed_question": "In the `solana-entry` target-time test using `Poh::new(zero, Some(5))`, which integer is assigned to `poh.tick_number` before `poh.num_hashes` is set to 3?"
+  }
+}

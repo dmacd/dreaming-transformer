@@ -1,0 +1,293 @@
+{
+  "selection": "Five questions per source and exposure group in ascending SHA-256 order of final-evidence-review/ followed by ID, drawn from the first complete native pilot bank.",
+  "method": "Independent source-based review before OLMo fitting. Reviewed the visible token window, question and choices. Eleven stems needed context or wording changes. The frozen writer drafted revisions, the reviewer clarified the wording, and the offline blind verifier selected the keyed answer on all eleven. The original options, keys, assigned windows, exposure groups and dates were preserved.",
+  "reviewer": "Codex, independent of the Qwen writer and blind verifier",
+  "as_generated_sha256": "72c51bf3bbbb3273a4b2e8c828c648d79b1b4c25716d592f93820bcd350512ae",
+  "final_sha256": "d8a42e625ee22d8d726b65eadd4b16dc2af0ee9ba686382f6d8c05a8693fff5e",
+  "reviewed": 30,
+  "accepted_without_change": 19,
+  "clarified": 11,
+  "unchanged_questions_in_full_bank": 549,
+  "verified_full_bank": 560,
+  "inherited_questions_in_generated_bank": 299,
+  "review_cpu_wall_seconds_including_publication_and_reaudit": 476.6332038533874,
+  "review_gpu_hours": 0,
+  "native_windows_archive": {
+    "archive": "native-windows.tar.gz",
+    "files": 3,
+    "bytes": 9462514,
+    "sha256": "839b0b773e3107881585e080739e801a4b1d9b0929a87ca42c11cbd8a16e0bc6"
+  },
+  "items": [
+    {
+      "id": "3f07592b19a87717d94d4a36",
+      "date": "2023-12-02",
+      "source": "news",
+      "split": "train",
+      "original_review": "supported",
+      "final_review": "supported and uniquely answerable",
+      "key": 1
+    },
+    {
+      "id": "e1fe779ac6bf047ed5734faf",
+      "date": "2023-12-09",
+      "source": "news",
+      "split": "train",
+      "original_review": "supported",
+      "final_review": "supported and uniquely answerable",
+      "key": 1
+    },
+    {
+      "id": "ae0a7b38e50aad52bd400515",
+      "date": "2023-12-05",
+      "source": "news",
+      "split": "train",
+      "original_review": "supported",
+      "final_review": "supported and uniquely answerable",
+      "key": 2
+    },
+    {
+      "id": "46eed9ae6a3565ace177cb68",
+      "date": "2023-12-08",
+      "source": "news",
+      "split": "train",
+      "original_review": "supported",
+      "final_review": "supported and uniquely answerable",
+      "key": 0
+    },
+    {
+      "id": "969b04ee0b9e21ed554b53ae",
+      "date": "2023-12-13",
+      "source": "news",
+      "split": "train",
+      "original_review": "supported",
+      "final_review": "supported and uniquely answerable",
+      "key": 2
+    },
+    {
+      "id": "55490b151ba3f141bf898c5e",
+      "date": "2023-12-05",
+      "source": "news",
+      "split": "holdout",
+      "original_review": "supported",
+      "final_review": "supported and uniquely answerable",
+      "key": 1
+    },
+    {
+      "id": "881475f6d9122f66da45da89",
+      "date": "2023-12-09",
+      "source": "news",
+      "split": "holdout",
+      "original_review": "clarify",
+      "final_review": "supported and uniquely answerable",
+      "key": 2
+    },
+    {
+      "id": "0711ecd963bc941b76a2a4a4",
+      "date": "2023-12-04",
+      "source": "news",
+      "split": "holdout",
+      "original_review": "clarify",
+      "final_review": "supported and uniquely answerable",
+      "key": 2
+    },
+    {
+      "id": "b77aa986dac8f562f1c01259",
+      "date": "2023-12-11",
+      "source": "news",
+      "split": "holdout",
+      "original_review": "supported",
+      "final_review": "supported and uniquely answerable",
+      "key": 1
+    },
+    {
+      "id": "56e4d64f2165f213059d1f21",
+      "date": "2023-12-13",
+      "source": "news",
+      "split": "holdout",
+      "original_review": "clarify",
+      "final_review": "supported and uniquely answerable",
+      "key": 2
+    },
+    {
+      "id": "e5c27a8c6da8d6a44f1e2d4c",
+      "date": "2023-12-13",
+      "source": "science",
+      "split": "train",
+      "original_review": "clarify",
+      "final_review": "supported and uniquely answerable",
+      "key": 0
+    },
+    {
+      "id": "284a55a56bd7496fd10cf750",
+      "date": "2023-12-13",
+      "source": "science",
+      "split": "train",
+      "original_review": "supported",
+      "final_review": "supported and uniquely answerable",
+      "key": 2
+    },
+    {
+      "id": "8ed7cf1651324d8bec9e0fd5",
+      "date": "2023-12-11",
+      "source": "science",
+      "split": "train",
+      "original_review": "clarify",
+      "final_review": "supported and uniquely answerable",
+      "key": 1
+    },
+    {
+      "id": "a1cbaebe919161eed76df799",
+      "date": "2023-12-08",
+      "source": "science",
+      "split": "train",
+      "original_review": "supported",
+      "final_review": "supported and uniquely answerable",
+      "key": 2
+    },
+    {
+      "id": "297edd909bc40469e1e7fba4",
+      "date": "2023-12-06",
+      "source": "science",
+      "split": "train",
+      "original_review": "supported",
+      "final_review": "supported and uniquely answerable",
+      "key": 2
+    },
+    {
+      "id": "572ead91e9e84e01d124d4df",
+      "date": "2023-12-07",
+      "source": "science",
+      "split": "holdout",
+      "original_review": "supported",
+      "final_review": "supported and uniquely answerable",
+      "key": 3
+    },
+    {
+      "id": "573052195d38f4d604c51f48",
+      "date": "2023-12-02",
+      "source": "science",
+      "split": "holdout",
+      "original_review": "clarify",
+      "final_review": "supported and uniquely answerable",
+      "key": 3
+    },
+    {
+      "id": "dd9578433aa5ad48e62e73c2",
+      "date": "2023-12-06",
+      "source": "science",
+      "split": "holdout",
+      "original_review": "supported",
+      "final_review": "supported and uniquely answerable",
+      "key": 3
+    },
+    {
+      "id": "516b3c040e9ef96c4076e3f6",
+      "date": "2023-12-11",
+      "source": "science",
+      "split": "holdout",
+      "original_review": "supported",
+      "final_review": "supported and uniquely answerable",
+      "key": 1
+    },
+    {
+      "id": "5f0e03f66a3103c958f3618e",
+      "date": "2023-12-08",
+      "source": "science",
+      "split": "holdout",
+      "original_review": "supported",
+      "final_review": "supported and uniquely answerable",
+      "key": 0
+    },
+    {
+      "id": "483fbc2500ce7f84c5ab26b6",
+      "date": "2023-12-03",
+      "source": "code",
+      "split": "train",
+      "original_review": "supported",
+      "final_review": "supported and uniquely answerable",
+      "key": 3
+    },
+    {
+      "id": "a30c81ff1493f6ee45e14a4e",
+      "date": "2023-12-03",
+      "source": "code",
+      "split": "train",
+      "original_review": "clarify",
+      "final_review": "supported and uniquely answerable",
+      "key": 1
+    },
+    {
+      "id": "b326451baa20f41833eeda70",
+      "date": "2023-12-03",
+      "source": "code",
+      "split": "train",
+      "original_review": "supported",
+      "final_review": "supported and uniquely answerable",
+      "key": 3
+    },
+    {
+      "id": "7b41a410c0ff39c8e32f8e7c",
+      "date": "2023-12-01",
+      "source": "code",
+      "split": "train",
+      "original_review": "supported",
+      "final_review": "supported and uniquely answerable",
+      "key": 2
+    },
+    {
+      "id": "c5fa0693938f859be18c2a8c",
+      "date": "2023-12-02",
+      "source": "code",
+      "split": "train",
+      "original_review": "supported",
+      "final_review": "supported and uniquely answerable",
+      "key": 2
+    },
+    {
+      "id": "f6e5b04ddecf803b26b1974d",
+      "date": "2023-12-08",
+      "source": "code",
+      "split": "holdout",
+      "original_review": "clarify",
+      "final_review": "supported and uniquely answerable",
+      "key": 1
+    },
+    {
+      "id": "6cfaac816d371199587a1a0e",
+      "date": "2023-12-08",
+      "source": "code",
+      "split": "holdout",
+      "original_review": "clarify",
+      "final_review": "supported and uniquely answerable",
+      "key": 1
+    },
+    {
+      "id": "acad84480461e707ad331378",
+      "date": "2023-12-11",
+      "source": "code",
+      "split": "holdout",
+      "original_review": "clarify",
+      "final_review": "supported and uniquely answerable",
+      "key": 3
+    },
+    {
+      "id": "f1e555aeacffdcf1755e4525",
+      "date": "2023-12-10",
+      "source": "code",
+      "split": "holdout",
+      "original_review": "clarify",
+      "final_review": "supported and uniquely answerable",
+      "key": 0
+    },
+    {
+      "id": "b3e209c106e56e21a24a3ec2",
+      "date": "2023-12-03",
+      "source": "code",
+      "split": "holdout",
+      "original_review": "supported",
+      "final_review": "supported and uniquely answerable",
+      "key": 0
+    }
+  ]
+}

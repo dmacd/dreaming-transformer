@@ -1,0 +1,503 @@
+{
+  "bank_before": "72c51bf3bbbb3273a4b2e8c828c648d79b1b4c25716d592f93820bcd350512ae",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "device": "cpu",
+  "system_prompt": "Rewrite one factual multiple-choice question so a reader can answer it without seeing the source. Use the reviewer's scope instruction and only stated facts. Keep the exact fact, correct answer and choices. Output only a single short question ending in a question mark.",
+  "instructions": {
+    "881475f6d9122f66da45da89": {
+      "evidence": "Israel ordered residents Saturday to evacuate the center of Gaza's main southern city, Khan Younis, while the dead and wounded are piling up at the overwhelmed Nasser hospital there.",
+      "focus": "Identify the December 2023 southern Gaza evacuation order. Ask which city's center was ordered evacuated and retain the city-name choices.",
+      "reviewed_question": "In VOA's December 2023 account of evacuation orders in southern Gaza, Israel told residents to leave the center of which city?"
+    },
+    "0711ecd963bc941b76a2a4a4": {
+      "evidence": "\"Iran, we believe, is the ultimate party responsible\" for attacks on ships transiting near Red Sea, national security adviser Jake Sullivan said Monday.",
+      "focus": "Explicitly ask for the official's personal name. A job title currently describes the same person as the keyed option and should not also answer the rewritten question.",
+      "reviewed_question": "What is the personal name of the U.S. national security adviser who publicly described Iran as the ultimate party responsible for the Red Sea shipping attacks?"
+    },
+    "56e4d64f2165f213059d1f21": {
+      "evidence": "Thailand now has a new government led by Prime Minister Srettha Thavisin. A new military chief, General Songwit Noonpakdee, was also appointed in October.",
+      "focus": "Identify Thailand under Prime Minister Srettha Thavisin and the October military appointment. Ask for the appointee's name.",
+      "reviewed_question": "Whom did Thailand appoint as its new military chief in October 2023 under Prime Minister Srettha Thavisin?"
+    },
+    "e5c27a8c6da8d6a44f1e2d4c": {
+      "evidence": "Thus, we developed a software tool that can be used by research teams with little or no programming experience to study mechanisms of adaptation in an at-home setting.",
+      "focus": "Identify the comparison of at-home and laboratory sensorimotor adaptation, including savings and spontaneous recovery. Ask what kind of research tool the team developed without naming its type in the question.",
+      "reviewed_question": "In the study comparing at-home and laboratory sensorimotor adaptation, what kind of tool did the team develop to track motor learning on a participant's laptop?"
+    },
+    "8ed7cf1651324d8bec9e0fd5": {
+      "evidence": "Our empirical analysis suggests that mobility patterns in Germany changed significantly due to both autonomous and policy-induced adaption, with potentially weaker effects over time due to decreasing risk signals, diminishing risk perceptions and an erosion of trust in the government.",
+      "focus": "Identify the empirical analysis of German mobility from autumn 2020. Ask which factors the authors suggested might explain weaker effects over time, preserving their stated uncertainty.",
+      "reviewed_question": "In the analysis of German mobility from autumn 2020 onward, which factors did the authors suggest could weaken the effects of behavioral adaptation over time?"
+    },
+    "573052195d38f4d604c51f48": {
+      "evidence": "Phylogenetic maximum-likelihood trees were generated for 84 Brazilian hemagglutinin (HA) gene segments.",
+      "focus": "Name the 2010\u20132018 Brazilian swine surveillance study to identify the dataset. Keep the same descriptive sample-size question and choices.",
+      "reviewed_question": "In the 2010\u20132018 Brazilian swine surveillance study, how many Brazilian hemagglutinin gene segments were included in the tree analysis?"
+    },
+    "a30c81ff1493f6ee45e14a4e": {
+      "evidence": "1. The `Client` authenticates with the web backend service. (e.g., by OAuth or some other means)",
+      "focus": "Identify Lightyear's multiplayer netcode and its dedicated-server connection sequence. Ask for the first client action.",
+      "reviewed_question": "In Lightyear's multiplayer netcode protocol, which action begins the client's sequence for joining a dedicated server?"
+    },
+    "f6e5b04ddecf803b26b1974d": {
+      "evidence": "pub struct Function {\n        pub params: Vec<Param>,",
+      "focus": "Identify the SWC ECMAScript visitor's Rust Function structure, ask for the type of its params field and preserve the choices.",
+      "reviewed_question": "In the SWC ECMAScript visitor crate, what is the Rust type of the `params` field in its `Function` structure?"
+    },
+    "6cfaac816d371199587a1a0e": {
+      "evidence": "impl DFMConfig {\n    pub fn load(file: &Path) -> DFMConfig {\n        let fh = File::open(file).unwrap_or_else(|_| {\n            panic!(\n                \"Unexpected error reading {}\",\n                file.to_str().unwrap_or(\".dfm.yml\")\n            )\n        });\n        let reader = BufReader::new(fh);\n        let mut config: DFMConfig = serde_yaml::from_reader(reader).expect(\"Malformed .dfm.yml\");\n        if config.location.is_empty() {\n            config.location = file\n                .parent()\n                .expect(\"Unexpected error getting profile location!\")\n                .to_str()\n                .expect(\"Unexpected error turning profile location to a string!\")\n                .to_string();\n        }",
+      "focus": "Name DFMConfig::load, config.location, and the fallback to the profile file's parent. Ask which method is called on config.location; remove the line-number reference.",
+      "reviewed_question": "In the dfm crate, which Rust method does DFMConfig::load use to check whether the location string has length zero?"
+    },
+    "acad84480461e707ad331378": {
+      "evidence": "pub fn get(&self, k: &K) -> Option<&V> {\n        let h = self.location(k);\n        self.lut.get(h)",
+      "focus": "Identify the pi_phf_map key-lookup method get(&self, k: &K), which calls self.lut.get(h). Ask for its declared return type.",
+      "reviewed_question": "In `pi_phf_map`, what is the declared return type of the key lookup `get(&self, k: &K)` that reads from `self.lut`?"
+    },
+    "f1e555aeacffdcf1755e4525": {
+      "evidence": "Poh::new(zero, Some(5));\n            assert_eq!(poh.target_poh_time(target_ns_per_tick), poh.slot_start_time);\n            poh.tick_number = 2;\n            assert_eq!(\n                poh.target_poh_time(target_ns_per_tick),\n                poh.slot_start_time + Duration::from_nanos(target_ns_per_tick * 2)\n            );\n            poh.num_hashes = 3;",
+      "focus": "Identify the solana-entry Poh target-time test initialized with Some(5). Ask which value is assigned to poh.tick_number before setting poh.num_hashes to 3. Remove the line number.",
+      "reviewed_question": "In the `solana-entry` target-time test using `Poh::new(zero, Some(5))`, which integer is assigned to `poh.tick_number` before `poh.num_hashes` is set to 3?"
+    }
+  },
+  "items": [
+    {
+      "original": {
+        "date": "2023-12-09",
+        "doc": "https://www.voanews.com/a/white-house-seeks-congressional-approval-to-sell-tank-shells-to-israel-/7390851.html",
+        "evidence": "Israel ordered residents Saturday to evacuate the center of Gaza's main southern city, Khan Younis, while the dead and wounded are piling up at the overwhelmed Nasser hospital there.",
+        "gold": 2,
+        "id": "881475f6d9122f66da45da89",
+        "options": [
+          "Gaza City",
+          "Beersheba",
+          "Khan Younis",
+          "Ashkelon"
+        ],
+        "prior_window": "c78637c86fd72550ca51756ff527b23733db26627d3919d10fcb73b9f8e5f929",
+        "question": "What city did Israel order residents to evacuate in southern Gaza?",
+        "source": "news",
+        "split": "holdout",
+        "window": "008a7ef0ed2c71655d77aa1389f84365e6c7795f4aaa2cc6a6dcd4640cfa3dde"
+      },
+      "writer_rewrite": "Which city did Israel order residents to evacuate in southern Gaza? [Khan Younis]",
+      "revision": {
+        "date": "2023-12-09",
+        "doc": "https://www.voanews.com/a/white-house-seeks-congressional-approval-to-sell-tank-shells-to-israel-/7390851.html",
+        "evidence": "Israel ordered residents Saturday to evacuate the center of Gaza's main southern city, Khan Younis, while the dead and wounded are piling up at the overwhelmed Nasser hospital there.",
+        "gold": 2,
+        "id": "881475f6d9122f66da45da89",
+        "options": [
+          "Gaza City",
+          "Beersheba",
+          "Khan Younis",
+          "Ashkelon"
+        ],
+        "prior_window": "c78637c86fd72550ca51756ff527b23733db26627d3919d10fcb73b9f8e5f929",
+        "question": "In VOA's December 2023 account of evacuation orders in southern Gaza, Israel told residents to leave the center of which city?",
+        "source": "news",
+        "split": "holdout",
+        "window": "008a7ef0ed2c71655d77aa1389f84365e6c7795f4aaa2cc6a6dcd4640cfa3dde"
+      },
+      "blind_choice": 2,
+      "accepted": true
+    },
+    {
+      "original": {
+        "date": "2023-12-04",
+        "doc": "https://www.voanews.com/a/7384127.html",
+        "evidence": "\"Iran, we believe, is the ultimate party responsible\" for attacks on ships transiting near Red Sea, national security adviser Jake Sullivan said Monday.",
+        "gold": 2,
+        "id": "0711ecd963bc941b76a2a4a4",
+        "options": [
+          "Pentagon Deputy Press Secretary Sabrina Singh",
+          "national security adviser",
+          "Jake Sullivan",
+          "U.S. forces"
+        ],
+        "prior_window": "7b87e6912c2ef15f766c734cf4304e8989466cb78ebf5c2289718f7cf9a65f86",
+        "question": "Who gave the statement about Iran being the ultimate party responsible for attacks on ships in the Red Sea?",
+        "source": "news",
+        "split": "holdout",
+        "window": "08f9ab8156a8470b562a8481555a602204cdf1093e97a9676c51ff8433844b13"
+      },
+      "writer_rewrite": "Who stated that Iran is the ultimate party responsible for attacks on ships in the Red Sea? \nJake Sullivan",
+      "revision": {
+        "date": "2023-12-04",
+        "doc": "https://www.voanews.com/a/7384127.html",
+        "evidence": "\"Iran, we believe, is the ultimate party responsible\" for attacks on ships transiting near Red Sea, national security adviser Jake Sullivan said Monday.",
+        "gold": 2,
+        "id": "0711ecd963bc941b76a2a4a4",
+        "options": [
+          "Pentagon Deputy Press Secretary Sabrina Singh",
+          "national security adviser",
+          "Jake Sullivan",
+          "U.S. forces"
+        ],
+        "prior_window": "7b87e6912c2ef15f766c734cf4304e8989466cb78ebf5c2289718f7cf9a65f86",
+        "question": "What is the personal name of the U.S. national security adviser who publicly described Iran as the ultimate party responsible for the Red Sea shipping attacks?",
+        "source": "news",
+        "split": "holdout",
+        "window": "08f9ab8156a8470b562a8481555a602204cdf1093e97a9676c51ff8433844b13"
+      },
+      "blind_choice": 2,
+      "accepted": true
+    },
+    {
+      "original": {
+        "date": "2023-12-13",
+        "doc": "https://www.voanews.com/a/is-thailand-changing-its-role-on-myanmar-/7396141.html",
+        "evidence": "A new military chief, General Songwit Noonpakdee, was also appointed in October.",
+        "gold": 2,
+        "id": "56e4d64f2165f213059d1f21",
+        "options": [
+          "General Prayut Chan-o-Cha",
+          "Prime Minister Srettha Thavisin",
+          "General Songwit Noonpakdee",
+          "Colonel Lalita Hanwong"
+        ],
+        "prior_window": "d70ad42b4d9fb7f8b0c7784a9a978bfcfed2ee14c3d6c31656a7136b0d7ae8db",
+        "question": "Who was appointed as the new military chief in October?",
+        "source": "news",
+        "split": "holdout",
+        "window": "1bd9ad35688ab31f681c21f621f735c96f0319688e5fa7d3dd8d1feee76e25df"
+      },
+      "writer_rewrite": "Who was appointed as the new military chief in October?",
+      "revision": {
+        "date": "2023-12-13",
+        "doc": "https://www.voanews.com/a/is-thailand-changing-its-role-on-myanmar-/7396141.html",
+        "evidence": "Thailand now has a new government led by Prime Minister Srettha Thavisin. A new military chief, General Songwit Noonpakdee, was also appointed in October.",
+        "gold": 2,
+        "id": "56e4d64f2165f213059d1f21",
+        "options": [
+          "General Prayut Chan-o-Cha",
+          "Prime Minister Srettha Thavisin",
+          "General Songwit Noonpakdee",
+          "Colonel Lalita Hanwong"
+        ],
+        "prior_window": "d70ad42b4d9fb7f8b0c7784a9a978bfcfed2ee14c3d6c31656a7136b0d7ae8db",
+        "question": "Whom did Thailand appoint as its new military chief in October 2023 under Prime Minister Srettha Thavisin?",
+        "source": "news",
+        "split": "holdout",
+        "window": "1bd9ad35688ab31f681c21f621f735c96f0319688e5fa7d3dd8d1feee76e25df"
+      },
+      "blind_choice": 2,
+      "accepted": true
+    },
+    {
+      "original": {
+        "date": "2023-12-13",
+        "doc": "10.1101/2023.12.12.571359v1",
+        "evidence": "Thus, we developed a software tool that can be used by research teams with little or no programming experience to study mechanisms of adaptation in an at-home setting.",
+        "gold": 0,
+        "id": "e5c27a8c6da8d6a44f1e2d4c",
+        "options": [
+          "a software tool",
+          "a physical device",
+          "a paper-based questionnaire",
+          "an online survey"
+        ],
+        "question": "What did the researchers develop to study sensorimotor learning in an at-home setting?",
+        "source": "science",
+        "split": "train",
+        "window": "0457848548726a8d4deb01a66d65e75c86dc7e6aec9fcbc2b9b9fe47b04f452a"
+      },
+      "writer_rewrite": "What kind of research tool did the team develop to study sensorimotor adaptation in an at-home setting?",
+      "revision": {
+        "date": "2023-12-13",
+        "doc": "10.1101/2023.12.12.571359v1",
+        "evidence": "Thus, we developed a software tool that can be used by research teams with little or no programming experience to study mechanisms of adaptation in an at-home setting.",
+        "gold": 0,
+        "id": "e5c27a8c6da8d6a44f1e2d4c",
+        "options": [
+          "a software tool",
+          "a physical device",
+          "a paper-based questionnaire",
+          "an online survey"
+        ],
+        "question": "In the study comparing at-home and laboratory sensorimotor adaptation, what kind of tool did the team develop to track motor learning on a participant's laptop?",
+        "source": "science",
+        "split": "train",
+        "window": "0457848548726a8d4deb01a66d65e75c86dc7e6aec9fcbc2b9b9fe47b04f452a"
+      },
+      "blind_choice": 0,
+      "accepted": true
+    },
+    {
+      "original": {
+        "date": "2023-12-11",
+        "doc": "10.1101/2023.12.09.23299681v1",
+        "evidence": "Our empirical analysis suggests that mobility patterns in Germany changed significantly due to both autonomous and policy-induced adaption, with potentially weaker effects over time due to decreasing risk signals, diminishing risk perceptions and an erosion of trust in the government.",
+        "gold": 1,
+        "id": "8ed7cf1651324d8bec9e0fd5",
+        "options": [
+          "increasing population density, rising temperatures and economic downturns",
+          "decreasing risk signals, diminishing risk perceptions and an erosion of trust in the government",
+          "public health campaigns, increased vaccination rates and travel restrictions",
+          "autonomous adaptation, policy-induced adaptation and social distancing measures"
+        ],
+        "prior_window": "e8145c4e6ea63df33fbd97ba3f8ea78cbe7c8534655bd7c7e0192b3daef73b12",
+        "question": "According to the study, what factors contributed to the weakening effects of mobility changes in Germany over time?",
+        "source": "science",
+        "split": "train",
+        "window": "12bac1506aac906df799b6212328b82c1d36cbb3816fb62fb9a4c3cbb7fdf222"
+      },
+      "writer_rewrite": "What factors did the authors suggest might explain the weaker effects of mobility changes over time in Germany?",
+      "revision": {
+        "date": "2023-12-11",
+        "doc": "10.1101/2023.12.09.23299681v1",
+        "evidence": "Our empirical analysis suggests that mobility patterns in Germany changed significantly due to both autonomous and policy-induced adaption, with potentially weaker effects over time due to decreasing risk signals, diminishing risk perceptions and an erosion of trust in the government.",
+        "gold": 1,
+        "id": "8ed7cf1651324d8bec9e0fd5",
+        "options": [
+          "increasing population density, rising temperatures and economic downturns",
+          "decreasing risk signals, diminishing risk perceptions and an erosion of trust in the government",
+          "public health campaigns, increased vaccination rates and travel restrictions",
+          "autonomous adaptation, policy-induced adaptation and social distancing measures"
+        ],
+        "prior_window": "e8145c4e6ea63df33fbd97ba3f8ea78cbe7c8534655bd7c7e0192b3daef73b12",
+        "question": "In the analysis of German mobility from autumn 2020 onward, which factors did the authors suggest could weaken the effects of behavioral adaptation over time?",
+        "source": "science",
+        "split": "train",
+        "window": "12bac1506aac906df799b6212328b82c1d36cbb3816fb62fb9a4c3cbb7fdf222"
+      },
+      "blind_choice": 1,
+      "accepted": true
+    },
+    {
+      "original": {
+        "date": "2023-12-02",
+        "doc": "10.1101/2023.12.01.569635v1",
+        "evidence": "Phylogenetic maximum-likelihood trees were generated for 84 Brazilian hemagglutinin (HA) gene segments.",
+        "gold": 3,
+        "id": "573052195d38f4d604c51f48",
+        "options": [
+          "100",
+          "96",
+          "72",
+          "84"
+        ],
+        "question": "How many Brazilian hemagglutinin (HA) gene segments were used to generate phylogenetic maximum-likelihood trees?",
+        "source": "science",
+        "split": "holdout",
+        "window": "b2c03a51819fc0bb28e3b6580297aa082b3959c8099ff5a5eb12dbdbae6e95fc"
+      },
+      "writer_rewrite": "How many Brazilian hemagglutinin (HA) gene segments were analyzed to generate phylogenetic maximum-likelihood trees? ['100', '96', '72', '84']",
+      "revision": {
+        "date": "2023-12-02",
+        "doc": "10.1101/2023.12.01.569635v1",
+        "evidence": "Phylogenetic maximum-likelihood trees were generated for 84 Brazilian hemagglutinin (HA) gene segments.",
+        "gold": 3,
+        "id": "573052195d38f4d604c51f48",
+        "options": [
+          "100",
+          "96",
+          "72",
+          "84"
+        ],
+        "question": "In the 2010\u20132018 Brazilian swine surveillance study, how many Brazilian hemagglutinin gene segments were included in the tree analysis?",
+        "source": "science",
+        "split": "holdout",
+        "window": "b2c03a51819fc0bb28e3b6580297aa082b3959c8099ff5a5eb12dbdbae6e95fc"
+      },
+      "blind_choice": 3,
+      "accepted": true
+    },
+    {
+      "original": {
+        "date": "2023-12-03",
+        "doc": "lightyear@0.2.0/src/netcode/mod.rs",
+        "evidence": "1. The `Client` authenticates with the web backend service. (e.g., by OAuth or some other means)",
+        "gold": 1,
+        "id": "a30c81ff1493f6ee45e14a4e",
+        "options": [
+          "The `Client` uses the token to connect to a dedicated `Server`.",
+          "The `Client` authenticates with the web backend service.",
+          "The `Client` requests a connection token from the web backend.",
+          "The `Server` makes sure the token is valid."
+        ],
+        "question": "What is the first step in the sequence of operations for a client to connect to a server according to the protocol?",
+        "source": "code",
+        "split": "train",
+        "window": "0a4e9216b2e6e6c90860ea3fd720b2fee3c7f9caead540c0396a9724010180c6"
+      },
+      "writer_rewrite": "What is the first step a client takes to connect to a server according to the protocol?",
+      "revision": {
+        "date": "2023-12-03",
+        "doc": "lightyear@0.2.0/src/netcode/mod.rs",
+        "evidence": "1. The `Client` authenticates with the web backend service. (e.g., by OAuth or some other means)",
+        "gold": 1,
+        "id": "a30c81ff1493f6ee45e14a4e",
+        "options": [
+          "The `Client` uses the token to connect to a dedicated `Server`.",
+          "The `Client` authenticates with the web backend service.",
+          "The `Client` requests a connection token from the web backend.",
+          "The `Server` makes sure the token is valid."
+        ],
+        "question": "In Lightyear's multiplayer netcode protocol, which action begins the client's sequence for joining a dedicated server?",
+        "source": "code",
+        "split": "train",
+        "window": "0a4e9216b2e6e6c90860ea3fd720b2fee3c7f9caead540c0396a9724010180c6"
+      },
+      "blind_choice": 1,
+      "accepted": true
+    },
+    {
+      "original": {
+        "date": "2023-12-08",
+        "doc": "swc_ecma_visit@0.96.13/src/lib.rs",
+        "evidence": "pub params: Vec<Param>,",
+        "gold": 1,
+        "id": "f6e5b04ddecf803b26b1974d",
+        "options": [
+          "String",
+          "Vec<Param>",
+          "Box<Expr>",
+          "Option<BlockStmt>"
+        ],
+        "question": "What is the type of the `params` field in the Rust `Function` struct?",
+        "source": "code",
+        "split": "holdout",
+        "window": "00f09b791429d46c619b5994d09669f091bd52daf5876a5f1deb64a7a70d76b3"
+      },
+      "writer_rewrite": "What is the type of the `params` field in the Rust `Function` struct? ['String', 'Vec<Param>', 'Box<Expr>', 'Option<BlockStmt>']",
+      "revision": {
+        "date": "2023-12-08",
+        "doc": "swc_ecma_visit@0.96.13/src/lib.rs",
+        "evidence": "pub struct Function {\n        pub params: Vec<Param>,",
+        "gold": 1,
+        "id": "f6e5b04ddecf803b26b1974d",
+        "options": [
+          "String",
+          "Vec<Param>",
+          "Box<Expr>",
+          "Option<BlockStmt>"
+        ],
+        "question": "In the SWC ECMAScript visitor crate, what is the Rust type of the `params` field in its `Function` structure?",
+        "source": "code",
+        "split": "holdout",
+        "window": "00f09b791429d46c619b5994d09669f091bd52daf5876a5f1deb64a7a70d76b3"
+      },
+      "blind_choice": 1,
+      "accepted": true
+    },
+    {
+      "original": {
+        "date": "2023-12-08",
+        "doc": "dfm@10.1.0/src/profiles/config.rs",
+        "evidence": "if config.location.is_empty() {",
+        "gold": 1,
+        "id": "6cfaac816d371199587a1a0e",
+        "options": [
+          "contains",
+          "is_empty",
+          "ends_with",
+          "starts_with"
+        ],
+        "question": "What does the DFMConfig struct check for in line 11?",
+        "source": "code",
+        "split": "holdout",
+        "window": "12c52cf6faa74a8bca7b52d5aae3a90a9e632e9a4bbf566ba63e1f3ba7147c94"
+      },
+      "writer_rewrite": "What method is called on config.location if it is empty?",
+      "revision": {
+        "date": "2023-12-08",
+        "doc": "dfm@10.1.0/src/profiles/config.rs",
+        "evidence": "impl DFMConfig {\n    pub fn load(file: &Path) -> DFMConfig {\n        let fh = File::open(file).unwrap_or_else(|_| {\n            panic!(\n                \"Unexpected error reading {}\",\n                file.to_str().unwrap_or(\".dfm.yml\")\n            )\n        });\n        let reader = BufReader::new(fh);\n        let mut config: DFMConfig = serde_yaml::from_reader(reader).expect(\"Malformed .dfm.yml\");\n        if config.location.is_empty() {\n            config.location = file\n                .parent()\n                .expect(\"Unexpected error getting profile location!\")\n                .to_str()\n                .expect(\"Unexpected error turning profile location to a string!\")\n                .to_string();\n        }",
+        "gold": 1,
+        "id": "6cfaac816d371199587a1a0e",
+        "options": [
+          "contains",
+          "is_empty",
+          "ends_with",
+          "starts_with"
+        ],
+        "question": "In the dfm crate, which Rust method does DFMConfig::load use to check whether the location string has length zero?",
+        "source": "code",
+        "split": "holdout",
+        "window": "12c52cf6faa74a8bca7b52d5aae3a90a9e632e9a4bbf566ba63e1f3ba7147c94"
+      },
+      "blind_choice": 1,
+      "accepted": true
+    },
+    {
+      "original": {
+        "date": "2023-12-11",
+        "doc": "pi_phf_map@0.2.3/src/lib.rs",
+        "evidence": "pub fn get(&self, k: &K) -> Option<&V> {",
+        "gold": 3,
+        "id": "acad84480461e707ad331378",
+        "options": [
+          "usize",
+          "&mut V",
+          "&V",
+          "Option<&V>"
+        ],
+        "question": "What does the Rust method `get` return?",
+        "source": "code",
+        "split": "holdout",
+        "window": "227c09ddc2d9e384ea784f59e9ff9f88ed18ddf47bc9ff2c83b867809d8491ee"
+      },
+      "writer_rewrite": "What does the Rust method `get` return?",
+      "revision": {
+        "date": "2023-12-11",
+        "doc": "pi_phf_map@0.2.3/src/lib.rs",
+        "evidence": "pub fn get(&self, k: &K) -> Option<&V> {\n        let h = self.location(k);\n        self.lut.get(h)",
+        "gold": 3,
+        "id": "acad84480461e707ad331378",
+        "options": [
+          "usize",
+          "&mut V",
+          "&V",
+          "Option<&V>"
+        ],
+        "question": "In `pi_phf_map`, what is the declared return type of the key lookup `get(&self, k: &K)` that reads from `self.lut`?",
+        "source": "code",
+        "split": "holdout",
+        "window": "227c09ddc2d9e384ea784f59e9ff9f88ed18ddf47bc9ff2c83b867809d8491ee"
+      },
+      "blind_choice": 3,
+      "accepted": true
+    },
+    {
+      "original": {
+        "date": "2023-12-10",
+        "doc": "solana-entry@1.17.9/src/poh.rs",
+        "evidence": "poh.tick_number = 2;",
+        "gold": 0,
+        "id": "f1e555aeacffdcf1755e4525",
+        "options": [
+          "2",
+          "1",
+          "0",
+          "3"
+        ],
+        "question": "What is the tick number set to in line 3?",
+        "source": "code",
+        "split": "holdout",
+        "window": "3f0b4eae5dac94b9aad383741d4169feb9f1db671085182936d1c41c3b0577f1"
+      },
+      "writer_rewrite": "What value is assigned to poh.tick_number before setting poh.num_hashes to 3?",
+      "revision": {
+        "date": "2023-12-10",
+        "doc": "solana-entry@1.17.9/src/poh.rs",
+        "evidence": "Poh::new(zero, Some(5));\n            assert_eq!(poh.target_poh_time(target_ns_per_tick), poh.slot_start_time);\n            poh.tick_number = 2;\n            assert_eq!(\n                poh.target_poh_time(target_ns_per_tick),\n                poh.slot_start_time + Duration::from_nanos(target_ns_per_tick * 2)\n            );\n            poh.num_hashes = 3;",
+        "gold": 0,
+        "id": "f1e555aeacffdcf1755e4525",
+        "options": [
+          "2",
+          "1",
+          "0",
+          "3"
+        ],
+        "question": "In the `solana-entry` target-time test using `Poh::new(zero, Some(5))`, which integer is assigned to `poh.tick_number` before `poh.num_hashes` is set to 3?",
+        "source": "code",
+        "split": "holdout",
+        "window": "3f0b4eae5dac94b9aad383741d4169feb9f1db671085182936d1c41c3b0577f1"
+      },
+      "blind_choice": 0,
+      "accepted": true
+    }
+  ]
+}
