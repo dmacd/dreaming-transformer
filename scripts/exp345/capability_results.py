@@ -73,7 +73,7 @@ def summarize(root, output, group):
     result_root = root / "results/capabilities"
     prompt_root = root / "inputs/capabilities"
     task_names = [p.name.split(".")[0] for p in sorted(prompt_root.glob("*.jsonl.gz"))]
-    if group in ("dated", "standard-dated"):
+    if group in ("dated", "standard-dated", "matched-dated"):
         task_names = ["hellaswag", "pubmedqa", "humaneval"]
     bank = {
         name: {
@@ -96,7 +96,17 @@ def summarize(root, output, group):
             for k, v in hist.items()
         )
     files = sorted((result_root / group).glob("seed-*/*/night-*/complete.json"))
-    if len(files) != {"core": 16, "dated": 60, "standard-dated": 12}[group]:
+    if group == "matched-dated":
+        expected = {(s, "compute_replay", n) for s in (0, 1) for n in range(30, 181, 30)}
+        for s in (0, 1):
+            fit = root / "runs" / group / f"seed-{s}/pooled_iid"
+            selected = json.loads((fit / "selection.json").read_text())["selected_index"]
+            expected.update((s, "pooled_iid", i) for i in range(1, selected + 1))
+        actual = {(int(f.parents[2].name.split("-")[1]), f.parents[1].name, int(f.parent.name.split("-")[1]))
+                  for f in files}
+        if actual != expected:
+            raise ValueError(f"Missing or unexpected matched-control checkpoints: {expected ^ actual}")
+    elif len(files) != {"core": 16, "dated": 60, "standard-dated": 12}[group]:
         raise ValueError(f"Missing checkpoints for {group}: {len(files)}")
     for f in files:
         folder = f.parent
@@ -173,6 +183,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("root", type=Path)
     p.add_argument("output", type=Path)
-    p.add_argument("group", choices=("core", "dated", "standard-dated"))
+    p.add_argument("group", choices=("core", "dated", "standard-dated", "matched-dated"))
     args = p.parse_args()
     summarize(args.root, args.output, args.group)

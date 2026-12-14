@@ -27,16 +27,18 @@ def table(path, rows):
         writer.writerows(rows)
 
 
-def audit(root, group, output):
+def audit(root, group, output, *, matched_ppm=None):
     period = "pilot" if group == "restart" else group
     days = {"pilot": 14, "restart": 3, "core": 38, "dated": 180}[group]
     base_arm = "finetune_free" if period != "pilot" else "finetune_nodream"
-    run_root = root / "runs" / f"standard-{group}"
-    complete = sorted(run_root.glob("seed-*/*/complete.json"))
+    campaign = "matched-dated" if matched_ppm is not None else f"standard-{group}"
+    run_root = root / "runs" / campaign
+    pattern = "compute_replay" if matched_ppm is not None else "*"
+    complete = sorted(run_root.glob(f"seed-*/{pattern}/complete.json"))
     if len(complete) != {"pilot": 8, "restart": 1, "core": 2, "dated": 2}[group]:
         raise ValueError(f"Incomplete {group} study")
     if group in ("core", "dated"):
-        chosen = read(output / "selection.json")["fraction_ppm"]
+        chosen = matched_ppm if matched_ppm is not None else read(output / "selection.json")["fraction_ppm"]
         required = {(chosen, seed) for seed in (0, 1)}
     elif group == "pilot":
         required = {(ppm, seed) for ppm in (125, 500, 2000, 8000) for seed in (0, 1)}
@@ -148,7 +150,7 @@ def audit(root, group, output):
                 model = index.parent / token / "model.safetensors"
                 digest = file_digest(model)
                 if group == "dated":
-                    evaluated = root / "results/capabilities/standard-dated" / run.parent.name / run.name
+                    evaluated = root / "results/capabilities" / campaign / run.parent.name / run.name
                     checkpoint = read(evaluated / f"night-{int(n):04d}/checkpoint.json")
                     if digest != checkpoint["weights_sha256"]:
                         raise ValueError(f"Retained weight hash differs at {model}")

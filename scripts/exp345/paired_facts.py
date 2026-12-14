@@ -50,6 +50,10 @@ def paired_effects(source, destination):
             for comparator in ("finetune_free", "replay_stored"):
                 if comparator in gains:
                     contrasts["standard_replay", comparator] = gains["standard_replay"] - gains[comparator]
+        if "compute_replay" in gains:
+            for comparator in ("finetune_free", "standard_replay"):
+                if comparator in gains:
+                    contrasts["compute_replay", comparator] = gains["compute_replay"] - gains[comparator]
         daily = np.stack([gain.mean(axis=1) for gain in contrasts.values()], axis=1)
         rng = np.random.default_rng(3452026)
         chunks = []

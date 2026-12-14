@@ -31,7 +31,7 @@ def write_json(path, data):
 
 def analyze(root, period, single_arm=None):
     group = period
-    if group == "standard-dated":
+    if group in ("standard-dated", "matched-dated"):
         period = "dated"
     arms = (
         ["finetune_nodream"]
@@ -43,6 +43,8 @@ def analyze(root, period, single_arm=None):
     )
     if group == "standard-dated":
         arms = ["standard_replay"]
+    elif group == "matched-dated":
+        arms = ["compute_replay"]
     folder = root / "results" / group
     if single_arm is not None:
         if period != "dated" or single_arm not in arms:
@@ -360,7 +362,7 @@ def analyze(root, period, single_arm=None):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("root", type=Path)
-    p.add_argument("period", choices=("pilot", "dated", "standard-dated"))
+    p.add_argument("period", choices=("pilot", "dated", "standard-dated", "matched-dated"))
     p.add_argument("--arm", help="Analyze one completed official seed pair under results/by-method")
     args = p.parse_args()
     analyze(args.root, args.period, args.arm)
