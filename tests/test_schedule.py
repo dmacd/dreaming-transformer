@@ -20,9 +20,10 @@ class ScheduleTests(unittest.TestCase):
         protocol = Protocol()
         for name, arm in ARMS.items():
             with self.subTest(arm=name):
-                trace = list(events(protocol, arm, range, range))
+                sampling = {"replay_rng": Random(0), "replay_ppm": 2000} if arm.schedule == "standard_replay" else {}
+                trace = list(events(protocol, arm, range, range, **sampling))
                 learned = [i for event in trace if event.kind == "text" for i in event.windows]
-                passes = 1 if arm.schedule in ("rolling", "uniform_replay") else 3
+                passes = 1 if arm.schedule in ("rolling", "uniform_replay", "standard_replay") else 3
                 self.assertEqual(Counter(learned), dict.fromkeys(range(608), passes))
                 self.assertEqual(sum(e.kind == "text" for e in trace), 38 * passes)
                 self.assertEqual(sum(e.count for e in trace if e.kind == "held"), 64)
