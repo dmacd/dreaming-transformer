@@ -1,0 +1,64 @@
+{
+  "target": "same-seed nightly dreaming, single L40S, 180 UTC dates",
+  "whole_fit_hours": {
+    "0": 5.386636927698791,
+    "1": 5.396003064689511
+  },
+  "dream_learning_seconds": {
+    "0": 15889.976958564483,
+    "1": 15927.635979154147
+  },
+  "dream_timer_seconds": {
+    "0": {
+      "t_text": 4650.6639552870765,
+      "t_dreams": 7696.067098527215,
+      "t_gen": 2958.7436359282583,
+      "t_targets": 584.4818878076039,
+      "t_writer": 0.020381014328449965
+    },
+    "1": {
+      "t_text": 4649.908475271892,
+      "t_dreams": 7709.885499075055,
+      "t_gen": 2981.1135786785744,
+      "t_targets": 586.706378841307,
+      "t_writer": 0.022047287318855524
+    }
+  },
+  "whole_fit_relative_tolerance": 0.02,
+  "benchmark_evaluation": "separately costed for all methods",
+  "replay": {
+    "ppm": 3246,
+    "predicted_whole_fit_hours": 5.391065052235972,
+    "optimizer_updates": 6840,
+    "fresh_windows": 109440,
+    "historical_draws": 1218170,
+    "final_update_historical": 356,
+    "physical_window_presentations": 1334512,
+    "per_day_overhead_seconds": 12.988141142525699,
+    "seconds_per_physical_window": 0.011520788890536236,
+    "outside_night_seconds": 1695.3377585075796,
+    "fit": "pooled OLS on 360 previous replay nights, then mean observed off-night time",
+    "sample_rule": "ceil(ppm * previously arrived training windows / 1,000,000), uniform within update"
+  },
+  "iid": {
+    "pool": "all 109440 official training windows, shuffled without replacement each epoch",
+    "batch_size": 16,
+    "lr": 3e-05,
+    "validation_every_updates": 3420,
+    "validation": "equal mean of source-specific CE on the independent monthly banks",
+    "early_stop": "two successive scheduled validations above the best observed value; restore best",
+    "selection": "minimum validation loss through the stopping point or budget, earliest on ties",
+    "ceilings": "same-seed dreaming active learning seconds and whole-fit allocation; time evaluation separately",
+    "seeds": [
+      0,
+      1
+    ]
+  },
+  "inputs_sha256": {
+    "docs/standard-replay-355m/dated-batches.csv": "2a733b41b8ebce48862339bed906ad6df3ba4bb220fcaf038e6aa290aad8f588",
+    "docs/standard-replay-355m/dated-runs.csv": "726c0bee1385e3971bffa3ff155b0d4f6e97d47e0cd4b1beb5c19ae1b219015b",
+    "docs/experiment345-355m/dated-resources.csv": "33f40dac5664c9730fa6a881b0b9489a1e321d66f03db664d3cece6d573e071a",
+    "docs/experiment345-355m/evidence/dated/seed-0-finetune_free.tar.gz": "efcedaf31bd1c24523bb78c0e270195ccddde1fa7e65d4f103bea151e91bce39",
+    "docs/experiment345-355m/evidence/dated/seed-1-finetune_free.tar.gz": "5a842d32b1518b797e580147b9454781b09e955c428812738c1c6d6dd719e78c"
+  }
+}

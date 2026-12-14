@@ -22,7 +22,7 @@ CORE = (
 )
 
 
-def run(arm, seed, gpu, stream, *, ppm=None, restart_check=False, until=None):
+def run(arm, seed, gpu, stream, *, ppm=None, restart_check=False, until=None, compute_matched=False):
     """Launch or resume exactly one named condition with its frozen release and image."""
     release = Path(__file__).resolve().parents[1]
     group = stream
@@ -33,6 +33,10 @@ def run(arm, seed, gpu, stream, *, ppm=None, restart_check=False, until=None):
         group = "standard-restart" if restart_check else f"standard-{stream}"
         if stream == "pilot":
             condition = f"{arm}-{ppm}ppm"
+    if compute_matched:
+        if stream != "dated" or arm != "standard_replay" or ppm is None or restart_check:
+            raise ValueError("Compute matching requires a fixed fraction on the 180-day stream")
+        group, condition = "matched-dated", "compute_replay"
     folder = STUDY / "runs" / group / f"seed-{seed}" / condition
     folder.mkdir(parents=True, exist_ok=True)
     base_data = PHASE0 / "data/gpt2-medium-colab-rebuilt"
@@ -165,7 +169,8 @@ if __name__ == "__main__":
     parser.add_argument("gpu")
     parser.add_argument("--replay-ppm", type=int)
     parser.add_argument("--restart-check", action="store_true")
+    parser.add_argument("--compute-matched", action="store_true")
     parser.add_argument("--until-night", type=int)
     args = parser.parse_args()
     run(args.arm, args.seed, args.gpu, args.stream, ppm=args.replay_ppm,
-        restart_check=args.restart_check, until=args.until_night)
+        restart_check=args.restart_check, until=args.until_night, compute_matched=args.compute_matched)
