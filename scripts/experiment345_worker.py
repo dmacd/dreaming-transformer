@@ -34,9 +34,14 @@ def run(arm, seed, gpu, stream, *, ppm=None, restart_check=False, until=None, co
         if stream == "pilot":
             condition = f"{arm}-{ppm}ppm"
     if compute_matched:
-        if stream != "dated" or arm != "standard_replay" or ppm is None or restart_check:
-            raise ValueError("Compute matching requires a fixed fraction on the 180-day stream")
-        group, condition = "matched-dated", "compute_replay"
+        if stream != "dated" or arm not in ("standard_replay", "pooled_iid") or restart_check:
+            raise ValueError("Compute matching requires an official dated control")
+        if arm == "standard_replay" and ppm is None:
+            raise ValueError("Compute-matched replay requires its fixed fraction")
+        group = "matched-dated"
+        condition = "compute_replay" if arm == "standard_replay" else arm
+    elif arm == "pooled_iid":
+        raise ValueError("Pooled training requires the same-seed dreaming budget")
     folder = STUDY / "runs" / group / f"seed-{seed}" / condition
     folder.mkdir(parents=True, exist_ok=True)
     base_data = PHASE0 / "data/gpt2-medium-colab-rebuilt"
@@ -137,6 +142,11 @@ def run(arm, seed, gpu, stream, *, ppm=None, restart_check=False, until=None, co
             cmd.extend(["--until-night", str(until)])
         if (folder / "manifest.json").exists():
             cmd.append("--resume")
+        if arm == "pooled_iid":
+            attempts = folder / "attempts.jsonl"
+            already_spent = sum(json.loads(line)["seconds"] for line in attempts.read_text().splitlines()) if attempts.exists() else 0
+            cmd[cmd.index(image):] = [image, "nice", "-n", "10", "python", "-u", "/work/scripts/exp345/pooled_iid.py",
+                                      "--seed", str(seed), "--prior-seconds", str(already_spent)]
         start = time.monotonic()
         receipt = {
             "started_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
@@ -152,12 +162,18 @@ def run(arm, seed, gpu, stream, *, ppm=None, restart_check=False, until=None, co
             print(json.dumps(receipt), file=out)
         result.check_returncode()
         records = json.loads((folder / "records.json").read_text())
-        if [r["night"] for r in records] != list(range((until or days) + 1)):
+        if arm == "pooled_iid":
+            selection = json.loads((folder / "selection.json").read_text())
+            if records[selection["selected_index"]]["role"] != "selected" or selection["distinct_windows_seen"] < 1:
+                raise ValueError("Missing selected offline endpoint")
+        elif [r["night"] for r in records] != list(range((until or days) + 1)):
             raise ValueError(f"Incomplete nightly records in {folder}")
         if until is not None and until < days:
             return
         tmp = folder / ".complete.tmp"
-        tmp.write_text(json.dumps({"days": days, "arm": arm, "seed": seed}, indent=2) + "\n")
+        completion = {"arm": arm, "seed": seed}
+        completion["pooled_dates" if arm == "pooled_iid" else "days"] = days
+        tmp.write_text(json.dumps(completion, indent=2) + "\n")
         tmp.replace(folder / "complete.json")
 
 
