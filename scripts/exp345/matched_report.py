@@ -127,6 +127,15 @@ def build():
         "all-capabilities.csv","independent-heldout-by-month.csv","endpoint-evaluation-banks.csv")]
     selections, budget = read(OUT/"iid-selection.json"), read(OUT/"budget.json")
     learning = cost_components(resources, selections)
+    shared = read(OLD/"costs.json")["gpu_hours"]["180-day probe generation"]
+    tuning = read(STD/"costs.json")["gpu_hours"]["pilot"]
+    official_cost = {k:sum(float(r[k]) for r in resources) for k in
+                     ("fit_gpu_hours","capability_gpu_hours","independent_holdout_gpu_hours")}
+    official_cost["shared_probe_generation_gpu_hours"] = shared
+    official_cost["total_official_gpu_hours"] = sum(official_cost.values())
+    official_cost["separate_14_day_replay_tuning_gpu_hours"] = tuning
+    official_cost["scope"] = "Sixteen official fits, their recorded benchmark evaluations, independent daily-window tests and one shared official probe bank. The disjoint rate sweep, original acquisition pilot and 38-day study are outside the official total."
+    (OUT/"official-costs.json").write_text(json.dumps(official_cost,indent=2)+"\n")
     curves = [r for path in (OLD/"dated-summary.json", STD/"summary.json", OUT/"summary.json")
               for r in read(path)["curves"]]
     def online(arm, phase, other="", ref="pre", metric="gold_logp"):
@@ -203,7 +212,7 @@ def build():
     p.p(f"The pilot-selected fraction used {100*relative_cost(STANDARD,DREAM):.1f}% of dreaming’s GPU time. "
         f"Compared with that 0.2% fraction, the extra replay changed final trained-question improvement by "
         f"{ci(between(MATCH,STANDARD))} nats and the age-90 trained-minus-held-out gain by {ci(online(MATCH,'90',STANDARD))} nats.")
-    p.cap(f"Measured replay deviations from same-seed dreaming were {resource(MATCH,'difference_percent')}%. Across all sixteen fits, the individual GPU allocations sum to {sum(float(r['fit_gpu_hours']) for r in resources):.2f} hours.")
+    p.cap(f"Replay deviations from same-seed dreaming were {resource(MATCH,'difference_percent')}%. The sixteen fits used {official_cost['fit_gpu_hours']:.2f} GPU-hours. The shared question bank cost {shared:.2f} once. Including external tests, the official total was {official_cost['total_official_gpu_hours']:.2f} GPU-hours. The separate replay-fraction pilot cost {tuning:.2f}.")
     p.end("Locked timing model · per-night batch audit · worker, benchmark and testing receipts")
 
     p.start("Offline control", "When did pooled training stop?")
