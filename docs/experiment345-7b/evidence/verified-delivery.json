@@ -1,0 +1,11 @@
+{
+  "capabilities-core": {
+    "files_in_index": 5,
+    "archive_bytes": 9480101,
+    "isolated_humaneval_grades": 2624,
+    "checkpoints": 16,
+    "item_scores": 499296,
+    "verified_frozen_task_files": 66,
+    "verified_frozen_requests": 31206
+  }
+}

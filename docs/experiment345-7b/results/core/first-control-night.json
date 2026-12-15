@@ -1,0 +1,23 @@
+{
+  "observed_utc": "2026-12-15T03:27:07+00:00",
+  "completed_night": 1,
+  "first_night": {
+    "domain": "code",
+    "text_batches": 114,
+    "dream_batches": 0,
+    "rem_batches": 0,
+    "seconds_total": 507.02646076120436
+  },
+  "reference_trace_sha256": "79518e680c7a7716b697b3d9644b0216caa2e7f66bdc277fc6aeaca8d490bb10",
+  "control_trace_sha256": "35b2b210fa0573fd5f3857d231fb5b2054e885d96620cc51ccfac86a047ec0bc",
+  "paired_check": {
+    "arm": "once_nodream",
+    "seed": 0,
+    "reference": "day_whole_morning_evening_once",
+    "nights": 1,
+    "matching_current_batches": 114,
+    "current_windows": 608,
+    "replay_batches_reconstructed": 0,
+    "pair_sha256": "7eee09a0410a5987d0193b190d10d21d3d189bca86fddf506d24f046d0ea3493"
+  }
+}

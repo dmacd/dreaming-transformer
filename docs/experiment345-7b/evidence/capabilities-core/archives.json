@@ -1,0 +1,32 @@
+[
+  {
+    "archive": "seed-0-day_whole_ema_2day.tar.gz",
+    "files": 420,
+    "bytes": 1791921,
+    "sha256": "07bcca8e645bbe8a0bd6d74644c20ece10341f67fab0a0336d02af87b83709ff"
+  },
+  {
+    "archive": "seed-0-day_whole_morning_evening_dawn.tar.gz",
+    "files": 420,
+    "bytes": 1776894,
+    "sha256": "e69efc2e5a6aec62239ef280ab19479b2242eef0d5dc26593e4360d1169d3fd3"
+  },
+  {
+    "archive": "seed-0-day_whole_morning_evening_once.tar.gz",
+    "files": 420,
+    "bytes": 1756257,
+    "sha256": "c50ac38ea9113b873ecea5447d6a87635be3f1be2a118cd0014ff6e77952738f"
+  },
+  {
+    "archive": "seed-0-finetune_free.tar.gz",
+    "files": 560,
+    "bytes": 2341725,
+    "sha256": "6997cfa29821c9993654c5bcb46ee5972a679a864679681ce86a61c8c817121c"
+  },
+  {
+    "archive": "seed-0-finetune_nodream.tar.gz",
+    "files": 420,
+    "bytes": 1813304,
+    "sha256": "63139784c6a0ec3de0466b751cd7191e104fcba476f779ea06bb2b58923ec9c7"
+  }
+]
