@@ -21,10 +21,20 @@ METHODS = (
 
 def free_devices(min_free_mib=25_000):
     """Exclude GPUs occupied by this campaign, including during checkpoint I/O."""
-    names = subprocess.check_output(["docker", "ps", "-q", "--filter", "name=gpt345-"], text=True).split()
+    list_workers = ["docker", "ps", "-q", "--filter", "name=gpt345-"]
+    names = subprocess.check_output(list_workers, text=True).split()
     reserved = set()
     if names:
-        for container in json.loads(subprocess.check_output(["docker", "inspect", *names])):
+        try:
+            containers = subprocess.check_output(["docker", "inspect", *names])
+        except subprocess.CalledProcessError:
+            running = subprocess.check_output(list_workers, text=True).split()
+            if set(names).issubset(running):
+                raise
+            # An auto-removed worker finished between ps and inspect. Reserve
+            # nothing on this poll and let the dispatcher take a fresh inventory.
+            return []
+        for container in json.loads(containers):
             for req in container["HostConfig"].get("DeviceRequests") or []:
                 reserved.update(req.get("DeviceIDs") or [])
     for file in (STUDY / "control").glob("gpu-*.pid"):
