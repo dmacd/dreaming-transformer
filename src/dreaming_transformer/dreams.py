@@ -4,7 +4,7 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 
 import torch
-from torch import Tensor
+from torch import Tensor, nn
 import torch.distributed as dist
 from torch.nn import functional as F
 from torch.nn.attention import SDPBackend, sdpa_kernel
@@ -13,14 +13,43 @@ from .models import CausalModel, writer_for
 from .objectives import Targets, teacher_top
 
 
+class CompensatedLinear(nn.Module):
+    """Project FP32 activations through frozen FP16 weights using two FP16 products."""
+
+    def __init__(self, layer: nn.Linear):
+        super().__init__()
+        self.weight, self.bias = layer.weight, layer.bias
+        self.in_features, self.out_features = layer.in_features, layer.out_features
+
+    def forward(self, inputs: Tensor) -> Tensor:
+        flat = inputs.reshape(-1, self.in_features).float()
+        high = flat.half()
+        residual = (flat - high.float()).half()
+        weights = self.weight.T
+        output = torch.mm(high, weights, out_dtype=torch.float32)
+        output += torch.mm(residual, weights, out_dtype=torch.float32)
+        if self.bias is not None:
+            output += self.bias
+        return output.reshape(*inputs.shape[:-1], self.out_features)
+
+
 @contextmanager
-def fp16_writer_for(source: CausalModel):
+def fp16_writer_for(source: CausalModel, *, compensated: bool = False):
     """Apply the validated FP16 math policy for sampling and its cache check."""
     matmul = torch.backends.cuda.matmul
     previous = matmul.allow_fp16_reduced_precision_reduction
     matmul.allow_fp16_reduced_precision_reduction = False
     try:
         with sdpa_kernel(SDPBackend.MATH), writer_for(source, dtype=torch.float16) as writer:
+            if compensated:
+                # Only the temporary sampling replica changes. Residual connections and
+                # attention retain FP32 activations between the FP16 matrix products.
+                writer.network.get_input_embeddings().register_forward_hook(
+                    lambda _module, _args, output: output.float()
+                )
+                for name, layer in list(writer.network.named_modules()):
+                    if isinstance(layer, nn.Linear):
+                        writer.network.set_submodule(name, CompensatedLinear(layer))
             yield writer
     finally:
         matmul.allow_fp16_reduced_precision_reduction = previous

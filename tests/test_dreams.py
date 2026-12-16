@@ -4,7 +4,7 @@ from scipy.stats import chisquare
 import torch
 from torch.nn import functional as F
 
-from dreaming_transformer.dreams import cache_distance, live_targets, sample_next, score_pool, write_dreams
+from dreaming_transformer.dreams import CompensatedLinear, cache_distance, live_targets, sample_next, score_pool, write_dreams
 from dreaming_transformer.models import FrozenTeacher, ModelFamily, load_learner
 from dreaming_transformer.objectives import Targets, dream_cross_entropy, dream_target, text_cross_entropy
 from dreaming_transformer.parallel import Parallel
@@ -69,6 +69,19 @@ class DreamTests(unittest.TestCase):
         learner = self.learner(device=device, bf16=device == "cuda")
         tokens = torch.tensor([[5, 2, 3, 7, 2, 1], [0, 4, 2, 7, 9, 1]], device=device)
         self.assertLess(cache_distance(learner, tokens)["max_tv"], 0.01)
+
+    @unittest.skipUnless(torch.cuda.is_available(), "FP16 matrix products with FP32 output require CUDA")
+    @torch.no_grad()
+    def test_compensated_sampler_projection_retains_small_activation_differences(self):
+        layer = torch.nn.Linear(64, 32, device="cuda", dtype=torch.float16)
+        generator = torch.Generator(device="cuda").manual_seed(17)
+        layer.weight.copy_(torch.randn(32, 64, device="cuda", generator=generator) / 8)
+        inputs = torch.randn(3, 5, 64, device="cuda", generator=generator)
+        expected = F.linear(inputs.double(), layer.weight.double(), layer.bias.double()).float()
+        projection = CompensatedLinear(layer)
+        self.assertIs(projection.weight, layer.weight)
+        torch.testing.assert_close(projection(inputs), expected, rtol=1e-5, atol=3e-6)
+        torch.testing.assert_close(projection(inputs[:, 1:2]), expected[:, 1:2], rtol=1e-5, atol=3e-6)
 
     def test_t8_fixed_prefix_samples_softmax(self):
         learner = self.learner()

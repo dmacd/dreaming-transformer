@@ -137,16 +137,17 @@ def _run(args: argparse.Namespace) -> None:
         torch.use_deterministic_algorithms(True, warn_only=True)
     protocol = TINY if args.profile == "tiny" else Protocol()
     batch = (512 if colab else 16) if args.generation_batch is None else args.generation_batch
+    family = ModelFamily.create(args.model, args.revision)
     options = RunOptions(
         args.arm, args.seed, args.lr, batch, args.checkpoint_every,
         colab, args.live_fixed_targets, ema_tau=args.ema_tau, validate_cache=args.profile == "pdf" or args.fp16_dream_generation,
         snapshot_nights=tuple(sorted(set(args.snapshot_nights))),
         fp16_dreams=args.fp16_dream_generation,
+        compensated_fp16=bool(args.dated_stream and args.fp16_dream_generation and family.config.model_type == "olmo2"),
         record_batches=args.record_batches,
         record_finite_spikes=args.record_finite_spikes,
         standard_replay_ppm=args.replay_ppm if args.arm == "standard_replay" else None,
     )
-    family = ModelFamily.create(args.model, args.revision)
     if colab and family.config.model_type != "gpt2":
         raise ValueError("The Colab profile requires GPT-2")
     if args.data is not None:

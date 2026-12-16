@@ -3,6 +3,7 @@
 from collections import Counter, defaultdict
 from contextlib import contextmanager
 from dataclasses import dataclass, field
+from functools import partial
 from itertools import chain
 import json
 import math
@@ -46,6 +47,7 @@ class RunOptions:
     record_batches: bool = False
     record_finite_spikes: bool = False
     standard_replay_ppm: int | None = None
+    compensated_fp16: bool = False
 
     def __post_init__(self) -> None:
         if (self.arm == "standard_replay") != (self.standard_replay_ppm is not None):
@@ -117,6 +119,7 @@ class Trainer:
         self.stream = stream
         self.protocol = stream.protocol
         self.options = options
+        self.fp16_writer = partial(fp16_writer_for, compensated=options.compensated_fp16)
         self.arm = ARMS[options.arm]
         if (self.arm.schedule == "uniform_replay") != (archive is not None):
             raise ValueError("The replay trainer needs the verified reference archive")
@@ -166,7 +169,7 @@ class Trainer:
     def _writer(self, source: CausalModel, record: DayRecord, *, fp16: bool = False):
         nested = ("t_gen", "t_held_ref", "t_targets")
         before = sum(record.timings[name] for name in nested)
-        materialize = fp16_writer_for if fp16 else writer_for
+        materialize = self.fp16_writer if fp16 else writer_for
         with self._timer(record, "t_writer"):
             with materialize(source) as writer:
                 yield writer
@@ -177,15 +180,25 @@ class Trainer:
         cfg = self.protocol
         data = self.stream.data
         if self.options.validate_cache:
-            windows = self.parallel.local(data.evaluation["code"][:cfg.batch_size, :128])
-            check = cache_distance(writer, windows.to(self.parallel.device))
-            if not all(math.isfinite(value) for value in check.values()):
-                raise RuntimeError("Nonfinite total-variation distance in the cache check")
+            sources = self.stream.source_names if self.options.compensated_fp16 else ("code",)
+            checks, counts = {}, {}
+            for name in sources:
+                windows = data.evaluation[name][:cfg.batch_size, :128]
+                local = self.parallel.local(windows).to(self.parallel.device)
+                checks[name] = cache_distance(writer, local)
+                counts[name] = len(windows)
+                if not all(math.isfinite(value) for value in checks[name].values()):
+                    raise RuntimeError(f"Nonfinite total-variation distance in the {name} cache check")
+            worst = max(checks, key=lambda name: checks[name]["max_tv"])
+            maximum = checks[worst]["max_tv"]
             if self.parallel.primary:
                 metadata = {"precision": "fp16", "attention": "math_sdpa"} if self.options.fp16_dreams else {}
-                write_json(self.output / "cache_check.json", {**check, **metadata})
-            if check["max_tv"] >= 0.01:
-                raise RuntimeError(f"Cache maximum TV {check['max_tv']:.6g} exceeds the 0.01 tolerance")
+                if self.options.compensated_fp16:
+                    metadata.update(accumulation="two_fp16_products_fp32_output", by_source=checks)
+                mean = sum(checks[k]["mean_tv"] * n for k, n in counts.items()) / sum(counts.values())
+                write_json(self.output / "cache_check.json", {"max_tv": maximum, "mean_tv": mean, **metadata})
+            if maximum >= 0.01:
+                raise RuntimeError(f"{worst} cache maximum TV {maximum:.6g} exceeds the 0.01 tolerance")
         samples = data.base_samples
         if samples is None or len(samples) < cfg.base_dreams:
             rng = (
@@ -205,7 +218,7 @@ class Trainer:
         data = self.stream.data
         samples = None
         if self.options.fp16_dreams:
-            with fp16_writer_for(self.learner) as writer:
+            with self.fp16_writer(self.learner) as writer:
                 samples = self._base_samples(writer)
             del writer
         with writer_for(self.learner) as writer:
