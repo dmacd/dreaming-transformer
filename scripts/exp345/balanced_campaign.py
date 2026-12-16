@@ -1,10 +1,10 @@
-"""Resume both scales from the audited, four-category inputs without reusing prior fits."""
+"""Resume a single model scale from its audited, four-category inputs."""
 
-from concurrent.futures import ThreadPoolExecutor, as_completed
+import argparse
+from concurrent.futures import ThreadPoolExecutor
 import fcntl
 import os
 import time
-import traceback
 
 from balance import validate_balance
 from balanced_probes import bank, retry
@@ -123,20 +123,15 @@ def campaign(scale):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--scale", choices=("355m", "7b"), default="355m",
+                        help="Dispatch only this scale. The default is 355m.")
+    args = parser.parse_args()
     if STUDY.name != "study" or STUDY.parent.name != "balanced" or "DREAMING_STUDY_ROOT" not in os.environ:
         raise ValueError("Set a separate balanced study root before dispatch")
-    with ThreadPoolExecutor(2) as pool:
-        jobs = {pool.submit(retry, campaign, scale): scale for scale in ("355m", "7b")}
-        failed = []
-        for job in as_completed(jobs):
-            try:
-                job.result()
-            except Exception:
-                failed.append(jobs[job])
-                traceback.print_exc()
-            log(jobs[job], "queue ended")
-        if failed:
-            raise RuntimeError(f"Incomplete scales: {failed}")
+    log("Dispatching only", args.scale)
+    retry(campaign, args.scale)
+    log(args.scale, "queue ended")
 
 
 if __name__ == "__main__":

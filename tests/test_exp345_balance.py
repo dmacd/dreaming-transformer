@@ -10,6 +10,22 @@ from balance import POLICY, SOURCES, allocate, validate_balance
 from dated_questions import scope_issue
 
 
+class StudyDispatch(unittest.TestCase):
+    def test_invocation_only_submits_one_scale(self):
+        import os
+        from unittest.mock import patch
+        import balanced_campaign as runner
+
+        root = Path("/tmp/balanced/study")
+        for args, expected in (([], "355m"), (["--scale", "355m"], "355m"), (["--scale", "7b"], "7b")):
+            with self.subTest(args=args), patch.object(runner, "STUDY", root), \
+                    patch.dict(os.environ, DREAMING_STUDY_ROOT=str(root)), \
+                    patch.object(sys, "argv", ["balanced_campaign.py", *args]), \
+                    patch.object(runner, "campaign") as dispatch:
+                runner.main()
+                dispatch.assert_called_once_with(expected)
+
+
 class BalancedSampling(unittest.TestCase):
     def test_sensitivity_uses_fifteen_unweighted_non_rust_items(self):
         from fact_results import category_means
