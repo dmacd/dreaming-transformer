@@ -1,0 +1,10 @@
+{
+  "arm": "once_nodream",
+  "seed": 0,
+  "reference": "day_whole_morning_evening_once",
+  "nights": 38,
+  "matching_current_batches": 4332,
+  "current_windows": 23104,
+  "replay_batches_reconstructed": 0,
+  "pair_sha256": "526a355f547389492f9bf092f4f49034993453be7fd466a392198ea89dcfe92d"
+}

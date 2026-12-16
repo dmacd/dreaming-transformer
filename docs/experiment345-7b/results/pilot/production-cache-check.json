@@ -1,0 +1,21 @@
+{
+  "max_tv": 0.0007589398301206529,
+  "mean_tv": 5.3628850787973555e-06,
+  "precision": "fp16",
+  "attention": "math_sdpa",
+  "accumulation": "two_fp16_products_fp32_output",
+  "by_source": {
+    "news": {
+      "max_tv": 2.233218401670456e-05,
+      "mean_tv": 5.115215697934708e-06
+    },
+    "science": {
+      "max_tv": 3.0193979910109192e-05,
+      "mean_tv": 4.902905381571215e-06
+    },
+    "code": {
+      "max_tv": 0.0007589398301206529,
+      "mean_tv": 6.070534156886144e-06
+    }
+  }
+}

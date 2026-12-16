@@ -7,5 +7,13 @@
     "item_scores": 499296,
     "verified_frozen_task_files": 66,
     "verified_frozen_requests": 31206
+  },
+  "evening-controls": {
+    "files_in_index": 2,
+    "archive_bytes": 598168
+  },
+  "pilot-cache-validation": {
+    "files_in_index": 1,
+    "archive_bytes": 17914
   }
 }

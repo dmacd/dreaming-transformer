@@ -1,0 +1,14 @@
+[
+  {
+    "archive": "seed-0-once_nodream.tar.gz",
+    "files": 44,
+    "bytes": 299091,
+    "sha256": "d37e69a6fc12397993d75c53e214ba6479be66edddac453619cb99e492b8ed88"
+  },
+  {
+    "archive": "seed-1-once_nodream.tar.gz",
+    "files": 44,
+    "bytes": 299077,
+    "sha256": "4a5e75c36a4830aa4245b3ba87d4d0c09baca53fe83c7a48453ad0514f177806"
+  }
+]

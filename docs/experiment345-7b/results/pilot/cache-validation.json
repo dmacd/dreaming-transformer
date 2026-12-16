@@ -1,0 +1,104 @@
+{
+  "model": "allenai/OLMo-2-1124-7B",
+  "failed_release": "01aaa71",
+  "restarted_release": "98d6b16",
+  "cache_max_tv_threshold": 0.01,
+  "dated_prefixes_per_source": 16,
+  "tokens_per_prefix": 128,
+  "original_pilot_check": {
+    "max_tv": 0.041455820202827454,
+    "mean_tv": 0.0007239715984234443,
+    "precision": "fp16",
+    "attention": "math_sdpa"
+  },
+  "native_fp16_max_tv": {
+    "registered/dated_code": 0.041455820202827454,
+    "registered/dated_news": 0.0033609536476433277,
+    "registered/dated_science": 0.004346374422311783,
+    "registered/historical_code": 0.007338572293519974,
+    "eager/dated_code": 0.027535967528820038,
+    "pad/dated_code": 0.041455820202827454,
+    "precise/dated_code": 0.037593089044094086
+  },
+  "other_fp16_projections_max_tv": {
+    "tile/dated_code": 0.01599210686981678,
+    "residual/dated_code": 0.042583711445331573,
+    "wide_output/dated_code": 0.04477165639400482
+  },
+  "fp32_reference_comparison": {
+    "fp32/code": {
+      "cached_vs_full": 6.1682345403824e-05,
+      "cached_vs_fp32_reference": 6.1682345403824e-05,
+      "full_vs_fp32_reference": 0.0
+    },
+    "stock/code": {
+      "cached_vs_full": 0.041455820202827454,
+      "cached_vs_fp32_reference": 0.14314404129981995,
+      "full_vs_fp32_reference": 0.10489137470722198
+    },
+    "token/code": {
+      "cached_vs_full": 0.01599210686981678,
+      "cached_vs_fp32_reference": 0.06830855458974838,
+      "full_vs_fp32_reference": 0.052740514278411865
+    },
+    "attention/code": {
+      "cached_vs_full": 0.017921650782227516,
+      "cached_vs_fp32_reference": 0.13837888836860657,
+      "full_vs_fp32_reference": 0.12182798981666565
+    },
+    "token_attention/code": {
+      "cached_vs_full": 0.003812644863501191,
+      "cached_vs_fp32_reference": 0.11668577045202255,
+      "full_vs_fp32_reference": 0.11367080360651016
+    },
+    "token_attention/news": {
+      "cached_vs_full": 0.003280837321653962,
+      "cached_vs_fp32_reference": 0.0031429356895387173,
+      "full_vs_fp32_reference": 0.0036276057362556458
+    },
+    "token_attention/science": {
+      "cached_vs_full": 0.002790896687656641,
+      "cached_vs_fp32_reference": 0.008074061945080757,
+      "full_vs_fp32_reference": 0.00731302984058857
+    },
+    "double_half/code": {
+      "cached_vs_full": 0.0007589398301206529,
+      "cached_vs_fp32_reference": 0.0537639856338501,
+      "full_vs_fp32_reference": 0.05302228778600693
+    },
+    "double_half/news": {
+      "cached_vs_full": 2.233218401670456e-05,
+      "cached_vs_fp32_reference": 0.0020382956136018038,
+      "full_vs_fp32_reference": 0.00203768745996058
+    },
+    "double_half/science": {
+      "cached_vs_full": 3.0193979910109192e-05,
+      "cached_vs_fp32_reference": 0.0013507027179002762,
+      "full_vs_fp32_reference": 0.0013257268583402038
+    },
+    "full_math/code": {
+      "cached_vs_full": 1.6144680557772517e-05,
+      "cached_vs_fp32_reference": 0.05242641270160675,
+      "full_vs_fp32_reference": 0.05244198441505432
+    },
+    "full_math/news": {
+      "cached_vs_full": 3.403362370590912e-06,
+      "cached_vs_fp32_reference": 0.0020109163597226143,
+      "full_vs_fp32_reference": 0.002011130331084132
+    },
+    "full_math/science": {
+      "cached_vs_full": 7.278739303728798e-06,
+      "cached_vs_fp32_reference": 0.0010989704169332981,
+      "full_vs_fp32_reference": 0.0010989836882799864
+    }
+  },
+  "selected_sampler": "FP16 weight matrices and a two-part FP16 representation of each activation; both matrix products, hidden states and attention outputs use FP32 accumulation. Used for all OLMo dated sampling. Learner, target scoring and factual scoring retain their original BF16 settings.",
+  "diagnostic_and_cuda_test_gpu_hours": {
+    "dated-cache-diagnostic": 0.37807098781586523,
+    "dated-cache-precision": 0.11233335987768239,
+    "dated-cache-reference": 0.2652938904354556,
+    "compensated-sampler-tests": 0.008704214349725388
+  },
+  "original_pilot_failure_gpu_hours": 0.09702929093605943,
+  "evidence_sha256": "62f7d93d90d5943a7ef47d9e464ad60cdb7bee293e044fad03b011c59d79f027"
+}
