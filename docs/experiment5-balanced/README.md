@@ -22,7 +22,15 @@ The [355M writer review](355m/pilot/scope-review.json) and [7B writer review](7b
 
 The [355M scorer timing](355m/pilot/projected-cost.json) measured 421 questions/s for a 40-item bank and 596 questions/s for 7,200 items. The estimate of 65.4 L40S GPU-hours covers the twelve chronological fits, their measurements and writing the probes. Pooled IID is additional and receives a ceiling from each same-seed dreaming run.
 
-The [355M sweep](355m/standard-replay/selection.json) selected 0.2% of available history per fresh minibatch again. It averaged 2.5332 nats per token at the pilot endpoint, weighting all four categories equally. Both the [ordinary](355m/pilot/restart-verification.json) and [mixed replay](355m/standard-replay/restart.json) runs reproduced the uninterrupted third night. The 7B pilot is still in progress. Its [eight-GPU scorer](7b/pilot/scorer-timing.json) took a median of 1.53 seconds for 40 items and 172.00 seconds for 7,200 items.
+The [355M sweep](355m/standard-replay/selection.json) selected 0.2% of available history per fresh minibatch again. It averaged 2.5332 nats per token at the pilot endpoint, weighting all four categories equally. Both the [ordinary](355m/pilot/restart-verification.json) and [mixed replay](355m/standard-replay/restart.json) runs reproduced the uninterrupted third night.
+
+### OLMo 2 7B
+
+The [7B pilot](7b/pilot/gate.json) passed. Training questions improved by 1.929 nats and unseen questions by 0.070. The difference was 1.931 nats at seed 0 and 1.788 at seed 1. The two-seed mean was 1.859 nats (95% interval 1.424 to 2.367). Four-choice accuracy improved by 6.79 percentage points more on training questions than on unseen questions (2.14 to 11.07).
+
+All four [category estimates](7b/pilot/source-acquisition.json) were positive. With [Rust excluded](7b/pilot/category-all_except_code-effects.csv), the mean advantage over the pre-lesson score was 1.73 nats on the lesson date and 1.85 nats seven days later (1.31 to 2.30). Only seven lessons reached age 7. On those same lessons, the change since the immediate post-lesson score was +0.36 nats (−0.26 to 1.08). The data leave room for both forgetting and further improvement.
+
+The two [pilot fits](7b/pilot/projected-cost-7b.json) cost 16.42 and 15.29 L40S GPU-hours. The [eight-GPU scorer](7b/pilot/scorer-timing.json) took a median of 1.53 seconds for 40 items and 172.00 seconds for 7,200. The [ordinary restart](7b/pilot/restart-verification.json) reproduced night 3. These results concern ordinary training on the December pilot. The two scales have distinct tokenizers and question banks, so their gains do not establish a scaling effect.
 
 ## What arrives on one UTC date
 
@@ -50,7 +58,9 @@ The [355M mix](355m/dated/mix.json) and [7B mix](7b/dated/mix.json) each have ex
 | English Wikipedia | 25.0% | 25.0% |
 | Rust | 25.0% | 25.0% |
 
-The [355M audit](355m/dated/corpus-audit.json) and [7B audit](7b/dated/corpus-audit.json) found zero protected 32-token overlaps across the 180 dates. Within training, 5,258 GPT-2 windows and 4,013 OLMo windows share a 32-token span with an earlier training date. This is natural repetition within the stream. The official question banks receive their own evidence audits after generation.
+The [355M audit](355m/dated/corpus-audit.json) and [7B audit](7b/dated/corpus-audit.json) found zero protected 32-token overlaps across the 180 dates. Within training, 5,258 GPT-2 windows and 4,013 OLMo windows share a 32-token span with an earlier training date. This is natural repetition within the stream.
+
+The [355M official bank](355m/dated/probes.json) passed its [evidence audit](355m/dated/probe-audit.json). Each category contributes 900 trained and 900 unseen questions. The [review](355m/dated/scope-review.json) replaced two repeated question stems before the final merge. The 7B bank will receive the same checks.
 
 ## Which versions are eligible
 

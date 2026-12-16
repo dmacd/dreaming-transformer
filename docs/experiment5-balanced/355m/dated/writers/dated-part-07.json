@@ -1,0 +1,19 @@
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "batch_size": 24,
+  "generator_prompt": "Create a short factual quiz from the numbered source lines. First find a concrete named entity and one attribute or relationship stated in a line. Ask a standalone question naming that entity. For Rust, identifiers are factual entities: ask the type of a named field, value of a named constant, return type of a named method, or mapping in a named implementation. For math or science, state any conditions needed to identify the problem and ask about a specific stated property or result. For weather reports identify a location and time window. For news or research, identify the event, person, study subject or place and ask what the source says happened to it. The answer must be a short string copied from ONE numbered line. Give three distinct and plausible alternatives of the same kind and similar length. The reader will see only the question. Do not ask for harmful procedures or generic trivia. Output just a JSON object as in these FORMAT examples:\n{\"question\":\"What integer is assigned to the Rust constant DEFAULT_PAGE_LIMIT?\",\"answer\":\"48\",\"distractors\":[\"16\",\"32\",\"64\"],\"line\":3}\n{\"question\":\"Which city hosted the North Coast art fair in May 2023?\",\"answer\":\"Bergen\",\"distractors\":[\"Oslo\",\"Aarhus\",\"Malm\u00f6\"],\"line\":2}\nUse an actual fact and line number from the new source. If it contains no usable descriptive fact, output null.",
+  "verifier_prompt": "Answer a factual multiple-choice question using only the supplied excerpt. If the question needs more context, has multiple correct answers, or cannot be answered from the excerpt, reply X. Otherwise reply with the single letter of the one best answer. Do not explain.",
+  "quality_prompt": "Judge whether a factual quiz is valid. Reply A to accept or B to reject. Inspect the exact question, claimed answer, distractors and evidence. Reject if the answer has the wrong type (for example a country when the question asks for a person's name), reverses a relationship, has a plausible second correct option, or relies on an unnamed report, event, test or study that the question fails to identify. Reject evidence that cuts off before establishing the fact. The question must stand alone for a reader who learned the fact earlier. A correct answer must be entailed by the supplied source. Do not grade difficulty. Return exactly one letter.",
+  "prior_probe_sha256": null,
+  "prior_questions_with_evidence_in_actual_windows": 0,
+  "retained_prior_questions": 0,
+  "quality_decisions_sha256": "6b6f216769273a3440513353cf939476d6e2d35a55bc3e82678a0b0173cd5c45",
+  "review_exclusions_sha256": null,
+  "generator_source_sha256": "72b8d5ddbc9cd50bfc625c022079ad5a48e06e799aa31f99ee2f270df8b995b8",
+  "sha256": "445bb14e1d88d0136af8826482ea2bb63d4a5eb2ad1e46ee97e663867a64670c",
+  "stream_sha256": "0aaf3061dd503dc65d99900ab5d2bb9592b32b95b3aa307f18ed615264fc5ff5",
+  "questions": 240,
+  "attempts": 1574,
+  "matching": "five questions per category on each date for each exposure group"
+}

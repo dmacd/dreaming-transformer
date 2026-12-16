@@ -1,0 +1,12 @@
+{
+  "probe_sha256": "48660caf907838df356472c378d1e0f5e2106076f48ed2c5d0db2c57942ebbc6",
+  "scope": "No exact duplicate stems, local line numbers or unqualified references to the source. Model entailment and answer checks on every question.",
+  "exclusions": {
+    "dated-part-23": {
+      "0482c74f6a397ea8f0dd0409": "The same closed-book question occurs on an earlier stream date."
+    },
+    "dated-part-29": {
+      "8289d422f0f03e00aae9ee65": "The same closed-book question occurs on an earlier stream date."
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "model": "OLMo 2 7B",
+  "gate_passed": true,
+  "pilot_fit_gpu_hours": [
+    16.41676899098274,
+    15.292117201013284
+  ],
+  "measurement": [
+    {
+      "questions": 40,
+      "seconds": [
+        1.531872774939984,
+        1.5301015269942582,
+        1.5262292139232159
+      ]
+    },
+    {
+      "questions": 7200,
+      "seconds": [
+        172.1921357489191,
+        171.92263739323243,
+        171.99787059472874
+      ]
+    }
+  ],
+  "measured_questions_per_wall_second": {
+    "40": 26.142056127854648,
+    "7200": 41.860983366271164
+  },
+  "old_38day_times_extrapolated_gpu_hours_per_seed": {
+    "finetune_free": [
+      575.7163044407791,
+      576.0176893499471
+    ],
+    "finetune_nodream": [
+      187.3021190957681,
+      187.3329090419262
+    ],
+    "day_whole_morning_evening_once": [
+      596.8689476322945,
+      596.4872339206208
+    ],
+    "day_whole_ema_rolling": [
+      730.0454951851273,
+      729.7762362680103
+    ]
+  },
+  "routine_estimate_scope": "Original 38-day allocations scaled by 180/38. Rolling uses the historical moving-teacher schedule as a proxy.",
+  "active_online_fits": 12,
+  "nightly_question_scores": 7819200,
+  "factual_gpu_hours_for_one_8_rank_fit": {
+    "nightly": 34.705594424344596,
+    "pre": 0.6120406107977032,
+    "base": 0.3822174902105083
+  },
+  "allocation_controls": "Recalculate the replay fraction and pooled ceilings from completed 7B dreaming and mixed-replay allocations.",
+  "official_probe_generator_gpu_hours_estimate": 4.265499238255766
+}

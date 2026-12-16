@@ -1,0 +1,11 @@
+{
+  "seed": 1,
+  "night": 3,
+  "ppm": null,
+  "optimizer_updates": 114,
+  "sha256": {
+    "batches/night-0003.json": "cdfb3526619f30f33e0ae8e2d14ab7cd3ee659ae5d98dd7b66fea88e878aa250",
+    "facts/pre-0003.jsonl.gz": "2faf4a9290dc5aa8586edec6544e4e815e1e1731ec61e8c971509f8c2ebe2242",
+    "facts/night-0003.jsonl.gz": "88efcc9bdc29ae9a4a36186c1b35f10680fa3090231219fe6c4f5b562247bf94"
+  }
+}
