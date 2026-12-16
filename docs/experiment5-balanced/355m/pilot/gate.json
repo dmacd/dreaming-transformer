@@ -1,0 +1,72 @@
+{
+  "passed": true,
+  "days": 14,
+  "seeds": [
+    0,
+    1
+  ],
+  "scores": {
+    "logp": {
+      "train": {
+        "seed_means": [
+          3.0068485642203755,
+          3.021275858622964
+        ],
+        "mean": 3.01406221142167,
+        "low": 2.2388993257270875,
+        "high": 3.8111282275412313
+      },
+      "holdout": {
+        "seed_means": [
+          0.3651995034057083,
+          0.36967583522006914
+        ],
+        "mean": 0.36743766931288874,
+        "low": -0.10880312884268889,
+        "high": 1.0546303920579156
+      },
+      "difference": {
+        "seed_means": [
+          2.641649060814667,
+          2.651600023402895
+        ],
+        "mean": 2.646624542108781,
+        "low": 1.708897727619006,
+        "high": 3.657835571828742
+      }
+    },
+    "accuracy": {
+      "train": {
+        "seed_means": [
+          0.04642857142857144,
+          0.0642857142857143
+        ],
+        "mean": 0.05535714285714287,
+        "low": 0.025,
+        "high": 0.08571428571428572
+      },
+      "holdout": {
+        "seed_means": [
+          9.912705577010326e-19,
+          0.017857142857142856
+        ],
+        "mean": 0.00892857142857143,
+        "low": -0.016071428571428573,
+        "high": 0.03392857142857143
+      },
+      "difference": {
+        "seed_means": [
+          0.04642857142857143,
+          0.04642857142857143
+        ],
+        "mean": 0.04642857142857143,
+        "low": -5.451988067355679e-18,
+        "high": 0.08750000000000001
+      }
+    }
+  },
+  "bootstrap_replicates": 20000,
+  "unit": "UTC lesson date; same resampled days for both exposure groups, seeds averaged within each day",
+  "primary": "change in gold log probability across four full answer continuations",
+  "rule": "Both trained acquisition and trained minus held-out acquisition have lower 95% bounds above zero."
+}

@@ -1,0 +1,205 @@
+{
+  "date_range": [
+    "2023-12-01",
+    "2023-12-14"
+  ],
+  "fraction_ppm": 2000,
+  "metric": "mean endpoint held-out nats/token, equal sources then seeds",
+  "tie_break": "smaller fraction",
+  "trials": [
+    {
+      "ppm": 125,
+      "seed": 0,
+      "sources": {
+        "news": {
+          "ce": 2.788799388068063,
+          "windows": 112
+        },
+        "science": {
+          "ce": 2.882338319505964,
+          "windows": 112
+        },
+        "reference": {
+          "ce": 3.026928220476423,
+          "windows": 112
+        },
+        "code": {
+          "ce": 1.463591388293675,
+          "windows": 112
+        }
+      },
+      "score": 2.5404143290860315,
+      "records_sha256": "5175d27a01996a94e42b8db2dde467e61d4afe016bfdcf845ae449b110703d60"
+    },
+    {
+      "ppm": 125,
+      "seed": 1,
+      "sources": {
+        "news": {
+          "ce": 2.7886404309953963,
+          "windows": 112
+        },
+        "science": {
+          "ce": 2.88702586718968,
+          "windows": 112
+        },
+        "reference": {
+          "ce": 3.026688609804426,
+          "windows": 112
+        },
+        "code": {
+          "ce": 1.4634527819497245,
+          "windows": 112
+        }
+      },
+      "score": 2.5414519224848067,
+      "records_sha256": "1984ccf4c113e9e9d0b0ce9ba57e45df254182253b1e861d7204da7fc8de6e59"
+    },
+    {
+      "ppm": 500,
+      "seed": 0,
+      "sources": {
+        "news": {
+          "ce": 2.7873679229191373,
+          "windows": 112
+        },
+        "science": {
+          "ce": 2.8843166487557546,
+          "windows": 112
+        },
+        "reference": {
+          "ce": 3.030816214425223,
+          "windows": 112
+        },
+        "code": {
+          "ce": 1.4623592240469796,
+          "windows": 112
+        }
+      },
+      "score": 2.5412150025367737,
+      "records_sha256": "020f4304b682a476b8f1f317826088a5c16cd10b274adfc1437b19c0f2993401"
+    },
+    {
+      "ppm": 500,
+      "seed": 1,
+      "sources": {
+        "news": {
+          "ce": 2.7866382598876953,
+          "windows": 112
+        },
+        "science": {
+          "ce": 2.8916282994406566,
+          "windows": 112
+        },
+        "reference": {
+          "ce": 3.0276153768811906,
+          "windows": 112
+        },
+        "code": {
+          "ce": 1.447044883455549,
+          "windows": 112
+        }
+      },
+      "score": 2.538231704916273,
+      "records_sha256": "e0cd46e86db2008835807bb0ab29c2f946952dbc10b259bc1874202fff9b496e"
+    },
+    {
+      "ppm": 2000,
+      "seed": 0,
+      "sources": {
+        "news": {
+          "ce": 2.784911973135812,
+          "windows": 112
+        },
+        "science": {
+          "ce": 2.884580816541399,
+          "windows": 112
+        },
+        "reference": {
+          "ce": 3.0267602375575473,
+          "windows": 112
+        },
+        "code": {
+          "ce": 1.439996600151062,
+          "windows": 112
+        }
+      },
+      "score": 2.5340624068464552,
+      "records_sha256": "c145ed85c5142caeb86a42445f74811c7431df75cae0de86e9f4411b355fbe39"
+    },
+    {
+      "ppm": 2000,
+      "seed": 1,
+      "sources": {
+        "news": {
+          "ce": 2.781796727861677,
+          "windows": 112
+        },
+        "science": {
+          "ce": 2.88462233543396,
+          "windows": 112
+        },
+        "reference": {
+          "ce": 3.0261356149400984,
+          "windows": 112
+        },
+        "code": {
+          "ce": 1.4364045858383179,
+          "windows": 112
+        }
+      },
+      "score": 2.5322398160185133,
+      "records_sha256": "c3de79efa5cc5df9b2451e422bcaa6324b62dc1a1013292e13b27256c317f7f3"
+    },
+    {
+      "ppm": 8000,
+      "seed": 0,
+      "sources": {
+        "news": {
+          "ce": 2.808239425931658,
+          "windows": 112
+        },
+        "science": {
+          "ce": 2.915813820702689,
+          "windows": 112
+        },
+        "reference": {
+          "ce": 3.0652877943856374,
+          "windows": 112
+        },
+        "code": {
+          "ce": 1.4836183275495256,
+          "windows": 112
+        }
+      },
+      "score": 2.5682398421423773,
+      "records_sha256": "108b16f3446a15d52a21ebddf3c5713a2b7deb37eef0f9d9783f926a12fd19d2"
+    },
+    {
+      "ppm": 8000,
+      "seed": 1,
+      "sources": {
+        "news": {
+          "ce": 2.8004452841622487,
+          "windows": 112
+        },
+        "science": {
+          "ce": 2.919959919793265,
+          "windows": 112
+        },
+        "reference": {
+          "ce": 3.065579448427473,
+          "windows": 112
+        },
+        "code": {
+          "ce": 1.4937621014458793,
+          "windows": 112
+        }
+      },
+      "score": 2.5699366884572163,
+      "records_sha256": "38237ccdf83286866d7ed82c325be6b27638102ce527a6800699595da707d402"
+    }
+  ],
+  "stream_sha256": "9247323c03bcc1015fd96875715ceaf111ef42b7e3fe5eb27481dfdd5e9da92b",
+  "locked_at_utc": "2026-12-16T04:15:25.247566+00:00"
+}

@@ -1,0 +1,22 @@
+{
+  "reference": "runs/pilot/seed-1/finetune_nodream",
+  "release": "release",
+  "seed": 1,
+  "restart_after_night": 2,
+  "verified_through_night": 3,
+  "identical_optimizer_steps": 342,
+  "identical_heldout_bank_evaluations": 44,
+  "identical_factual_item_scores": 920,
+  "matching_files": {
+    "facts/base-0000.jsonl.gz": "d17d3f1f91491e69f6b068f0d1aff56fc900e9c3bf9279fa552def1466c13391",
+    "batches/night-0001.json": "6f82d5f9c1e3e33c35616a5b74ff689e91fc8bc1b3e16968db9ac16bc9897afe",
+    "facts/pre-0001.jsonl.gz": "946ba6236b8f5ece1bfbdc73baf9c8f092bb8479ecf0b9b3c632f4b75a48629f",
+    "facts/night-0001.jsonl.gz": "b356bd3c58befbe4f9ea5359783a29f16d0ea0034002e693309f4179fbd2631c",
+    "batches/night-0002.json": "be6d3bde6aafad030a2db0667a246a7140ec204cb4be7cca9bb844cff8238876",
+    "facts/pre-0002.jsonl.gz": "31da28a874752616f2109422b047e1791a7323965921ae52f142d05ecead4bbf",
+    "facts/night-0002.jsonl.gz": "86ad61fa9a04f553165029ccfa3c4c6ada3a96cf57998d5bd9c238c606b35973",
+    "batches/night-0003.json": "94afe4ff0923f7c98e2a713716bd4d5882e311ed821fb35efb61f82fe3641cdb",
+    "facts/pre-0003.jsonl.gz": "1b2f86e514ccac7eb848cbcbffedf97a99fa1d30637471ec0a6b95351146f3fb",
+    "facts/night-0003.jsonl.gz": "9985166c936c8223605d397d6ae49b7b2948a733c95328bb0f3c8a4c9d97c2ad"
+  }
+}

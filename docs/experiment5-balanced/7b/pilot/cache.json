@@ -1,0 +1,26 @@
+{
+  "model": "allenai/OLMo-2-1124-7B",
+  "revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+  "windows_sha256": "d00ab0e51705511c521b01aac07098d30150deb55b5624a1544001c482bf0413",
+  "prefixes_per_category": 16,
+  "local_batch": 2,
+  "by_source": {
+    "news": {
+      "max_tv": 2.233218401670456e-05,
+      "mean_tv": 5.534083063069444e-06
+    },
+    "science": {
+      "max_tv": 2.657206277945079e-05,
+      "mean_tv": 4.838335287506477e-06
+    },
+    "reference": {
+      "max_tv": 7.192264456534758e-05,
+      "mean_tv": 5.42936065287974e-06
+    },
+    "code": {
+      "max_tv": 0.0007589398301206529,
+      "mean_tv": 6.226565500792976e-06
+    }
+  },
+  "passed": true
+}

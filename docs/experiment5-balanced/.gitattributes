@@ -1,0 +1,3 @@
+# The evidence manifest hashes the exact bytes emitted on the cluster.
+*.csv -text whitespace=cr-at-eol
+*.json -text

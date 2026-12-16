@@ -12,6 +12,7 @@ from safetensors import safe_open
 from transformers import AutoTokenizer
 
 from windows import grams
+from balance import QUESTIONS, validate_balance
 
 
 def rows(path):
@@ -22,6 +23,7 @@ def rows(path):
 def audit(folder):
     """Independently verify every chosen document, token span, protected bank and factual answer."""
     manifest = json.loads((folder / "stream.json").read_text())
+    validate_balance(manifest)
     for name, digest in manifest["files"].items():
         if sha256((folder / name).read_bytes()).hexdigest() != digest:
             raise ValueError(f"Input digest changed: {name}")
@@ -41,7 +43,21 @@ def audit(folder):
             or key in tokens
         ):
             raise ValueError(f"Incorrect source text or date: {key}")
-        if doc["source"] == "news":
+        if e.get("provider") == "NWS":
+            valid = (doc["source"] == "news" and doc["license"] == "US-PD"
+                     and e["published"][:10] == doc["date"] and e["published"].endswith("Z")
+                     and e["member"].startswith(e["office"] + "_" + doc["date"].replace("-", ""))
+                     and len(e["archive_sha256"]) == len(e["bulletin_sha256"]) == 64)
+        elif e.get("provider") == "English Wikipedia":
+            valid = (doc["source"] == "reference" and doc["license"] == "CC-BY-SA-4.0"
+                     and e["modified"][:10] == doc["date"] and e["modified"].endswith("Z")
+                     and e["url"].endswith("oldid=" + e["version"])
+                     and len(e["archive_sha256"]) == len(e["wikitext_sha256"]) == 64)
+        elif e.get("provider") == "Stack Exchange":
+            valid = (doc["source"] == "science" and doc["license"] == "CC-BY-SA-4.0"
+                     and e["published"][:10] == doc["date"] and bool(e["initial_body"])
+                     and len(e["archive_sha256"]) == 64)
+        elif doc["source"] == "news":
             valid = (
                 e["release"] == "MOT-v1.11"
                 and e["published"][:10] == doc["date"]
@@ -71,7 +87,8 @@ def audit(folder):
     probes = defaultdict(list)
     if (folder / "probes.json").exists():
         receipt = json.loads((folder / "probes.json").read_text())
-        if sha256((folder / "probes.jsonl.gz").read_bytes()).hexdigest() != receipt["sha256"]:
+        if (sha256((folder / "probes.jsonl.gz").read_bytes()).hexdigest() != receipt["sha256"]
+            or sha256((folder / "stream.json").read_bytes()).hexdigest() != receipt["stream_sha256"]):
             raise ValueError("Factual bank checksum mismatch")
         for q in rows(folder / "probes.jsonl.gz"):
             probes[q["window"]].append(q)
@@ -157,12 +174,25 @@ def audit(folder):
                         f"gold_position_{q['gold']}": 1,
                     }
                 )
-            count[w["role"]] += 1
-            volume[w["date"], w["source"], w["role"]] += 1
+            bank, when, source = w["key"].split("/")
+            if (source != w["source"] or when != (w["date"][:7] if bank == "month" else w["date"])
+                    or ("holdout" if bank == "probe" else bank) != w["role"]):
+                raise ValueError("Token index disagrees with the bank assignment")
+            count[bank] += 1
+            volume[when, source, bank] += 1
     if probes:
         raise ValueError("A question references an unselected training or control window")
+    for key, n in {**manifest["monthly"], **manifest["probe_reserve"]}.items():
+        bank, when, source = key.split("/")
+        if volume[when, source, bank] != n:
+            raise ValueError(f"Incorrect protected bank volume at {key}")
     for date in used_dates:
         for split, n in (("train", 608), ("holdout", 32)):
+            for s in manifest["sources"]:
+                if volume[date, s, split] != manifest["volume"][date][s][split]:
+                    raise ValueError(f"Actual {s} count differs from the manifest on {date}")
+                if questions and questions[date, s, split] != QUESTIONS:
+                    raise ValueError(f"Incorrect {s} probe quota on {date}/{split}")
             if sum(volume[date, s, split] for s in manifest["sources"]) != n:
                 raise ValueError(f"Incorrect daily volume at {date}")
             if questions and sum(questions[date, s, split] for s in manifest["sources"]) != 20:

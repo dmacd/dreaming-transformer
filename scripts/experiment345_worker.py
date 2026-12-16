@@ -10,7 +10,7 @@ import subprocess
 import time
 
 
-STUDY = Path("/data/dreaming-gpt2-exp345")
+STUDY = Path(os.environ.get("DREAMING_STUDY_ROOT", "/data/dreaming-gpt2-exp345"))
 PHASE0 = Path.home() / "dreaming-transformer-phase0"
 REVISION = "6dcaa7a952f72f9298047fd5137cd6e4f05f41da"
 CORE = (
@@ -150,6 +150,12 @@ def run(arm, seed, gpu, stream, *, ppm=None, restart_check=False, until=None, co
             already_spent = sum(json.loads(line)["seconds"] for line in attempts.read_text().splitlines()) if attempts.exists() else 0
             cmd[cmd.index(image):] = [image, "nice", "-n", "10", "python", "-u", "/work/scripts/exp345/pooled_iid.py",
                                       "--seed", str(seed), "--prior-seconds", str(already_spent)]
+            if "DREAMING_STUDY_ROOT" in os.environ:
+                budget = STUDY / "results/matched-budget.json"
+                if not budget.is_file():
+                    raise ValueError("Missing new-stream compute allocation")
+                cmd[cmd.index(image):cmd.index(image)] = ["-v", f"{budget}:/budget.json:ro"]
+                cmd.extend(["--budget", "/budget.json", "--whole-allocation"])
             if extend_iid:
                 if json.loads((folder / "selection.json").read_text())["reason"] != "learning_budget":
                     return

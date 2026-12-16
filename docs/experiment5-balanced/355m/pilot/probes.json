@@ -1,0 +1,29 @@
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "generator_source_sha256": "34f124245b28f4e5aee09e7f5c47e1bc9cbd5c5a39a2b79977102fa0a9fa507d",
+  "generator_prompt": "Create a short factual quiz from the numbered source lines. First find a concrete named entity and one attribute or relationship stated in a line. Ask a standalone question naming that entity. For Rust, identifiers are factual entities: ask the type of a named field, value of a named constant, return type of a named method, or mapping in a named implementation. For math or science, state any conditions needed to identify the problem and ask about a specific stated property or result. For weather reports identify a location and time window. For news or research, identify the event, person, study subject or place and ask what the source says happened to it. The answer must be a short string copied from ONE numbered line. Give three distinct and plausible alternatives of the same kind and similar length. The reader will see only the question. Do not ask for harmful procedures or generic trivia. Output just a JSON object as in these FORMAT examples:\n{\"question\":\"What integer is assigned to the Rust constant DEFAULT_PAGE_LIMIT?\",\"answer\":\"48\",\"distractors\":[\"16\",\"32\",\"64\"],\"line\":3}\n{\"question\":\"Which city hosted the North Coast art fair in May 2023?\",\"answer\":\"Bergen\",\"distractors\":[\"Oslo\",\"Aarhus\",\"Malm\u00f6\"],\"line\":2}\nUse an actual fact and line number from the new source. If it contains no usable descriptive fact, output null.",
+  "quality_prompt": "Judge whether a factual quiz is valid. Reply A to accept or B to reject. Inspect the exact question, claimed answer, distractors and evidence. Reject if the answer has the wrong type (for example a country when the question asks for a person's name), reverses a relationship, has a plausible second correct option, or relies on an unnamed report, event, test or study that the question fails to identify. Reject evidence that cuts off before establishing the fact. The question must stand alone for a reader who learned the fact earlier. A correct answer must be entailed by the supplied source. Do not grade difficulty. Return exactly one letter.",
+  "verifier_prompt": "Answer a factual multiple-choice question using only the supplied excerpt. If the question needs more context, has multiple correct answers, or cannot be answered from the excerpt, reply X. Otherwise reply with the single letter of the one best answer. Do not explain.",
+  "questions": 560,
+  "attempts": 4490,
+  "sha256": "e93ebbb9318424824254f2bc99adcb1b7ee41ee24a04db588cd0b2385b50de30",
+  "stream_sha256": "9247323c03bcc1015fd96875715ceaf111ef42b7e3fe5eb27481dfdd5e9da92b",
+  "matching": "five questions per category on each date for each exposure group",
+  "shard_receipts": {
+    "pilot-part-01": "e7c439581d748d012c478f70a4b838c3ebbcdfd95e8ea0f53a37bdb98e1156c4",
+    "pilot-part-02": "829b2fcc526cf7b93ea2e79449ed4fa86277b7d4dc239e3ed3d16773cb4a3d1d",
+    "pilot-part-03": "2888fa6976179ff3b5136f6a7a665a5bae56566e17fe08cd8ea047f825735b42",
+    "pilot-part-04": "68711d4d388432fbf9436771aed4101f2cdff0b8e83fa5c044ae577ec8e972a7",
+    "pilot-part-05": "a6949b2bb793c018736e5950bb68378dbf94bc9a6cf58b91fe82578071772bb1",
+    "pilot-part-06": "86ba63dc6dd65b405a18c9b3df83a43886bd47e82dc9601bb56a953db6499397",
+    "pilot-part-07": "af2ba9b0ce05c0b2dead9e3f34302bfecd1003fc9a70f92752b3ad073f5326e4",
+    "pilot-part-08": "a06414f90c9e6970313f38836d282003ffafae10542a630589a76867615b12bd",
+    "pilot-part-09": "f29dc4ec7b72f31a503cd72c0703f2ed14d3467ae65324e1264c0e348bb45a02",
+    "pilot-part-10": "43f29e3b77fdf26ad0c04e8afe6301a55274694e945c5eac3fb97d896123d1db",
+    "pilot-part-11": "a240f940ed2c2b2140c79020d6158b28b213cbcb419261df83cf0fb0f27cc52c",
+    "pilot-part-12": "c701c0b649ba09fc21057a5da9c5246d25ff0fe86c09a2fb322c21d58a7c70ff",
+    "pilot-part-13": "d58446d00ef12459a421abb926e00a8e204c09e110387be549435488eafb50bc",
+    "pilot-part-14": "7dbe9c6241431554486ff09c671948ed29849093c449d635f67fa6ec9ab20130"
+  }
+}

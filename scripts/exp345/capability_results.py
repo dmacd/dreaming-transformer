@@ -98,6 +98,9 @@ def summarize(root, output, group):
     files = sorted((result_root / group).glob("seed-*/*/night-*/complete.json"))
     if group == "matched-dated":
         expected = {(s, "compute_replay", n) for s in (0, 1) for n in range(30, 181, 30)}
+        budget = root / "results/matched-budget.json"
+        if budget.exists() and json.loads(budget.read_text())["replay"]["ppm"] is None:
+            expected = set()
         for s in (0, 1):
             fit = root / "runs" / group / f"seed-{s}/pooled_iid"
             selected = json.loads((fit / "selection.json").read_text())["selected_index"]
@@ -108,8 +111,10 @@ def summarize(root, output, group):
             raise ValueError(f"Missing or unexpected matched-control checkpoints: {expected ^ actual}")
     else:
         counts = {"core": 16, "dated": 60, "standard-dated": 12}
-        if group == "dated" and json.loads((root / "inputs/dated/stream.json").read_text()).get("model") == "allenai/OLMo-2-1124-7B":
-            counts["dated"] = 48
+        if group == "dated":
+            manifest = json.loads((root / "inputs/dated/stream.json").read_text())
+            if manifest.get("source_balance") or manifest.get("model") == "allenai/OLMo-2-1124-7B":
+                counts["dated"] = 48
         if len(files) != counts[group]:
             raise ValueError(f"Missing checkpoints for {group}: {len(files)}")
     for f in files:

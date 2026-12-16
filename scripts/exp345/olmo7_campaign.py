@@ -64,11 +64,11 @@ def reserve(count, min_free_mib=25_000):
                     pid.unlink()
 
 
-def run_container(name, folder, command, mounts, *, cards=(), evaluation=False, cpus=4, memory="32g"):
+def run_container(name, folder, command, mounts, *, cards=(), evaluation=False, cpus=4, memory="32g", cache=None):
     folder.mkdir(parents=True, exist_ok=True)
     cpu_cache = ROOT / "scratch/datasets"
     cpu_cache.mkdir(exist_ok=True, parents=True)
-    binds = [(RELEASE, "/work", True), (PHASE1 / "cache", "/cache", True), *mounts]
+    binds = [(RELEASE, "/work", True), (cache or PHASE1 / "cache", "/cache", True), *mounts]
     if evaluation:
         binds.extend(
             [

@@ -116,7 +116,8 @@ def price_pilot():
         "allocation_controls": "Recalculate the replay fraction and pooled ceilings from completed 7B dreaming and mixed-replay allocations.",
         "official_probe_generator_gpu_hours_estimate": sum(
             json.loads(line)["gpu_hours"]
-            for line in (INPUTS / "pilot/attempts.jsonl").read_text().splitlines()
+            for path in INPUTS.glob("pilot-part-*/attempts.jsonl")
+            for line in path.read_text().splitlines()
         )
         * 180
         / 14,

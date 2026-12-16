@@ -12,7 +12,8 @@ from safetensors import safe_open
 from safetensors.numpy import save_file
 from transformers import AutoTokenizer
 
-from corpus import RAW, SOURCES, dates, docs, path_for, write_rows
+from corpus import RAW, dates, docs, path_for, write_rows
+from balance import POLICY, PROBE_RESERVE, SOURCES, TARGET, allocate, validate_balance
 
 
 WIDTH = 257
@@ -41,7 +42,7 @@ def candidates(root, date, source, tok, *, complete=False):
     target = root / ("complete-candidates" if complete else "candidates") / source / (date + ".jsonl.gz")
     if target.exists():
         return
-    documents = sorted(docs(source, date), key=lambda r: digest(r["id"]))
+    documents = sorted(docs(source, date), key=lambda r: ("provider" in r["evidence"], digest(r["id"])))
     groups = defaultdict(list)
     for doc in documents:
         if doc["date"] != date or sha256(doc["text"].encode()).hexdigest() != doc["sha256"]:
@@ -52,7 +53,7 @@ def candidates(root, date, source, tok, *, complete=False):
     rows = []
     for split, group in groups.items():
         tail, spans = [], []
-        max_rows = {"train": 2400, "holdout": 220, "month": 64}[split]
+        max_rows = {"train": 520, "holdout": 106, "month": 48}[split]
         n_rows = 0
         for doc in group:
             ids = tok.encode(doc["text"], add_special_tokens=False, verbose=False)
@@ -65,6 +66,7 @@ def candidates(root, date, source, tok, *, complete=False):
                         "family": doc["family"],
                         "sha256": doc["sha256"],
                         "license": doc["license"],
+                        "provider": doc["evidence"].get("provider", {"code": "crates.io", "science": "Europe PMC", "news": "VOA"}.get(source)),
                         "date": date,
                         "source": source,
                         "window_start": len(tail),
@@ -102,6 +104,9 @@ def read_candidates(root, date, source, *, complete=False):
     pool = "complete-candidates" if complete else "candidates"
     with gzip.open(root / pool / source / (date + ".jsonl.gz"), "rt") as f:
         rows = sorted(map(json.loads, f), key=lambda w: w["id"])
+    # Give scarce original news and abstracts priority within their own categories.
+    if source in ("news", "science"):
+        rows.sort(key=lambda w: w["spans"][0]["provider"] not in ("VOA", "Europe PMC"))
     return {split: [w for w in rows if w["role"] == split] for split in ("train", "holdout", "month")}
 
 
@@ -122,6 +127,7 @@ def freeze(period, root, tok, model=MODEL, revision=REVISION):
     destination = root / period
     destination.mkdir(exist_ok=True)
     if (destination / "stream.json").exists():
+        validate_balance(json.loads((destination / "stream.json").read_text()))
         return
     groups = defaultdict(list)
     seen, protected, families = set(), set(), {}
@@ -172,38 +178,47 @@ def freeze(period, root, tok, model=MODEL, revision=REVISION):
                         break
                 if len(group) == 32:
                     break
-            if not group:
+            if len(group) != TARGET["month"]:
                 raise ValueError(f"Missing monthly bank for {month}/{source}")
 
-    def fill_day(date, split, desired, count=0, *, complete=False):
-        if complete:
-            for source in SOURCES:
-                candidates(root, date, source, tok, complete=True)
-        choices = {s: iter(read_candidates(root, date, s, complete=complete)[split]) for s in SOURCES}
-        while choices and count < desired:
-            for source in tuple(choices):
-                for window in choices[source]:
-                    if admit(window, split):
-                        groups[split, date, source].append(window)
-                        count += 1
-                        break
-                else:
-                    del choices[source]
-                if count == desired:
-                    break
-        return count
-
     shortfalls = []
-    for split, desired in (("holdout", 32), ("train", 608)):
+    for split in ("holdout", "train"):
         for date in calendar:
-            count = fill_day(date, split, desired)
-            if count < desired:
-                print(
-                    f"Scanning complete same-date sources for {date} {split}: {count}/{desired}", flush=True
-                )
-                count = fill_day(date, split, desired, count, complete=True)
-            if count < desired:
-                shortfalls.append({"date": date, "split": split, "available": count, "required": desired})
+            for source in SOURCES:
+                group = groups[split, date, source]
+                reserve = groups["probe", date, source] if split == "holdout" else []
+                target = TARGET[split]
+                for complete in (False, True):
+                    if complete:
+                        if len(group) == target:
+                            break
+                        candidates(root, date, source, tok, complete=True)
+                    for window in read_candidates(root, date, source, complete=complete)[split]:
+                        if len(group) >= target and (split == "train" or len(reserve) >= PROBE_RESERVE):
+                            break
+                        if admit(window, split):
+                            (group if len(group) < target else reserve).append(window)
+                if split == "holdout" and len(group) < target:
+                    shortfalls.append({"date": date, "source": source, "split": split, "available": len(group)})
+            if split == "train" and any(len(groups[split, date, s]) < TARGET[split] for s in SOURCES):
+                for source in SOURCES:
+                    group = groups[split, date, source]
+                    limit = POLICY["train_limits"][source][1]
+                    if len(group) < TARGET[split] or limit == TARGET[split]:
+                        continue
+                    for window in read_candidates(root, date, source)[split]:
+                        if len(group) == limit:
+                            break
+                        if window["id"] not in seen and admit(window, split):
+                            group.append(window)
+                available = {s: len(groups[split, date, s]) for s in SOURCES}
+                try:
+                    allocation = allocate(available)
+                except ValueError:
+                    shortfalls.append({"date": date, "split": split, "available": available})
+                else:
+                    for source, keep in allocation.items():
+                        del groups[split, date, source][keep:]
     if shortfalls:
         (destination / "source-shortfalls.json").write_text(json.dumps(shortfalls, indent=2) + "\n")
         raise ValueError(f"Expand versioned source collection for {len(shortfalls)} date/split shortfalls")
@@ -237,6 +252,11 @@ def freeze(period, root, tok, model=MODEL, revision=REVISION):
         d: {s: {split: len(groups[split, d, s]) for split in ("train", "holdout")} for s in SOURCES}
         for d in calendar
     }
+    providers = Counter()
+    for w in index:
+        if w["role"] == "train":
+            for span in w["spans"]:
+                providers[span["provider"]] += span["n"]
     manifest = {
         "period": period,
         "dates": calendar,
@@ -254,8 +274,12 @@ def freeze(period, root, tok, model=MODEL, revision=REVISION):
         "raw_daily_sha256": {
             s: {d: sha256(path_for(s, d).read_bytes()).hexdigest() for d in calendar} for s in SOURCES
         },
-        "selection": "SHA-256 family split 70:20:10; round-robin same-day backfill; exact window deduplication; exhaustive protected 32-token matches",
+        "source_balance": POLICY,
+        "probe_reserve": {k: len(v) for k, v in tensors.items() if k.startswith("probe/")},
+        "selection": "SHA-256 family split 70:20:10, bounded same-day quotas, protected 32-token matches, extra probe-only text isolated as holdout",
+        "train_tokens_by_provider": dict(providers),
     }
+    validate_balance(manifest)
     tmp = destination / "stream.tmp"
     tmp.write_text(json.dumps(manifest, indent=2) + "\n")
     tmp.replace(destination / "stream.json")

@@ -25,7 +25,7 @@ def score():
     if sha256(manifest_rows.read_bytes()).hexdigest() != stream["files"][manifest_rows.name]:
         raise ValueError("Changed daily holdout window manifest")
     with gzip.open(manifest_rows, "rt") as lines:
-        meta = sorted((w for w in map(json.loads, lines) if w["role"] == "holdout"),
+        meta = sorted((w for w in map(json.loads, lines) if w["key"].startswith("holdout/")),
                       key=lambda w: (w["date"], w["source"], w["row"]))
     if len(meta) != 5760 or len({w["id"] for w in meta}) != len(meta):
         raise ValueError("Expected 32 distinct held-out windows on each of 180 dates")

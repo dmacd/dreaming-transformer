@@ -15,11 +15,12 @@ import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 from corpus import write_rows
+from balance import POLICY, QUESTIONS, SOURCES, scope_issue
 
 
 QWEN = "Qwen/Qwen2.5-7B-Instruct"
 REV = "a09a35458c702b33eeacc393d103063234e8bc28"
-SYSTEM = """Create a short factual quiz from the numbered source lines. First find a concrete named entity and one attribute or relationship stated in a line. Ask a standalone question naming that entity. For Rust, identifiers are factual entities: ask the type of a named field, value of a named constant, return type of a named method, or mapping in a named implementation. For news or research, identify the event, person, study subject or place and ask what the source says happened to it. The answer must be a short string copied from ONE numbered line. Give three distinct and plausible alternatives of the same kind and similar length. The reader will see only the question. Do not ask for harmful procedures or generic trivia. Output just a JSON object as in these FORMAT examples:
+SYSTEM = """Create a short factual quiz from the numbered source lines. First find a concrete named entity and one attribute or relationship stated in a line. Ask a standalone question naming that entity. For Rust, identifiers are factual entities: ask the type of a named field, value of a named constant, return type of a named method, or mapping in a named implementation. For math or science, state any conditions needed to identify the problem and ask about a specific stated property or result. For weather reports identify a location and time window. For news or research, identify the event, person, study subject or place and ask what the source says happened to it. The answer must be a short string copied from ONE numbered line. Give three distinct and plausible alternatives of the same kind and similar length. The reader will see only the question. Do not ask for harmful procedures or generic trivia. Output just a JSON object as in these FORMAT examples:
 {"question":"What integer is assigned to the Rust constant DEFAULT_PAGE_LIMIT?","answer":"48","distractors":["16","32","64"],"line":3}
 {"question":"Which city hosted the North Coast art fair in May 2023?","answer":"Bergen","distractors":["Oslo","Aarhus","Malmö"],"line":2}
 Use an actual fact and line number from the new source. If it contains no usable descriptive fact, output null."""
@@ -129,6 +130,12 @@ def parse(raw, item, date, split, attempt):
             return None
     except (AttributeError, ValueError, KeyError, TypeError):
         return None
+    if item["doc"].startswith("NWS/"):
+        office = item["family"].split("/")[-1]
+        scope = f"NWS {office}, {date} UTC"
+        if answer.casefold() in scope.casefold() or any(o.casefold() in scope.casefold() for o in options):
+            return None
+        question = f"{scope} — {question}"
     key = digest(f"{date}/{split}/{item['window']}/{attempt}/{question}")[:24]
     Random(key).shuffle(options)
     return {
@@ -214,10 +221,9 @@ def focused_requests(items, accepted, used, processed, matched, tok):
             if matched(date) >= 20 or (date, other, source) not in anchors:
                 continue
             mine = sum(q["source"] == source for q in accepted[date, side])
-            theirs = sum(q["source"] == source for q in accepted[date, other])
-            if mine >= 20 or mine > theirs:
+            if mine >= QUESTIONS:
                 continue
-            count = min(3, 20 - matched(date))
+            count = min(5, 1 + QUESTIONS - mine)
             windows = set()
             for _, attempt, line_no, line, item in rows:
                 window = item["window"]
@@ -261,6 +267,8 @@ def supported_prior(items, prior):
 
 def build(root, batch_size, prior=None):
     manifest = json.loads((root / "stream.json").read_text())
+    if manifest.get("source_balance") != POLICY or tuple(manifest["sources"]) != SOURCES:
+        raise ValueError("Probe writing requires the balanced stream")
     output = root / "probes.jsonl.gz"
     if (root / "probes.json").exists():
         return
@@ -299,7 +307,10 @@ def build(root, batch_size, prior=None):
         k = (r["date"], r["split"])
         processed.add((*k, r["i"]))
         q = r["probe"]
-        if q and q["id"] not in excluded and decisions[q["id"]]:
+        if (q and q["id"] not in excluded and decisions[q["id"]] and not scope_issue(q)
+                and q["question"].casefold() not in questions
+                and q["evidence"] not in used[q["window"]]
+                and sum(x["source"] == q["source"] for x in accepted[k]) < QUESTIONS):
             accepted[k].append(q)
             used[q["window"]].add(q["evidence"])
             questions.add(q["question"].casefold())
@@ -357,7 +368,6 @@ def build(root, batch_size, prior=None):
                     results[j]["verification"] = LETTERS[pred]
                     if pred == q["gold"] and q["question"].casefold() not in questions:
                         results[j]["probe"] = q
-                        questions.add(q["question"].casefold())
             screen([r["probe"] for r in results if r["probe"]])
             for r in results:
                 ingest(r)
@@ -393,7 +403,7 @@ def build(root, batch_size, prior=None):
             "stream_sha256": sha256((root / "stream.json").read_bytes()).hexdigest(),
             "questions": len(keys) * 20,
             "attempts": len(processed),
-            "matching": "identical source counts in each date's trained and held-out probes",
+            "matching": "five questions per category on each date for each exposure group",
         }
         temp = root / "probes.tmp"
         temp.write_text(json.dumps(receipt, indent=2) + "\n")
@@ -401,13 +411,15 @@ def build(root, batch_size, prior=None):
         return True
 
     start = time.monotonic()
+    if publish():
+        return
     with journal.open("a", buffering=1) as log:
         for round_no in range(5):
             # Give all held-out windows a first turn before requesting a second fact.
             # Training documents have ample alternatives even on low-volume news days.
-            offsets = max(min(len(rows), 64) for rows in items.values())
+            offsets = max(min(len(rows), 128) for rows in items.values())
+            work = []
             for offset in range(offsets):
-                work = []
                 for k in keys:
                     date, split = k
                     rows = items[k]
@@ -419,12 +431,9 @@ def build(root, batch_size, prior=None):
                     previous = used[item["window"]]
                     if len(previous) >= (1 if round_no == 0 else 3):
                         continue
-                    if len(accepted[k]) >= 20:
-                        other = "holdout" if split == "train" else "train"
-                        mine = sum(q["source"] == item["source"] for q in accepted[k])
-                        theirs = sum(q["source"] == item["source"] for q in accepted[date, other])
-                        if mine >= theirs:
-                            continue
+                    mine = sum(q["source"] == item["source"] for q in accepted[k])
+                    if mine >= QUESTIONS:
+                        continue
                     lines = evidence_lines(item)
                     numbered = "\n".join(f"[{n}] {line}" for n, line in enumerate(lines, 1))
                     hint = [
@@ -438,9 +447,11 @@ def build(root, batch_size, prior=None):
                     extra = " Already used lines: " + ", ".join(omit) + "." if omit else ""
                     user = f"Source: {item['source']}. {hint}{extra}\n{numbered}\nReturn the JSON quiz."
                     work.append((date, split, i, item, messages(tok, SYSTEM, user)))
-                evaluate(work, log)
-                if publish():
-                    return
+                if len(work) >= batch_size or offset == offsets - 1:
+                    evaluate(work, log)
+                    work = []
+                    if publish():
+                        return
         for work in focused_requests(items, accepted, used, processed, matched, tok):
             evaluate(work, log)
             if publish():

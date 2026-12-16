@@ -1,0 +1,1280 @@
+[
+  {
+    "url": "https://huggingface.co/datasets/HuggingFaceFW/finewiki/resolve/8bd13e72e6a002407649b3e898535f42ceb1aeb9/data/enwiki/000_00000.parquet",
+    "sha256": "8770000c2b1fd62743601ea24cdebd784f943cf3fa7bbe33161521a6f5ca7c74",
+    "size": 2510037970,
+    "name": "000_00000.parquet"
+  },
+  {
+    "url": "https://huggingface.co/datasets/HuggingFaceFW/finewiki/resolve/8bd13e72e6a002407649b3e898535f42ceb1aeb9/data/enwiki/000_00001.parquet",
+    "sha256": "eb29c5b3d23010c17f225a9a6370049afa90b168f3d70744e5e015729455cb55",
+    "size": 2559070630,
+    "name": "000_00001.parquet"
+  },
+  {
+    "url": "https://huggingface.co/datasets/HuggingFaceFW/finewiki/resolve/8bd13e72e6a002407649b3e898535f42ceb1aeb9/data/enwiki/000_00002.parquet",
+    "sha256": "b98a10ff8a3f21291e4174564a5cbe186eab66fcca9c53c0920d182f718c5b9a",
+    "size": 2538629269,
+    "name": "000_00002.parquet"
+  },
+  {
+    "url": "https://huggingface.co/datasets/HuggingFaceFW/finewiki/resolve/8bd13e72e6a002407649b3e898535f42ceb1aeb9/data/enwiki/000_00003.parquet",
+    "sha256": "b8a6177f9c2135ab5182a95f33ada8a14d251eeaa052b006ab0f19fd2f24fd2d",
+    "size": 2650496988,
+    "name": "000_00003.parquet"
+  },
+  {
+    "url": "https://huggingface.co/datasets/flymin/stackexchange_20260331/resolve/0965a54ad5f70f5cca3a63512dfd0e530527b8b8/academia.stackexchange.com.7z",
+    "sha256": "669ff4bc2a2ad565672c25c7476ce997fc8433fbc4ffd80ee554991587e914ee",
+    "size": 216979031,
+    "name": "academia.stackexchange.com.7z"
+  },
+  {
+    "url": "https://huggingface.co/datasets/flymin/stackexchange_20260331/resolve/0965a54ad5f70f5cca3a63512dfd0e530527b8b8/astronomy.stackexchange.com.7z",
+    "sha256": "c49e1da9862c4198a061a0c7b2c7d2b814d8d815cf116357a31f53e4aca69784",
+    "size": 56936346,
+    "name": "astronomy.stackexchange.com.7z"
+  },
+  {
+    "url": "https://huggingface.co/datasets/flymin/stackexchange_20260331/resolve/0965a54ad5f70f5cca3a63512dfd0e530527b8b8/biology.stackexchange.com.7z",
+    "sha256": "a4947c64728ead901c870cde6f37f2ae43a95eb58031cbb718042f2b49408449",
+    "size": 87635763,
+    "name": "biology.stackexchange.com.7z"
+  },
+  {
+    "url": "https://huggingface.co/datasets/flymin/stackexchange_20260331/resolve/0965a54ad5f70f5cca3a63512dfd0e530527b8b8/chemistry.stackexchange.com.7z",
+    "sha256": "244c73332d548a76a550f5b7174b5e9e5a6ba41f5094ab387f4c92df5a787e0b",
+    "size": 138103367,
+    "name": "chemistry.stackexchange.com.7z"
+  },
+  {
+    "url": "https://huggingface.co/datasets/flymin/stackexchange_20260331/resolve/0965a54ad5f70f5cca3a63512dfd0e530527b8b8/earthscience.stackexchange.com.7z",
+    "sha256": "0058bfb323e53fff9e9384463a435a31e264f2c46a4b4eee87577385c4849a54",
+    "size": 24593315,
+    "name": "earthscience.stackexchange.com.7z"
+  },
+  {
+    "url": "https://huggingface.co/datasets/flymin/stackexchange_20260331/resolve/0965a54ad5f70f5cca3a63512dfd0e530527b8b8/economics.stackexchange.com.7z",
+    "sha256": "1fe99b3d513694b214597245be5a8cf66a17798abb36b9d7daeb5d9221dd1c43",
+    "size": 47102959,
+    "name": "economics.stackexchange.com.7z"
+  },
+  {
+    "url": "https://huggingface.co/datasets/flymin/stackexchange_20260331/resolve/0965a54ad5f70f5cca3a63512dfd0e530527b8b8/electronics.stackexchange.com.7z",
+    "sha256": "0857a8e0b11f7aa59b667e29196e6eaf142640054681da72a40c5c5713ac930c",
+    "size": 706880359,
+    "name": "electronics.stackexchange.com.7z"
+  },
+  {
+    "url": "https://huggingface.co/datasets/flymin/stackexchange_20260331/resolve/0965a54ad5f70f5cca3a63512dfd0e530527b8b8/engineering.stackexchange.com.7z",
+    "sha256": "481c5886c0031cf85a12dc714fcde55acd1d61a8d1130b858d1b1d39c04471f8",
+    "size": 48538788,
+    "name": "engineering.stackexchange.com.7z"
+  },
+  {
+    "url": "https://huggingface.co/datasets/flymin/stackexchange_20260331/resolve/0965a54ad5f70f5cca3a63512dfd0e530527b8b8/linguistics.stackexchange.com.7z",
+    "sha256": "870c41043b28cf3e359853a998c3142536c6c544e70adb387cb54878bb7344d7",
+    "size": 44785622,
+    "name": "linguistics.stackexchange.com.7z"
+  },
+  {
+    "url": "https://huggingface.co/datasets/flymin/stackexchange_20260331/resolve/0965a54ad5f70f5cca3a63512dfd0e530527b8b8/math.stackexchange.com.7z",
+    "sha256": "9beb24b5cfc4a12d2e433894dfac8157f618d72fdaf475bdbd38982365d02b4a",
+    "size": 3943157482,
+    "name": "math.stackexchange.com.7z"
+  },
+  {
+    "url": "https://huggingface.co/datasets/flymin/stackexchange_20260331/resolve/0965a54ad5f70f5cca3a63512dfd0e530527b8b8/mathoverflow.net.7z",
+    "sha256": "dafec372bc8252ac5abb3fb7842abfdd561c30550fea932d99f1c229aaf7c3c9",
+    "size": 562099162,
+    "name": "mathoverflow.net.7z"
+  },
+  {
+    "url": "https://huggingface.co/datasets/flymin/stackexchange_20260331/resolve/0965a54ad5f70f5cca3a63512dfd0e530527b8b8/philosophy.stackexchange.com.7z",
+    "sha256": "f3e0645c43950593c78d5a0a38f5e799bda38f5725f253f3a60324d421efb75f",
+    "size": 162647078,
+    "name": "philosophy.stackexchange.com.7z"
+  },
+  {
+    "url": "https://huggingface.co/datasets/flymin/stackexchange_20260331/resolve/0965a54ad5f70f5cca3a63512dfd0e530527b8b8/physics.stackexchange.com.7z",
+    "sha256": "2d975252d8f0bd35366923999e7beb8ad54b690cb4163a046655d4a954533752",
+    "size": 797793149,
+    "name": "physics.stackexchange.com.7z"
+  },
+  {
+    "url": "https://huggingface.co/datasets/flymin/stackexchange_20260331/resolve/0965a54ad5f70f5cca3a63512dfd0e530527b8b8/space.stackexchange.com.7z",
+    "sha256": "108cfdeb5c98e9ed37680acd91b47507e09439f7dca23b882b93c3ab31b65c6d",
+    "size": 86677492,
+    "name": "space.stackexchange.com.7z"
+  },
+  {
+    "url": "https://huggingface.co/datasets/flymin/stackexchange_20260331/resolve/0965a54ad5f70f5cca3a63512dfd0e530527b8b8/stats.stackexchange.com.7z",
+    "sha256": "cb13647c0ecdc00eda0308301bb3890a1160bf755c4a965447c14da378eaecad",
+    "size": 634712292,
+    "name": "stats.stackexchange.com.7z"
+  },
+  {
+    "name": "weather/2023-12-01.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2023-12-01T00:00Z&edate=2023-12-02T00:00Z&limit=9999",
+    "size": 4641268,
+    "sha256": "1b5772aa3abf7e598c8504ca4db7b110ce1c93add6ed43a5877ced5e7b9bf4ea"
+  },
+  {
+    "name": "weather/2023-12-02.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2023-12-02T00:00Z&edate=2023-12-03T00:00Z&limit=9999",
+    "size": 4650346,
+    "sha256": "7caf1055ff40a474d24c80ec2f9b42d3ca47a70c3fafc47d46e41eac1fbacaa7"
+  },
+  {
+    "name": "weather/2023-12-03.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2023-12-03T00:00Z&edate=2023-12-04T00:00Z&limit=9999",
+    "size": 4574309,
+    "sha256": "ff90a9e8d816b7f883effcbed8fc8b7d129b487b3fc64e14b637ffadd66d304b"
+  },
+  {
+    "name": "weather/2023-12-04.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2023-12-04T00:00Z&edate=2023-12-05T00:00Z&limit=9999",
+    "size": 4543863,
+    "sha256": "f3516354fa969707a5148b19e1d8cd306ed3f27bda3585fd5375d0bda59859a7"
+  },
+  {
+    "name": "weather/2023-12-05.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2023-12-05T00:00Z&edate=2023-12-06T00:00Z&limit=9999",
+    "size": 4577019,
+    "sha256": "9a8fb1fe05dc48120397e50a181b2b5759c2a99c8f1e268b46673976420bd08c"
+  },
+  {
+    "name": "weather/2023-12-06.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2023-12-06T00:00Z&edate=2023-12-07T00:00Z&limit=9999",
+    "size": 4771672,
+    "sha256": "afa15e0d8007aaa5d8ae0e564fa578a88cf42fafb561f023670eb4ec17562e9b"
+  },
+  {
+    "name": "weather/2023-12-07.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2023-12-07T00:00Z&edate=2023-12-08T00:00Z&limit=9999",
+    "size": 4803286,
+    "sha256": "8705a930f1143dfa2a4478d5495381e304c6b744a24875aa3ef25cc9a14c5261"
+  },
+  {
+    "name": "weather/2023-12-08.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2023-12-08T00:00Z&edate=2023-12-09T00:00Z&limit=9999",
+    "size": 5000810,
+    "sha256": "dd0f254aec915a2a7fcd44890b06ba11c8e0cbdbb4275d3772f6ae3e813c4e9e"
+  },
+  {
+    "name": "weather/2023-12-09.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2023-12-09T00:00Z&edate=2023-12-10T00:00Z&limit=9999",
+    "size": 5289104,
+    "sha256": "b5948fd8ae08a0348b4d1bff501ee5358ad7551b8e986a79bc4dbf641cb8cd8e"
+  },
+  {
+    "name": "weather/2023-12-10.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2023-12-10T00:00Z&edate=2023-12-11T00:00Z&limit=9999",
+    "size": 5138464,
+    "sha256": "dacd875a1adefd0975f24e6bbf11a8bac00b9db750384102ab5eb8d43da19d62"
+  },
+  {
+    "name": "weather/2023-12-11.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2023-12-11T00:00Z&edate=2023-12-12T00:00Z&limit=9999",
+    "size": 4503441,
+    "sha256": "7188f75072f33c5c67f6ff151e65d4bbb2a97f2f09a69059c7b9117ff1bf6967"
+  },
+  {
+    "name": "weather/2023-12-12.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2023-12-12T00:00Z&edate=2023-12-13T00:00Z&limit=9999",
+    "size": 4075797,
+    "sha256": "9da651dd2d9984f305bd870d1e2e504467ab5b991a650efbe7af642c7333eac3"
+  },
+  {
+    "name": "weather/2023-12-13.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2023-12-13T00:00Z&edate=2023-12-14T00:00Z&limit=9999",
+    "size": 4183237,
+    "sha256": "84ffa849b52ffc8257589649fad2ff0b572a7092f473c6087459b5ff4c07b9f1"
+  },
+  {
+    "name": "weather/2023-12-14.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2023-12-14T00:00Z&edate=2023-12-15T00:00Z&limit=9999",
+    "size": 4443232,
+    "sha256": "4107842eca7cc1bbdb73ca9fab5cbe881f0de94b5f6d9861d61c82da747bd651"
+  },
+  {
+    "name": "weather/2024-01-01.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-01-01T00:00Z&edate=2024-01-02T00:00Z&limit=9999",
+    "size": 4784524,
+    "sha256": "e6ffbdac163355ded875d64f54a65e335fb2457c575a051c1c9a066ff292c936"
+  },
+  {
+    "name": "weather/2024-01-02.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-01-02T00:00Z&edate=2024-01-03T00:00Z&limit=9999",
+    "size": 4906963,
+    "sha256": "c91f8862e516211e6d0cef9970589b11469e5b2dc253cbb2c1b1da22cf2aaadd"
+  },
+  {
+    "name": "weather/2024-01-03.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-01-03T00:00Z&edate=2024-01-04T00:00Z&limit=9999",
+    "size": 5429190,
+    "sha256": "deb9622d3a6e616d977c2688fe5944d36f0ba3b2c2e9fc337141a09ba172669e"
+  },
+  {
+    "name": "weather/2024-01-04.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-01-04T00:00Z&edate=2024-01-05T00:00Z&limit=9999",
+    "size": 5829873,
+    "sha256": "939967ec3334bd92160e95a7154175f91913984db6cbc17081967cc808a341e6"
+  },
+  {
+    "name": "weather/2024-01-05.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-01-05T00:00Z&edate=2024-01-06T00:00Z&limit=9999",
+    "size": 5888344,
+    "sha256": "a6203384cec57df4290d6f172c2a2557a2285351d4169cf50e52b1dab64163a1"
+  },
+  {
+    "name": "weather/2024-01-06.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-01-06T00:00Z&edate=2024-01-07T00:00Z&limit=9999",
+    "size": 6234191,
+    "sha256": "d199d72dbeddc938561694989d16c618affa90edaa5b608a6c39b9db6b4fcf9a"
+  },
+  {
+    "name": "weather/2024-01-07.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-01-07T00:00Z&edate=2024-01-08T00:00Z&limit=9999",
+    "size": 6278567,
+    "sha256": "b11bf762bbb6ee22ca99023b43923116fe2640de9f5b8cd5a706a721a9039e6c"
+  },
+  {
+    "name": "weather/2024-01-08.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-01-08T00:00Z&edate=2024-01-09T00:00Z&limit=9999",
+    "size": 6763290,
+    "sha256": "98b920fe299b6377060354a430630bd7e811c8f60712b00f06d45d7082921969"
+  },
+  {
+    "name": "weather/2024-01-09.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-01-09T00:00Z&edate=2024-01-10T00:00Z&limit=9999",
+    "size": 7160652,
+    "sha256": "f8ecf97fd332087527ca2e0545c4931245af0c750ee2c57851e022805f9a390d"
+  },
+  {
+    "name": "weather/2024-01-10.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-01-10T00:00Z&edate=2024-01-11T00:00Z&limit=9999",
+    "size": 6187456,
+    "sha256": "e1d31f9594b6c380738f1a565315d7f561a70a14281451a74d6deb3238dc20a8"
+  },
+  {
+    "name": "weather/2024-01-11.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-01-11T00:00Z&edate=2024-01-12T00:00Z&limit=9999",
+    "size": 6390445,
+    "sha256": "b9095c5fc6b317fcda5fe3dfdc212b346fb8471e0164f921886d7fff5e559592"
+  },
+  {
+    "name": "weather/2024-01-12.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-01-12T00:00Z&edate=2024-01-13T00:00Z&limit=9999",
+    "size": 7183218,
+    "sha256": "0c3a620f0a10f2515b2ccc4736ce3df1a6765d9df5789f7882aabfb4c8cfec67"
+  },
+  {
+    "name": "weather/2024-01-13.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-01-13T00:00Z&edate=2024-01-14T00:00Z&limit=9999",
+    "size": 6196002,
+    "sha256": "b8f4c8ff8a8d149f39b4aefb163582c55bc63bfecfc2f7e53cfdd1957e15a524"
+  },
+  {
+    "name": "weather/2024-01-14.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-01-14T00:00Z&edate=2024-01-15T00:00Z&limit=9999",
+    "size": 5655831,
+    "sha256": "538a5e1d4ce953056744d4b5a8b18134d7f86bad9da0cd5d3756c9875e2b6ca6"
+  },
+  {
+    "name": "weather/2024-01-15.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-01-15T00:00Z&edate=2024-01-16T00:00Z&limit=9999",
+    "size": 5538635,
+    "sha256": "5abf98939b9b8bafac0f65d35310ef8d3f85e48e862e194496f224a081550c6e"
+  },
+  {
+    "name": "weather/2024-01-16.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-01-16T00:00Z&edate=2024-01-17T00:00Z&limit=9999",
+    "size": 5436121,
+    "sha256": "b8627dc019073851f0be4e51b942c27cd5900787048420834eb19b3b7703b034"
+  },
+  {
+    "name": "weather/2024-01-17.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-01-17T00:00Z&edate=2024-01-18T00:00Z&limit=9999",
+    "size": 5105396,
+    "sha256": "1ed1d48be5f9a8e484c86fc5182dc6c54d55582a7cbd75131f24ff2d21496a35"
+  },
+  {
+    "name": "weather/2024-01-18.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-01-18T00:00Z&edate=2024-01-19T00:00Z&limit=9999",
+    "size": 5266109,
+    "sha256": "5c1866fd0ce5278df94c81c5592a50caf27b4a79cc7e4f5b1967ffa0419f2567"
+  },
+  {
+    "name": "weather/2024-01-19.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-01-19T00:00Z&edate=2024-01-20T00:00Z&limit=9999",
+    "size": 5376004,
+    "sha256": "ebf9330b9c78a82d984ca1eb10d94bba6bd8726ad13c7784433cee6a3f1814c2"
+  },
+  {
+    "name": "weather/2024-01-20.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-01-20T00:00Z&edate=2024-01-21T00:00Z&limit=9999",
+    "size": 4985539,
+    "sha256": "e270f7b61d6c7dc8348241038dd37d6415be711710c96d00c2360fd2b726def9"
+  },
+  {
+    "name": "weather/2024-01-21.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-01-21T00:00Z&edate=2024-01-22T00:00Z&limit=9999",
+    "size": 5016487,
+    "sha256": "8affc33eb864505cfeca6e9fa71c8b5b9717546804e4c03e48022a9119858501"
+  },
+  {
+    "name": "weather/2024-01-22.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-01-22T00:00Z&edate=2024-01-23T00:00Z&limit=9999",
+    "size": 5105114,
+    "sha256": "e9fb59f68b97cd453fce8cb05743885326903153066f84946b8ecee69299b9c3"
+  },
+  {
+    "name": "weather/2024-01-23.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-01-23T00:00Z&edate=2024-01-24T00:00Z&limit=9999",
+    "size": 5152924,
+    "sha256": "9059f28561c9396be3d517c7f3941c34fe1517bf8e3b4d45224387409efbfbd9"
+  },
+  {
+    "name": "weather/2024-01-24.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-01-24T00:00Z&edate=2024-01-25T00:00Z&limit=9999",
+    "size": 5291717,
+    "sha256": "f56ab653131199c6cc187d033db6086dfba474498feb88e0140525534481b3ed"
+  },
+  {
+    "name": "weather/2024-01-25.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-01-25T00:00Z&edate=2024-01-26T00:00Z&limit=9999",
+    "size": 5105081,
+    "sha256": "af6a29b3e6a9f85c276a7513331079257a9498a1a32279c177300fbf464bb566"
+  },
+  {
+    "name": "weather/2024-01-26.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-01-26T00:00Z&edate=2024-01-27T00:00Z&limit=9999",
+    "size": 5089006,
+    "sha256": "128900fe99b3459c9e161db77d9df608ae965a43c44546aa8e106944bc76d90e"
+  },
+  {
+    "name": "weather/2024-01-27.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-01-27T00:00Z&edate=2024-01-28T00:00Z&limit=9999",
+    "size": 4823141,
+    "sha256": "65b6ef100b92aee34d202fc91f553ab29adfaef70d9ed54d82a700d24bad6094"
+  },
+  {
+    "name": "weather/2024-01-28.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-01-28T00:00Z&edate=2024-01-29T00:00Z&limit=9999",
+    "size": 4615534,
+    "sha256": "4c13b06b7fcf6f5da2bd5db53da631635f6bbba6748a69d5995cff9fec56709e"
+  },
+  {
+    "name": "weather/2024-01-29.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-01-29T00:00Z&edate=2024-01-30T00:00Z&limit=9999",
+    "size": 4498426,
+    "sha256": "fdfe7f998fda2bd93c041997fc984cab56c30eb9171c826a81fe8a3bc681180f"
+  },
+  {
+    "name": "weather/2024-01-30.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-01-30T00:00Z&edate=2024-01-31T00:00Z&limit=9999",
+    "size": 4523588,
+    "sha256": "8b1d37b0658759223cccbda95e2057df5138d2b8f3e58c68338ca317e7da3f30"
+  },
+  {
+    "name": "weather/2024-01-31.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-01-31T00:00Z&edate=2024-02-01T00:00Z&limit=9999",
+    "size": 4510027,
+    "sha256": "567d3cad81716f365963b3a728b8a07c27e94f0b0bf149473b042a2a65bab48d"
+  },
+  {
+    "name": "weather/2024-02-01.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-02-01T00:00Z&edate=2024-02-02T00:00Z&limit=9999",
+    "size": 4602596,
+    "sha256": "15207c45896d36d1d05bd3a53d400cf30f3843329761e37ae303344a6ddf32bc"
+  },
+  {
+    "name": "weather/2024-02-02.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-02-02T00:00Z&edate=2024-02-03T00:00Z&limit=9999",
+    "size": 4611449,
+    "sha256": "ac2341ba0923eaec8f8c112d2d2fff8a0af77b35683404a98012dfe97bd5fc72"
+  },
+  {
+    "name": "weather/2024-02-03.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-02-03T00:00Z&edate=2024-02-04T00:00Z&limit=9999",
+    "size": 4562966,
+    "sha256": "de6dec2330ac293906b82615b7d53140858f405d7308428487f0c3d7592351bf"
+  },
+  {
+    "name": "weather/2024-02-04.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-02-04T00:00Z&edate=2024-02-05T00:00Z&limit=9999",
+    "size": 4682175,
+    "sha256": "b1201a360bc4237fb15af8fd8093c3c230ff5563499dd5fe8f14db57880f5b6e"
+  },
+  {
+    "name": "weather/2024-02-05.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-02-05T00:00Z&edate=2024-02-06T00:00Z&limit=9999",
+    "size": 4554937,
+    "sha256": "1b21ca99d56c590502212ff58ec3420734778dba65d931259728ed7203042dbe"
+  },
+  {
+    "name": "weather/2024-02-06.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-02-06T00:00Z&edate=2024-02-07T00:00Z&limit=9999",
+    "size": 4476580,
+    "sha256": "cd69ae64129108d01ef5bdbcb23e9555b88a09fa161e73e7705e65cf1b533d69"
+  },
+  {
+    "name": "weather/2024-02-07.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-02-07T00:00Z&edate=2024-02-08T00:00Z&limit=9999",
+    "size": 4684159,
+    "sha256": "ee1c208d55a583fc4cf60a30a28a7b0e2e64f9b314e00b5e33317eed31366e3c"
+  },
+  {
+    "name": "weather/2024-02-08.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-02-08T00:00Z&edate=2024-02-09T00:00Z&limit=9999",
+    "size": 4908984,
+    "sha256": "4a818f89f7a0f5812a42d1b0ff65ff5e28cadf30962df2903646648a37c23f54"
+  },
+  {
+    "name": "weather/2024-02-09.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-02-09T00:00Z&edate=2024-02-10T00:00Z&limit=9999",
+    "size": 4720511,
+    "sha256": "0e1b1d87d00f1d153cb944faefba3d1c60865214776144faeafad1531cca2a9b"
+  },
+  {
+    "name": "weather/2024-02-10.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-02-10T00:00Z&edate=2024-02-11T00:00Z&limit=9999",
+    "size": 4898873,
+    "sha256": "e9eb042e66e2f2fe2b24a07531ebfb5c7bedf4ad8b8b1247f9ff50fb24c99ae0"
+  },
+  {
+    "name": "weather/2024-02-11.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-02-11T00:00Z&edate=2024-02-12T00:00Z&limit=9999",
+    "size": 4922073,
+    "sha256": "879ba42ec0871e0e7333f42c3a4905a88ef6251bf71d655dab77f0ee49059cd2"
+  },
+  {
+    "name": "weather/2024-02-12.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-02-12T00:00Z&edate=2024-02-13T00:00Z&limit=9999",
+    "size": 4952448,
+    "sha256": "f28e92b526b56994bea371b8849e1026271e73cb750e79d2b85a41fcba1e5154"
+  },
+  {
+    "name": "weather/2024-02-13.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-02-13T00:00Z&edate=2024-02-14T00:00Z&limit=9999",
+    "size": 4698513,
+    "sha256": "4954e78ac3c43a3152d96fd75e4a0277e7a74707fb68a58ea7f3b14b45038cf1"
+  },
+  {
+    "name": "weather/2024-02-14.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-02-14T00:00Z&edate=2024-02-15T00:00Z&limit=9999",
+    "size": 4469212,
+    "sha256": "b5bc28f43760ca56e42acf62dbb366a4ae333ba208fabd5bb0f98a70ccb1d92f"
+  },
+  {
+    "name": "weather/2024-02-15.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-02-15T00:00Z&edate=2024-02-16T00:00Z&limit=9999",
+    "size": 4673901,
+    "sha256": "8542374fb2e389753c5447f73a49df5800393cbf43ac19fd38a73eae95f8ef65"
+  },
+  {
+    "name": "weather/2024-02-16.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-02-16T00:00Z&edate=2024-02-17T00:00Z&limit=9999",
+    "size": 4876100,
+    "sha256": "d3534c90674e7400897ed0af61c6984da5d8ac9c62236fb4554dafa4b3d48dc5"
+  },
+  {
+    "name": "weather/2024-02-17.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-02-17T00:00Z&edate=2024-02-18T00:00Z&limit=9999",
+    "size": 4575495,
+    "sha256": "a9a7d08811a99e14acbefdc61dce0d9dce139892dd0ace1eb16c996fc764cc76"
+  },
+  {
+    "name": "weather/2024-02-18.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-02-18T00:00Z&edate=2024-02-19T00:00Z&limit=9999",
+    "size": 4038765,
+    "sha256": "b317cb6df63bdacd90483f6beec584bd6dcafaa857002085f03551b7c8053d97"
+  },
+  {
+    "name": "weather/2024-02-19.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-02-19T00:00Z&edate=2024-02-20T00:00Z&limit=9999",
+    "size": 3858889,
+    "sha256": "7315ced2aa32447e1e77b8b4d09f51b558116fc3d608cf74eafdcd7cfba029b5"
+  },
+  {
+    "name": "weather/2024-02-20.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-02-20T00:00Z&edate=2024-02-21T00:00Z&limit=9999",
+    "size": 4168095,
+    "sha256": "73f0c20585e5b27d5a147a3a79292db1e5f5f3303c4e0a0451c082eb4e8c1998"
+  },
+  {
+    "name": "weather/2024-02-21.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-02-21T00:00Z&edate=2024-02-22T00:00Z&limit=9999",
+    "size": 4466911,
+    "sha256": "3b3792fa0fd4d95932ce1766bbf7eca213c94ef9f0aaad2b1c82a12159391d03"
+  },
+  {
+    "name": "weather/2024-02-22.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-02-22T00:00Z&edate=2024-02-23T00:00Z&limit=9999",
+    "size": 4624679,
+    "sha256": "6636410f714cc2496f7035c76bd40653e0c65e0d32ae9fbdd014b4c8f9dd0114"
+  },
+  {
+    "name": "weather/2024-02-23.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-02-23T00:00Z&edate=2024-02-24T00:00Z&limit=9999",
+    "size": 4956849,
+    "sha256": "fab2619b45b861de27fd9508a2da0f5e445c31805765c28d63eed0b6279fcbd3"
+  },
+  {
+    "name": "weather/2024-02-24.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-02-24T00:00Z&edate=2024-02-25T00:00Z&limit=9999",
+    "size": 4962553,
+    "sha256": "3ba1c6ed868bdbebb6e6291a7ea7bdc631a09eb3dd3bc9415ca099192af1c0c0"
+  },
+  {
+    "name": "weather/2024-02-25.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-02-25T00:00Z&edate=2024-02-26T00:00Z&limit=9999",
+    "size": 5041971,
+    "sha256": "c15e1d4a0028771971915f54c366c94749ee578645257fef5003c3c0ee2252ce"
+  },
+  {
+    "name": "weather/2024-02-26.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-02-26T00:00Z&edate=2024-02-27T00:00Z&limit=9999",
+    "size": 5670607,
+    "sha256": "2387d61aaf34e90ef182c6af533554861a3a775eebcdec18442142498a013d8e"
+  },
+  {
+    "name": "weather/2024-02-27.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-02-27T00:00Z&edate=2024-02-28T00:00Z&limit=9999",
+    "size": 5987085,
+    "sha256": "3bbb0cf727992adaf98937898e5ca06723e9570a8c87a1326f07429a85d5b853"
+  },
+  {
+    "name": "weather/2024-02-28.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-02-28T00:00Z&edate=2024-02-29T00:00Z&limit=9999",
+    "size": 5658434,
+    "sha256": "4983134dde22a63c75e886a3034691fc1ce12eb54f2f2f58a5052896e5f15d39"
+  },
+  {
+    "name": "weather/2024-02-29.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-02-29T00:00Z&edate=2024-03-01T00:00Z&limit=9999",
+    "size": 4746286,
+    "sha256": "67aea5349eca24464ac862a98dc975dd370d42cb4d797810ee59c2c4e515ce7f"
+  },
+  {
+    "name": "weather/2024-03-01.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-03-01T00:00Z&edate=2024-03-02T00:00Z&limit=9999",
+    "size": 4686822,
+    "sha256": "d00ee4c0118555347401b68408f5f13f9a398899c0336cc3acec93d1c60a1b56"
+  },
+  {
+    "name": "weather/2024-03-02.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-03-02T00:00Z&edate=2024-03-03T00:00Z&limit=9999",
+    "size": 5081982,
+    "sha256": "4376171d3aa3dbc82b67daa1d267f048830ccf875b3c624da6c83ccd7c7f920b"
+  },
+  {
+    "name": "weather/2024-03-03.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-03-03T00:00Z&edate=2024-03-04T00:00Z&limit=9999",
+    "size": 5343745,
+    "sha256": "160a487667302fba87ddd73172ef0386c6aff26f5294057d2ace621489901990"
+  },
+  {
+    "name": "weather/2024-03-04.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-03-04T00:00Z&edate=2024-03-05T00:00Z&limit=9999",
+    "size": 5013787,
+    "sha256": "5cac9e041b06dfea4ffe09d7b88c869002de57421506fab6963dffec3bf56cbc"
+  },
+  {
+    "name": "weather/2024-03-05.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-03-05T00:00Z&edate=2024-03-06T00:00Z&limit=9999",
+    "size": 4901322,
+    "sha256": "b61ee097024a7b4e4edf92198775dec4acca7f0e166a98ff19aa01bd2f72db00"
+  },
+  {
+    "name": "weather/2024-03-06.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-03-06T00:00Z&edate=2024-03-07T00:00Z&limit=9999",
+    "size": 5101394,
+    "sha256": "24dc54518e2e0722a36b896c7a5daed4724e437a373c7147143c8282d0a06809"
+  },
+  {
+    "name": "weather/2024-03-07.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-03-07T00:00Z&edate=2024-03-08T00:00Z&limit=9999",
+    "size": 4976518,
+    "sha256": "727b4ef046a3f91f27f9ccd50b036f85d21793badac4367114010dddd244647d"
+  },
+  {
+    "name": "weather/2024-03-08.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-03-08T00:00Z&edate=2024-03-09T00:00Z&limit=9999",
+    "size": 5011033,
+    "sha256": "4027f9516e5b86971cad61cdce8377d3fe4483585db9314800f7494e573c1701"
+  },
+  {
+    "name": "weather/2024-03-09.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-03-09T00:00Z&edate=2024-03-10T00:00Z&limit=9999",
+    "size": 5088383,
+    "sha256": "16031694921978d5f81f243c6beb022267d55a54768bbc43a1f3474181c07738"
+  },
+  {
+    "name": "weather/2024-03-10.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-03-10T00:00Z&edate=2024-03-11T00:00Z&limit=9999",
+    "size": 4828555,
+    "sha256": "f79410ac248c90da92aa54449697adaac6b46cf697868e88bbbd6ec96e5f60cc"
+  },
+  {
+    "name": "weather/2024-03-11.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-03-11T00:00Z&edate=2024-03-12T00:00Z&limit=9999",
+    "size": 4462134,
+    "sha256": "67988b697e8f49fdfa29fd40005fe22addd9d626cf607d003a770331eeb7c74e"
+  },
+  {
+    "name": "weather/2024-03-12.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-03-12T00:00Z&edate=2024-03-13T00:00Z&limit=9999",
+    "size": 4643907,
+    "sha256": "49952b40cc7cc1994b9252077a625ae11e83bd3b8948c8a39d4484336fcd3fa5"
+  },
+  {
+    "name": "weather/2024-03-13.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-03-13T00:00Z&edate=2024-03-14T00:00Z&limit=9999",
+    "size": 4799902,
+    "sha256": "f1fe2b8a3395c01865830c1162be248ad272afdf1d8fd3ed00ac9b9ccd3eba4c"
+  },
+  {
+    "name": "weather/2024-03-14.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-03-14T00:00Z&edate=2024-03-15T00:00Z&limit=9999",
+    "size": 4861602,
+    "sha256": "0039436f7ba3f1d065a1c77370db1ba777b63f7bcaa20b4d926ad7e44a7e884d"
+  },
+  {
+    "name": "weather/2024-03-15.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-03-15T00:00Z&edate=2024-03-16T00:00Z&limit=9999",
+    "size": 4565711,
+    "sha256": "a1b0ed8d1ee8a38715f32ffeb1f9b04b087f67d283ee7603f9f3f95c33a29eab"
+  },
+  {
+    "name": "weather/2024-03-16.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-03-16T00:00Z&edate=2024-03-17T00:00Z&limit=9999",
+    "size": 4386167,
+    "sha256": "dbd3f303187bc2ec2c833d046293fa5b710632c0442f0be451be5b21555928a4"
+  },
+  {
+    "name": "weather/2024-03-17.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-03-17T00:00Z&edate=2024-03-18T00:00Z&limit=9999",
+    "size": 4479534,
+    "sha256": "97a106408338fe1fdf0a11437c6d94b495912ea654a02e61fd0b7e55bc22bf58"
+  },
+  {
+    "name": "weather/2024-03-18.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-03-18T00:00Z&edate=2024-03-19T00:00Z&limit=9999",
+    "size": 4586147,
+    "sha256": "e51f39e6d1c613373a078beb46833b7130c41443aa46404bad8d1def646c1546"
+  },
+  {
+    "name": "weather/2024-03-19.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-03-19T00:00Z&edate=2024-03-20T00:00Z&limit=9999",
+    "size": 4631299,
+    "sha256": "582fad23cba92891c7a5ff0c7234a567b6211795a4fcc5fa21cd6b16a9df3f7b"
+  },
+  {
+    "name": "weather/2024-03-20.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-03-20T00:00Z&edate=2024-03-21T00:00Z&limit=9999",
+    "size": 5107789,
+    "sha256": "019fa722a96aa89745ad7cce0e84d2726620e63f9d48c8b47c17be52c5d4e8a1"
+  },
+  {
+    "name": "weather/2024-03-21.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-03-21T00:00Z&edate=2024-03-22T00:00Z&limit=9999",
+    "size": 5156279,
+    "sha256": "e0b62138c12b7e6e79552bbf19403b31651e5b5f7f9ad4129cc4203a0986a609"
+  },
+  {
+    "name": "weather/2024-03-22.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-03-22T00:00Z&edate=2024-03-23T00:00Z&limit=9999",
+    "size": 5605103,
+    "sha256": "856f3b00e748252f3cf306bd6a94ae58681d04fd2e358005d92cad7cb1730498"
+  },
+  {
+    "name": "weather/2024-03-23.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-03-23T00:00Z&edate=2024-03-24T00:00Z&limit=9999",
+    "size": 5552547,
+    "sha256": "cdfc2d0c4bdbb06dd7bb3a7ca990d7f2cc2bbbe7aa1f80691d5d4cfb052d57d0"
+  },
+  {
+    "name": "weather/2024-03-24.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-03-24T00:00Z&edate=2024-03-25T00:00Z&limit=9999",
+    "size": 5321565,
+    "sha256": "54bc78afb5823e361aded3c3464cbe353d961e184f6fe5373a685ab5f1e04219"
+  },
+  {
+    "name": "weather/2024-03-25.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-03-25T00:00Z&edate=2024-03-26T00:00Z&limit=9999",
+    "size": 5247857,
+    "sha256": "16fe664f5d4d7e11964a03af63c4b4bc605ced86e922ed350d72d55b643849a7"
+  },
+  {
+    "name": "weather/2024-03-26.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-03-26T00:00Z&edate=2024-03-27T00:00Z&limit=9999",
+    "size": 5174306,
+    "sha256": "01b89d64cc9e80817c3382ba4eb3066cac3a07119e3c86b2b85fdb600d1c9e33"
+  },
+  {
+    "name": "weather/2024-03-27.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-03-27T00:00Z&edate=2024-03-28T00:00Z&limit=9999",
+    "size": 4785217,
+    "sha256": "b89b313bebce40313334ca297f9053ea2f8e402373a67efbf7eadc66c0054e2c"
+  },
+  {
+    "name": "weather/2024-03-28.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-03-28T00:00Z&edate=2024-03-29T00:00Z&limit=9999",
+    "size": 4611195,
+    "sha256": "67f32d4c228eccfd28d63325bba2e78acd25da8738ffbeb255eda4804c177707"
+  },
+  {
+    "name": "weather/2024-03-29.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-03-29T00:00Z&edate=2024-03-30T00:00Z&limit=9999",
+    "size": 4944260,
+    "sha256": "257fd6b19b78b780a11f7d7c09cdb18e740d95ed15086fdd08d0ff9c8f2c5bd3"
+  },
+  {
+    "name": "weather/2024-03-30.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-03-30T00:00Z&edate=2024-03-31T00:00Z&limit=9999",
+    "size": 5066450,
+    "sha256": "98ce4ed4ffa117a5a02916505ebd3d6844de87773c98b536d92fa36b8ac5a297"
+  },
+  {
+    "name": "weather/2024-03-31.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-03-31T00:00Z&edate=2024-04-01T00:00Z&limit=9999",
+    "size": 5326025,
+    "sha256": "768dfbc5eeac552f7f41af44cc12bfe30066e2523e9ca434010d31db8e850de3"
+  },
+  {
+    "name": "weather/2024-04-01.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-04-01T00:00Z&edate=2024-04-02T00:00Z&limit=9999",
+    "size": 5269481,
+    "sha256": "32ee06511b1664c8cae7a53335d7f8b06ce9f10d1e728d885473004bf6277f96"
+  },
+  {
+    "name": "weather/2024-04-02.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-04-02T00:00Z&edate=2024-04-03T00:00Z&limit=9999",
+    "size": 5543166,
+    "sha256": "26a009f5eed7768edd00aec4b78e01ceaa65f09058fc79a646c4fb692f57866e"
+  },
+  {
+    "name": "weather/2024-04-03.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-04-03T00:00Z&edate=2024-04-04T00:00Z&limit=9999",
+    "size": 5149580,
+    "sha256": "e7a3481286b89b7cabe457890e28178a004acdd8cc0a0d12baa62e9646e35fa7"
+  },
+  {
+    "name": "weather/2024-04-04.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-04-04T00:00Z&edate=2024-04-05T00:00Z&limit=9999",
+    "size": 4920702,
+    "sha256": "900f43710a58c81f7ecaa0ea326aeedc049a11b0d0e38693467e4ac3c4131b41"
+  },
+  {
+    "name": "weather/2024-04-05.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-04-05T00:00Z&edate=2024-04-06T00:00Z&limit=9999",
+    "size": 4920468,
+    "sha256": "f522b6c5445161fbfd0fb98f96fb65de67b433b149a2b23476ee9f15abb71810"
+  },
+  {
+    "name": "weather/2024-04-06.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-04-06T00:00Z&edate=2024-04-07T00:00Z&limit=9999",
+    "size": 4944685,
+    "sha256": "7e4c3f3e1bfe1f84029ac00e50febf771dedd3fc9a139650b8a72510908b238a"
+  },
+  {
+    "name": "weather/2024-04-07.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-04-07T00:00Z&edate=2024-04-08T00:00Z&limit=9999",
+    "size": 4964708,
+    "sha256": "230731c02be51957ac3a0d9a940cc97d25c6335ecb0fdf5eec809a32781fb552"
+  },
+  {
+    "name": "weather/2024-04-08.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-04-08T00:00Z&edate=2024-04-09T00:00Z&limit=9999",
+    "size": 4876385,
+    "sha256": "2e666d7ae917947a321b63094cd046ff724b9aef38e9c72927494f97978aa963"
+  },
+  {
+    "name": "weather/2024-04-09.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-04-09T00:00Z&edate=2024-04-10T00:00Z&limit=9999",
+    "size": 4747891,
+    "sha256": "aa6a9bb84888c4f869b4bf655523ee4701e2ffdd13c7ed2751e46e6db4e882b4"
+  },
+  {
+    "name": "weather/2024-04-10.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-04-10T00:00Z&edate=2024-04-11T00:00Z&limit=9999",
+    "size": 5059031,
+    "sha256": "2709e4dec1ebd4fbdcf770b8e436ce8a356e699a6785d1cb19af1236fac7c25b"
+  },
+  {
+    "name": "weather/2024-04-11.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-04-11T00:00Z&edate=2024-04-12T00:00Z&limit=9999",
+    "size": 5320370,
+    "sha256": "44a59047f002dd221ab9b444345cd5ed77781e3deff97706b1a5252be26e4f72"
+  },
+  {
+    "name": "weather/2024-04-12.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-04-12T00:00Z&edate=2024-04-13T00:00Z&limit=9999",
+    "size": 4939466,
+    "sha256": "e5c34f252d57e308b0faa233e45e0af351c5ceeeffda63400b3246812d002b7e"
+  },
+  {
+    "name": "weather/2024-04-13.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-04-13T00:00Z&edate=2024-04-14T00:00Z&limit=9999",
+    "size": 4895071,
+    "sha256": "f8f327c51abc8c9b5644ea631da6285ad9c0f8e7ff9b5369aabd70a039acdefd"
+  },
+  {
+    "name": "weather/2024-04-14.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-04-14T00:00Z&edate=2024-04-15T00:00Z&limit=9999",
+    "size": 4796555,
+    "sha256": "afd7c89a8a02a6ebf15209a2e9f19597c2e602db2a075fe415060d708fa47eae"
+  },
+  {
+    "name": "weather/2024-04-15.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-04-15T00:00Z&edate=2024-04-16T00:00Z&limit=9999",
+    "size": 4653850,
+    "sha256": "471c87aa832a5ce0bc95af106141ab159271533ba229d40ff83350086efb01e2"
+  },
+  {
+    "name": "weather/2024-04-16.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-04-16T00:00Z&edate=2024-04-17T00:00Z&limit=9999",
+    "size": 4401140,
+    "sha256": "df3c2febe4d3482aacfc4c782e7880d3958ad82f2d8d1e728a2cfbf15d0b9f8b"
+  },
+  {
+    "name": "weather/2024-04-17.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-04-17T00:00Z&edate=2024-04-18T00:00Z&limit=9999",
+    "size": 4298777,
+    "sha256": "1fae11aba4180ff295257b9cafff3f18d98d2de2a97547bdcdf8611210f6960c"
+  },
+  {
+    "name": "weather/2024-04-18.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-04-18T00:00Z&edate=2024-04-19T00:00Z&limit=9999",
+    "size": 4313121,
+    "sha256": "2953755afa21d249f0309ea8b984bea0e32823ed79fcd6ef2ec5d008a7c736d1"
+  },
+  {
+    "name": "weather/2024-04-19.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-04-19T00:00Z&edate=2024-04-20T00:00Z&limit=9999",
+    "size": 4257008,
+    "sha256": "8ce48be70993d7e2fb91479356d927af8dc5b6ea638605fe9bea7826e5947469"
+  },
+  {
+    "name": "weather/2024-04-20.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-04-20T00:00Z&edate=2024-04-21T00:00Z&limit=9999",
+    "size": 4370319,
+    "sha256": "4435058b4bcdef83ed035dc68ffa9274fec3f311c6572a4f3b1345cf9f2d9920"
+  },
+  {
+    "name": "weather/2024-04-21.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-04-21T00:00Z&edate=2024-04-22T00:00Z&limit=9999",
+    "size": 4285656,
+    "sha256": "3833194d2a3fe9b06f33b960574df9f11f207ecbd1f59d2b717d1ec7a32a3c84"
+  },
+  {
+    "name": "weather/2024-04-22.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-04-22T00:00Z&edate=2024-04-23T00:00Z&limit=9999",
+    "size": 4220564,
+    "sha256": "ef276f0bd449eadeb441d42380f451f1c081eb40866ff3121908769fb54fb498"
+  },
+  {
+    "name": "weather/2024-04-23.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-04-23T00:00Z&edate=2024-04-24T00:00Z&limit=9999",
+    "size": 4391282,
+    "sha256": "825c10c8d8a5a0ee4b380ea30cecf935c40f35b6c8b98ff7b722d272aae844ac"
+  },
+  {
+    "name": "weather/2024-04-24.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-04-24T00:00Z&edate=2024-04-25T00:00Z&limit=9999",
+    "size": 4432710,
+    "sha256": "ccd034d9b0383b86445da52ab19e999071e236da053b1f5b1f624452ea9f0373"
+  },
+  {
+    "name": "weather/2024-04-25.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-04-25T00:00Z&edate=2024-04-26T00:00Z&limit=9999",
+    "size": 4885728,
+    "sha256": "731bc2252f02d3aaa9a1d8501231fbd6137aab8dae4f96aefbeb9994b769a857"
+  },
+  {
+    "name": "weather/2024-04-26.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-04-26T00:00Z&edate=2024-04-27T00:00Z&limit=9999",
+    "size": 4750086,
+    "sha256": "c6f4c36174edb181e8b32394fccf15f208d5bcdfa46ad8365d55ef5356da12ed"
+  },
+  {
+    "name": "weather/2024-04-27.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-04-27T00:00Z&edate=2024-04-28T00:00Z&limit=9999",
+    "size": 4811282,
+    "sha256": "8f58ac1011bd0117831101f688ee51b4f28eac09495099ba5391597b8f27387f"
+  },
+  {
+    "name": "weather/2024-04-28.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-04-28T00:00Z&edate=2024-04-29T00:00Z&limit=9999",
+    "size": 4738077,
+    "sha256": "8d891c0bd8ef82dccf77c822e22410f1f1beb3f5fc1f26f94699f90026a84d55"
+  },
+  {
+    "name": "weather/2024-04-29.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-04-29T00:00Z&edate=2024-04-30T00:00Z&limit=9999",
+    "size": 4524260,
+    "sha256": "c2ade50784fa813d7f90e2f0c33fe1d117bc9203d0effdee4e188f8a7cbb6678"
+  },
+  {
+    "name": "weather/2024-04-30.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-04-30T00:00Z&edate=2024-05-01T00:00Z&limit=9999",
+    "size": 4584993,
+    "sha256": "d116c53bbd75ce4e0e751218a093ca1b3b47c3eac8c946cf849e4ff8ed80e52b"
+  },
+  {
+    "name": "weather/2024-05-01.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-05-01T00:00Z&edate=2024-05-02T00:00Z&limit=9999",
+    "size": 4549545,
+    "sha256": "687e4d9376cd00fef1edb545b9152b15f4734fcdc43a20e67af86149633cf81a"
+  },
+  {
+    "name": "weather/2024-05-02.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-05-02T00:00Z&edate=2024-05-03T00:00Z&limit=9999",
+    "size": 4658511,
+    "sha256": "ca48bccf5af378d1e54906b946195023f0393a9987339b352a0eefc8b2578c37"
+  },
+  {
+    "name": "weather/2024-05-03.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-05-03T00:00Z&edate=2024-05-04T00:00Z&limit=9999",
+    "size": 4817004,
+    "sha256": "c0ca10e48aea2843dd3cad0379c863c1e70e26f20f5cef642f8411ba8a4fbd22"
+  },
+  {
+    "name": "weather/2024-05-04.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-05-04T00:00Z&edate=2024-05-05T00:00Z&limit=9999",
+    "size": 4827572,
+    "sha256": "2b01a8fd7e1e87e346faea3bcd2adb33537a228dc2929e5a10ad7e4574db42b7"
+  },
+  {
+    "name": "weather/2024-05-05.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-05-05T00:00Z&edate=2024-05-06T00:00Z&limit=9999",
+    "size": 4911337,
+    "sha256": "09341f35fb49d8b5501007ba80f6e95463a22f69ad456d95bb6b983cbea96899"
+  },
+  {
+    "name": "weather/2024-05-06.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-05-06T00:00Z&edate=2024-05-07T00:00Z&limit=9999",
+    "size": 5021271,
+    "sha256": "0c07144b8422e180dc473b7722d77fd0c56acf2353d1684bde464797bf0fad7f"
+  },
+  {
+    "name": "weather/2024-05-07.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-05-07T00:00Z&edate=2024-05-08T00:00Z&limit=9999",
+    "size": 5062401,
+    "sha256": "4973df04361f13a87bc4bec020a890e061d19aa48cc86d8d6f2b011f142cc6cf"
+  },
+  {
+    "name": "weather/2024-05-08.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-05-08T00:00Z&edate=2024-05-09T00:00Z&limit=9999",
+    "size": 4865440,
+    "sha256": "a33f73154e7eee43b8c4b4025981a26cdc1016b347964c0c1d7e001b0903771d"
+  },
+  {
+    "name": "weather/2024-05-09.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-05-09T00:00Z&edate=2024-05-10T00:00Z&limit=9999",
+    "size": 4687216,
+    "sha256": "d0dc9d419be560ca1e59198e6f001d484f8ea5df93346635f0dda1fb7aa50f90"
+  },
+  {
+    "name": "weather/2024-05-10.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-05-10T00:00Z&edate=2024-05-11T00:00Z&limit=9999",
+    "size": 4376894,
+    "sha256": "06430d0458104b30d9b5a6bdd990f65ef8118e59e058417d5210302fd22a41d6"
+  },
+  {
+    "name": "weather/2024-05-11.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-05-11T00:00Z&edate=2024-05-12T00:00Z&limit=9999",
+    "size": 4205133,
+    "sha256": "4eeb04978d20d56ea8f82e5ae3af75e48ccae725f96b6857cd56fad64a2e491b"
+  },
+  {
+    "name": "weather/2024-05-12.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-05-12T00:00Z&edate=2024-05-13T00:00Z&limit=9999",
+    "size": 4498155,
+    "sha256": "08b2cf4f6809d611d1ed1510811de212e0200ec6a7600c889c0d4fd2b5dbb03a"
+  },
+  {
+    "name": "weather/2024-05-13.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-05-13T00:00Z&edate=2024-05-14T00:00Z&limit=9999",
+    "size": 4456371,
+    "sha256": "e0a0ba29a91f0a952d6d57ded711c8110df3322a124c876861ea8a80ded39023"
+  },
+  {
+    "name": "weather/2024-05-14.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-05-14T00:00Z&edate=2024-05-15T00:00Z&limit=9999",
+    "size": 4577546,
+    "sha256": "acbb13629d0f532e270bd1aa411ddba467a6cedc86b22cc2f127e7eaf92af7d5"
+  },
+  {
+    "name": "weather/2024-05-15.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-05-15T00:00Z&edate=2024-05-16T00:00Z&limit=9999",
+    "size": 4561276,
+    "sha256": "78ff262661862f5396b6c1a9345514cd2ddd9d1c5a85053cb7319c3ce7c5fb7e"
+  },
+  {
+    "name": "weather/2024-05-16.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-05-16T00:00Z&edate=2024-05-17T00:00Z&limit=9999",
+    "size": 4458089,
+    "sha256": "6cadcd9fc80372babd1ed87b2de17b9d31e0e49323856a7aa4309fc4a54dd224"
+  },
+  {
+    "name": "weather/2024-05-17.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-05-17T00:00Z&edate=2024-05-18T00:00Z&limit=9999",
+    "size": 4604985,
+    "sha256": "0ab6ae9a40da8db1a1b061a588ec9621f734790a914638f704c471ac1a487260"
+  },
+  {
+    "name": "weather/2024-05-18.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-05-18T00:00Z&edate=2024-05-19T00:00Z&limit=9999",
+    "size": 4775868,
+    "sha256": "042cdcb98cbd65285da0a8be9a7dfe7b073f62a95adf9b7fdd3de3e7bc1cbece"
+  },
+  {
+    "name": "weather/2024-05-19.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-05-19T00:00Z&edate=2024-05-20T00:00Z&limit=9999",
+    "size": 4782003,
+    "sha256": "0df1a97485ffb7bf25e8ad4a59edbb3f137ceffd6d3d9809342194e51f54bac4"
+  },
+  {
+    "name": "weather/2024-05-20.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-05-20T00:00Z&edate=2024-05-21T00:00Z&limit=9999",
+    "size": 4742277,
+    "sha256": "af6dd8123f81d6d70891bf5396a373a42feaea0fc0201bd64d79f7f439acb0a3"
+  },
+  {
+    "name": "weather/2024-05-21.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-05-21T00:00Z&edate=2024-05-22T00:00Z&limit=9999",
+    "size": 4843804,
+    "sha256": "d95e063cb18580fb85fc3d93d94b4912b51f9a4355d7620bef2d11b7d8175349"
+  },
+  {
+    "name": "weather/2024-05-22.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-05-22T00:00Z&edate=2024-05-23T00:00Z&limit=9999",
+    "size": 4685714,
+    "sha256": "25cc7a25d04b0b3a863fba28d214b41d4612380cef731939dbbb5d27e0ace877"
+  },
+  {
+    "name": "weather/2024-05-23.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-05-23T00:00Z&edate=2024-05-24T00:00Z&limit=9999",
+    "size": 4824062,
+    "sha256": "00cd0805131787e2bba4274c12689846faeb3e46987f8ce233d25787e3fc26e5"
+  },
+  {
+    "name": "weather/2024-05-24.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-05-24T00:00Z&edate=2024-05-25T00:00Z&limit=9999",
+    "size": 4784697,
+    "sha256": "cb9e6c39b9dafafe4fbd7d70f05c81d8a99ca0ebaf71fb7679688f059b982918"
+  },
+  {
+    "name": "weather/2024-05-25.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-05-25T00:00Z&edate=2024-05-26T00:00Z&limit=9999",
+    "size": 4806076,
+    "sha256": "8d733cd54ff4c00e66afacc0efc20f14411c417052a5d0b958c2d10942d7c869"
+  },
+  {
+    "name": "weather/2024-05-26.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-05-26T00:00Z&edate=2024-05-27T00:00Z&limit=9999",
+    "size": 4782233,
+    "sha256": "7940dc4ace0fbd6b44d4b47c012dcf23ffd9822f5d87a10c4a6e93b1f3bf8036"
+  },
+  {
+    "name": "weather/2024-05-27.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-05-27T00:00Z&edate=2024-05-28T00:00Z&limit=9999",
+    "size": 4515334,
+    "sha256": "8d654c43c69bc01a555f8b89f5d91fe59e7e890b15665ddb798b18197b3cf4dd"
+  },
+  {
+    "name": "weather/2024-05-28.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-05-28T00:00Z&edate=2024-05-29T00:00Z&limit=9999",
+    "size": 4376666,
+    "sha256": "03f35296e8b4e523bac71baf37073bbe306c3b942d99039b435b68b447ed955a"
+  },
+  {
+    "name": "weather/2024-05-29.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-05-29T00:00Z&edate=2024-05-30T00:00Z&limit=9999",
+    "size": 4073054,
+    "sha256": "be6be5a579f90a79e581d11cb27f7230848c7017e41329465a65c4666ed180ab"
+  },
+  {
+    "name": "weather/2024-05-30.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-05-30T00:00Z&edate=2024-05-31T00:00Z&limit=9999",
+    "size": 4102696,
+    "sha256": "53f96abd7b2f002f9fd23b3feb36e736a3954c2c7a48b8cfa9cfd4e129535c76"
+  },
+  {
+    "name": "weather/2024-05-31.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-05-31T00:00Z&edate=2024-06-01T00:00Z&limit=9999",
+    "size": 4120967,
+    "sha256": "ef84e51e43c7380e56b2bffb69c118f452cb25469cef4828e57e62182931bc88"
+  },
+  {
+    "name": "weather/2024-06-01.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-06-01T00:00Z&edate=2024-06-02T00:00Z&limit=9999",
+    "size": 4358492,
+    "sha256": "7b4d1889f886357d33d89d5e1aa958834bbc0ff72788f49b17052ed17269772f"
+  },
+  {
+    "name": "weather/2024-06-02.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-06-02T00:00Z&edate=2024-06-03T00:00Z&limit=9999",
+    "size": 4729782,
+    "sha256": "3788175aa12206d45e82d7336f4298cea673ce12e3cc1b46dfa9d0b409a827a9"
+  },
+  {
+    "name": "weather/2024-06-03.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-06-03T00:00Z&edate=2024-06-04T00:00Z&limit=9999",
+    "size": 4685921,
+    "sha256": "e3397d068cd03b19a675bbcc69ab8d9af10daaad69841198b33d580c1bab41e5"
+  },
+  {
+    "name": "weather/2024-06-04.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-06-04T00:00Z&edate=2024-06-05T00:00Z&limit=9999",
+    "size": 4820759,
+    "sha256": "00406b2bf1c04c523c1aa27dcd3e3013e5af5a54e6fcabe5f854aabad5b75ebb"
+  },
+  {
+    "name": "weather/2024-06-05.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-06-05T00:00Z&edate=2024-06-06T00:00Z&limit=9999",
+    "size": 4702198,
+    "sha256": "4a383eeedd60d6368ebed7ebf3ab213902c5a24544dbe84f3a44bb442acfad93"
+  },
+  {
+    "name": "weather/2024-06-06.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-06-06T00:00Z&edate=2024-06-07T00:00Z&limit=9999",
+    "size": 4436658,
+    "sha256": "31cc00e49028f6698347fdc023a35826decba4255f039c4c3f9640fe05917412"
+  },
+  {
+    "name": "weather/2024-06-07.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-06-07T00:00Z&edate=2024-06-08T00:00Z&limit=9999",
+    "size": 4264218,
+    "sha256": "8e3d6e3b0d27cbee5188905bc02fe060bc22729f36a1f5e68d2b6827e58bb7b9"
+  },
+  {
+    "name": "weather/2024-06-08.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-06-08T00:00Z&edate=2024-06-09T00:00Z&limit=9999",
+    "size": 4204759,
+    "sha256": "24f745e7872ed5c40904a958bc506727f1b91752b399fc02bb271ad3aa4cf505"
+  },
+  {
+    "name": "weather/2024-06-09.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-06-09T00:00Z&edate=2024-06-10T00:00Z&limit=9999",
+    "size": 4279274,
+    "sha256": "616a574e062ac6ef60cb11415c13e57765f017c2c309d6d6ab9941b33996c0ba"
+  },
+  {
+    "name": "weather/2024-06-10.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-06-10T00:00Z&edate=2024-06-11T00:00Z&limit=9999",
+    "size": 4210430,
+    "sha256": "65dbdda584e9fbbb9c685ca264ce6906ecd1e12a28a49a75b0b0ca672d571e7e"
+  },
+  {
+    "name": "weather/2024-06-11.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-06-11T00:00Z&edate=2024-06-12T00:00Z&limit=9999",
+    "size": 4213107,
+    "sha256": "41fdad6f565551302f81da0d903155d8163e6a2b2cb48e353c76e43811dec38b"
+  },
+  {
+    "name": "weather/2024-06-12.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-06-12T00:00Z&edate=2024-06-13T00:00Z&limit=9999",
+    "size": 4403526,
+    "sha256": "bc16a4266a00c4bec00779701f54a2e9632a6c3e95fd5401f315216d6487f2fd"
+  },
+  {
+    "name": "weather/2024-06-13.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-06-13T00:00Z&edate=2024-06-14T00:00Z&limit=9999",
+    "size": 4689716,
+    "sha256": "ade983d35f44840f5cd59871fda80df51c7653a41a254a39dbe568249b55db41"
+  },
+  {
+    "name": "weather/2024-06-14.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-06-14T00:00Z&edate=2024-06-15T00:00Z&limit=9999",
+    "size": 4720124,
+    "sha256": "4ef4df9f9834ce7e27dc30faa36e96e2fdca19eecce817894629fcbbd3b601c8"
+  },
+  {
+    "name": "weather/2024-06-15.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-06-15T00:00Z&edate=2024-06-16T00:00Z&limit=9999",
+    "size": 4495407,
+    "sha256": "2f1b96e224f090926c2ec6bfce0b75aceca3f247e95b20bafd5b34feebf6a7a3"
+  },
+  {
+    "name": "weather/2024-06-16.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-06-16T00:00Z&edate=2024-06-17T00:00Z&limit=9999",
+    "size": 4881696,
+    "sha256": "5a3423c65851f9240c66a9e1cbe385a15da441d1afbd242d551a2382c7e0b8b0"
+  },
+  {
+    "name": "weather/2024-06-17.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-06-17T00:00Z&edate=2024-06-18T00:00Z&limit=9999",
+    "size": 5053478,
+    "sha256": "51f968a8fed7fb86da050b5544f9f78b10bdf424005c9d917ae7f9a2a72284f4"
+  },
+  {
+    "name": "weather/2024-06-18.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-06-18T00:00Z&edate=2024-06-19T00:00Z&limit=9999",
+    "size": 4969740,
+    "sha256": "489f2949501319ff6d50780b86e9fead3c06812588c5386fe41d7457ad73cecb"
+  },
+  {
+    "name": "weather/2024-06-19.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-06-19T00:00Z&edate=2024-06-20T00:00Z&limit=9999",
+    "size": 4760848,
+    "sha256": "0c475a26bbe7767ab681a9b8df971e4184d9322b1dffa81f148d40c20f83f911"
+  },
+  {
+    "name": "weather/2024-06-20.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-06-20T00:00Z&edate=2024-06-21T00:00Z&limit=9999",
+    "size": 4904506,
+    "sha256": "0f4b8e40fd44cbc40cb186cceb3c37423a1a237c2c4060ebb9ef9e8db32394a2"
+  },
+  {
+    "name": "weather/2024-06-21.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-06-21T00:00Z&edate=2024-06-22T00:00Z&limit=9999",
+    "size": 4941401,
+    "sha256": "89447f1673da400416c7064af0e10bd55251637cb92a6e2038e4cf0469358c7d"
+  },
+  {
+    "name": "weather/2024-06-22.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-06-22T00:00Z&edate=2024-06-23T00:00Z&limit=9999",
+    "size": 4997721,
+    "sha256": "8effa3cd1cf3f7f8497ccc4120f356b020b55dee18a44f5f9ffaf7b71f85178a"
+  },
+  {
+    "name": "weather/2024-06-23.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-06-23T00:00Z&edate=2024-06-24T00:00Z&limit=9999",
+    "size": 5030650,
+    "sha256": "057af6e490eb38f43e7b0f8db22a106af921a62d2621b7c409af5916d7176a2e"
+  },
+  {
+    "name": "weather/2024-06-24.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-06-24T00:00Z&edate=2024-06-25T00:00Z&limit=9999",
+    "size": 4776345,
+    "sha256": "cf66a0a3cf27e25be99c749a84690c40fcbd73ee22fac128ba631759970b2de1"
+  },
+  {
+    "name": "weather/2024-06-25.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-06-25T00:00Z&edate=2024-06-26T00:00Z&limit=9999",
+    "size": 4662599,
+    "sha256": "2da5d9c7361cff40481721b43efd2169a69a9d6c66f8237a76fea91c9aad672c"
+  },
+  {
+    "name": "weather/2024-06-26.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-06-26T00:00Z&edate=2024-06-27T00:00Z&limit=9999",
+    "size": 4951218,
+    "sha256": "789b3b303feb1747478024391e610a97f9c20fe4eae15d356322f1a9ef5671f8"
+  },
+  {
+    "name": "weather/2024-06-27.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-06-27T00:00Z&edate=2024-06-28T00:00Z&limit=9999",
+    "size": 4595491,
+    "sha256": "ee8e4fb326ea1e00b8874e58dd3b1ea6bd77fa26166d263ed58f77d69497f07e"
+  },
+  {
+    "name": "weather/2024-06-28.zip",
+    "url": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=AFD&fmt=zip&sdate=2024-06-28T00:00Z&edate=2024-06-29T00:00Z&limit=9999",
+    "size": 4753535,
+    "sha256": "8558ca6f1e6df4854ca3c8f9d72c5cf1a26ef4000d2129cf5b2f55b98c85b890"
+  }
+]

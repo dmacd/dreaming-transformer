@@ -1,0 +1,81 @@
+{
+  "probe_sha256": "f1cef7a3a9750ec41b1bc302d38f672d9152d1bcbd2e665438e1b6540a7cf596",
+  "scope": "No exact duplicate stems, local line numbers or unqualified references to the source. Model entailment and answer checks on every question.",
+  "exclusions": {
+    "pilot-part-01": {
+      "d2e03d06b8a522b52f94420e": "Question names no identifiable source for the requested fact.",
+      "b51d9c407718b468949fbd65": "Question depends on a local line number or unnamed excerpt.",
+      "38b5177a34cfd5e90fa28388": "Question depends on a local line number or unnamed excerpt."
+    },
+    "pilot-part-02": {
+      "b37653305528fd7c7c6559aa": "Question depends on a local line number or unnamed excerpt.",
+      "4d06012d7db032ea6bb624ca": "Question names no identifiable source for the requested fact.",
+      "782816b1c892da116c2d5dfa": "Question depends on a local line number or unnamed excerpt."
+    },
+    "pilot-part-03": {
+      "17ffafcc7150ad895ff39fef": "Question depends on a local line number or unnamed excerpt.",
+      "414f46c3db92729fb7cd7978": "Question depends on a local line number or unnamed excerpt."
+    },
+    "pilot-part-04": {
+      "e8a7d7546e87d0b6c468775e": "Question depends on a local line number or unnamed excerpt.",
+      "7c6a1337de23561c508c882d": "Question depends on a local line number or unnamed excerpt."
+    },
+    "pilot-part-05": {
+      "0c5bdb0f16672c7372fbc3f5": "Question names no identifiable source for the requested fact.",
+      "025d21435eb3cbe6ea3af8f7": "Question names no identifiable source for the requested fact."
+    },
+    "pilot-part-06": {
+      "3e4acc9096689fd64518601f": "Question depends on a local line number or unnamed excerpt.",
+      "40b1fe68810bee595c7784aa": "Question names no identifiable source for the requested fact.",
+      "28f7c4e452dce69a48c56dc8": "Question names no identifiable source for the requested fact."
+    },
+    "pilot-part-07": {
+      "2373084db297dba680a81249": "Question depends on a local line number or unnamed excerpt.",
+      "abb735e2204e4be303b3a80e": "Question names no identifiable source for the requested fact."
+    },
+    "pilot-part-08": {
+      "0359747ee6531aa3057d4c55": "Question depends on a local line number or unnamed excerpt.",
+      "24804f4faafff9be7a402734": "Question depends on a local line number or unnamed excerpt.",
+      "76007cb598fe22ab4f21e183": "Question names no identifiable source for the requested fact.",
+      "8906a64d3e480c20aac6397f": "Question names no identifiable source for the requested fact.",
+      "3858cf56d892e6731f1254d9": "Question names no identifiable source for the requested fact."
+    },
+    "pilot-part-09": {
+      "9e3a8e573ef34fa5f89cbe16": "Question depends on a local line number or unnamed excerpt."
+    },
+    "pilot-part-10": {
+      "0a8bd1973efdebc86f2e71a6": "Question names no identifiable source for the requested fact.",
+      "95d8048836b4c5dfdf5ef4e0": "Question depends on a local line number or unnamed excerpt.",
+      "9e0b3caadf8e0a9f5ba7567b": "Question depends on a local line number or unnamed excerpt."
+    },
+    "pilot-part-11": {
+      "f62d138461e23821710f3992": "Question names no identifiable source for the requested fact.",
+      "6e6f64fa4acafa388bfc7a84": "Question names no identifiable source for the requested fact."
+    },
+    "pilot-part-12": {
+      "718eea04c047144baad4628c": "Question depends on a local line number or unnamed excerpt.",
+      "5ceb20429463f093a71405fd": "Question names no identifiable source for the requested fact.",
+      "fa6b28d623fdf52b9090021e": "Question names no identifiable source for the requested fact."
+    },
+    "pilot-part-13": {
+      "a835c52139044c2fd0adfce8": "Question names no identifiable source for the requested fact.",
+      "f3b0510e64b312192fab3082": "Question depends on a local line number or unnamed excerpt.",
+      "18b107fe1c230bdb0cbef374": "Question names no identifiable source for the requested fact.",
+      "ebbb19d4f4be24febee4862c": "Question depends on a local line number or unnamed excerpt.",
+      "3c9b804a5b3c7c39fb8fccb4": "Question names no identifiable source for the requested fact.",
+      "ae4e58e245a4c73bc2c57a4b": "Question names no identifiable source for the requested fact.",
+      "d66803200ee9e327e3e6d04e": "Question names no identifiable source for the requested fact.",
+      "cf2f6e404bccc633749f7fb0": "Question names no identifiable source for the requested fact."
+    },
+    "pilot-part-14": {
+      "6c2ba2790c2931ee3e385e23": "Question depends on a local line number or unnamed excerpt.",
+      "824808afcaa8feb3531f04ea": "Question names no identifiable source for the requested fact.",
+      "e3105491533520e35ec063f2": "Question names no identifiable source for the requested fact.",
+      "79e9432bacaa64430a24b606": "Question names no identifiable source for the requested fact.",
+      "bc79169537dcead1582ebddc": "Question names no identifiable source for the requested fact.",
+      "c53b4d72dc052d4b40e8142c": "Question depends on a local line number or unnamed excerpt.",
+      "7807a806ca5163e7780c6736": "Question names no identifiable source for the requested fact.",
+      "bd69ece6748d04481d7ad58d": "Question depends on a local line number or unnamed excerpt."
+    }
+  }
+}

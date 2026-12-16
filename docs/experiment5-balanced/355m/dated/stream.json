@@ -1,0 +1,4967 @@
+{
+  "period": "dated",
+  "dates": [
+    "2024-01-01",
+    "2024-01-02",
+    "2024-01-03",
+    "2024-01-04",
+    "2024-01-05",
+    "2024-01-06",
+    "2024-01-07",
+    "2024-01-08",
+    "2024-01-09",
+    "2024-01-10",
+    "2024-01-11",
+    "2024-01-12",
+    "2024-01-13",
+    "2024-01-14",
+    "2024-01-15",
+    "2024-01-16",
+    "2024-01-17",
+    "2024-01-18",
+    "2024-01-19",
+    "2024-01-20",
+    "2024-01-21",
+    "2024-01-22",
+    "2024-01-23",
+    "2024-01-24",
+    "2024-01-25",
+    "2024-01-26",
+    "2024-01-27",
+    "2024-01-28",
+    "2024-01-29",
+    "2024-01-30",
+    "2024-01-31",
+    "2024-02-01",
+    "2024-02-02",
+    "2024-02-03",
+    "2024-02-04",
+    "2024-02-05",
+    "2024-02-06",
+    "2024-02-07",
+    "2024-02-08",
+    "2024-02-09",
+    "2024-02-10",
+    "2024-02-11",
+    "2024-02-12",
+    "2024-02-13",
+    "2024-02-14",
+    "2024-02-15",
+    "2024-02-16",
+    "2024-02-17",
+    "2024-02-18",
+    "2024-02-19",
+    "2024-02-20",
+    "2024-02-21",
+    "2024-02-22",
+    "2024-02-23",
+    "2024-02-24",
+    "2024-02-25",
+    "2024-02-26",
+    "2024-02-27",
+    "2024-02-28",
+    "2024-02-29",
+    "2024-03-01",
+    "2024-03-02",
+    "2024-03-03",
+    "2024-03-04",
+    "2024-03-05",
+    "2024-03-06",
+    "2024-03-07",
+    "2024-03-08",
+    "2024-03-09",
+    "2024-03-10",
+    "2024-03-11",
+    "2024-03-12",
+    "2024-03-13",
+    "2024-03-14",
+    "2024-03-15",
+    "2024-03-16",
+    "2024-03-17",
+    "2024-03-18",
+    "2024-03-19",
+    "2024-03-20",
+    "2024-03-21",
+    "2024-03-22",
+    "2024-03-23",
+    "2024-03-24",
+    "2024-03-25",
+    "2024-03-26",
+    "2024-03-27",
+    "2024-03-28",
+    "2024-03-29",
+    "2024-03-30",
+    "2024-03-31",
+    "2024-04-01",
+    "2024-04-02",
+    "2024-04-03",
+    "2024-04-04",
+    "2024-04-05",
+    "2024-04-06",
+    "2024-04-07",
+    "2024-04-08",
+    "2024-04-09",
+    "2024-04-10",
+    "2024-04-11",
+    "2024-04-12",
+    "2024-04-13",
+    "2024-04-14",
+    "2024-04-15",
+    "2024-04-16",
+    "2024-04-17",
+    "2024-04-18",
+    "2024-04-19",
+    "2024-04-20",
+    "2024-04-21",
+    "2024-04-22",
+    "2024-04-23",
+    "2024-04-24",
+    "2024-04-25",
+    "2024-04-26",
+    "2024-04-27",
+    "2024-04-28",
+    "2024-04-29",
+    "2024-04-30",
+    "2024-05-01",
+    "2024-05-02",
+    "2024-05-03",
+    "2024-05-04",
+    "2024-05-05",
+    "2024-05-06",
+    "2024-05-07",
+    "2024-05-08",
+    "2024-05-09",
+    "2024-05-10",
+    "2024-05-11",
+    "2024-05-12",
+    "2024-05-13",
+    "2024-05-14",
+    "2024-05-15",
+    "2024-05-16",
+    "2024-05-17",
+    "2024-05-18",
+    "2024-05-19",
+    "2024-05-20",
+    "2024-05-21",
+    "2024-05-22",
+    "2024-05-23",
+    "2024-05-24",
+    "2024-05-25",
+    "2024-05-26",
+    "2024-05-27",
+    "2024-05-28",
+    "2024-05-29",
+    "2024-05-30",
+    "2024-05-31",
+    "2024-06-01",
+    "2024-06-02",
+    "2024-06-03",
+    "2024-06-04",
+    "2024-06-05",
+    "2024-06-06",
+    "2024-06-07",
+    "2024-06-08",
+    "2024-06-09",
+    "2024-06-10",
+    "2024-06-11",
+    "2024-06-12",
+    "2024-06-13",
+    "2024-06-14",
+    "2024-06-15",
+    "2024-06-16",
+    "2024-06-17",
+    "2024-06-18",
+    "2024-06-19",
+    "2024-06-20",
+    "2024-06-21",
+    "2024-06-22",
+    "2024-06-23",
+    "2024-06-24",
+    "2024-06-25",
+    "2024-06-26",
+    "2024-06-27",
+    "2024-06-28"
+  ],
+  "sources": [
+    "news",
+    "science",
+    "reference",
+    "code"
+  ],
+  "model": "openai-community/gpt2-medium",
+  "revision": "6dcaa7a952f72f9298047fd5137cd6e4f05f41da",
+  "width": 257,
+  "files": {
+    "documents.jsonl.gz": "daa5f13fefb972551c653be42e07a83323504d782b8c631d8845ec507c456bf1",
+    "windows.jsonl.gz": "3567e34a545feb76c8d0f1300cfd79076b8b341d191b90610cb9f5e2ed73f712",
+    "windows.safetensors": "c2261350560b50da679a166fd4599bce772f0fb717446e96309192c004f62c7f"
+  },
+  "volume": {
+    "2024-01-01": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-01-02": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-01-03": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-01-04": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-01-05": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-01-06": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-01-07": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-01-08": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-01-09": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-01-10": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-01-11": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-01-12": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-01-13": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-01-14": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-01-15": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-01-16": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-01-17": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-01-18": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-01-19": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-01-20": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-01-21": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-01-22": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-01-23": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-01-24": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-01-25": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-01-26": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-01-27": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-01-28": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-01-29": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-01-30": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-01-31": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-02-01": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-02-02": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-02-03": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-02-04": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-02-05": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-02-06": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-02-07": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-02-08": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-02-09": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-02-10": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-02-11": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-02-12": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-02-13": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-02-14": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-02-15": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-02-16": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-02-17": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-02-18": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-02-19": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-02-20": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-02-21": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-02-22": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-02-23": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-02-24": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-02-25": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-02-26": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-02-27": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-02-28": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-02-29": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-03-01": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-03-02": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-03-03": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-03-04": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-03-05": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-03-06": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-03-07": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-03-08": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-03-09": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-03-10": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-03-11": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-03-12": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-03-13": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-03-14": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-03-15": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-03-16": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-03-17": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-03-18": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-03-19": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-03-20": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-03-21": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-03-22": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-03-23": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-03-24": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-03-25": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-03-26": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-03-27": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-03-28": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-03-29": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-03-30": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-03-31": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-04-01": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-04-02": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-04-03": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-04-04": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-04-05": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-04-06": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-04-07": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-04-08": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-04-09": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-04-10": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-04-11": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-04-12": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-04-13": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-04-14": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-04-15": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-04-16": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-04-17": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-04-18": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-04-19": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-04-20": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-04-21": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-04-22": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-04-23": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-04-24": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-04-25": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-04-26": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-04-27": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-04-28": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-04-29": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-04-30": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-05-01": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-05-02": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-05-03": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-05-04": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-05-05": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-05-06": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-05-07": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-05-08": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-05-09": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-05-10": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-05-11": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-05-12": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-05-13": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-05-14": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-05-15": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-05-16": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-05-17": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-05-18": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-05-19": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-05-20": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-05-21": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-05-22": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-05-23": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-05-24": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-05-25": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-05-26": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-05-27": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-05-28": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-05-29": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-05-30": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-05-31": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-06-01": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-06-02": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-06-03": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-06-04": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-06-05": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-06-06": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-06-07": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-06-08": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-06-09": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-06-10": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-06-11": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-06-12": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-06-13": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-06-14": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-06-15": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-06-16": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-06-17": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-06-18": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-06-19": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-06-20": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-06-21": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-06-22": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-06-23": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-06-24": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-06-25": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-06-26": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-06-27": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2024-06-28": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    }
+  },
+  "monthly": {
+    "month/2024-01/code": 32,
+    "month/2024-01/news": 32,
+    "month/2024-01/reference": 32,
+    "month/2024-01/science": 32,
+    "month/2024-02/code": 32,
+    "month/2024-02/news": 32,
+    "month/2024-02/reference": 32,
+    "month/2024-02/science": 32,
+    "month/2024-03/code": 32,
+    "month/2024-03/news": 32,
+    "month/2024-03/reference": 32,
+    "month/2024-03/science": 32,
+    "month/2024-04/code": 32,
+    "month/2024-04/news": 32,
+    "month/2024-04/reference": 32,
+    "month/2024-04/science": 32,
+    "month/2024-05/code": 32,
+    "month/2024-05/news": 32,
+    "month/2024-05/reference": 32,
+    "month/2024-05/science": 32,
+    "month/2024-06/code": 32,
+    "month/2024-06/news": 32,
+    "month/2024-06/reference": 32,
+    "month/2024-06/science": 32
+  },
+  "rejected": {
+    "month/shared_32gram": 114,
+    "month/exact": 1,
+    "holdout/shared_32gram": 11364,
+    "holdout/pilot_document": 135,
+    "holdout/exact": 10,
+    "train/shared_32gram": 53348,
+    "train/pilot_document": 368,
+    "train/exact": 89
+  },
+  "heldout_overlap_run_length": 32,
+  "family_crossings": 0,
+  "protected_pilot_document_hashes": 7966,
+  "raw_daily_sha256": {
+    "news": {
+      "2024-01-01": "0069d9d4bc16494556bc7ba2836c6463501ba72ad4271a934bee015c43f033bb",
+      "2024-01-02": "f955b237621a4b51007d3da2fdabc5e3e2033dbcdf774ba993f48e24bee8a7e8",
+      "2024-01-03": "50d4723c2120b868ce6ac22e5236c1490209089a1b7621ca5f70f613b116f0d3",
+      "2024-01-04": "a0fc56de5beef6173d295fa2bc77e4e8c45f0cb164c6a3287f9ba62725255822",
+      "2024-01-05": "bc1795c9e572f800e7d5d6a7c933950dc0548411c79f43c8bf42f4b352a015e4",
+      "2024-01-06": "a1f1e989b93ee5edc790fda33e74313246c6e19cae7e29f5afedf42d3ddd37bd",
+      "2024-01-07": "65e0bae4fdf026e249e099b65464780b911f9d6d42d3d512815e0e360d2e7de4",
+      "2024-01-08": "3f4bc4666a0e1e5ebfc88b4fe340d7dc57552998f0c62277ffbf0dc2b0277894",
+      "2024-01-09": "2b408b147ce2a9b118d31735a8bcf9e3712e98a4a18d3195ca7acf3814e808ee",
+      "2024-01-10": "295daf871515f8746125af4b5bc783e8e3c92fcae933e512b3d0eaa1483f49fb",
+      "2024-01-11": "95b341b0a994d6718cb318a061fcbe80433b91bfcaf4ca9b9321b14dddf85682",
+      "2024-01-12": "f676403efe682089cfd4859c08e757686cbdbc711270110d3a319ef8b92eb68a",
+      "2024-01-13": "63c01176384c75ac9d399cdfb12c3230412bd95c38b134559d4015c8063d7567",
+      "2024-01-14": "0fa235c1c6fda93019dc33cde417a0d5af41f5ab9e32c8353c62d6eccaff0c7b",
+      "2024-01-15": "17a1f172b5cdd8cd1a43a38d8559c54460afb6e4a454221b172b5840df54c02f",
+      "2024-01-16": "754ac76f74f019b90a8618ce0e0fe488859f473de2d37f72a2df5e7bf5730614",
+      "2024-01-17": "37cec72bf1f98a149de391cb28de16679ba113176ec694be3138daddbdfbe1df",
+      "2024-01-18": "ccab9e051104fb8bcc08992528a977b01844c6a2158356f98612be2a7ffea3d5",
+      "2024-01-19": "ae503c14d4f336acf3e61803aa5870b2c8699024a61021b643a0bff3ede99f49",
+      "2024-01-20": "71c17a8f6e5fe357cbfc50fe295d9c95a9c66d4221144e212a461f15a2ad8339",
+      "2024-01-21": "0a96d4804a77aca683bf7e669474909024ff36a8acd87b1a8eb208da61218df2",
+      "2024-01-22": "1f208fcce4cc5aa45c2ccfa797fcb60956b821401c5a1cd918a525fde67b6a7e",
+      "2024-01-23": "9e968da67e70558b960f79aabf76c8148f936e04b53b1e5efaec673d3c5828d7",
+      "2024-01-24": "a1f40ea30bc28ad6e2b2161ee759e4e2942878ec71fcdaeebb33a9aa67a8af1c",
+      "2024-01-25": "caf601b594c2c9080975148938afe4688e8f5cae90602d515e64a6190314ca52",
+      "2024-01-26": "04700400528d31f73b0e24b1c16f523fa036bce34b52724b55ff04c681151c78",
+      "2024-01-27": "85140976500a1378046948090c4ad816124e4fa89649c460d6eeaa9665463894",
+      "2024-01-28": "c2088e1d9d61d3caca4755521e35a05c83ffc5d89059335f4c05613acf3dcbc5",
+      "2024-01-29": "4381f9dd251b66c003c953eefe90291febe4ed02c2097c6cbf2b2b0354843023",
+      "2024-01-30": "76d466c13d17a0fb6fbc79b93c6603751b045b917ad2ffaaf0c5548c3f695547",
+      "2024-01-31": "b84995004f7c71a7470726ee129c1979ccb1f93dccbf03039c63a3ad563d132a",
+      "2024-02-01": "95fe89878fcc4daffa0cfada8d392eb0a0a4014f522d92e7b5852f48ef812f47",
+      "2024-02-02": "a465ce46151d268c1c28ff28ca2a47d19c892d12f9287f2446fb88378b0425f8",
+      "2024-02-03": "880b7ff53122c1e551b734bc72eddaaa34ce917040106e36849777c01ce2be62",
+      "2024-02-04": "e664b903061c8c023e089c85bf067b6f68be132a52824a8b6976264d6d5d3a9f",
+      "2024-02-05": "0302ba5f0386481fd3b4552fa3921873b523496d180ea487254138047a68bf42",
+      "2024-02-06": "27c33cc845c4cec9a6e33f5a22dc1d0216fc618149730b3c7e555c269084ecf9",
+      "2024-02-07": "52fec7f226a1babadf73b404321b29ea08083012d85a0adbe74e6c939b4dde15",
+      "2024-02-08": "532543c14fa7d50c256198eb065b9985b67a783e523d4b5da6846aa6e452c95f",
+      "2024-02-09": "6d1ea0b5a1148add829870a79502909c3216330d23ac4ac360e15308c07d476f",
+      "2024-02-10": "e9a87d082202e53984b49ce7fe6ed32a87ea06e24ef1ea9382edab5990d1a8a1",
+      "2024-02-11": "37578f95515054bb97a8db2d88d0fcb54a2e84f470bebde1796096073cdb5c15",
+      "2024-02-12": "0ccd7f42fb142a24d9bbc4ac7a2868fdc314f06e25cdde95b5a14ab4db348740",
+      "2024-02-13": "d1341572bbfc8016b3ee595ea2f36626fb42e7f0d82c9b837ebfd03e813ab282",
+      "2024-02-14": "df960cd924d2b27f8a5c7d4755b1ffd0cf542cee2af1e836b10602ea5f5e1e0e",
+      "2024-02-15": "51a7f4f0bfea8f7b2db07926e4f5080db5c03c000a49f0a234b7995b92bf8b24",
+      "2024-02-16": "2f7b56fe16e29620a772d34db5e21c90dc9c7707a4bbcf7de829769d497730fc",
+      "2024-02-17": "1d5a31e86ed73641274410673dbfd90cbd4f7f1c3956921a2dee610f17ea26b0",
+      "2024-02-18": "15fe91099a263b2ceefb9f2e751311ad37b967d344460160d9e8d1f800b827a8",
+      "2024-02-19": "45b29a0097568015bd03e567fed9c565c81c5ad497c5982503306318bdfe50c6",
+      "2024-02-20": "f570c31d5c8a0c4d59ce0bf944226f98ba857924e40573c3018fe01aaf4b5c8a",
+      "2024-02-21": "b1d609a090f27555b94ef2bf35a0bd1e5ba00cd1c57451a5469e24d5cc11942b",
+      "2024-02-22": "3701787c073d56b18cffdc2071bd850d78dd8984a18bc6614f3e2d69423585f9",
+      "2024-02-23": "be0ec692e59beef6d277c9b28ba80b02fe7322d30db70541dc38038723c063e7",
+      "2024-02-24": "dc85e204b24afbcee517b7c1d2b3d9b9f0c3201321f6d1c25e023b686b3a4fda",
+      "2024-02-25": "8f4b7cb387a9a93f53f6f96395540e02c70127e964e0b9b4ba660d97ed55b783",
+      "2024-02-26": "344c9a5cf69831aaefb35f4b0acad5a0fed110b66fc3b448ff6bc0765705ba2b",
+      "2024-02-27": "1f70a2592e6af2bf8a74eab5739592be51968f1949a96644ea63e72c3a3f8502",
+      "2024-02-28": "c76884f51ba21a28af7e8ba1db1415d12b3a78ffb5a81f389f6980f64c24e383",
+      "2024-02-29": "32b3840a83f51bee6536182d79e276be8e779b71ce7956388bd6eff96cffd5af",
+      "2024-03-01": "5366402138808f37cfdfd7483d1b19a28f2a0ff0d4c5d8ff1736e72cbf975000",
+      "2024-03-02": "f4eabb5aa429014c301cc2832061ec542eaa2b1be9743f2fc92dceadfc28f3a8",
+      "2024-03-03": "3bef0b98af8ed669bbc8fe54cbca5a39c0b07c4e2d3d7b181bce0b3a3cff97ee",
+      "2024-03-04": "f35ad9c9dbc7f853fed926f96118e0bb54e319107413cd22967ce2a144d8401d",
+      "2024-03-05": "7c922815b0a762518f51723bb65cd0d04fe275a1e9a746086fe1f94e5abdca15",
+      "2024-03-06": "e0e646bbc4d7a10730006847e35e5c86db7e44096f0592efca451e8c1891efce",
+      "2024-03-07": "f05714fbb697988d7d022684f77746b7dbd81e3415abd156569dcd460494effa",
+      "2024-03-08": "e0db62560901c9ce3537f028114059c8ad96645a4d3f718b53105a939cd5e7fe",
+      "2024-03-09": "de74be375831aad84a9fb98da14aae6241c6f80a39daa6c5dc50aac883b50f9e",
+      "2024-03-10": "70ecc2b1ec46b284eeaf9e5dc2253d6bce32bf90879ca4a374333814471d9817",
+      "2024-03-11": "1ca43877bf4ecc3505a7b5446308196285075cc51c6d7df37289c916d1cb515a",
+      "2024-03-12": "2f65b994e3c6543409db5072bbdbb8ce0e80ab61fe45997ddf150f939674fa18",
+      "2024-03-13": "62bcb72c512465bd924c27aef696c091e0632eed051ed438a5df102b69f66c44",
+      "2024-03-14": "e85e42a9ad6a44cbec85651af04a745dd8c3a343aa4169b7f1cbd1ea7cc1b797",
+      "2024-03-15": "ab3a0e9cc2ad0dd8af0721c7b85c3d7a9bb81e859ef647ad2cf5091176db73d2",
+      "2024-03-16": "9a921f564905fd9ffd8b67732d64cfccc9c55b58ffa3afb081cd704812bd02a5",
+      "2024-03-17": "3be9f9009c2a3e24e2d3fd13f3972ff981c658f65745ae098031ec723ad80843",
+      "2024-03-18": "51cf444e2daf195d0aa34f27398291ba343569e0362dc63e71a0480db1ae8332",
+      "2024-03-19": "e0e65b79395e8bb963034232c2bd82f9c4143f0706dc5682e91e15a9ccdfdd49",
+      "2024-03-20": "ab21552cc69df14f9773467dc1fc448214a44cd636dc54198772e4b4758ac70e",
+      "2024-03-21": "37cce1a30bebe432ea0a351e10ecaa8bc65dbf047b02721469a48bdc44e99324",
+      "2024-03-22": "a60a99fd740de472efd9d4b166f9f442c6d71e683a81014a7068193af09dd7b8",
+      "2024-03-23": "eefa48e79bb932a9d2647be0e478232a16735caef647bce3d37e4ab8cd2b37ea",
+      "2024-03-24": "4920ee7bce0784c17f73825cd18471dd1696c92c3b3e8c4675d32611fb1831b5",
+      "2024-03-25": "9676e310bed755c7efc658564548583a6bb90b8df7732a350a0b558f1d399970",
+      "2024-03-26": "09325cf22cc02adf631d25249cb3cef08c761be19bdebec52f1ff02a144c4d2c",
+      "2024-03-27": "ebe8614230ba7c190af86f53a9bbf4fd881f5ab7ccb692efea9dde5f3b44db9a",
+      "2024-03-28": "893e593bd1c00ae20d41384c6a7aa2d803170586785d96f4b6c6576d79a1975f",
+      "2024-03-29": "4306c8fc3ea92e4c912583512fa24184d0eedc1aa61ced43cf667668f3a32134",
+      "2024-03-30": "beebe7cb45d0d7410d7b95d5cd17832f4f7695a3f6c3985dee9c08dc9eae9fc5",
+      "2024-03-31": "6188c8a58aeda79896a16b1badbfde7b4c4242d331fdc5575587b51ba99f9272",
+      "2024-04-01": "570b107aa4be4c174e49c8b633c0d48f7866f9afd27bf062618809017ba9cbf9",
+      "2024-04-02": "a286f97d228fcf54504822f5296f53a87b97486f09fd724ce9e779b74e64438d",
+      "2024-04-03": "bce3d1e6749622761a12f9de97cf0f9ab94369fc64e3c1069f86057c3089e9c6",
+      "2024-04-04": "d7fe78df2784e2bc24bda8937c93d97de117d3a4a1e614186f38ed06c21e2d5b",
+      "2024-04-05": "9abb82af4a5f07dce4aad1be7982651a931bdeb01e374af2a46b288fa0972324",
+      "2024-04-06": "4132516382be9302ac4796402031dedabfc0763521d10e5c10c4550dcc2ec82b",
+      "2024-04-07": "c1c370d80e90afc87be048c57ba14a54150da1ed47b174d997c2a78cf9007b4f",
+      "2024-04-08": "26c8ee22ad626310affb41046d949395af3423a5a34c5dacff5713db0af33b64",
+      "2024-04-09": "419f6ad63a56b8860234764786f963af972e6c92b7a91e49d8ce5153f3ee8d99",
+      "2024-04-10": "1615eb20084d239afb721048877bd4fce1627edad3ebfc6bf42f6cfd4781c18f",
+      "2024-04-11": "2f16aeefc50523744c1f70d5be5cc49a17bd1d9a5f91e334b992d3728b01752d",
+      "2024-04-12": "3e55b057df0149fee927edfd11733f0c1f0941fb42f32b09e82f8d0670216fde",
+      "2024-04-13": "2ada63d36d2a5f30db613bd3042bf29bc2e90591d916e106d7b62bf2bc567313",
+      "2024-04-14": "07df6b029f8d7bac9ea3dd6349f9e7a2566dd34d6fd8473718a54e4ff08ca0a5",
+      "2024-04-15": "472362eb8a658a31786171cc1e7c00fd6c7f79a8043c9265aafa10b6f456bb60",
+      "2024-04-16": "b6fa1014e8b0276bf989c8b0259ccb8f4855a73379ea24d1baf7a2db8d8b943c",
+      "2024-04-17": "539972eb15b5b2069371ea2790b0eb05021e88df44aef535175b4b3dac101a04",
+      "2024-04-18": "812ecfe4739e6bc6399473a26cd2c8ce34fbdb26203702f10b9d1d60d1ea7288",
+      "2024-04-19": "370bf651f9101af5804eb4900ebfe7cb779a0df8b3f4feca06c03da438103877",
+      "2024-04-20": "ca89796b36139dbc405b39651ec04581fb5cfcd1cc86eaea3cf2314d32f4d883",
+      "2024-04-21": "e38d319bbc9edf84f18b6cd32c1c869ce11acee9efa8645aeb7194faae1a39e1",
+      "2024-04-22": "cb7ba9130c84971505ccbd3b29ee488e1d3d0a6cfa6aaccb42cd567943566b39",
+      "2024-04-23": "df42163fc0909acea226f0f3730d8f77e3965e962adf3b85022304ad9e5091d6",
+      "2024-04-24": "fff1c538ca27d87567592909f65a47b2a45b5ceb86674f82d27008c09939d98f",
+      "2024-04-25": "526a2d02aeea8132861c2e32006036e0b527899ca0b90c3a082d40dc9c02eacd",
+      "2024-04-26": "0222f7896d9913b517f9f72048a358eaa9cd6a46de745c256f1d9397c471cab7",
+      "2024-04-27": "2053f789215ca770acfe5bf95ce8ed7ebb9aeb89988576675455ef5e405f0ac8",
+      "2024-04-28": "350b144e712c8c344911a0df8564255610b588f82e568474bd62e0b16101babc",
+      "2024-04-29": "df6695626f34c46d67ad631a7a40b5cb7afe555e173ec1d4cde923b9a94686ef",
+      "2024-04-30": "e4420df4d110a90f7b30385d328bd41b2e881df73c4e0d6c65b15a5bd9eb0726",
+      "2024-05-01": "441e953cd649c16314c1e60ac5de6f1bca87169b94fca8f8da454a6a4c3f5711",
+      "2024-05-02": "665e5fc4abedc1f654dd1c78b86accd14a070a4850e934d27d749552ed174a76",
+      "2024-05-03": "80b5841248a7428ce5bbd926748836916a10d83ffef26d1d47e53cf5d653895a",
+      "2024-05-04": "4ce0d0116a1c18dcfdfe196ec0ff715cdc49c6cdf93dc609e19a104e2ca9608e",
+      "2024-05-05": "b1a83fbd6129c7cc95be6837dd8d7558448a00b5b062026e0e3d2516e5de63a0",
+      "2024-05-06": "46bed9769ad5f856c7aa3577a7ef51c85927ceedad36e524310d0db7cd99a8b4",
+      "2024-05-07": "b1608c741270549dac5e2cc2d5eede5cda986e2ba302a94be2f7fc64b02b1730",
+      "2024-05-08": "451491f9d0083f2c659ecd3f6dc4bc035609b5a3d8905593bb0fcd7104d51a87",
+      "2024-05-09": "96d13744e2cb01dc8ed786eb4056c24d8ee87d5b93bf0ee36019fa763004dab1",
+      "2024-05-10": "7e5e70fc7bf589b947b98e0ad27f666a4128e3203e9c94334ec9490aed6ec321",
+      "2024-05-11": "1281be76c450123e408c73e256bd7f27cefaba8a55572bec0823b20a57e2d1e4",
+      "2024-05-12": "333f7396d71097b137cf67b3a9ebeb7b5ee96710b8695b196eab093a4a534dff",
+      "2024-05-13": "3df119669057ff4a1aadd2ac261ae8b324436769293b81f300aa253a4453d003",
+      "2024-05-14": "a41e6db027fc592a2dc37181f8f062657320e7e7f8b5caed300cbcdbdc2faca7",
+      "2024-05-15": "35b9ee1d66fa5bd5d3554d9af8c55814f7460f43ccfc57fa128ce09ab6876618",
+      "2024-05-16": "9060a8700d89a0099c61a94e1b25d479194460b0b21241b6a17813176c49a90a",
+      "2024-05-17": "d335d3f00433a83cf110b59fc4ccbcba7e3d221b9aa91e6f0bf927c45c391def",
+      "2024-05-18": "c5439eb1bba70a6bbd777e09de7ff5ff63a6d06521de546aa2bdcfba1c860fda",
+      "2024-05-19": "051aeedc9e98aa1dcc864700ea185ce7e7c06fa35ece0513a0a11a6fa6298e9f",
+      "2024-05-20": "ee0dec05236b0d175f1b151ac8ae9aa2eabd0e75e2f868232e8f3510c87d5c9d",
+      "2024-05-21": "020e6285771ab1024a058d7364e84ffdbdcd0fafb1d1dd6a30508ac2c8b0576b",
+      "2024-05-22": "6be89cdfdb471296cc54f87ccc9135fec3734eab33f4ef6cce81f31046fa5a78",
+      "2024-05-23": "42caddc65e7367023cbfbba2f98e2c323c4dcc50cdb8ceea9dd6cb8dc2b1b663",
+      "2024-05-24": "043a3ba86643894f87aaba6dfd591f274190b90616ab0cf93ca8387dc426e58d",
+      "2024-05-25": "8954018faa341df1bec59da03b0b2e58b3544b43dec75f9ce25d2c8b58fceae8",
+      "2024-05-26": "cb5a9c9e70be92b86a19cbcbe12d0fc594c226acfc98b1f2e568e9bd8235c2cf",
+      "2024-05-27": "30704e410bd505aeb41fcc887d739dfc8d8dc9ebf8d60af426b39a0c42545bc5",
+      "2024-05-28": "48f2d41576c9b10a3898875aae4dda4807c2e5e897bab149bd793efd4615eb3d",
+      "2024-05-29": "cba7bccd7d398a4550eee05003079198307883b38b4f594c5754f222fd7a4ff3",
+      "2024-05-30": "6d01f8c545edb6412093564d2eab2c0c0dc6478af5764d41b4cf846d2b9f9cce",
+      "2024-05-31": "3aad61271e07eb5ae21089b66c4eacb003d73a42e604ec2994de14735270ef4d",
+      "2024-06-01": "e3ebd7ae124a5d4d33fbc30ba1a5040593fb120ef95f6eb255bdae06c832a65b",
+      "2024-06-02": "d023c0c0d20eafeb5ae210136f99833347402d470347ce8eb7a6d760bcd3e899",
+      "2024-06-03": "0af98659fe6cc387bbedc0566e99cf1a5e5c606675761c2b4fffe49e31801c77",
+      "2024-06-04": "cecd30f75fa79c95cd37e546804352cdf2d66b0bd224897e1f41ea27024f4df3",
+      "2024-06-05": "05d711dcb0ebfa9c52e8e358b953b1b8bca286a398e631210b940e78a78e41fb",
+      "2024-06-06": "6354899b4b85748d4b9d58d27fa9899246453c9990d28f0e11d2d35150903696",
+      "2024-06-07": "720cefa645b2f28da38d8b1bcc4c56bcd096ae34a0efc061d3f3a40607d4e040",
+      "2024-06-08": "cd97caad7d8d2a9fc7ce39d1ad996c84057cb8b6e92bf73aaa5d82acd871db36",
+      "2024-06-09": "e45251a877efbe0177d809bac8b339816eb1eca6cf49260c56970e4aa98ea877",
+      "2024-06-10": "60e833ddacd6797351c846c19b8a6c06eb81b6b409459b49cdb05ef34d8d6c3d",
+      "2024-06-11": "c80d6865a910e366df39a931ac0c0f33ee8c75703ff45528d2bd086200b17df9",
+      "2024-06-12": "d44576f3a11c862e47e2b1ac5aa80e9a1abab41c9089fcf577289882bd5c9a84",
+      "2024-06-13": "bfd1e46636fae46ebee5deff659035381cd81fa20ef455499d78793a812e7dc5",
+      "2024-06-14": "5ba7e9ddb30c2bdb2ff1bfb22961f4aac87832ef0b447e4fa890c24cec7be512",
+      "2024-06-15": "dac846a664efcddcb4aff8be94de39a026795509491982d283595ce1d0b72908",
+      "2024-06-16": "74ba4efba54cfde52d0020c73e577d90604e453601c6264e83752902c99c2c44",
+      "2024-06-17": "18db679e342563d5fed457ea69d960ba45bb5733f4604d04acc7db951778bc59",
+      "2024-06-18": "316f4e5c50decdee47bab3b9b5255151a9b0132fb5ad8d69f013d80a138aaea0",
+      "2024-06-19": "de47e30d6e59697fe41995c065c618c30969db18a468ca61e62bf992c8a47ede",
+      "2024-06-20": "7f21fc0f0f4c20a104ac1cd52beed46f6c3bc586b728b55de21740e9741dd177",
+      "2024-06-21": "ef48a76d3dcccb5d6d98c408637aec7bbf0974e0736f664d45ee831332801686",
+      "2024-06-22": "5b6a15eedaf9b6593da5bf2138fa4aec27dd44effe340a01e9d4f4b8b5d24a4a",
+      "2024-06-23": "4485fb03c2e7aa2a65c93bd2f9a467c47156b534d5f7f3b8c9d616ab5c0345ad",
+      "2024-06-24": "981b817e5e41df064fba53aaccba54c2d22a04c165918cadf41dd10bba683309",
+      "2024-06-25": "eb063044c4e5653d411af3b2e123cb54a3dd0478bdea42cd14d887072af8aec6",
+      "2024-06-26": "8458620deeb3e624fc1d48776ed10896ada13e902fc6e1f2c39dccd1c93b6b30",
+      "2024-06-27": "b40573e6b427a1d7a19fe0b31caebd3233e769cb3732d470df7e9d086d6d526d",
+      "2024-06-28": "b68eac5570435edd32b3c20f705c618e6964ede8cc1b609fab5731df05069c34"
+    },
+    "science": {
+      "2024-01-01": "d0d8070d24247f069ca519a7901e466029f9d5b22d595f1d52bcbd124bacbef4",
+      "2024-01-02": "29fc911c8f3fd5ef2a686f1ad0e0bd844e74c03cb598f5ee2a8c8ef352dacab6",
+      "2024-01-03": "99d06572bc218351bf9cab0a987faab848fa7406fa46d2e9e1891e21eedb23d6",
+      "2024-01-04": "f0a7781b0ec52c93138bc67ca35acfa7c356edfaf7bf5331cf1296cc65b9c71b",
+      "2024-01-05": "0279573c11f12f10525d3ffb1355287521585a501effd0ae91b26c8f3292f87a",
+      "2024-01-06": "c4d5df0c1482545a178e0dbd7389d88b4753c75574ecf96057ffa60c699ea00b",
+      "2024-01-07": "8575455f2d227cc3b2b4f34bfcfc470781fdd62266380e271e4fa8294d9b03de",
+      "2024-01-08": "9bc78fb2ba241e9ddb9932ebdc62535b2ad9d9ff968124f03751e15817583f7e",
+      "2024-01-09": "d6d09e36f6f2a7b3a722ea12854897216e79f185756ee198072279c34b412107",
+      "2024-01-10": "b5dbc41cd8957620a0bf9c226b20a1ae7594c14d519bfd7ecea483c70cd982a7",
+      "2024-01-11": "00e9263c67d7716acccfe8b54ae832b2754ffb8ac8386085ae0204126ea79eea",
+      "2024-01-12": "45ec7ccf2f7205d4a8ea42eb62b59fe2763bc5cb47b3e0538e87b9390ecf8742",
+      "2024-01-13": "5d67a9486e1cb23713f90c526fbc4e69b6e692701e50e0defda952b0f51d4508",
+      "2024-01-14": "2dfb4ad0e3f003f3e2e29e160a251acbec812b0cf399d55ad7b21f5516fd3714",
+      "2024-01-15": "c624a6e4ab204d4be7244a83a651dd14963ad3ab41d885c7b78c6f24e5db9171",
+      "2024-01-16": "c57a9998e567b393c657d55d920036da247cd70c522be6c24406e28afb83b455",
+      "2024-01-17": "e00df1e0df954831269efe9fac7fa0d373e9da274d87eb4e006a83a3d91424be",
+      "2024-01-18": "40b64e0d58b4b4ae8ed614826fed424405f49509fccfa9be494061a292ae4304",
+      "2024-01-19": "11e7aa48e8141f2cd9d79c27a407b5969b3d3a0913a125b1b931932424c869a1",
+      "2024-01-20": "c16c719770a96831a27842f072bbf6a2942b0a02fc4febc3c999cf358fd73c31",
+      "2024-01-21": "d1eaa1abfec81ab0f12b393342d0691623ea14439a1f3017bfc5116075e7d4c2",
+      "2024-01-22": "fd6dd89330cfe2495fb0860190226d9f0ff08db201aebd84f7cc8ec334d61dc0",
+      "2024-01-23": "8c7ac90b6442330a86d99bb16124739d83603a9160d4b39603a03ca031ab8bb1",
+      "2024-01-24": "9db21be0150d40792e4527fcb947c99c1226feaead56906d57efa6971171e13e",
+      "2024-01-25": "d945ab699670f31a19179fc254692da61f92691e5f10a9413d15d3f9516f3d53",
+      "2024-01-26": "374091fb941b8bfa0284f0f00bf6d68c4b12d2dc878f98ea362906c96e5140ef",
+      "2024-01-27": "680fc5c1a508443999f1efc72a8af13aa6eba5a52355eca3528ac465ce016fff",
+      "2024-01-28": "14f2e855ce97f898f1908eb1e4f8a474bd4dd175a1e3f1618db6fe82b20c71c7",
+      "2024-01-29": "31986e7094ee17724daca562f08f394a9c58573b6bb6b984934a770084584506",
+      "2024-01-30": "5a540c9205cface0b346eaa8eb9fa0cada7ab9088f7ffd0d85307ae94ead63f5",
+      "2024-01-31": "2e4bbf36d58ae54f1dc473bcdaa775e66bbf828e8e0574cbbc08ebb5067756f6",
+      "2024-02-01": "07afd3326d1eeec85701d790aee8fe137f2e8cd3716497e4a9392a2f997eaa03",
+      "2024-02-02": "571d6306f2a770434fc645c9d3d18e05988cb1d9e95348ef671c3cc0032ca710",
+      "2024-02-03": "62b9a407282a155c3e52cb598eeec4d787d39c2b5527c3c11e85eaa149af1e3a",
+      "2024-02-04": "857e1d6ad22436bce74b507c9565395aa235704bdb2aaba632e7356904d6ad75",
+      "2024-02-05": "c417e21491020976754c45f1610a180ef5211742846708cb0c355e17039b6c21",
+      "2024-02-06": "444fd9a010ac11c251bd170d10df0e469a49ac777ef2b7110e21e7cd33987242",
+      "2024-02-07": "ea8aac433ecece7af7ab0dfcfdf89788a4a7e7df5414e8bc5c9936b6b9e6a9f0",
+      "2024-02-08": "06d4a264ea93d1d278c74282a2608d942ff2f46e04f77f0f31806092babbdf3a",
+      "2024-02-09": "2340528c833be3c2d6d23d04ccee21207d7e834a1da6393d3f4e272aa7b65deb",
+      "2024-02-10": "9e64be4fd1f7613bfcdeb04c8bd26984a7c669a816ff0747b62738ac0eb30926",
+      "2024-02-11": "2d7f7a2bd435044000ddce2d471e50da78b3fc694b6cd7fd77e9eca2678c4b2d",
+      "2024-02-12": "b4fe0f0f35a508b96897530979d299acfe324249536f14ec9196a12cc2687f88",
+      "2024-02-13": "7a45f6f2164e7c4661a2b02ebaa25905d542c682b89724aa8e63f042e6e375cb",
+      "2024-02-14": "59aba7e5f3d3be616739e1565e7290b64b100c2700eeb9a58ee41e740b96ad37",
+      "2024-02-15": "4e7106ed658afecdf5326fceda7f8d1e1f87ac9361867015c421b4db5b7495eb",
+      "2024-02-16": "aebf2f942db87cb60025bbff8bd74fcf47e081ce260481c3147bbb2bc8b54202",
+      "2024-02-17": "03a0f86b3ef3601e7616eeff49039e19b54daf70b6a8dd0b8f3549887cb4ce9b",
+      "2024-02-18": "663842c04fb70d48257105aa8478420f350984d5dc8f96d5314443feb0315d9f",
+      "2024-02-19": "b6ef72c3fffb35b102fe101595acfebd8c8c60e56da96fa7c54581e49d5f8d01",
+      "2024-02-20": "9eb579b4b3249e7652856f26ee3c98a14f6bbb3e3289d597660561834233b12f",
+      "2024-02-21": "b1cafb798d6ff6fbf4d0e765e2e4392ce226893f5cef1124fb54518dea1399a3",
+      "2024-02-22": "36e4401f283569f5b612cb59eb217fe4f409f47d59dff71835efdb721eb5f821",
+      "2024-02-23": "c983060c36dea6971c19e3638ce47aad80c967a6432e7736cb5d97d4f34549f2",
+      "2024-02-24": "0c463dc67781cfa921da0f6efb14ae9d69bf24f2fa84ce5173983dc030f5c348",
+      "2024-02-25": "0e6dab71a759a304bcdef8c0a02d76e602d3d8e095679a25f857503890802d5b",
+      "2024-02-26": "5540ec204e5f8b39c236fdda4c63f606d30b92c3f59351dfce368dd9411ecc54",
+      "2024-02-27": "84a999becd7b9c8f44e04a0d44f6e5ce9583cfa57f43448c903cd1842fe785db",
+      "2024-02-28": "4c4258b57e49e9a35763ef678840309182b9c0bb429671e9c171ade5687cda30",
+      "2024-02-29": "44603c932f4510f436dd71840d977a82e5f4ed21e4aaa04efccd069d0fa2f294",
+      "2024-03-01": "a668d11977d1366261763964a7b2ae8877e07c1016395f34625b1f9ae57dd7ff",
+      "2024-03-02": "e3468625c8634745404aefcdac8cd6fa5cfbc8358d38ee3b5fcb30761057ae80",
+      "2024-03-03": "52652ed0cabf6de63f26e7b7d1ddf36daca3200a423334b45ec913196cb83f6b",
+      "2024-03-04": "0ec6975068a58406ae06c26271f608128a333cba765785158941858139c0336d",
+      "2024-03-05": "8b2a3ef0e877e76e93b4be269bfc5b8a5fb861581b346c9548a4261cffe817ad",
+      "2024-03-06": "900ce70a9a9d8e100547b2e507f1b620f0ece222cef08fd108be20183d7dcd5b",
+      "2024-03-07": "0466f29f6e64c81b31962ff17dc115b838f5a633de4567e42a15d44cf121ae48",
+      "2024-03-08": "b4f8e3cd87372a5ca9065347fae33177a3d8f7b3973b6c36ecccb235dc730c4b",
+      "2024-03-09": "49d18f99fd29a02012eda2e8c3bae0da2ccf5ca90d013f96de802dd45451a28c",
+      "2024-03-10": "4210e107ef13d8aca7fde8ca419f6a38a62110a48e2d1217717c95dbe7dbef6f",
+      "2024-03-11": "53702ab99f141cf0d1fa057d787f932385de1576bf446c733ee83a4e8d6c4b34",
+      "2024-03-12": "fd9645cd2664568ff33ed7032dc16bb49307bfea21d2f9bd707c5aa76c576b2c",
+      "2024-03-13": "65443fe7a875be214463580a62dce6a85bf13b2984fcb608f49035a41e84c616",
+      "2024-03-14": "f07f6ad52ab57a1af7029e5717fe71f1d14cb0b738bbecc81b5fb329e56864eb",
+      "2024-03-15": "e74fac2d4c57d6da18aa2d50e1ae5f388e92ce0926d94e762796e68d02453c70",
+      "2024-03-16": "088b46a3c071e9610fe5cf6b2a852361165168419f92ec941528a9a503616e23",
+      "2024-03-17": "6d1a8ba68d7baa3f4273d54cc0b4a9971447364baa43992aa6547b8fed34322f",
+      "2024-03-18": "b9029cd0f10beb28fd1fa05c85a22eaebe0f5c16adf7471acbc04877bc5d32f4",
+      "2024-03-19": "f2ad3c0a9bcce497f54bf9160084378eb8b4c3848c9ae8ea64cfcd461c627848",
+      "2024-03-20": "b4791dcf9ae9b63293dc05901e6b544e4bb1398cb7155189911c44dfd5d38e2c",
+      "2024-03-21": "04208dbd00282c02faecec553b2155ef976382d2d4d99a8e4abf07a324cae995",
+      "2024-03-22": "475f4b3d208832ac585c9e464efa2f6beeb65cf88e7703f423e0dbea036a3e4f",
+      "2024-03-23": "a3d336527b5dd82212e00abbb6e5958c85eb2035d5abc16deb18fd46ea0f1988",
+      "2024-03-24": "4d1efe1e39a20c0a981e3a5a6d1632d6de63d9d18021ee390b17f9e250052cde",
+      "2024-03-25": "53ebaa1b5765379f47ded3ad744fd3348ac24e17de7c4b279144c4e76536ddba",
+      "2024-03-26": "8b2f290a8f094116e31b0426acad18374041de3184fced6072a06f7168fdd6a5",
+      "2024-03-27": "069bc49dc28b603772b3452520847eb4f7561efbc527b232957c6c47f2101ecf",
+      "2024-03-28": "6421f40b4199f9903a95a09d9a8a17a0e3adfaf2bf0d26fd42b02dc51eb21211",
+      "2024-03-29": "a5a76fdc447cac1c4bc17bce47017f87a488ee50d3cce8327f24e0251aa8a0be",
+      "2024-03-30": "86a64cb109647468df53435ce01bb9a43823ecbfcb979f9be76017dd52efe1c0",
+      "2024-03-31": "93c6e5e6b3b6983a7f36e498dc89e5cd8b57a684e4fd685cfa15e5fa8375f8cb",
+      "2024-04-01": "dbd0fd94e231c12af0cc88ebe63547e4f9dbe8ba5546685ac7d26ab4dc1ac0ec",
+      "2024-04-02": "8f5bf568510f744b64bc28a3e27d27e4d6b2bb0e4eec12d9a89238a73db3581f",
+      "2024-04-03": "6760188a2b4385cb7bdde78c4616fa906911a740e2e8ab00dd605fa35b5d315d",
+      "2024-04-04": "cedf03a59ad1126918f262a787a7f4a6d91c84f04a6f9e5d744375f80ee419c6",
+      "2024-04-05": "e41b546d080f09e92a33e7585f88a39e55aa2209b9f5a19213045c19d473e49b",
+      "2024-04-06": "beff20d9fa3efd7086262a2acbf81809571d1976339c00bbf682959f5c3d860f",
+      "2024-04-07": "8db7467cc485203dc0e6b4828bb830623d7a1434b38916b9d03629a4216c9b90",
+      "2024-04-08": "3ad04a14ba1e85711d7003eddd108b7281f02467e60c4bc8d882877583515c0f",
+      "2024-04-09": "b0a2864aac19978c1ee773ecd2fd8d6c35ea5e41a21b3174f13530b9ca1012eb",
+      "2024-04-10": "a38fe4225e613d88d204d2bfa62a3adf6190999f63ff96f713d7ab3d8cf803e6",
+      "2024-04-11": "9c2026d8aab62ea9832513f0478e2b73e381d8332aae0ddd98e787f896cdf2ba",
+      "2024-04-12": "76c507154a047ed348b7d79e37dde3d9c32c6e1321951f9fffef8e8c9c2cd2fb",
+      "2024-04-13": "61019d05eb6e4e70b330c02af20101c7d50383fd221933cf5c9f6ac5bf4b4b53",
+      "2024-04-14": "65307803dd844c9f86c2ab2d50f5a3c56ea2952fabd28b56046c670fb4e1c42b",
+      "2024-04-15": "191a264c73993b576c491bcfbc8ce40c84722b233657010d8aec7a33c8807d12",
+      "2024-04-16": "7be80736918484a0004e061c5b67d46367af38ee0c3c81814cc7c48a60eebaeb",
+      "2024-04-17": "166f1458ae17b8ac1e755e32f02442111f29feb1f53f272a539fa894d6fff7d3",
+      "2024-04-18": "925eeb199ad810a60a527b1d54ce482852d37256f7ce8a59b7133d51948d3465",
+      "2024-04-19": "b4df0085c2633a6dcd797e1c2f5a5c942f155f8ee88c1f623802839c69a499d8",
+      "2024-04-20": "fc9be46e01e62dae6afa096af7985f6c50a83619f8be6de4d258c377ddde185b",
+      "2024-04-21": "2e00ad2e94104e8ec2e600ca23ec9eeb231258b40e7fe24dfc50adde7c8e334d",
+      "2024-04-22": "f15b0d9681168e6bba9367abe71fd3727843d95d589c6547516a1c780b9aa4bf",
+      "2024-04-23": "48d53db9a3a7d2e5f6211751ec8c13edd880daac74c26adc2a33c4cb9af9cf5f",
+      "2024-04-24": "7dfd7a5bb710d12f5d7836dc65415d1687fcc8f601023c6f5c673b90ab1aba5d",
+      "2024-04-25": "35eaa85085f007387ef1b546efd1095c56d1bb50a388bd8b7cf55ba1d6803a9f",
+      "2024-04-26": "5eaf929c26b1c36fe199423e7b95b9d73b5510934facfa0ca55e8415bdd38703",
+      "2024-04-27": "d663df12c8b40724e31231e03c5f826abb83fca376be98ee158674bcc731cb4c",
+      "2024-04-28": "fefc05f1686fdbfe23f127ac4b2eda2c9e3be01837916babbe481b50bdbf7f7c",
+      "2024-04-29": "de97561a49fb3e21bd5005964476859927d948b38b8ea63bb1b3bf7c622ed068",
+      "2024-04-30": "6c93867f497f3d136d46df46999fe22e3db200c5636bc1ed81bfbc986caae2fb",
+      "2024-05-01": "e7bc1a3110be8612d8ebb44b1150c7a5ab0c87ae269145b0d43169ca3be8d881",
+      "2024-05-02": "6e8f1af9501df8ee275fb11734045fb153f595a5cd2097795ae628ed7d120f5f",
+      "2024-05-03": "393b92f0363bf5270b5644d23b5bd7507ed13023c24ec9dad19875cd83c92cf2",
+      "2024-05-04": "a3c5c9bebf11b312873db9a55acae06c811de5cec2cb13119018145d54168e0c",
+      "2024-05-05": "09548358d6c43bd8e280d16f9a2b2f22caa04d2db65efa3dd42bc4cb5452bc0a",
+      "2024-05-06": "23eb1159e5abe280dfe0332c4f4b313ce1158ed4266a994b8adf1a61f66a889d",
+      "2024-05-07": "d76569e38d061d68f37fa1ee5490b740238290d15f11e652a724a007232bb74f",
+      "2024-05-08": "b26539ce00bb515fe944f9afc538d9dbc85bd4bb0ccf75f171ed391744d95f42",
+      "2024-05-09": "6fe81745456ffe9d1b7a61fa0fb75e50e351ecd2bc596384b1e0c307cfc9b7a3",
+      "2024-05-10": "94a17e67800150d9f8c7ebe88f7ecb0ec24a7f793dcd80a491e24da7afbc6ceb",
+      "2024-05-11": "54cfdb2bf9e314c926a2f8967f6ef8e0a1bd529ee2b838aa32f6241d55ea30f7",
+      "2024-05-12": "71729666b7a6679a659e37e1302c7d59ddc8abef59701c2705b4eea4a63ba016",
+      "2024-05-13": "660298309111eace4f445396da062edca893a751c4d1885299ef9929f8e80d83",
+      "2024-05-14": "7821d08029673857d22d625ccb9b9ccaeecac4150bf466075ceee271f77b219d",
+      "2024-05-15": "990cd1443b0f35e01914a266ae386ac2e5405b44c52f2f3e7bc1101bd20538d5",
+      "2024-05-16": "efa126f0d326f13fa763b13f27c411d2e95c9e0733a230d47ad9ef264322eaef",
+      "2024-05-17": "0d9d5aec22cba947af05954c788d8190e2c0f236e22c2c793b06747370361232",
+      "2024-05-18": "ac41ff3ce2ca5b54ee6d242cf604f1895a21051400fa4d75c48b7cabb41a1226",
+      "2024-05-19": "d8ef21f8213ab9e5c643fb779c45dc0f3c009bbfc09aaa9fe620bce71d95934f",
+      "2024-05-20": "19dd8da9f73f9de918a99a146d613d969b9b1aa25f5094f78ca0a66d4d634fd6",
+      "2024-05-21": "b11b23381cbdc03934100485c6114e372b209ccb1320eb5dafd65dfb9db40b39",
+      "2024-05-22": "3c58b408f81c33d741e06986a13fc09bc47aeedc87e3e5d9fa4231973530befa",
+      "2024-05-23": "b315fddc95f68a5f0e73522f68616e24980a1632422a588bd647cf4659ae2c92",
+      "2024-05-24": "547ab6dfa556d80d5a71d6513e139b4b3bd4bbbdd25ec167a3ae1750329d8b19",
+      "2024-05-25": "747f65bdb801cd1f4075a4dcbfd6a0397c03f366f8cbe52204341e4a2242fefe",
+      "2024-05-26": "0199b199426e4fcf6a0efaee983971c00c178dba7893208a0719e9cc3f75c42f",
+      "2024-05-27": "cdc91ad8396052910341f19c317d2357b3315cd781eae1755409c9f4a2d3ed80",
+      "2024-05-28": "dc6d8af17c2fcd6b68d980d7d918ec1f69c4742d3e24761c5fbab67579a9d4a7",
+      "2024-05-29": "d8bf18688a8658503800fb9c35fa78d1d2ae2195b975f5a1b853413f4e5af82a",
+      "2024-05-30": "112d796c36ea6eeb438bca4ea0f1b8e90d6e64d7fd4b1354778f5cdd00c56df3",
+      "2024-05-31": "e1b4416698349c7cecc9cdbd6987d5f4e269f1a95e3941ab6aec8d8b0939427b",
+      "2024-06-01": "77e24ce40360d50b5f355f7d2ce9cce6223ce331137bf2338bc7804152bf204e",
+      "2024-06-02": "5af5c89da6412646993b74e60cc4100d0ea0f6e554d69385d560ed8c80f6d79e",
+      "2024-06-03": "1a6005ec13ba88e3f3d3526cde07243211c022ae63eaab04b235129e8906cb3a",
+      "2024-06-04": "e8f03f72401a23dfa12e1b395859a84f819395c66eae066377a9809d17b2cdd0",
+      "2024-06-05": "6d8c63e8e5b7895007804e30d8214dd4b830b81cc7ab3998819ba19143f23002",
+      "2024-06-06": "73d69491d69d83d7f8cfa290d6552c7730c5e1612516f37e57d6dfd49fed098d",
+      "2024-06-07": "58921578f6c49156d28c41041d1ec0bd90b0f477be9b5f8b1168ecb330e78c67",
+      "2024-06-08": "01f8d2ec0a28c7e0d7e6744c169ddc17b83a355711625e29c4f52be9dab67c39",
+      "2024-06-09": "556c29da9c60e5e78580e6f3c0ff8a7983a5aa2bab9e7fea71c32794ed36f041",
+      "2024-06-10": "f21cf09a4866c82ad6f7c4f957c3a0f0cfd06f0a5ebb100cca22e7ab66f2c95e",
+      "2024-06-11": "afacc622de67f242748b9ebbbd49a7988d8b9d3964d4593f2b5fdd60a8693292",
+      "2024-06-12": "6dcfa92d6d7f7127787590cee024215e1096f46190d8202d13bb985034290a37",
+      "2024-06-13": "c91bb478398f3d9b9f18680b0d2ad48e2116e2652e94c5ef9b993e2c0d82e6c4",
+      "2024-06-14": "bab4598c2b504c73b83aaf6e7881aac904fe8f152a6d7184c0feafeb73cb1c7c",
+      "2024-06-15": "343db384e581a477fbd9bd4f277811d0eb18227db5928077cce80c0263e0d6ff",
+      "2024-06-16": "bbb53fa039c7ae2848a517ee1a218d188f2a33bcebc7bda1991e9840897a5a44",
+      "2024-06-17": "52dcb1b609a17772c0097c052484b0b50b2c0c77d2406bbfcb85af440a7e49dd",
+      "2024-06-18": "848222e8646bba086833bc10e19457535be4f426f507231921c2c379095f4bbc",
+      "2024-06-19": "1bff3a88adc33b241c4751698815919e6e9484158bc4adde693366cad317322d",
+      "2024-06-20": "04163f157a7436c8ab5650f28ba3577b7dd758b69eda0c7eff494c2c64b9ce36",
+      "2024-06-21": "b2da9dfa29cfca640db778f0db3a313f2605a9b2de27fc5262ece4ec88d5e326",
+      "2024-06-22": "25b5875a037d6197e8afd850281a63d75811eb251f744a11abd06f95661190f2",
+      "2024-06-23": "ebe9a6d0a3b045594fee2759a9acac59ccf4fcc2791da62d2402614a497fbe50",
+      "2024-06-24": "62c41924e4d4305e6d32bd16e8f6458fc6d8af46cc1490fdb64ca0920c67b412",
+      "2024-06-25": "8949a30cdd9ebb6d232feda15a2c07413d993bfce9b123186082e11dbba491fe",
+      "2024-06-26": "915c4e5353215c9ee8c85ac181d7b0ac8aa459bf1ce2b8fceae6123e721547fb",
+      "2024-06-27": "9b3df14dfd88ccb8ac67cacd6ffd46f0dca126aecaee15c64cf350211aa888f4",
+      "2024-06-28": "e98f36c1d0af97601b54adde731489cbc9fd13974e351ac8ce44f00a393086ee"
+    },
+    "reference": {
+      "2024-01-01": "d31aaeedbce659c31c3d5e33a197c4a0d09b5b0f20949997c15226df4e603da1",
+      "2024-01-02": "2af141258c8f6e71776b85fc4648f8a2bced4888f020773b697f38dcbaa5c0c9",
+      "2024-01-03": "6eafa3d8dee933e98fc7a56eded477977a74f60289e56aff5ee299bc907ead4c",
+      "2024-01-04": "870f5b982f3acea4135131a3463feaa9a61da800d8d8d6150c93473c613e2f44",
+      "2024-01-05": "c3634fb1ba17cd91eba1977dc6b267b825ab3eb31fb4ae802067f84cf24af985",
+      "2024-01-06": "c784c55194f96a8d4e9f8c435c6389b49d0481ca52a6b8f6d799c84b4cf6d70c",
+      "2024-01-07": "12423ef05ceb1df76393b3b7c9e408e1ae947e865ca7fddcad31c6260f429447",
+      "2024-01-08": "38ad48978898886fb697f84fcbbe22744eec3ae65ae8c1e4434f8bee902f2630",
+      "2024-01-09": "223e13492f1b2950250f098be3df92664c26176983191d0097bb71471002e0fb",
+      "2024-01-10": "74b1b4d45510df3eb289d9285a0a2389ce1921895ef80aa7ae0f231ab4d8c652",
+      "2024-01-11": "f1e9b9160d0dca5095037d66ee6931337779824b12faa15d5e5953cf4273162d",
+      "2024-01-12": "2d3f4677418199192c79208a6bee7d62b96845859aa5aabcef8c748058be59dd",
+      "2024-01-13": "63b946081739edc8a548239f332e2b91c41a37b05bf31a816b7d2343774b6566",
+      "2024-01-14": "a9a90d342158c2d52ee96dd9de6f951015869b7b1fd0cb04cad7b17547f217fd",
+      "2024-01-15": "803e715be80aceda55c155c3efe0e82370460315ce3c6f653fd1e126950eb25b",
+      "2024-01-16": "fccc1178b3333a6c711bde1992cfb02a51fe58e9cbb1eac3f0c80a6ec8a1648c",
+      "2024-01-17": "b1c5c9905c0a475638599e3d089a18a568a1c54e11cff17545657a4d67655af6",
+      "2024-01-18": "9910b866b6f42f06bb84c2f9ff387e32e25d12e017729713c5d1039ff8859417",
+      "2024-01-19": "aa5517c1354fc46809951c08c44377ade7cc9af60ede4572fee785bace09f17b",
+      "2024-01-20": "ae4e718873ed5fa0e481102812d661b08ce519f09513057d7e72234d635b06fd",
+      "2024-01-21": "f6de4401d35e9878d2443ed5534048132ea39e25eae1f8f6cec7c05353442fb0",
+      "2024-01-22": "cbbdf9ba59a2187279be5185eb30d3f530754e2e05713193eeda40259e3aa81e",
+      "2024-01-23": "322118d1e00062da12d2612770d0980cc3b5f9e9041e1531e605252d3ed7a7a0",
+      "2024-01-24": "218e3085f191c21b3e306438fa35ff53f61f52eaf74579bb0fa7a30d3f4f5c0c",
+      "2024-01-25": "d7ee82bdbcdbbb1f9a6469e59f7f52f1670743701bba87aa2e39764fd80c9bf7",
+      "2024-01-26": "c534f4e7d698ab25b4f3d56e85e38813333002f2d67db176ecfbe19c2a57dac7",
+      "2024-01-27": "dda7c32faebf2760dc71ddd027d665f9155d178c5a74f4509111d12dd08293fb",
+      "2024-01-28": "e2e7a8acc5a2b4eac8dc3a34ec315ba759d62d28f7fc3266a288e8ef09be8a81",
+      "2024-01-29": "ea4cb90a4c2dfb98a9bfc792038f4b14efd6ed0278d170c20fbce058c5b4067a",
+      "2024-01-30": "0603e3e1a9b1f92877feb701ca52de2edb8d967d6cf205be8ab97cef5fc548e9",
+      "2024-01-31": "b28cf88e08f3958fd18542e6b4005966644dedd5cbde50792a43f7881b04716c",
+      "2024-02-01": "2db36d045af8129744bb0a4fdcd8abc3b0bd3773421b95e13d472b354d51142e",
+      "2024-02-02": "5e54a55c6b6375deb9179355ed66298343a65b417289dae1421f3e96bc9aa4b6",
+      "2024-02-03": "c440670a0c080b66b58f276c3cc4e21b444c59d920be05035b8109ea3f20ac4d",
+      "2024-02-04": "db41d792f296e31be5a06d38bfd8f3637f4631858b72d0f60f6378fd20bcd2ad",
+      "2024-02-05": "a489635255aa55b8a1692fb4ac19f13ba70b5ac047bf4c969be1ca12502068fd",
+      "2024-02-06": "bd85d9358c9125a7663010e602f74c4627aa6b3dd61026869c4dcd8881a8fa23",
+      "2024-02-07": "b36c820f3909f784e1f2a13230b4a3d4d793254dfeed93be37499c546ff47706",
+      "2024-02-08": "cbca70889631632771cf5999824e6fdb86ecaddca3865ca2a11d05e2965cf3bc",
+      "2024-02-09": "63fdcdec938cd56dfb3f4f6c349fefa2ee81f086c62739b73833522a58b7fb60",
+      "2024-02-10": "c77016bfa42ce749f5ab08adc041769bd7fd681cb50482fab768d3f36c6ed4a9",
+      "2024-02-11": "90461a6a4e94ea8714996c5471d31699175f24f0393eb0efcd18e3a9867a0a0f",
+      "2024-02-12": "9858c52656bcb6483be60407f328b6ce05a3c227a1a04cae6065f06e6e2e1a69",
+      "2024-02-13": "0bbe86ab1e2caeb4938bec7923265f9382488b52d2bb9377d004d14e27ec2ba8",
+      "2024-02-14": "a5a6e9dd0bffe45320dfc3cfd21b325d53e3ad6d22a07df75fb4f9e98f82d19e",
+      "2024-02-15": "86fb886ad5770574b1d05760763dd0555aaacb49bcd9bccdfd09fa01f2a70a3f",
+      "2024-02-16": "f1c537ddb3699546f3718fff310cb668010da0c76abb91a72068b96af49f6b80",
+      "2024-02-17": "8418cd2f6b833c1d6fd3dd4d87d50ce80cec4e2921571d357e7cd7f3a6ab460c",
+      "2024-02-18": "3fa2b62b3a292e23037ffa59fad9487c6fe5dc881ae6fd05b719dc89564ada47",
+      "2024-02-19": "4fcc432fb03f63c166ab636753b3e709ff83aeadaddf82766c358b4a91eaea88",
+      "2024-02-20": "2cc72a176b5780ba2ac77a0b80252e3c11b9bb42cc985b2f175b556be9cc9f2a",
+      "2024-02-21": "c833a23e70a1d7d20b39a1ebedcd07a041f9850a5a89be70060c822b95fd7191",
+      "2024-02-22": "ed72b71bad5965399e223e5bc8986318e108301cbcfc9e0ab80019c6784f721a",
+      "2024-02-23": "28b41403346646b79bff6e221c104aef7488e8bc298ff5790d52af89d0cdd9d7",
+      "2024-02-24": "373985c70128a6d261e023b45e33dfa6a7921ff0d1ece5160d030d9ce97a6be5",
+      "2024-02-25": "2c090507612e2844813b5510d5a32aca8618dc1e07f6432d833e50146ff144db",
+      "2024-02-26": "3e4425d491aeffc8bb96e65f56842355949c83d845f6d285f47980a423872133",
+      "2024-02-27": "e7869b3dfa70b4d8954cf78a14c8ab0c56a83cea329225c47fcb018cc4d0ac3b",
+      "2024-02-28": "cd911317006eb318ab9a95405c93f8f9f0ba5be0612b10be7bf32707eab42c73",
+      "2024-02-29": "749498365a0ed3dfce211548c24c13773157e56b5601ca773c25d4d97d29f509",
+      "2024-03-01": "f310dcca4f67dc85e5224d4c23ab5da20a84bfc1b4deb0dd78c5856550aa7570",
+      "2024-03-02": "af7440306390078d68d64f16c46b7b1073d90b3e3f74f882ec3c86ec9522da05",
+      "2024-03-03": "996f868f872cc7f8e92eabfb5b8d0320b28b692aa10331e737669fe20a861364",
+      "2024-03-04": "3591f10e00fa3670e5e4532dcfd82fa475a81f026ef2744c9aa7e2b93fbc6565",
+      "2024-03-05": "5aaa85ab22a73e47bdbe33b8dffee4a4f8b20c5597c89ca722500c5778a7998c",
+      "2024-03-06": "f937e8770dad3d10ad7462ba9f682722ff5705205b1f431661c4dca00d726f3b",
+      "2024-03-07": "6d37d56e79483e0c66f108623501c732eb7a5ae43b37664ea643c0b328c9f595",
+      "2024-03-08": "0c330e8938e0d521fe1cd583f5d08e6d4a8f817a4568a1c294340676794a4513",
+      "2024-03-09": "78746b58121e8503b9208a0d57cf2a7ed29c8d061d14cc2d2724f5a6b5bda4eb",
+      "2024-03-10": "4351fdc4801355fe52db625723de00668b9731f8083610e4ed72105705b84881",
+      "2024-03-11": "c72aa2d00adca7482a1e251857a6d3b4d47a722f93d9e4c314bc29ef0ee92cad",
+      "2024-03-12": "a8e0c8a8bd03cdabad048d0e2e3ca089a5e517b1befc2304a3e22dc9f9a2701f",
+      "2024-03-13": "c981e6ae102f90c1bc79b699155239d3ce2686effb170f6fd6a3b38a186e5a9f",
+      "2024-03-14": "dc895e68d8bc6a2623b97223e38b07175f7631361632e1628f51d462ba187dde",
+      "2024-03-15": "922c478ffdce33b00f2032a54b177e176cf2e52dac8de0312352f9e936d145a4",
+      "2024-03-16": "0844408e17674481818dd41fbcaf4bca09be03db11910cd185c6ed510f793eb9",
+      "2024-03-17": "bd5433fcf48242b03d9b436dbcee50f7511c329d11296b698eaaa5ca83ca59b0",
+      "2024-03-18": "4e8e65f8d338bd639ab17998996e501bd41275e19863230e3f9f3eabc58bba96",
+      "2024-03-19": "2acce098fa74fe2e31342604e17320bed8c13657eef7cad42ee4338f49d891be",
+      "2024-03-20": "d7aaa26d54192ecbc8c3f620dcfb164c41e23d56e29eaee2e7dd3dad1618de0b",
+      "2024-03-21": "2c631595ad847cc8ca51cedac2f18f1b1511832884039613115bd5de4029328b",
+      "2024-03-22": "009bc6d4f93073374aabcd63c35bc25b2405b5e9359f8ddc92afa52e3c203007",
+      "2024-03-23": "c28d63f53229ab50d2ca30bc46f8c67d4f63794e98692a4bc00ef27dc8313fd6",
+      "2024-03-24": "0cf15dfe73532d2248ac93b3e0d4eb0ae4321678db103d815554d7f9e1a25de0",
+      "2024-03-25": "5d131f0c93bdbd566f198c8df24c82d886ebbd46ccac990f4ddd600e831e92ec",
+      "2024-03-26": "5c6bf38ebe630efb0a27c93848a98eb0e02a9616250e77caa51c7baee279cf0a",
+      "2024-03-27": "b679eda40d96b989d675dc7e23dc88eecd044d62c9ff763910a5452f01a8d2ad",
+      "2024-03-28": "d1e4ba36151a18aef184b5baa9de965aab27f25ae4b7edfd8b0a1c2a3e43136d",
+      "2024-03-29": "13a2e2676972acf277754655e2cc588433fa742157a8e31b6ea26d123c8e9672",
+      "2024-03-30": "f7cc5e063ea353b86bfb781b40fb70d5a4f6b623f6f8ef4e535f31649e20356a",
+      "2024-03-31": "3fd137d32a7f121636181804aa0ba4a5101de84206532ab7674dfb2cdf4c6eae",
+      "2024-04-01": "4a2e7387eda11979efbe21bdec669aa8cb0b1aedf17807d13c0b7134c59f45c7",
+      "2024-04-02": "e0c5bbc55159dc8b2f4c2ed8bca469db3d8481ef965bdbf4b16d7655382ff223",
+      "2024-04-03": "a8cfc63b6d29c6c842d77f0f630d106048d6bf57670931af58a6dba36cd660c0",
+      "2024-04-04": "f5f0a1ec4ac068d5f470608ad7bbfa22f9ce11cbe72f8873cc15301cc71e6599",
+      "2024-04-05": "16627d0996fb3f01133dfa25d2d880255a1003e6e25dba520b5f5298b17d8540",
+      "2024-04-06": "8559e22f579c61bae578849cb466469486df895abb34d9cf0c1032c2ea3d4143",
+      "2024-04-07": "2c8df9e5c928040033277c2d06567ee1435c59bbe8383ebd222902d38c50c05b",
+      "2024-04-08": "743c809e365b8ec5913e9b5982b1d8beae68fdc90dcd29854c8ad65c163b37f6",
+      "2024-04-09": "7722ba6ffa8e10e7521ac17da4c31828f5377dc4d530ff4652fda5e63989b40b",
+      "2024-04-10": "8d70e7b20882c6cc7720e2f59b4a4886dc8a06a30fef035c0429ea6deda7b0dc",
+      "2024-04-11": "7be9f0e495347d632153920fb71bc781114bb3b08c8d2cbd9ab6c480a842293e",
+      "2024-04-12": "c6173eec8f4f10266a2be52d5992fd2c034d1ee9a5edd10de262eae5e0154a0a",
+      "2024-04-13": "8446c17aeec3f7bb38b074f028a95acabfb264a465a040d5473b025a4e747003",
+      "2024-04-14": "c6d5add5011b6052418b04ec16f680a86e8f9e2bcd78730dbcc7101cc4fa3235",
+      "2024-04-15": "133fb30f62c9ea526d6939999e84d81307b10f4101667383d8b8b73e6f8999ca",
+      "2024-04-16": "0193a4d5d238114d45f2d0f83cc6f618b72a79f77774bd2ce3122f984fbdd50e",
+      "2024-04-17": "d1cdaf661f6488a6223c4d500f74fef2892b3f82417165b09a02aa7df27a8c27",
+      "2024-04-18": "e4fdcdaf910d4b5c2c44d17c9c9b867b72dc06fae0d281bc840a687015b075dc",
+      "2024-04-19": "b5568dbb7408b7f8e4ff915827359337f61ce59005ebe2b834e43ea2382e8c7c",
+      "2024-04-20": "b7e511dcb3be9d4a0ee7a10b80fe99ca7467519465003bce6b997fe4f041fd2c",
+      "2024-04-21": "1802d4d947dd999182fe032ff9746d845f701924b5726f79dc3add0a602e1f65",
+      "2024-04-22": "b9c5153baa23f9940bfddaae1e12231d6330cf1f6e6bc5503ad59701161c1c12",
+      "2024-04-23": "2a498a02921d0089e6a1f7b92452dbd73fed02cfbf0cd108fe3be7c9cb77919c",
+      "2024-04-24": "b1281c4781eec5ccb1df21da69a4e4336097db01ca294cae171bbbf978dbe800",
+      "2024-04-25": "54cebe4f1d007dec6c1493f9da9f9c6cd04b6ccd4ffec344c6170434b1298b63",
+      "2024-04-26": "0331aab648e4a5497ffdb3b2b9a681f7051b08c758b9d69f16a9c30ab1ec0796",
+      "2024-04-27": "7fbd5753a8c5ff268a92eb5805d0e6b55feef7799ace78e901809b85b0ee57f2",
+      "2024-04-28": "ceffef5a8ab7933a9b1c1791b85a9a52c1f52f88595ff480aaee6827e35336c4",
+      "2024-04-29": "b15ea1bdce6864cd28258c68065836de3db2ff7ee8f841850b052f719d9b609c",
+      "2024-04-30": "c7ac58e5bd7e02cfa916abde852952cd0649c3c85557e479384d5d66073305f5",
+      "2024-05-01": "e63f1b4cbf11dd71fdc19953a9110c90f57bcf2d35454935ebe72a22e199da2e",
+      "2024-05-02": "64104f20a892c04e9484b87d075fa89b540b9cfde20c810c836f84d1366cd5d3",
+      "2024-05-03": "2cfb8c03086eafc414ad6f2a88c5cda090cf209b0a972294109ddf0863d68b8a",
+      "2024-05-04": "9415a69abffc247dc353c34f3e057ae09e83384610e971e66de7ac788dd15909",
+      "2024-05-05": "37a74ae00211fb76491c074b6bb259a9d96f437e309c925ed0658c5509d0e21b",
+      "2024-05-06": "db04d176811c7b2ebcc49b13a43813a999edfb188799c66c997ca05f23ddcf58",
+      "2024-05-07": "45e0aaab64f0db5a72c94610061daf980151f70c8d470672f53bfbc08f293f24",
+      "2024-05-08": "8e50809df24bcdc6b2fa66409351e0c5b07fa489f17fb0326add37df9298ca71",
+      "2024-05-09": "60df4dda6486272dfd1735569d102a72c9ed5fd2fad2a15399908d17edacaea3",
+      "2024-05-10": "6304db501cf3c80f70ffb42c10dcdd914ae316336b7d18f59ceb690cedbc46ac",
+      "2024-05-11": "b88b7a96f678625452b59ca14fb5c3e4fe810087bdec6dde51e840d9a24dd48a",
+      "2024-05-12": "90e9016bc147e7f703d76453d292f6b5cb3b15b5d57e742213fbbe38945dc946",
+      "2024-05-13": "983f2c579698000d15f16e5ebb1a189d6fc8b8ab9d0775c53668c827ec452970",
+      "2024-05-14": "e74221ac426cf2ed0d11237cccc63fddadb11b3e6d3312eb205939f5d1c71784",
+      "2024-05-15": "dd07a8d486ecf32de2b0bd5bf47b56ab1d2decaabc3a787820ff8a2171a3c495",
+      "2024-05-16": "882eaaa0621f07e093b46e650b1d3427ab9d8264a542e5be44add314679a4ff7",
+      "2024-05-17": "51467dcb8791da21714ef939ad0dcbe9444ac80974168ed80f7c69409a2a5c23",
+      "2024-05-18": "8c9d0def5bf99b443f17cbb581c874987e3eff0174d85cb3c49cb05385fb269a",
+      "2024-05-19": "69369032f930e24d07fa398a1f9c450b0b1f66bb70be7f136f5aaef3399afe44",
+      "2024-05-20": "ea2473cebf97530fffcca1dce4596352a7d327d31e24635387699801cbdca240",
+      "2024-05-21": "03acb35a64b7c53790c2ac45a3e6e38e561c5a7554800b5d6eb82d53b1278492",
+      "2024-05-22": "f66001ecb2d4545a1db9645c87da4f7e5f792e54d1c71db9ce1012a4a3528589",
+      "2024-05-23": "a49ed8164ecb73c7a4f9ed0f538386340fd6c7c5e47dcd207facaaf58441fd9d",
+      "2024-05-24": "3243ea9326ce032a5e5f2a7ea9719fe2342901692032bde4e80278fb523e1595",
+      "2024-05-25": "f33d17588e0c47d833afb10f28450224c9b9e989cf0724d2b20de97072e45abc",
+      "2024-05-26": "04d26b57540798c29fe8aadacbaf6f69547ed5907a2dfc86d0e834e940f92495",
+      "2024-05-27": "21c5696806b2bb8674df590a710512481d08ebc2424efe5c5f19aca37c31d3c0",
+      "2024-05-28": "1125a5fc89370be266eb42744ed453537d45c2f5407572acdaeb8a482af1de70",
+      "2024-05-29": "3088eede602c389d1aead1e8c7a702d25d64429be4f2ce88a02feebbbb6dd5a6",
+      "2024-05-30": "d46f2234e871c0b8c74848d0489e512b9065f42f7d24f2ef7a2b39d654547364",
+      "2024-05-31": "65800ff84ba26d8babb9b4fec14e6c52f0b8372055d5cf35dc17fe043e486d4f",
+      "2024-06-01": "6046b26ce93edac957311a4d028c32e18cfe082e1ff8b97fb215821a8f4e22b2",
+      "2024-06-02": "5583a3de91fc72926596236d155266426eec620ef9c49e4fe24e65f111ed5820",
+      "2024-06-03": "deab0a98fe21d29085fa81e352341332891107ce05a60c27bfcdebffc4b7a7a2",
+      "2024-06-04": "f231d01c2d4f7cddcbec2b03df500a39609e4346c47b48a2df9aceef3267ee8d",
+      "2024-06-05": "a28c582ce0a1eea3df9b26b6aac449f8a2de085fcfbfdb439b97adb04b012c69",
+      "2024-06-06": "4a03450e35279ef510a1ec00a248f7d1f6fe5a40b8f407011c8bca85a80a6e8e",
+      "2024-06-07": "0cf698cc8f2c196d9a542fb6da4a8335b33de4e49c6c6459828c53e487553d06",
+      "2024-06-08": "847a535f87f832918a5c57dab28856ea6826f580801dad3f8d7dbaa4fd863a42",
+      "2024-06-09": "8b9274f99538e6a86afc3d10c4ab96826a1ced842280e34de9de52d9aefebd38",
+      "2024-06-10": "add49d212137bb19c47489ea66586fff55126a9c45118e42585f1800b994275b",
+      "2024-06-11": "e4588dcf2c6e9bee7debb81f3d8a291814ae0e1d52f6e0d59d2b839fcfc8bd4b",
+      "2024-06-12": "68c2d5c2694a18b64239a408d0714511dc0e2be5ea10244cec3a8830e800f900",
+      "2024-06-13": "da41c1f1bb7259b91b4e8a8a2a4780c647390b49bc5fed2b3cfeb89570c2ce6d",
+      "2024-06-14": "3b8da8c7ced4e3193df98ed70f348f560f33459494ee6887cdca022fee167eb6",
+      "2024-06-15": "8099c5249c8eed316b0a509b0e94a8a85ffcd1c839ca5d88428f957d0a36efec",
+      "2024-06-16": "5fcf43ab1cbd68274da95bafa214c7e63e398dbf0b14dcd34c0544499dadb680",
+      "2024-06-17": "d15318e0ac26432a14c8e1a722ad74fd75310036f767fb884f0a908a79e64535",
+      "2024-06-18": "c9fb28a5c2f9dd861d53d198f27abaa16b957a4d8d9d79c938d59b8665b765b0",
+      "2024-06-19": "25c4d21a10cdf3cb58d4914deee38926e1ae4644a00466788db2630612f81f54",
+      "2024-06-20": "d1f249e935a68942ab790cfbf699a730be81ab46cc72113bb5ba97b6f9c24844",
+      "2024-06-21": "7381734dfd1e4b1fcc8442ac7361e7ae7495fded9683f3a5d6ce9650dfa9a1e5",
+      "2024-06-22": "00a0d2447f4f6980e2dfadd2b30de9aba4fbd9f16727d9153faaca7f8d639b8d",
+      "2024-06-23": "d626b28321480a70610bc6f04e83f088861c480ca13be05a1f2441128aae720e",
+      "2024-06-24": "376fb3012d5571f00c0166d637275192223caabd125c7d38572d5ddf24975ed4",
+      "2024-06-25": "a092bbf5c7c6ce934fac8ca7bcae66966fa0f90e06c29f078f5d47cb84247e1f",
+      "2024-06-26": "1f7ef8e521f59299ded558b6a9915f16a2d571ca2493ac409b8cdd3cbd76c329",
+      "2024-06-27": "fecc23a8c197b12d98b06a697e790f8b0cc9dbd6ef75311d864176f777a0257c",
+      "2024-06-28": "2ad27aeace828e32dd2c8c5b2fc8d3a9a826e4c220217ca0ad962cb0dee0f1ae"
+    },
+    "code": {
+      "2024-01-01": "694c02543bbb2b90d94db6ccb30d28154f8a99a82b4af6caf3794698054f523b",
+      "2024-01-02": "1abb116a64c98324d4f968fa5382b28068105a76ef771939811637a71f8dcfe0",
+      "2024-01-03": "bff43ab13fd735f6965873afaf21247592bec7ebb40f70d0d1769b05d8472918",
+      "2024-01-04": "97ffdd0eb732ace1aa528216184d2b64b8e4876eb5aa29a489b300fa315323d5",
+      "2024-01-05": "b398ac038c251a9a061bef6efa398499120f48cc6300390e91663920c6f40c3d",
+      "2024-01-06": "14ed2795ad88f7b09694033d25cb3618597cb60fe78837ade6c125e1fb847b39",
+      "2024-01-07": "b0a42745b297d85502e5122e3a8e6ebff010d78766f55a75ceefeb97759d2bfd",
+      "2024-01-08": "86df2030a4a65aaa01568eb246b4140360112b387de6b3bac73e88df0cbf7777",
+      "2024-01-09": "fb1117a018e8fd2fbede72efe3063b751e583b4f6757456ecba7c841edc73fba",
+      "2024-01-10": "7d57cf36923e47d16e477aee5dcf779eff2f89345b8496f41914fc96aca1fe86",
+      "2024-01-11": "06eae0707a1ea483083df73d9c572a9c4a006689c9e421cd21226e3b88ca8420",
+      "2024-01-12": "f003926a82e6d14d9af4080163dd1d751526ce8b18473e2c72cb721e2fd291e2",
+      "2024-01-13": "50be4e1d2a29263783d4ff15fe68c566a462c8e298b64788898147638be1a044",
+      "2024-01-14": "0a233d02b84b4d49dbf4e2f041f450789f4f21f74ff307055bd57f1b02bc49c6",
+      "2024-01-15": "135bc960414816db20ec83f1edba668b496697a086d10d54aae33ffc36f5eeb1",
+      "2024-01-16": "8b61e7e19358c6f6643b2fe420c48554fc997266203cb5bf2dcef67e08f59ce2",
+      "2024-01-17": "fca5fa53ab35c42ba397e0625a4f41878cc1c7fdb6173aa26f452e8508defc1d",
+      "2024-01-18": "73328983cc2be472c60773049e68c298d4dd9252509326d981cbd8d6baddf9ea",
+      "2024-01-19": "454b7251bb07bc58b72babadec1041ef4d6f936a0afde59da919ffe2b13b9d2c",
+      "2024-01-20": "0c47e1c22bc94582a61615c92fb2101ded40cdc4ae759e661ab2324a2f163175",
+      "2024-01-21": "a13ce532d550a1e614de7385a07f642a6106716f6a25680bbbce36494819e07d",
+      "2024-01-22": "015321387921092bc23a597f281f2b99cd57a129e15d20d92dd3679b6f98641c",
+      "2024-01-23": "a328712df3c9f922b8e877b48ebca016db2a690baf1addb0028da11cc5d633d8",
+      "2024-01-24": "5aa48bfac90f9a59809d9d7d70d528c2675417605e11a1abbf48147d79eb8d6d",
+      "2024-01-25": "00a2d3bbd57345b5a416579f3369a856ec48a2ccc3702f7d8253b225b6705f90",
+      "2024-01-26": "28c8eb0f4e806d9e507fd365580d8206a3ad723d7a70d98dd59d306f72c95b56",
+      "2024-01-27": "66a7d257de408c1de3ec5e8d194c9e94ab9223b83757b3c98a3a1ed587c9e575",
+      "2024-01-28": "1405ffd94e859aeeb0def2a362744e380a4410add3744205c05eb061ed516ee3",
+      "2024-01-29": "4571138fd287d4332190654b91f97c3a0aad31d68a094a349dbd23abbfb92cd3",
+      "2024-01-30": "77957bb966bd8c07e641812fe01b240190a33c50fe962395d15a9aa18e68242d",
+      "2024-01-31": "5d6e44138ecc2a98ce024cf67aa33b0a07d38762668964dc6d3d5b936e798220",
+      "2024-02-01": "cf54c4a547ce2ab04f26355a4529848caa72b29f55fbe3d44b731b5d20f1acc3",
+      "2024-02-02": "c13ff8b6027a5743ac1cf0764bee87a8588f99a5fa1d0bec181293c1988db0ac",
+      "2024-02-03": "bb61947081e9a705132331ddb3661056fe32f76ae191f537779534f5f7eadfe5",
+      "2024-02-04": "f677aa0378fc4f5ea6564ad25a71ac6483dad6475edf1795f5246d67960bbd6b",
+      "2024-02-05": "7239b03773a885ec9199f9ecb4d844e204200e9621abca9a277b0dc33a9214e4",
+      "2024-02-06": "2289199fbf77494f5cc1167196a938dc6e5ed5b4f6fa04eaa487fcb3353634c2",
+      "2024-02-07": "07eb45776eb69fb51a8a51201b35cefb6f1051e187fcc7534ed1b3f610d117fa",
+      "2024-02-08": "3b4ffdb921756b4417fe21ad21c0bbd799d4434275cd63425d8c9a119ba0e743",
+      "2024-02-09": "eb388b86f0f73b2bb9a48b872c755468f74f0ecc79c0738b3dc89a971cc76f57",
+      "2024-02-10": "9a5880dc2852d12dcd1b8e5bd958d3b7be6036324a6094c30c0c0c70cb132c2e",
+      "2024-02-11": "add62122a8ee7bde9757c5ba0af70f7944b7c86dde5a4afb69ba96f2a860bc14",
+      "2024-02-12": "fec48dbf1fc266912594c8ef162156680a38bf9b241a2281727576fbffa27463",
+      "2024-02-13": "c558b46357856d5cdc93aad9ad4ee811064e7d8db327abbbef9f298e72dc48e6",
+      "2024-02-14": "e62fa180a37c4fc203f042d257e40f73fe70a6eccd0ba8b196c179ce4d455cca",
+      "2024-02-15": "4564cd9710f4cb2bb0d3d2b28bbec943258c7910daeba84b5e6f768c175ec1a4",
+      "2024-02-16": "d75745739cc43cbcc04dd24da1c968d71058db2de9e7ce38a67c8c7dc9ff4555",
+      "2024-02-17": "3ec0580dd9d64c6dd6efd3a74cd7a08940cd1585e729f39c04ee4fc7e36a4315",
+      "2024-02-18": "67b90b23d3f8eb88fe5fadf2b9d334cc429eb3c8a815767c1e173342538d0cc2",
+      "2024-02-19": "0fba9c44b146668c6fd4f582342d28e7e8691ee1b53d4dfbc5aceb08bfb8981a",
+      "2024-02-20": "1ed1a5634a650428c2cdab4d84ab1129be6282204ac635dcedcfef5177de5ca2",
+      "2024-02-21": "9c6f96abb265a32c5bd2801925305d3306f712758bf492609e9cd56400c08d8e",
+      "2024-02-22": "ae50e243aecd45a5428c74c6d5e724ad79ea3d86e51109356ffb9619f30855a8",
+      "2024-02-23": "d78019ee525a4322f1a9cc99de7b7be589c73c0537e0567602ea5c32bb4603e2",
+      "2024-02-24": "ccfd63309e5ca57c46f5228c99f2b400c2bbbefff3ace089cee447adc4a19dbe",
+      "2024-02-25": "2c713bf489a798bb4db9d95a491162f884f8fec0691c8e0512cc20d6fd328b99",
+      "2024-02-26": "9fa88fd5c98b3ae852ab47d200f8f07769c693ee02f10b01c7c5ec7c6cca1337",
+      "2024-02-27": "cc5283a241e8723645f921b4a9dd0a37eb332b9d634c6e7ee12ff34965f778d7",
+      "2024-02-28": "ee730139247df5d0772d4fc52ba11363e1d6dc607efd383e56334f565a6b234a",
+      "2024-02-29": "f1c44e469c2e3a33c4fa5ba223b00ee27bd2d52babd789dfb959188d61659faf",
+      "2024-03-01": "dbf6fe35bfef5e0485dbe3e75074159bd8772aa13f48329054fe109516bc527a",
+      "2024-03-02": "2d19bbff759aff63726a960a85f63d80bc81dbff756aaeb769e7a3a8e0d88292",
+      "2024-03-03": "f11106940e5dd6f707b75b5e62cae680cd24b6a49d8b8d7a02c61417928c35bf",
+      "2024-03-04": "f77d9a23d46bec54f27cdcb4ac4e17e3d418257e341c101e44900eaa6f1c42fc",
+      "2024-03-05": "696a0e0bf2a6ecb9a25629ec2f743cf2ae385846c2da4b4fb73c07b000784a74",
+      "2024-03-06": "4bcb206eb3192d0588f6347d0939efdb705fd104d0426b939a6c0a6a75a2bcef",
+      "2024-03-07": "751ed847994b5b56e7004a1443c6a50d6c78508e0de422b6ae9610a44ee678d0",
+      "2024-03-08": "942c0d9402fb2262a496d8c76bfa26dd2f6ea16bd269b4425caf2a0287d1cb88",
+      "2024-03-09": "ea269968e704c9f09b0348b6ba1d6a031e1daaee7f38f12582c72da174a165c0",
+      "2024-03-10": "c6beb2b9403a3be8cd746ece2735b01635adc46a9e052e7eb21b8b45d701629a",
+      "2024-03-11": "3d4e1da5f409b27ae964b40eb218a93b3291890abb519c2ca30d4c50a9993074",
+      "2024-03-12": "1973fc41d2f819922daa386bb97bcdfb8b1d2dd67dd0c0905430d9bbe9c86257",
+      "2024-03-13": "de1c168c3c5955347d3ff962941d16d295a8dc65b5235003d2bbd39807e43d5d",
+      "2024-03-14": "91e1c79ed50760c212a7076f2247d2db84d9a6c8f52820e95676cbab3b20302d",
+      "2024-03-15": "6519faaf12dcccdb2adcd8961f014c8f02055959d9091ef311d95014eba3760f",
+      "2024-03-16": "1cfc9a72494c5909247ff15620886752bc3958ea6662c26e421dec881462f226",
+      "2024-03-17": "fe100939e83c03bc12966f9d05d4b65a1a7ad88318b3daddef6702c950b386d8",
+      "2024-03-18": "2a4910f1993b62cc4f1fec96fbaf403a4138307ee8a5ec26eb547e22d03f61c9",
+      "2024-03-19": "cd8eb880839c80eaef8166b2675797ce8228fe8a2928411c894cf1215515b0b9",
+      "2024-03-20": "102a0ff660b53f1814499fd3d05956b5e039ae001bc79480adbef86a7d3666ba",
+      "2024-03-21": "b003ed3e014a94854433f5fe98b7f2778d79980bc6c107f034fc1f6190fdf1dc",
+      "2024-03-22": "ba9f8eb8e7fb323bcc17f3d7ea1e1c8b19fe5093aac41f3ab21c9567e6e9324b",
+      "2024-03-23": "c18be6c7226b1641ccbd459f4d4ea10c27c813579a9266b8123739b08ff0602f",
+      "2024-03-24": "360823c37b0355328f104ad01d2f535260f14c0c730b4079d7734a1b223eff7a",
+      "2024-03-25": "fad82b2d6b00f3bbc1ba4d1da5c01eac6a0426a45595f42de27199044a476e30",
+      "2024-03-26": "0415a0d9dc0808810a9e9696a346cdcbffc9c366195e3e81d83785820df85774",
+      "2024-03-27": "8816378f4b3c0742a1768ab97d0bda4d23f0cb0975f1d8c1ef9b8bd1ae437c5f",
+      "2024-03-28": "1e71eacfd8994a70a5930c39274cd457066d10022a20b2f05299cf4f2c70f46f",
+      "2024-03-29": "684483abf39c376605e4cc37f64833ea3a606abb8cd3287f909b17ed74ecd750",
+      "2024-03-30": "b1a07e959a6e7294580e46725eaaf8457c80866ec5941e6642dfba804daa7a09",
+      "2024-03-31": "3023b1813e147990d92e93fe1ae4f920d54d29e968284beaad27fb4fd13df085",
+      "2024-04-01": "5b9a53e26eca5d004958a09574a8031c82d019c6ea801a310e49437e1ae389b6",
+      "2024-04-02": "b8e03f212e7ebaacb0d4df6cc1e30c88c0ddda5bf71b7925907cee5b47887af6",
+      "2024-04-03": "b34ae350d7361c22bfc8ffe194cf2ad7b3dc19003754ef06aa4f69b5d1543cff",
+      "2024-04-04": "97766683bf9d25d7c9bbc3c4533b074f6da5a9b358a9feaf9b0a129bfc1145d6",
+      "2024-04-05": "1b63f4546313aaf3780145667559f7d2d37cb532e1b884f98b08b5bc1f186b65",
+      "2024-04-06": "f5694cd67d50a026f2f70ac0bcba59ba449b414cef45052480de48bb916c5bcc",
+      "2024-04-07": "ff590990ffa9ae10bec60d9533d6aa97d393c8d20a37a3de793b26fc96201c82",
+      "2024-04-08": "25e67da800b990c30e9c06b405aa3cab58ae05faddf958e46804e963a99b8335",
+      "2024-04-09": "d4779075c771ea9a7d613c756ac24e993109247f058b2201b00c439e428ddb19",
+      "2024-04-10": "ef0804f630dcd0eb223fbcf2c06640c3a305e65be52f7fe008ffd862e44ba4d8",
+      "2024-04-11": "ec6693ce802af8a1f5e3e60f567f8b0aec9bec61da7c93da512ea969e2ab89d7",
+      "2024-04-12": "a9cd9373c4db06bace860565efa788d47fbd79f56e58f3aa395521575fd130b7",
+      "2024-04-13": "0551564fe37f4ffdb19e8d44ac8e939ac2c5d1298ca7f2f224e9e241f921c7a3",
+      "2024-04-14": "3c54f4a918d4061f333f911de39bdb58dac48c644ca065692c4b72e8c27f4a09",
+      "2024-04-15": "d708cdebc266084220070e5472da0f26859048283ed343c6387840814cefee47",
+      "2024-04-16": "3dca5576251271f660d2f5aba12867b75645848188553cd27ca871e59a56ef32",
+      "2024-04-17": "fcebb66e695fdb7a52816239350e8004a9ac84888535630987b2ae6601900630",
+      "2024-04-18": "9289e070f1ff8168f779e839fe428301073ed17263772f27b8bf739a2919af9f",
+      "2024-04-19": "a5264ff31d3c9ce488a42b793ab82d74f9bb85890022c0e52f639047d880325f",
+      "2024-04-20": "19db53dfa87e8af27565e47bc586bfae6ae9c6833209d46b3b4ed6278854c060",
+      "2024-04-21": "d87421261f6a348f5e0168a2cfd9cf5105c5699efebc61e5139f5cb052109ced",
+      "2024-04-22": "2b77f3991536d526a6ca3f82a3c359857d70d7b4655920a490e02223eb9dfcf4",
+      "2024-04-23": "5bddafcbb3027d397e4eb586fb160307ba2bddb67263e4c1951b9f45d1e8ba39",
+      "2024-04-24": "013008beccf908c28884e64de4a5b5c9592ac67d65301642532a3b80d49957e9",
+      "2024-04-25": "b549fc859a859c12feb45fa7ee8b83835476ff46888c8a5162d6bcc494812d60",
+      "2024-04-26": "94529e1142173bf5bbee5c6ed64305602eb06c0f8baf80d41d1df3fb77809ca7",
+      "2024-04-27": "c543f5fbaaf86b519991f24613e96a8512237ed43b636aca022e9593fda332d7",
+      "2024-04-28": "bb8eb4eed6aceb8966656c596bcf2687592488894b53f4f586ffaa367c6dc45a",
+      "2024-04-29": "4bb81ddb177c39dd0debf81a061e716881e2ec3a041e71ff5a4cb77c140ee780",
+      "2024-04-30": "9860aadd06ae1b3cd7718f58081396bec8158ea3053dcd500130cf7b88e8430b",
+      "2024-05-01": "48bee3948308ba30442d73a6e55a01816ac228d669d42280277018c6698d3b15",
+      "2024-05-02": "5a6d7caef35bc5daa2d8edc776c3651b3e6edb19d6df5b10da76de1af4e33068",
+      "2024-05-03": "92e6632db358fbf39575a0bcec5dcbf417bf488d6fa0992856308c568b467a58",
+      "2024-05-04": "51ebbda5ed90777eef93528447c826c1f2dcd3263f1cc4bf34b8b2d41a93cd89",
+      "2024-05-05": "4d212fcfe51f1a1ccda4096f9d9725d632bc5ee64e9b80b79cae0538068e5413",
+      "2024-05-06": "4a34a3e47fe857b8557f0ae84a66399fdedfc765f0008780c9d84cbabb0853f9",
+      "2024-05-07": "fc9ac7048f8cc441524e67f3234980a283b2c366cfd658158f5caa6f1cbbebbc",
+      "2024-05-08": "b574257ccc95ea8611d7f2e414bce2234b730b7aa860ccbd7e1b1811a295ecbd",
+      "2024-05-09": "800e87a3a23b29f80abc701f60d5f2e9dfacdc3eef4e86afb5df218292c6c805",
+      "2024-05-10": "ccf7d4bbed28771664893ad78d6a18e77fff04b6243c0445bb6ade545c497831",
+      "2024-05-11": "24e3f7becf647aa1dd0cc569fd5c4a40f5742ea77d3eb0cec246f34d93a8be71",
+      "2024-05-12": "7f02705725143a23f783857c500235628fc0a2cd0ee85b136b0bbaae046b3f85",
+      "2024-05-13": "af8b7aaaf9a1f0bbc509ca85dce0ff72a70b513b1fd16c17e42c7ede5bf3ebc8",
+      "2024-05-14": "38e3a1589cde14f8ea74e6aac12039b5ecb24b903418563ffaddbe061f060383",
+      "2024-05-15": "b1402681886e22d928dd03a1d92e97d6a3326a5753b7a80a5ddf2b02de813af2",
+      "2024-05-16": "79505f58b794a5a1fc21ab822b3bdc5aa7d993d3adfb22ad6f07a09f9e6d33f6",
+      "2024-05-17": "2f1edd928c3635f24aaee75fd7f5201ef4146a0f5fa82d4462a1bb2e144f609e",
+      "2024-05-18": "e36d5096181eaddd17a078d077b1fa9039c49445e86a0d53e61214b26deedcc2",
+      "2024-05-19": "6cb7f6a4ae81533d315d6c8e9bed34fc5e9329b1cdbff5187c015dc56fcc39ff",
+      "2024-05-20": "017a6e24922f5327eb839bfe39dc7ddbdf603de44c99f02966afc9c5731aeadc",
+      "2024-05-21": "4649a16f8aa4727a69c28b9f7908344da43bf547580a59746a76bb05d7576551",
+      "2024-05-22": "44c6e1ba6be7a4a2c97db21ab301b539e5b2eaf318ce17545454d0c608b18e17",
+      "2024-05-23": "32290a77855335cd6650ebde7ad71cfcc4f6fce42d197fcb16cda64e4cbf2cd6",
+      "2024-05-24": "d7bfacf18be4d691a709233d37e349edd1378fdcb2bc79db8a4476a2385a5921",
+      "2024-05-25": "a45bf1e4ca270d9bfb27b54270f09eff5bd89ae753d8a19fada112ec2372fcd7",
+      "2024-05-26": "fd73ed3b78a3992b3115aa6a2fefc1c0d6e0f7b2c91075a1366d55b2638ecec1",
+      "2024-05-27": "a222bf44cc932db4bbc05af76c6d50f3d1c3b9a80f9c9950da8ca194b6431b35",
+      "2024-05-28": "4a7c3050b93237b64edaabc078214041854b2192b26a4a0f56b80c35af12b4d5",
+      "2024-05-29": "1421ce3c3d3c6555985f3970d8779b662e62e151ad7479cc13441511e3c1c033",
+      "2024-05-30": "73ddbe1e0b311215f33bd6122b8002b43955110e3bfe23f324088888d4517b9d",
+      "2024-05-31": "5ebbf118810e83a3a06ddd4a4d710974ba1fc28eac67494749092559655a2eeb",
+      "2024-06-01": "9537af569d5b56d2db862cdfc51bb59d0a62d095124b72078998d1d359463f38",
+      "2024-06-02": "e40fafdf578481d7b60f864ff202911a6b938173fc867a0963bf236011518be9",
+      "2024-06-03": "69e26a33e6840d8261c1abc5d3ab320d818fbe99b3ce6aa5a070d57b8ee3242e",
+      "2024-06-04": "08512799ebf1094d08aa1e02b5e9317394ccf0824f47025b6556d565fa86129c",
+      "2024-06-05": "c54f35d65c8799c47b17ef6cdb2147a707e4281ea263dc619e2f42079c1302c2",
+      "2024-06-06": "4ef763db3b8f3aec4c5ce74863ab16d10aebba121c574fdda130d0c6438ba17f",
+      "2024-06-07": "0822782e4fe12e22f220f53939463d16d93080e664c8cae5eb3720713b4f9f0f",
+      "2024-06-08": "f4b0a2111ea86840f633f1682f28f5212f0ea85f0541fc078eb03e04211d7882",
+      "2024-06-09": "4e5bb5a75ec7434a28665a1675fe00c19a67be0b5ef6ad95382e51e03073008b",
+      "2024-06-10": "5b960db2647f861b27ff9d2852c6db173100a86d77c8cbbe7541aa88716c1c98",
+      "2024-06-11": "e23be4b948fc51d1bb815094a741156cb29fc802027a08d83fc07af2a76d09c6",
+      "2024-06-12": "6be9b6542a5db84838d16040e5b2d3713876b62571aaced153b379aa0394e0eb",
+      "2024-06-13": "a6fb2bc9fa3418b0f7199a33f0393a5a8746a2dc5398f1b85012d66c2fe8b7bc",
+      "2024-06-14": "6f7e79c21f7773e200f8b4c9b0f36b30bc6fa8a011160b727220314f54bd5571",
+      "2024-06-15": "c8cceb81af8bd1d61bc751b549dcc729c3eae65160e76a21914be5698bbfdcbf",
+      "2024-06-16": "48a9497e76ca4e358b630a7478c4d352c48c4dfc3c6b3ffcf30d3d14be792045",
+      "2024-06-17": "17cd0d70fd1d7713e24c10cacd9b75f126107d66142879664d639e2ffe951a44",
+      "2024-06-18": "72a95ace8e459a1e43a3f5a59da14eb6b5e5213513fcf6b21ef051249bffbcef",
+      "2024-06-19": "5a0368a241be80027327a017633a0dfa614a150925c913c63f43176a55292f52",
+      "2024-06-20": "a9704006a0105be21f145a146caf5dd8d7b55c18a7a0dbfc5ce9c02f2fa0238a",
+      "2024-06-21": "f7ca6a749531d7e37b753cac957a3c5e5fe69ebd4cf04a43b8a76f521ece2a20",
+      "2024-06-22": "b7767ef6e9d47f9a15a40f45833f04c47d7cc0fb2aa1d43bcc896c1a15a04093",
+      "2024-06-23": "302aa31551d8b30d0ad9fc8fd4a2fe21a7e77c9627f02667694ec8c2bc61bdb4",
+      "2024-06-24": "74644addbecc7c56c2f27a33931577ee4b835c7c0f5069f03bb205d5992287be",
+      "2024-06-25": "d728fe1c8178ba96226b21d8743a269ef939c46518eb64778d46fffc1d13592b",
+      "2024-06-26": "54832e4e4d9660122cd994c436041ebdecd864ab6408c58d6c8ef69e189a5d30",
+      "2024-06-27": "35418f84fb41f4e74669968f6b852ab93369a178a5570e418348e43424e2ea2b",
+      "2024-06-28": "0677070f18c1b3ed221ae7928041b47f0513169881d288abb70182c263cfe013"
+    }
+  },
+  "source_balance": {
+    "version": "balanced-v1",
+    "target_per_category": {
+      "train": 152,
+      "holdout": 8,
+      "month": 32
+    },
+    "extra_unseen_probe_windows_at_most": 24,
+    "questions_per_category_per_side": 5,
+    "train_limits": {
+      "news": [
+        120,
+        168
+      ],
+      "science": [
+        120,
+        168
+      ],
+      "reference": [
+        120,
+        168
+      ],
+      "code": [
+        120,
+        152
+      ]
+    }
+  },
+  "probe_reserve": {
+    "probe/2024-01-01/code": 24,
+    "probe/2024-01-01/news": 24,
+    "probe/2024-01-01/reference": 24,
+    "probe/2024-01-01/science": 24,
+    "probe/2024-01-02/code": 24,
+    "probe/2024-01-02/news": 24,
+    "probe/2024-01-02/reference": 24,
+    "probe/2024-01-02/science": 24,
+    "probe/2024-01-03/code": 24,
+    "probe/2024-01-03/news": 24,
+    "probe/2024-01-03/reference": 24,
+    "probe/2024-01-03/science": 24,
+    "probe/2024-01-04/code": 24,
+    "probe/2024-01-04/news": 24,
+    "probe/2024-01-04/reference": 24,
+    "probe/2024-01-04/science": 24,
+    "probe/2024-01-05/code": 23,
+    "probe/2024-01-05/news": 24,
+    "probe/2024-01-05/reference": 24,
+    "probe/2024-01-05/science": 24,
+    "probe/2024-01-06/code": 17,
+    "probe/2024-01-06/news": 24,
+    "probe/2024-01-06/reference": 24,
+    "probe/2024-01-06/science": 24,
+    "probe/2024-01-07/code": 24,
+    "probe/2024-01-07/news": 24,
+    "probe/2024-01-07/reference": 24,
+    "probe/2024-01-07/science": 24,
+    "probe/2024-01-08/code": 24,
+    "probe/2024-01-08/news": 24,
+    "probe/2024-01-08/reference": 24,
+    "probe/2024-01-08/science": 24,
+    "probe/2024-01-09/code": 23,
+    "probe/2024-01-09/news": 24,
+    "probe/2024-01-09/reference": 24,
+    "probe/2024-01-09/science": 24,
+    "probe/2024-01-10/code": 15,
+    "probe/2024-01-10/news": 24,
+    "probe/2024-01-10/reference": 24,
+    "probe/2024-01-10/science": 24,
+    "probe/2024-01-11/code": 24,
+    "probe/2024-01-11/news": 24,
+    "probe/2024-01-11/reference": 24,
+    "probe/2024-01-11/science": 24,
+    "probe/2024-01-12/code": 24,
+    "probe/2024-01-12/news": 24,
+    "probe/2024-01-12/reference": 24,
+    "probe/2024-01-12/science": 24,
+    "probe/2024-01-13/code": 24,
+    "probe/2024-01-13/news": 24,
+    "probe/2024-01-13/reference": 24,
+    "probe/2024-01-13/science": 24,
+    "probe/2024-01-14/code": 24,
+    "probe/2024-01-14/news": 24,
+    "probe/2024-01-14/reference": 24,
+    "probe/2024-01-14/science": 24,
+    "probe/2024-01-15/code": 24,
+    "probe/2024-01-15/news": 24,
+    "probe/2024-01-15/reference": 24,
+    "probe/2024-01-15/science": 24,
+    "probe/2024-01-16/code": 8,
+    "probe/2024-01-16/news": 24,
+    "probe/2024-01-16/reference": 24,
+    "probe/2024-01-16/science": 24,
+    "probe/2024-01-17/code": 24,
+    "probe/2024-01-17/news": 24,
+    "probe/2024-01-17/reference": 24,
+    "probe/2024-01-17/science": 24,
+    "probe/2024-01-18/code": 24,
+    "probe/2024-01-18/news": 24,
+    "probe/2024-01-18/reference": 24,
+    "probe/2024-01-18/science": 24,
+    "probe/2024-01-19/code": 24,
+    "probe/2024-01-19/news": 24,
+    "probe/2024-01-19/reference": 24,
+    "probe/2024-01-19/science": 24,
+    "probe/2024-01-20/code": 24,
+    "probe/2024-01-20/news": 24,
+    "probe/2024-01-20/reference": 24,
+    "probe/2024-01-20/science": 24,
+    "probe/2024-01-21/code": 12,
+    "probe/2024-01-21/news": 24,
+    "probe/2024-01-21/reference": 24,
+    "probe/2024-01-21/science": 24,
+    "probe/2024-01-22/code": 5,
+    "probe/2024-01-22/news": 24,
+    "probe/2024-01-22/reference": 24,
+    "probe/2024-01-22/science": 24,
+    "probe/2024-01-23/code": 24,
+    "probe/2024-01-23/news": 24,
+    "probe/2024-01-23/reference": 24,
+    "probe/2024-01-23/science": 24,
+    "probe/2024-01-24/code": 12,
+    "probe/2024-01-24/news": 24,
+    "probe/2024-01-24/reference": 24,
+    "probe/2024-01-24/science": 24,
+    "probe/2024-01-25/code": 9,
+    "probe/2024-01-25/news": 24,
+    "probe/2024-01-25/reference": 24,
+    "probe/2024-01-25/science": 24,
+    "probe/2024-01-26/code": 24,
+    "probe/2024-01-26/news": 24,
+    "probe/2024-01-26/reference": 24,
+    "probe/2024-01-26/science": 24,
+    "probe/2024-01-27/code": 14,
+    "probe/2024-01-27/news": 24,
+    "probe/2024-01-27/reference": 24,
+    "probe/2024-01-27/science": 24,
+    "probe/2024-01-28/code": 24,
+    "probe/2024-01-28/news": 24,
+    "probe/2024-01-28/reference": 24,
+    "probe/2024-01-28/science": 24,
+    "probe/2024-01-29/code": 24,
+    "probe/2024-01-29/news": 24,
+    "probe/2024-01-29/reference": 24,
+    "probe/2024-01-29/science": 24,
+    "probe/2024-01-30/code": 24,
+    "probe/2024-01-30/news": 24,
+    "probe/2024-01-30/reference": 24,
+    "probe/2024-01-30/science": 24,
+    "probe/2024-01-31/code": 24,
+    "probe/2024-01-31/news": 24,
+    "probe/2024-01-31/reference": 24,
+    "probe/2024-01-31/science": 24,
+    "probe/2024-02-01/code": 24,
+    "probe/2024-02-01/news": 24,
+    "probe/2024-02-01/reference": 24,
+    "probe/2024-02-01/science": 24,
+    "probe/2024-02-02/code": 24,
+    "probe/2024-02-02/news": 24,
+    "probe/2024-02-02/reference": 24,
+    "probe/2024-02-02/science": 24,
+    "probe/2024-02-03/code": 17,
+    "probe/2024-02-03/news": 24,
+    "probe/2024-02-03/reference": 24,
+    "probe/2024-02-03/science": 24,
+    "probe/2024-02-04/code": 24,
+    "probe/2024-02-04/news": 24,
+    "probe/2024-02-04/reference": 24,
+    "probe/2024-02-04/science": 24,
+    "probe/2024-02-05/code": 24,
+    "probe/2024-02-05/news": 24,
+    "probe/2024-02-05/reference": 24,
+    "probe/2024-02-05/science": 24,
+    "probe/2024-02-06/code": 24,
+    "probe/2024-02-06/news": 24,
+    "probe/2024-02-06/reference": 24,
+    "probe/2024-02-06/science": 24,
+    "probe/2024-02-07/code": 24,
+    "probe/2024-02-07/news": 24,
+    "probe/2024-02-07/reference": 24,
+    "probe/2024-02-07/science": 24,
+    "probe/2024-02-08/code": 24,
+    "probe/2024-02-08/news": 24,
+    "probe/2024-02-08/reference": 24,
+    "probe/2024-02-08/science": 24,
+    "probe/2024-02-09/code": 1,
+    "probe/2024-02-09/news": 24,
+    "probe/2024-02-09/reference": 24,
+    "probe/2024-02-09/science": 24,
+    "probe/2024-02-10/code": 18,
+    "probe/2024-02-10/news": 24,
+    "probe/2024-02-10/reference": 24,
+    "probe/2024-02-10/science": 24,
+    "probe/2024-02-11/code": 24,
+    "probe/2024-02-11/news": 24,
+    "probe/2024-02-11/reference": 24,
+    "probe/2024-02-11/science": 24,
+    "probe/2024-02-12/code": 24,
+    "probe/2024-02-12/news": 24,
+    "probe/2024-02-12/reference": 24,
+    "probe/2024-02-12/science": 24,
+    "probe/2024-02-13/code": 1,
+    "probe/2024-02-13/news": 24,
+    "probe/2024-02-13/reference": 24,
+    "probe/2024-02-13/science": 24,
+    "probe/2024-02-14/code": 24,
+    "probe/2024-02-14/news": 24,
+    "probe/2024-02-14/reference": 24,
+    "probe/2024-02-14/science": 24,
+    "probe/2024-02-15/code": 24,
+    "probe/2024-02-15/news": 24,
+    "probe/2024-02-15/reference": 24,
+    "probe/2024-02-15/science": 24,
+    "probe/2024-02-16/code": 24,
+    "probe/2024-02-16/news": 24,
+    "probe/2024-02-16/reference": 24,
+    "probe/2024-02-16/science": 24,
+    "probe/2024-02-17/code": 22,
+    "probe/2024-02-17/news": 24,
+    "probe/2024-02-17/reference": 24,
+    "probe/2024-02-17/science": 24,
+    "probe/2024-02-18/code": 24,
+    "probe/2024-02-18/news": 24,
+    "probe/2024-02-18/reference": 24,
+    "probe/2024-02-18/science": 24,
+    "probe/2024-02-19/code": 24,
+    "probe/2024-02-19/news": 24,
+    "probe/2024-02-19/reference": 24,
+    "probe/2024-02-19/science": 24,
+    "probe/2024-02-20/code": 24,
+    "probe/2024-02-20/news": 24,
+    "probe/2024-02-20/reference": 24,
+    "probe/2024-02-20/science": 24,
+    "probe/2024-02-21/code": 24,
+    "probe/2024-02-21/news": 24,
+    "probe/2024-02-21/reference": 24,
+    "probe/2024-02-21/science": 24,
+    "probe/2024-02-22/code": 24,
+    "probe/2024-02-22/news": 24,
+    "probe/2024-02-22/reference": 24,
+    "probe/2024-02-22/science": 24,
+    "probe/2024-02-23/code": 24,
+    "probe/2024-02-23/news": 24,
+    "probe/2024-02-23/reference": 24,
+    "probe/2024-02-23/science": 24,
+    "probe/2024-02-24/code": 24,
+    "probe/2024-02-24/news": 24,
+    "probe/2024-02-24/reference": 24,
+    "probe/2024-02-24/science": 24,
+    "probe/2024-02-25/code": 24,
+    "probe/2024-02-25/news": 24,
+    "probe/2024-02-25/reference": 24,
+    "probe/2024-02-25/science": 24,
+    "probe/2024-02-26/code": 24,
+    "probe/2024-02-26/news": 24,
+    "probe/2024-02-26/reference": 24,
+    "probe/2024-02-26/science": 24,
+    "probe/2024-02-27/code": 8,
+    "probe/2024-02-27/news": 24,
+    "probe/2024-02-27/reference": 24,
+    "probe/2024-02-27/science": 24,
+    "probe/2024-02-28/code": 24,
+    "probe/2024-02-28/news": 24,
+    "probe/2024-02-28/reference": 24,
+    "probe/2024-02-28/science": 24,
+    "probe/2024-02-29/code": 15,
+    "probe/2024-02-29/news": 24,
+    "probe/2024-02-29/reference": 24,
+    "probe/2024-02-29/science": 24,
+    "probe/2024-03-01/code": 24,
+    "probe/2024-03-01/news": 24,
+    "probe/2024-03-01/reference": 24,
+    "probe/2024-03-01/science": 24,
+    "probe/2024-03-02/code": 24,
+    "probe/2024-03-02/news": 24,
+    "probe/2024-03-02/reference": 24,
+    "probe/2024-03-02/science": 24,
+    "probe/2024-03-03/code": 24,
+    "probe/2024-03-03/news": 24,
+    "probe/2024-03-03/reference": 24,
+    "probe/2024-03-03/science": 24,
+    "probe/2024-03-04/code": 24,
+    "probe/2024-03-04/news": 24,
+    "probe/2024-03-04/reference": 24,
+    "probe/2024-03-04/science": 24,
+    "probe/2024-03-05/code": 24,
+    "probe/2024-03-05/news": 24,
+    "probe/2024-03-05/reference": 24,
+    "probe/2024-03-05/science": 24,
+    "probe/2024-03-06/code": 24,
+    "probe/2024-03-06/news": 24,
+    "probe/2024-03-06/reference": 24,
+    "probe/2024-03-06/science": 24,
+    "probe/2024-03-07/code": 6,
+    "probe/2024-03-07/news": 24,
+    "probe/2024-03-07/reference": 24,
+    "probe/2024-03-07/science": 24,
+    "probe/2024-03-08/code": 24,
+    "probe/2024-03-08/news": 24,
+    "probe/2024-03-08/reference": 24,
+    "probe/2024-03-08/science": 24,
+    "probe/2024-03-09/code": 24,
+    "probe/2024-03-09/news": 24,
+    "probe/2024-03-09/reference": 24,
+    "probe/2024-03-09/science": 24,
+    "probe/2024-03-10/code": 24,
+    "probe/2024-03-10/news": 24,
+    "probe/2024-03-10/reference": 24,
+    "probe/2024-03-10/science": 24,
+    "probe/2024-03-11/code": 24,
+    "probe/2024-03-11/news": 24,
+    "probe/2024-03-11/reference": 24,
+    "probe/2024-03-11/science": 24,
+    "probe/2024-03-12/code": 24,
+    "probe/2024-03-12/news": 24,
+    "probe/2024-03-12/reference": 24,
+    "probe/2024-03-12/science": 24,
+    "probe/2024-03-13/code": 24,
+    "probe/2024-03-13/news": 24,
+    "probe/2024-03-13/reference": 24,
+    "probe/2024-03-13/science": 24,
+    "probe/2024-03-14/code": 22,
+    "probe/2024-03-14/news": 24,
+    "probe/2024-03-14/reference": 24,
+    "probe/2024-03-14/science": 24,
+    "probe/2024-03-15/code": 19,
+    "probe/2024-03-15/news": 24,
+    "probe/2024-03-15/reference": 24,
+    "probe/2024-03-15/science": 24,
+    "probe/2024-03-16/code": 5,
+    "probe/2024-03-16/news": 24,
+    "probe/2024-03-16/reference": 24,
+    "probe/2024-03-16/science": 24,
+    "probe/2024-03-17/code": 24,
+    "probe/2024-03-17/news": 24,
+    "probe/2024-03-17/reference": 24,
+    "probe/2024-03-17/science": 24,
+    "probe/2024-03-18/code": 24,
+    "probe/2024-03-18/news": 24,
+    "probe/2024-03-18/reference": 24,
+    "probe/2024-03-18/science": 24,
+    "probe/2024-03-19/code": 24,
+    "probe/2024-03-19/news": 24,
+    "probe/2024-03-19/reference": 24,
+    "probe/2024-03-19/science": 24,
+    "probe/2024-03-20/code": 24,
+    "probe/2024-03-20/news": 24,
+    "probe/2024-03-20/reference": 24,
+    "probe/2024-03-20/science": 24,
+    "probe/2024-03-21/code": 24,
+    "probe/2024-03-21/news": 24,
+    "probe/2024-03-21/reference": 24,
+    "probe/2024-03-21/science": 24,
+    "probe/2024-03-22/code": 23,
+    "probe/2024-03-22/news": 24,
+    "probe/2024-03-22/reference": 24,
+    "probe/2024-03-22/science": 24,
+    "probe/2024-03-23/code": 24,
+    "probe/2024-03-23/news": 24,
+    "probe/2024-03-23/reference": 24,
+    "probe/2024-03-23/science": 24,
+    "probe/2024-03-24/code": 24,
+    "probe/2024-03-24/news": 24,
+    "probe/2024-03-24/reference": 24,
+    "probe/2024-03-24/science": 24,
+    "probe/2024-03-25/code": 24,
+    "probe/2024-03-25/news": 24,
+    "probe/2024-03-25/reference": 24,
+    "probe/2024-03-25/science": 24,
+    "probe/2024-03-26/code": 24,
+    "probe/2024-03-26/news": 24,
+    "probe/2024-03-26/reference": 24,
+    "probe/2024-03-26/science": 24,
+    "probe/2024-03-27/code": 24,
+    "probe/2024-03-27/news": 24,
+    "probe/2024-03-27/reference": 24,
+    "probe/2024-03-27/science": 24,
+    "probe/2024-03-28/code": 24,
+    "probe/2024-03-28/news": 24,
+    "probe/2024-03-28/reference": 24,
+    "probe/2024-03-28/science": 24,
+    "probe/2024-03-29/code": 24,
+    "probe/2024-03-29/news": 24,
+    "probe/2024-03-29/reference": 24,
+    "probe/2024-03-29/science": 24,
+    "probe/2024-03-30/code": 24,
+    "probe/2024-03-30/news": 24,
+    "probe/2024-03-30/reference": 24,
+    "probe/2024-03-30/science": 24,
+    "probe/2024-03-31/code": 24,
+    "probe/2024-03-31/news": 24,
+    "probe/2024-03-31/reference": 24,
+    "probe/2024-03-31/science": 24,
+    "probe/2024-04-01/code": 24,
+    "probe/2024-04-01/news": 24,
+    "probe/2024-04-01/reference": 24,
+    "probe/2024-04-01/science": 24,
+    "probe/2024-04-02/code": 24,
+    "probe/2024-04-02/news": 24,
+    "probe/2024-04-02/reference": 24,
+    "probe/2024-04-02/science": 24,
+    "probe/2024-04-03/code": 24,
+    "probe/2024-04-03/news": 24,
+    "probe/2024-04-03/reference": 24,
+    "probe/2024-04-03/science": 24,
+    "probe/2024-04-04/code": 24,
+    "probe/2024-04-04/news": 24,
+    "probe/2024-04-04/reference": 24,
+    "probe/2024-04-04/science": 24,
+    "probe/2024-04-05/code": 24,
+    "probe/2024-04-05/news": 24,
+    "probe/2024-04-05/reference": 24,
+    "probe/2024-04-05/science": 24,
+    "probe/2024-04-06/code": 20,
+    "probe/2024-04-06/news": 24,
+    "probe/2024-04-06/reference": 24,
+    "probe/2024-04-06/science": 24,
+    "probe/2024-04-07/code": 24,
+    "probe/2024-04-07/news": 24,
+    "probe/2024-04-07/reference": 24,
+    "probe/2024-04-07/science": 24,
+    "probe/2024-04-08/code": 24,
+    "probe/2024-04-08/news": 24,
+    "probe/2024-04-08/reference": 24,
+    "probe/2024-04-08/science": 24,
+    "probe/2024-04-09/code": 2,
+    "probe/2024-04-09/news": 24,
+    "probe/2024-04-09/reference": 24,
+    "probe/2024-04-09/science": 24,
+    "probe/2024-04-10/code": 24,
+    "probe/2024-04-10/news": 24,
+    "probe/2024-04-10/reference": 24,
+    "probe/2024-04-10/science": 24,
+    "probe/2024-04-11/code": 24,
+    "probe/2024-04-11/news": 24,
+    "probe/2024-04-11/reference": 24,
+    "probe/2024-04-11/science": 24,
+    "probe/2024-04-12/code": 3,
+    "probe/2024-04-12/news": 24,
+    "probe/2024-04-12/reference": 24,
+    "probe/2024-04-12/science": 24,
+    "probe/2024-04-13/code": 24,
+    "probe/2024-04-13/news": 24,
+    "probe/2024-04-13/reference": 24,
+    "probe/2024-04-13/science": 24,
+    "probe/2024-04-14/code": 20,
+    "probe/2024-04-14/news": 24,
+    "probe/2024-04-14/reference": 24,
+    "probe/2024-04-14/science": 24,
+    "probe/2024-04-15/code": 24,
+    "probe/2024-04-15/news": 24,
+    "probe/2024-04-15/reference": 24,
+    "probe/2024-04-15/science": 24,
+    "probe/2024-04-16/code": 24,
+    "probe/2024-04-16/news": 24,
+    "probe/2024-04-16/reference": 24,
+    "probe/2024-04-16/science": 24,
+    "probe/2024-04-17/code": 24,
+    "probe/2024-04-17/news": 24,
+    "probe/2024-04-17/reference": 24,
+    "probe/2024-04-17/science": 24,
+    "probe/2024-04-18/code": 24,
+    "probe/2024-04-18/news": 24,
+    "probe/2024-04-18/reference": 24,
+    "probe/2024-04-18/science": 24,
+    "probe/2024-04-19/code": 24,
+    "probe/2024-04-19/news": 24,
+    "probe/2024-04-19/reference": 24,
+    "probe/2024-04-19/science": 24,
+    "probe/2024-04-20/code": 24,
+    "probe/2024-04-20/news": 24,
+    "probe/2024-04-20/reference": 24,
+    "probe/2024-04-20/science": 24,
+    "probe/2024-04-21/code": 24,
+    "probe/2024-04-21/news": 24,
+    "probe/2024-04-21/reference": 24,
+    "probe/2024-04-21/science": 24,
+    "probe/2024-04-22/code": 4,
+    "probe/2024-04-22/news": 24,
+    "probe/2024-04-22/reference": 24,
+    "probe/2024-04-22/science": 24,
+    "probe/2024-04-23/code": 24,
+    "probe/2024-04-23/news": 24,
+    "probe/2024-04-23/reference": 24,
+    "probe/2024-04-23/science": 24,
+    "probe/2024-04-24/code": 21,
+    "probe/2024-04-24/news": 24,
+    "probe/2024-04-24/reference": 24,
+    "probe/2024-04-24/science": 24,
+    "probe/2024-04-25/code": 24,
+    "probe/2024-04-25/news": 24,
+    "probe/2024-04-25/reference": 24,
+    "probe/2024-04-25/science": 24,
+    "probe/2024-04-26/code": 24,
+    "probe/2024-04-26/news": 24,
+    "probe/2024-04-26/reference": 24,
+    "probe/2024-04-26/science": 24,
+    "probe/2024-04-27/news": 24,
+    "probe/2024-04-27/reference": 24,
+    "probe/2024-04-27/science": 24,
+    "probe/2024-04-28/code": 24,
+    "probe/2024-04-28/news": 24,
+    "probe/2024-04-28/reference": 24,
+    "probe/2024-04-28/science": 24,
+    "probe/2024-04-29/code": 24,
+    "probe/2024-04-29/news": 24,
+    "probe/2024-04-29/reference": 24,
+    "probe/2024-04-29/science": 24,
+    "probe/2024-04-30/code": 24,
+    "probe/2024-04-30/news": 24,
+    "probe/2024-04-30/reference": 24,
+    "probe/2024-04-30/science": 24,
+    "probe/2024-05-01/code": 7,
+    "probe/2024-05-01/news": 24,
+    "probe/2024-05-01/reference": 24,
+    "probe/2024-05-01/science": 24,
+    "probe/2024-05-02/code": 24,
+    "probe/2024-05-02/news": 24,
+    "probe/2024-05-02/reference": 24,
+    "probe/2024-05-02/science": 24,
+    "probe/2024-05-03/code": 16,
+    "probe/2024-05-03/news": 24,
+    "probe/2024-05-03/reference": 24,
+    "probe/2024-05-03/science": 24,
+    "probe/2024-05-04/code": 24,
+    "probe/2024-05-04/news": 24,
+    "probe/2024-05-04/reference": 24,
+    "probe/2024-05-04/science": 24,
+    "probe/2024-05-05/code": 24,
+    "probe/2024-05-05/news": 24,
+    "probe/2024-05-05/reference": 24,
+    "probe/2024-05-05/science": 24,
+    "probe/2024-05-06/code": 24,
+    "probe/2024-05-06/news": 24,
+    "probe/2024-05-06/reference": 24,
+    "probe/2024-05-06/science": 24,
+    "probe/2024-05-07/code": 24,
+    "probe/2024-05-07/news": 24,
+    "probe/2024-05-07/reference": 24,
+    "probe/2024-05-07/science": 24,
+    "probe/2024-05-08/code": 23,
+    "probe/2024-05-08/news": 24,
+    "probe/2024-05-08/reference": 24,
+    "probe/2024-05-08/science": 24,
+    "probe/2024-05-09/code": 24,
+    "probe/2024-05-09/news": 24,
+    "probe/2024-05-09/reference": 24,
+    "probe/2024-05-09/science": 24,
+    "probe/2024-05-10/code": 24,
+    "probe/2024-05-10/news": 24,
+    "probe/2024-05-10/reference": 24,
+    "probe/2024-05-10/science": 24,
+    "probe/2024-05-11/code": 24,
+    "probe/2024-05-11/news": 24,
+    "probe/2024-05-11/reference": 24,
+    "probe/2024-05-11/science": 24,
+    "probe/2024-05-12/code": 6,
+    "probe/2024-05-12/news": 24,
+    "probe/2024-05-12/reference": 24,
+    "probe/2024-05-12/science": 24,
+    "probe/2024-05-13/code": 24,
+    "probe/2024-05-13/news": 24,
+    "probe/2024-05-13/reference": 24,
+    "probe/2024-05-13/science": 24,
+    "probe/2024-05-14/code": 22,
+    "probe/2024-05-14/news": 24,
+    "probe/2024-05-14/reference": 24,
+    "probe/2024-05-14/science": 24,
+    "probe/2024-05-15/code": 21,
+    "probe/2024-05-15/news": 24,
+    "probe/2024-05-15/reference": 24,
+    "probe/2024-05-15/science": 24,
+    "probe/2024-05-16/code": 24,
+    "probe/2024-05-16/news": 24,
+    "probe/2024-05-16/reference": 24,
+    "probe/2024-05-16/science": 24,
+    "probe/2024-05-17/code": 22,
+    "probe/2024-05-17/news": 24,
+    "probe/2024-05-17/reference": 24,
+    "probe/2024-05-17/science": 24,
+    "probe/2024-05-18/code": 24,
+    "probe/2024-05-18/news": 24,
+    "probe/2024-05-18/reference": 24,
+    "probe/2024-05-18/science": 24,
+    "probe/2024-05-19/code": 23,
+    "probe/2024-05-19/news": 24,
+    "probe/2024-05-19/reference": 24,
+    "probe/2024-05-19/science": 24,
+    "probe/2024-05-20/code": 17,
+    "probe/2024-05-20/news": 24,
+    "probe/2024-05-20/reference": 24,
+    "probe/2024-05-20/science": 24,
+    "probe/2024-05-21/code": 24,
+    "probe/2024-05-21/news": 24,
+    "probe/2024-05-21/reference": 24,
+    "probe/2024-05-21/science": 24,
+    "probe/2024-05-22/code": 4,
+    "probe/2024-05-22/news": 24,
+    "probe/2024-05-22/reference": 24,
+    "probe/2024-05-22/science": 24,
+    "probe/2024-05-23/code": 24,
+    "probe/2024-05-23/news": 24,
+    "probe/2024-05-23/reference": 24,
+    "probe/2024-05-23/science": 24,
+    "probe/2024-05-24/code": 24,
+    "probe/2024-05-24/news": 24,
+    "probe/2024-05-24/reference": 24,
+    "probe/2024-05-24/science": 24,
+    "probe/2024-05-25/code": 24,
+    "probe/2024-05-25/news": 24,
+    "probe/2024-05-25/reference": 24,
+    "probe/2024-05-25/science": 24,
+    "probe/2024-05-26/code": 24,
+    "probe/2024-05-26/news": 24,
+    "probe/2024-05-26/reference": 24,
+    "probe/2024-05-26/science": 24,
+    "probe/2024-05-27/code": 24,
+    "probe/2024-05-27/news": 24,
+    "probe/2024-05-27/reference": 24,
+    "probe/2024-05-27/science": 24,
+    "probe/2024-05-28/code": 21,
+    "probe/2024-05-28/news": 24,
+    "probe/2024-05-28/reference": 24,
+    "probe/2024-05-28/science": 24,
+    "probe/2024-05-29/code": 24,
+    "probe/2024-05-29/news": 24,
+    "probe/2024-05-29/reference": 24,
+    "probe/2024-05-29/science": 24,
+    "probe/2024-05-30/code": 24,
+    "probe/2024-05-30/news": 24,
+    "probe/2024-05-30/reference": 24,
+    "probe/2024-05-30/science": 24,
+    "probe/2024-05-31/code": 21,
+    "probe/2024-05-31/news": 24,
+    "probe/2024-05-31/reference": 24,
+    "probe/2024-05-31/science": 24,
+    "probe/2024-06-01/code": 24,
+    "probe/2024-06-01/news": 24,
+    "probe/2024-06-01/reference": 24,
+    "probe/2024-06-01/science": 24,
+    "probe/2024-06-02/code": 24,
+    "probe/2024-06-02/news": 24,
+    "probe/2024-06-02/reference": 24,
+    "probe/2024-06-02/science": 24,
+    "probe/2024-06-03/code": 24,
+    "probe/2024-06-03/news": 24,
+    "probe/2024-06-03/reference": 24,
+    "probe/2024-06-03/science": 24,
+    "probe/2024-06-04/code": 24,
+    "probe/2024-06-04/news": 24,
+    "probe/2024-06-04/reference": 24,
+    "probe/2024-06-04/science": 24,
+    "probe/2024-06-05/code": 24,
+    "probe/2024-06-05/news": 24,
+    "probe/2024-06-05/reference": 24,
+    "probe/2024-06-05/science": 24,
+    "probe/2024-06-06/code": 16,
+    "probe/2024-06-06/news": 24,
+    "probe/2024-06-06/reference": 24,
+    "probe/2024-06-06/science": 24,
+    "probe/2024-06-07/code": 24,
+    "probe/2024-06-07/news": 24,
+    "probe/2024-06-07/reference": 24,
+    "probe/2024-06-07/science": 24,
+    "probe/2024-06-08/code": 24,
+    "probe/2024-06-08/news": 24,
+    "probe/2024-06-08/reference": 24,
+    "probe/2024-06-08/science": 24,
+    "probe/2024-06-09/code": 24,
+    "probe/2024-06-09/news": 24,
+    "probe/2024-06-09/reference": 24,
+    "probe/2024-06-09/science": 24,
+    "probe/2024-06-10/code": 8,
+    "probe/2024-06-10/news": 24,
+    "probe/2024-06-10/reference": 24,
+    "probe/2024-06-10/science": 24,
+    "probe/2024-06-11/code": 24,
+    "probe/2024-06-11/news": 24,
+    "probe/2024-06-11/reference": 24,
+    "probe/2024-06-11/science": 24,
+    "probe/2024-06-12/code": 24,
+    "probe/2024-06-12/news": 24,
+    "probe/2024-06-12/reference": 24,
+    "probe/2024-06-12/science": 24,
+    "probe/2024-06-13/code": 14,
+    "probe/2024-06-13/news": 24,
+    "probe/2024-06-13/reference": 24,
+    "probe/2024-06-13/science": 24,
+    "probe/2024-06-14/code": 24,
+    "probe/2024-06-14/news": 24,
+    "probe/2024-06-14/reference": 24,
+    "probe/2024-06-14/science": 24,
+    "probe/2024-06-15/code": 13,
+    "probe/2024-06-15/news": 24,
+    "probe/2024-06-15/reference": 24,
+    "probe/2024-06-15/science": 24,
+    "probe/2024-06-16/code": 24,
+    "probe/2024-06-16/news": 24,
+    "probe/2024-06-16/reference": 24,
+    "probe/2024-06-16/science": 24,
+    "probe/2024-06-17/news": 24,
+    "probe/2024-06-17/reference": 24,
+    "probe/2024-06-17/science": 24,
+    "probe/2024-06-18/code": 24,
+    "probe/2024-06-18/news": 24,
+    "probe/2024-06-18/reference": 24,
+    "probe/2024-06-18/science": 24,
+    "probe/2024-06-19/code": 18,
+    "probe/2024-06-19/news": 24,
+    "probe/2024-06-19/reference": 24,
+    "probe/2024-06-19/science": 24,
+    "probe/2024-06-20/code": 9,
+    "probe/2024-06-20/news": 24,
+    "probe/2024-06-20/reference": 24,
+    "probe/2024-06-20/science": 24,
+    "probe/2024-06-21/code": 16,
+    "probe/2024-06-21/news": 24,
+    "probe/2024-06-21/reference": 24,
+    "probe/2024-06-21/science": 24,
+    "probe/2024-06-22/code": 24,
+    "probe/2024-06-22/news": 24,
+    "probe/2024-06-22/reference": 24,
+    "probe/2024-06-22/science": 24,
+    "probe/2024-06-23/code": 24,
+    "probe/2024-06-23/news": 24,
+    "probe/2024-06-23/reference": 24,
+    "probe/2024-06-23/science": 24,
+    "probe/2024-06-24/code": 17,
+    "probe/2024-06-24/news": 24,
+    "probe/2024-06-24/reference": 24,
+    "probe/2024-06-24/science": 24,
+    "probe/2024-06-25/code": 24,
+    "probe/2024-06-25/news": 24,
+    "probe/2024-06-25/reference": 24,
+    "probe/2024-06-25/science": 24,
+    "probe/2024-06-26/code": 24,
+    "probe/2024-06-26/news": 24,
+    "probe/2024-06-26/reference": 24,
+    "probe/2024-06-26/science": 24,
+    "probe/2024-06-27/code": 24,
+    "probe/2024-06-27/news": 24,
+    "probe/2024-06-27/reference": 24,
+    "probe/2024-06-27/science": 24,
+    "probe/2024-06-28/code": 24,
+    "probe/2024-06-28/news": 24,
+    "probe/2024-06-28/reference": 24,
+    "probe/2024-06-28/science": 24
+  },
+  "selection": "SHA-256 family split 70:20:10, bounded same-day quotas, protected 32-token matches, extra probe-only text isolated as holdout",
+  "train_tokens_by_provider": {
+    "crates.io": 7029548,
+    "VOA": 1577070,
+    "NWS": 5446519,
+    "English Wikipedia": 7018717,
+    "Europe PMC": 857841,
+    "Stack Exchange": 6155031
+  }
+}

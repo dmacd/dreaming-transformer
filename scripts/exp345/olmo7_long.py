@@ -134,19 +134,29 @@ def higher_fraction(selected, goal, predict):
 
 
 def lock_budget():
-    path = ROOT / "results/standard-replay/selection.json"
+    return calibrate_budget(ROOT, BUDGET, 8, MODEL, REVISION, RATE)
+
+
+def calibrate_budget(root, destination, cards, model, revision, rate):
+    """Fit only to this stream, with the per-rank computation units measured by each runtime."""
+    path = root / "results/standard-replay/selection.json"
     selected = read(path)["fraction_ppm"]
     files = [path]
     target, active, extra, x, y = {}, {}, [], [], []
     timers = ["t_text", "t_dreams", "t_gen", "t_targets", "t_writer"]
+    if cards == 1:
+        from matched_budget import projected_rows
+        measure = projected_rows
+    else:
+        measure = replay_work
     for seed in SEEDS:
-        dream = ROOT / f"runs/dated/seed-{seed}/{DREAM}"
-        replay = ROOT / f"runs/standard-dated/seed-{seed}/standard_replay"
+        dream = root / f"runs/dated/seed-{seed}/{DREAM}"
+        replay = root / f"runs/standard-dated/seed-{seed}/standard_replay"
         if not all((d / "complete.json").is_file() for d in (dream, replay)):
             raise ValueError(
                 "Whole-sequence calibration requires both same-seed dreamers and both selected replay fits"
             )
-        target[seed] = sum(a["gpu_hours"] for a in attempts(dream))
+        target[seed] = sum(a["seconds"] * cards / 3600 for a in attempts(dream))
         dr = read(dream / "records.json")[1:]
         active[seed] = sum(r["day"][k] for r in dr for k in timers)
         records = read(replay / "records.json")[1:]
@@ -156,6 +166,11 @@ def lock_budget():
         work = [r["day"]["t_text"] for r in records]
         if sum(batches) != replay_work(selected)[0]:
             raise ValueError("Predicted mixed forwards differ from the traced run")
+        if cards == 1:
+            batches = [r["standard_replay"]["fresh_computations"] + r["standard_replay"]["history_computations"]
+                       for r in records]
+            if sum(batches) != measure(selected)[0]:
+                raise ValueError("Single-GPU physical window count differs from the trace")
         extra.append(sum(a["seconds"] for a in attempts(replay)) - sum(work))
         x.extend(batches)
         y.extend(work)
@@ -167,7 +182,7 @@ def lock_budget():
     slope, intercept = linear_regression(x, y)
 
     def predict(ppm):
-        return 8 * (mean(extra) + 180 * intercept + slope * replay_work(ppm)[0]) / 3600
+        return cards * (mean(extra) + 180 * intercept + slope * measure(ppm)[0]) / 3600
 
     ppm, reason = (
         higher_fraction(selected, mean(target.values()), predict)
@@ -181,9 +196,9 @@ def lock_budget():
         replay_work(ppm) if ppm is not None else (None, None, None)
     )
     budget = {
-        "model": MODEL,
-        "revision": REVISION,
-        "gpu_count_per_fit": 8,
+        "model": model,
+        "revision": revision,
+        "gpu_count_per_fit": cards,
         "whole_fit_hours": target,
         "dream_learning_seconds": active,
         "whole_fit_relative_tolerance": 0.02,
@@ -205,16 +220,21 @@ def lock_budget():
         },
         "iid": {
             "batch_size": 16,
-            "lr": RATE,
+            "lr": rate,
             "validation_every_updates": 3420,
             "criterion": "equal-weight monthly source losses; two consecutive checks above the best; restore the minimum",
             "primary_budget": "same-seed whole fit, including recovery, validation and export",
         },
-        "inputs_sha256": {str(p.relative_to(ROOT)): file_digest(p) for p in files},
+        "inputs_sha256": {str(p.relative_to(root)): file_digest(p) for p in files},
     }
-    if BUDGET.is_file() and read(BUDGET) != json.loads(json.dumps(budget)):
+    if cards == 1:
+        replay = budget["replay"]
+        replay["calibration"] = "Fit text seconds to the number of physical rows in the 360 measured mixed nights. Include mean observed non-text time."
+        replay["seconds_per_physical_window"] = replay.pop("text_seconds_per_forward")
+        replay["physical_window_presentations"] = measure(ppm)[0] if ppm else None
+    if destination.is_file() and read(destination) != json.loads(json.dumps(budget)):
         raise ValueError("Existing allocation differs from the verified timing inputs")
-    write(BUDGET, budget)
+    write(destination, budget)
     return ppm
 
 
@@ -399,19 +419,9 @@ def official():
                     milestones=NIGHTS,
                 )
             score_and_retain(group, arm, seed)
-    if calibrated is None:
-        write(
-            ROOT / "results/dated-decision.json",
-            {
-                "status": "awaiting a feasible replay comparison",
-                "completed_other_fits": 12,
-                "reason": read(BUDGET)["replay"]["unavailable_reason"],
-            },
-        )
-        return
     observed = {}
     budget = read(BUDGET)
-    for seed in SEEDS:
+    for seed in SEEDS if calibrated is not None else ():
         work = ROOT / f"runs/matched-dated/seed-{seed}/compute_replay"
         hours = sum(a["gpu_hours"] for a in attempts(work))
         ratio = hours / budget["whole_fit_hours"][str(seed)]
@@ -430,22 +440,35 @@ def official():
                 ["capability_results.py", "/study", "/study/results/" + group, group],
             ),
         ]:
+            if group == "matched-dated" and calibrated is None and name == "facts":
+                (ROOT / "results" / group).mkdir(exist_ok=True)
+                continue
             run_container(
                 f"{name}-{group}",
                 ROOT / "control/dated-summary",
                 ["python", "-u", "/work/scripts/exp345/" + args[0], *args[1:]],
-                [(ROOT, "/study", False)],
+                [(ROOT, "/study", False), (INPUTS / "capabilities", "/study/inputs/capabilities", True)],
                 cpus=4,
                 memory="28g",
             )
     run_container(
         "all-method-factual-results",
         ROOT / "control/dated-summary",
-        ["python", "-u", "/work/scripts/exp345/matched_results.py", "/study", "olmo7"],
+        ["python", "-u", "/work/scripts/exp345/matched_results.py", "/study", "full"],
         [(ROOT, "/study", False)],
         cpus=4,
         memory="28g",
     )
+    if calibrated is None:
+        write(
+            ROOT / "results/dated-decision.json",
+            {
+                "status": "all other results reported, higher replay fraction infeasible",
+                "completed_other_fits": 12,
+                "reason": budget["replay"]["unavailable_reason"],
+            },
+        )
+        return
     write(
         ROOT / "results/dated-completed.json",
         {

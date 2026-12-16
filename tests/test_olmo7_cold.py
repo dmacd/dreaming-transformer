@@ -13,6 +13,40 @@ cold = import_module("olmo7_cold")
 
 
 class StudyArchive(TestCase):
+    def test_only_completed_balanced_recovery_is_movable(self):
+        with TemporaryDirectory() as tmp:
+            study = Path(tmp).resolve() / "balanced/study"
+            root = study / "olmo7"
+            fit = study / "runs/standard-pilot/seed-1/standard_replay-2000ppm"
+            folder = fit / "checkpoints" / ("night-0014-" + "c" * 32)
+            folder.mkdir(parents=True)
+            cold.write(study / "results/standard-replay/restart.json", {})
+            cold.write(folder.parent / "latest.json", {"directory": folder.name})
+            for key in ("run.json", ".metadata", "__0_0.distcp"):
+                (folder / key).write_bytes(b"trained")
+            with patch.multiple(cold, ROOT=root, QUEUE=root / "control/archive-transfers", BALANCED=True):
+                self.assertIsNone(cold.next_recovery())
+                with self.assertRaises(ValueError):
+                    cold.request(study / "runs/core/seed-1/method/checkpoints" / folder.name, "pull")
+                cold.write(fit / "complete.json", {"arm": "standard_replay", "days": 14})
+                job = cold.next_recovery()
+                self.assertEqual(cold.archive_path(job), folder)
+                local = Path(tmp) / "project"
+                shutil.copytree(folder, local)
+                receipt = {"local_path": str(local), "host": "project", "files_sha256": cold.files(local)}
+                cold.write(folder.parent / "latest.json", {"directory": "changed"})
+                with self.assertRaises(ValueError):
+                    cold.remote_confirm(job["key"], receipt)
+                self.assertTrue((folder / "__0_0.distcp").is_file())
+                cold.write(folder.parent / "latest.json", {"directory": folder.name})
+                cold.remote_confirm(job["key"], receipt)
+                self.assertIsNone(cold.next_recovery())
+                self.assertTrue((folder / "run.json").exists())
+                self.assertFalse((folder / "__0_0.distcp").exists())
+                self.assertEqual(cold.read(folder / "location.json"), receipt)
+                self.assertEqual(cold.files(local), job["files_sha256"])
+                self.assertEqual(cold.read(cold.request(folder, "return"))["files_sha256"], cold.files(local))
+
     def test_verified_custody_and_round_trip(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp) / "cluster"

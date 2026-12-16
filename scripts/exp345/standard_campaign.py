@@ -75,6 +75,9 @@ def verify_restart():
 
 def choose(root=STUDY, output=OUT):
     """Use the final held-out loss on all fourteen dates with the same weight per source and seed."""
+    manifest = read(root / "inputs/pilot/stream.json")
+    expected = {s: sum(day[s]["holdout"] for day in manifest["volume"].values())
+                for s in manifest["sources"]}
     rows = []
     for ppm in FRACTIONS:
         for seed in SEEDS:
@@ -84,8 +87,8 @@ def choose(root=STUDY, output=OUT):
             path = folder / "records.json"
             records = read(path)
             scores = records[-1]["all_dates_holdout"]
-            if (len(records) != 15 or set(scores) != {"code", "news", "science"}
-                    or sum(r["windows"] for r in scores.values()) != 448):
+            if (len(records) != 15 or {s: row["windows"] for s, row in scores.items()} != expected
+                    or sum(expected.values()) != 448):
                 raise ValueError(f"Incomplete validation measurements: {path}")
             rows.append({"ppm": ppm, "seed": seed, "sources": scores,
                          "score": mean(r["ce"] for r in scores.values()),

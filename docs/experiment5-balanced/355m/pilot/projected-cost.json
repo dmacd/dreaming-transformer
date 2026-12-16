@@ -1,0 +1,106 @@
+{
+  "device": "single L40S",
+  "pilot_probe_sha256": "e93ebbb9318424824254f2bc99adcb1b7ee41ee24a04db588cd0b2385b50de30",
+  "time_scorer": [
+    {
+      "questions": 40,
+      "seconds": [
+        0.09595023421570659,
+        0.09495184384286404,
+        0.09489705273881555
+      ]
+    },
+    {
+      "questions": 7200,
+      "seconds": [
+        12.07090303208679,
+        12.218628509901464,
+        12.077043449040502
+      ]
+    }
+  ],
+  "routine_training_gpu_hours_budget": 52.8,
+  "nightly_questions": 7819200,
+  "nightly_scorer_gpu_hours": 3.6515985878650112,
+  "pre_exposure_questions": 86400,
+  "pre_exposure_scorer_gpu_hours": 0.05697110630571842,
+  "base_questions_per_run": 7200,
+  "repeated_base_scorer_gpu_hours": 0.04025681149680167,
+  "early_questions_per_second": 421.2661743166996,
+  "late_questions_per_second": 596.1724018283652,
+  "method": "Linear interpolation between median times for 40 and 7200 questions. Scorer microbenchmarks exclude score-file I/O.",
+  "pilot_generator_gpu_hours": 0.4865203028080415,
+  "official_generator_projected_gpu_hours": 6.2552610361033905,
+  "scope": "Twelve online fits. Two pooled IID fits are additional, capped at the new same-seed dreaming times. Training estimate scales the initial 10-fit forecast, writer estimate extrapolates single-day shards.",
+  "reduced_suite_timing": {
+    "hellaswag": {
+      "completed_measurements": 16,
+      "median_seconds": 36.36253807274625,
+      "measurement_seconds": {
+        "seed-0/day_whole_ema_2day/night-0012/hellaswag.json": 36.46532178297639,
+        "seed-0/day_whole_ema_2day/night-0026/hellaswag.json": 36.19212920963764,
+        "seed-0/day_whole_ema_2day/night-0038/hellaswag.json": 36.23742409795523,
+        "seed-0/day_whole_morning_evening_dawn/night-0012/hellaswag.json": 36.50107285100967,
+        "seed-0/day_whole_morning_evening_dawn/night-0026/hellaswag.json": 36.528171326965094,
+        "seed-0/day_whole_morning_evening_dawn/night-0038/hellaswag.json": 36.320904094260186,
+        "seed-0/day_whole_morning_evening_once/night-0012/hellaswag.json": 36.47961339307949,
+        "seed-0/day_whole_morning_evening_once/night-0026/hellaswag.json": 36.377701790072024,
+        "seed-0/day_whole_morning_evening_once/night-0038/hellaswag.json": 36.24074137257412,
+        "seed-0/finetune_free/night-0000/hellaswag.json": 36.16736517613754,
+        "seed-0/finetune_free/night-0012/hellaswag.json": 36.378830128815025,
+        "seed-0/finetune_free/night-0026/hellaswag.json": 36.329784381669015,
+        "seed-0/finetune_free/night-0038/hellaswag.json": 36.484616009984165,
+        "seed-0/finetune_nodream/night-0012/hellaswag.json": 36.372778854798526,
+        "seed-0/finetune_nodream/night-0026/hellaswag.json": 36.35229729069397,
+        "seed-0/finetune_nodream/night-0038/hellaswag.json": 36.29004405904561
+      }
+    },
+    "pubmedqa": {
+      "completed_measurements": 16,
+      "median_seconds": 3.109317410038784,
+      "measurement_seconds": {
+        "seed-0/day_whole_ema_2day/night-0012/pubmedqa.json": 3.107947228010744,
+        "seed-0/day_whole_ema_2day/night-0026/pubmedqa.json": 3.1090423706918955,
+        "seed-0/day_whole_ema_2day/night-0038/pubmedqa.json": 3.109592449385673,
+        "seed-0/day_whole_morning_evening_dawn/night-0012/pubmedqa.json": 3.1047499920241535,
+        "seed-0/day_whole_morning_evening_dawn/night-0026/pubmedqa.json": 3.1202655900269747,
+        "seed-0/day_whole_morning_evening_dawn/night-0038/pubmedqa.json": 3.1115423711016774,
+        "seed-0/day_whole_morning_evening_once/night-0012/pubmedqa.json": 3.117144170217216,
+        "seed-0/day_whole_morning_evening_once/night-0026/pubmedqa.json": 3.095619697123766,
+        "seed-0/day_whole_morning_evening_once/night-0038/pubmedqa.json": 3.097431325353682,
+        "seed-0/finetune_free/night-0000/pubmedqa.json": 3.098166367970407,
+        "seed-0/finetune_free/night-0012/pubmedqa.json": 3.1096371267922223,
+        "seed-0/finetune_free/night-0026/pubmedqa.json": 3.1132610137574375,
+        "seed-0/finetune_free/night-0038/pubmedqa.json": 3.112538884859532,
+        "seed-0/finetune_nodream/night-0012/pubmedqa.json": 3.1139641450718045,
+        "seed-0/finetune_nodream/night-0026/pubmedqa.json": 3.1053327140398324,
+        "seed-0/finetune_nodream/night-0038/pubmedqa.json": 3.107528201304376
+      }
+    },
+    "humaneval": {
+      "completed_measurements": 16,
+      "median_seconds": 90.42942906008102,
+      "measurement_seconds": {
+        "seed-0/day_whole_ema_2day/night-0012/humaneval.json": 85.88499297806993,
+        "seed-0/day_whole_ema_2day/night-0026/humaneval.json": 85.57259102119133,
+        "seed-0/day_whole_ema_2day/night-0038/humaneval.json": 86.28053756896406,
+        "seed-0/day_whole_morning_evening_dawn/night-0012/humaneval.json": 83.08366573182866,
+        "seed-0/day_whole_morning_evening_dawn/night-0026/humaneval.json": 94.32176726125181,
+        "seed-0/day_whole_morning_evening_dawn/night-0038/humaneval.json": 92.75335276918486,
+        "seed-0/day_whole_morning_evening_once/night-0012/humaneval.json": 94.36996804410592,
+        "seed-0/day_whole_morning_evening_once/night-0026/humaneval.json": 91.53625288419425,
+        "seed-0/day_whole_morning_evening_once/night-0038/humaneval.json": 89.24394515994936,
+        "seed-0/finetune_free/night-0000/humaneval.json": 82.97487491182983,
+        "seed-0/finetune_free/night-0012/humaneval.json": 93.49985696561635,
+        "seed-0/finetune_free/night-0026/humaneval.json": 90.5601840983145,
+        "seed-0/finetune_free/night-0038/humaneval.json": 90.29867402184755,
+        "seed-0/finetune_nodream/night-0012/humaneval.json": 95.60198085103184,
+        "seed-0/finetune_nodream/night-0026/humaneval.json": 84.62847086507827,
+        "seed-0/finetune_nodream/night-0038/humaneval.json": 91.01413869671524
+      }
+    }
+  },
+  "official_reduced_suite_projected_gpu_hours": 2.598025690857321,
+  "training_and_fact_scoring_gpu_hours": 56.54882650566753,
+  "projected_total_gpu_hours": 65.40211323262824
+}

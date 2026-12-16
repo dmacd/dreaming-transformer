@@ -1,4 +1,4 @@
-"""Verify and collect the eight 180-day schedules on the shared source, fact and capability banks."""
+"""Verify and collect the registered 180-day schedules on the shared source, fact and capability banks."""
 
 from collections import defaultdict
 import json
@@ -45,7 +45,7 @@ def endpoint_contrasts(per_date, output):
         comparisons = [""] + ([DREAM] if arm != DREAM else [])
         if arm in (MIXED, IID):
             comparisons.append("standard_replay")
-        if arm == IID:
+        if arm == IID and (MIXED, 0) in per_date:
             comparisons.append(MIXED)
         for comparator in comparisons:
             other = np.stack([per_date[comparator, s] for s in (0, 1)], axis=1) if comparator else 0
@@ -66,7 +66,8 @@ def collect(root, output):
     stream = root / "inputs/dated"
     meta = read(stream / "stream.json")
     olmo = meta.get("model") == "allenai/OLMo-2-1124-7B"
-    budget = read(root / "results/matched-budget.json" if olmo else BUDGET)
+    native = bool(meta.get("source_balance")) or olmo
+    budget = read(root / "results/matched-budget.json" if native else BUDGET)
     questions = {q["id"]: q for q in read_rows(stream / "probes.jsonl.gz")}
     if len(questions) != 7200:
         raise ValueError("Wrong official question bank")
@@ -78,13 +79,15 @@ def collect(root, output):
     if index.shape != (180, 2, 20):
         raise ValueError("Different dates or exposure groups")
     windows = {w["id"]: (w["date"], w["source"]) for w in read_rows(stream / "windows.jsonl.gz")
-               if w["role"] == "holdout"}
+               if w["key"].startswith("holdout/")}
     native_base = root / "runs/dated/seed-0/finetune_free/facts/base-0000.jsonl.gz"
     base = validate_scores(native_base, questions)
     raw, resources, bank_rows, test_rows, test_archives, iid_archives, caps_archives = [], [], [], [], [], [], []
     daily_changes, iid_curves, selections = {}, [], {}
     for arm, group in GROUPS.items():
-        if olmo and arm == "replay_stored":
+        if arm == MIXED and budget["replay"]["ppm"] is None:
+            continue
+        if native and arm == "replay_stored":
             continue
         for s in (0, 1):
             fit = root / "runs" / group / f"seed-{s}" / arm
@@ -97,7 +100,7 @@ def collect(root, output):
                 raise ValueError(f"Changed questions: {fit}")
             if arm == IID:
                 selected = read(fit / "selection.json")
-                if (olmo and not selected.get("whole_fit_from_start")) or (not olmo and not (fit / "allocation-complete.json").is_file()):
+                if (native and not selected.get("whole_fit_from_start")) or (not native and not (fit / "allocation-complete.json").is_file()):
                     raise ValueError(f"Pending whole-allocation decision for {fit}")
                 selections[s] = selected
                 slot, recordings = selected["selected_index"], [(r, "pooled") for r in records]
@@ -182,7 +185,7 @@ def collect(root, output):
             test_archives.append(package(output / "evidence/endpoint-holdout" / archive_name,
                                          endpoint.parent.parent, [endpoint / n for n in
                                          ("complete.json", "items.jsonl.gz", "attempts.jsonl")] + list(endpoint.glob("*.log"))))
-            if group == "matched-dated" or olmo:
+            if group == "matched-dated" or native:
                 caps_archives.append(package(output / "evidence/capabilities" / archive_name,
                                              benchmark_dir.parent.parent, benchmark_dir.rglob("*")))
     table(output / "endpoint-facts.csv", raw)
@@ -202,23 +205,32 @@ def allocation(files, seconds_key):
     return sum(r["gpu_hours"] if "gpu_hours" in r else r[seconds_key]/3600 for r in rows)
 
 
-def olmo_summary(root):
+def full_summary(root):
     from paired_facts import paired_effects
     common = root / "results"
     out = common / "full-180d"
     out.mkdir(exist_ok=True, parents=True)
-    if read(root / "inputs/dated/stream.json")["model"] != "allenai/OLMo-2-1124-7B":
-        raise ValueError("Expected the model-native 7B factual stream")
-    periods = ("dated", "standard-dated", "matched-dated")
+    cfg = read(common / "matched-budget.json")
+    stream = read(root / "inputs/dated/stream.json")
+    if stream["model"] != cfg["model"]:
+        raise ValueError("Expected a compute allocation for the same model")
+    matched = cfg["replay"]["ppm"]
+    periods = ("dated", "standard-dated", "matched-dated") if matched else ("dated", "standard-dated")
     for name in ("by-exposure-day.csv", "source-question-outcomes.csv", "source-month-losses.csv"):
         merge_tables([common / g / name for g in periods], out / name)
     paired_effects(out / "by-exposure-day.csv", out / "all-chronological-effects.csv")
-    merge_tables([common / g / f"{g}-capabilities.csv" for g in periods], out / "all-capabilities.csv")
+    if stream.get("source_balance"):
+        for name in (*stream["sources"], "all_except_code"):
+            daily = f"category-{name}-by-exposure-day.csv"
+            merge_tables([common / g / daily for g in periods], out / daily)
+            paired_effects(out / daily, out / f"category-{name}-effects.csv")
+    merge_tables([common / g / f"{g}-capabilities.csv" for g in ("dated", "standard-dated", "matched-dated")], out / "all-capabilities.csv")
     audit(root, "dated", common / "standard-replay")
-    audit(root, "dated", out, matched_ppm=read(common / "matched-budget.json")["replay"]["ppm"])
+    if matched:
+        audit(root, "dated", out, matched_ppm=matched)
     results = collect(root, out)
-    if len(results) != 14:
-        raise ValueError(f"Expected fourteen completed 7B fits, found {len(results)}")
+    if len(results) != (14 if matched else 12):
+        raise ValueError(f"Incomplete two-seed study, found {len(results)} fits")
     evidence = []
     dated = root / "runs/dated"
     for completed in sorted(dated.glob("seed-*/*/complete.json")):
@@ -232,8 +244,8 @@ def olmo_summary(root):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) == 3 and sys.argv[2] == "olmo7":
-        olmo_summary(Path(sys.argv[1]))
+    if len(sys.argv) == 3 and sys.argv[2] == "full":
+        full_summary(Path(sys.argv[1]))
         sys.exit(0)
     root = Path(sys.argv[1]); out = root / "results/compute-matched-180d-355m"
     out.mkdir(exist_ok=True, parents=True)

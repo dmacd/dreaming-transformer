@@ -5,6 +5,7 @@ from hashlib import sha256
 import json
 import os
 
+from balance import scope_issue
 from corpus import write_rows
 from dispatch import STUDY
 from measure import run_queue
@@ -14,16 +15,16 @@ def file_hash(path):
     return sha256(path.read_bytes()).hexdigest()
 
 
-def partition(root, days=15):
+def partition(root, days=15, period_name="dated"):
     """Keep the original window IDs and tensor offsets when assigning dates to writers."""
-    period = root / "inputs/dated"
+    period = root / "inputs" / period_name
     manifest = json.loads((period / "stream.json").read_text())
     dates = manifest["dates"]
     assignments = {}
     membership = {}
     for start in range(0, len(dates), days):
         subset = dates[start : start + days]
-        folder = root / "inputs" / f"dated-part-{start // days + 1:02d}"
+        folder = root / "inputs" / f"{period_name}-part-{start // days + 1:02d}"
         folder.mkdir(exist_ok=True)
         for date in subset:
             membership[date] = folder
@@ -40,7 +41,7 @@ def partition(root, days=15):
     for folder, rows in split.items():
         index = folder / "windows.jsonl.gz"
         write_rows(index, rows)
-        shard = {k: manifest[k] for k in ("period", "model", "revision")}
+        shard = {k: manifest[k] for k in ("period", "model", "revision", "sources", "source_balance")}
         shard.update(
             dates=assignments[folder],
             parent_stream_sha256=file_hash(period / "stream.json"),
@@ -72,6 +73,10 @@ def merge(period, shards):
         with gzip.open(path, "rt") as src:
             for q in map(json.loads, src):
                 stem = q["question"].casefold()
+                issue = scope_issue(q)
+                if issue:
+                    excluded.setdefault(folder, {})[q["id"]] = issue
+                    continue
                 if stem in seen:
                     excluded.setdefault(folder, {})[q["id"]] = (
                         "The same closed-book question occurs on an earlier stream date."
@@ -79,6 +84,12 @@ def merge(period, shards):
                 seen.add(stem)
                 rows.append(q)
     if excluded:
+        if (period / "probes.json").is_file():
+            old = period / ("before-scope-review-" + file_hash(period / "probes.json")[:16])
+            old.mkdir(exist_ok=True)
+            for name in ("probes.jsonl.gz", "probes.json", "probe-audit.json"):
+                if (period / name).is_file():
+                    (period / name).replace(old / name)
         for folder, new in excluded.items():
             review = folder / "probe-exclusions.json"
             prior = json.loads(review.read_text()) if review.exists() else {"excluded": {}}
@@ -99,6 +110,8 @@ def merge(period, shards):
     if any(row[k] != authors[0][k] for row in authors for k in shared):
         raise ValueError("Shards used different writers or checks")
     target = period / "probes.jsonl.gz"
+    if (period / "probes.json").is_file():
+        return []
     write_rows(target, rows)
     result = {k: authors[0][k] for k in shared}
     result.update(

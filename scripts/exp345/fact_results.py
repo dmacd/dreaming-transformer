@@ -2,6 +2,7 @@
 
 import argparse
 from collections import defaultdict
+from contextlib import ExitStack
 import csv
 import gzip
 from hashlib import sha256
@@ -29,6 +30,17 @@ def write_json(path, data):
     tmp.replace(path)
 
 
+def category_means(items, sources):
+    """Keep the lesson date as the unit of comparison, including when dropping Rust."""
+    groups = defaultdict(list)
+    for source, values in items:
+        groups[source].append(values)
+    if set(groups) != set(sources) or any(len(rows) != 5 for rows in groups.values()):
+        raise ValueError("Expected five questions per category, date and exposure split")
+    groups["all_except_code"] = [v for name, rows in groups.items() if name != "code" for v in rows]
+    return {name: (len(rows), np.mean(rows, axis=0)) for name, rows in groups.items()}
+
+
 def analyze(root, period, single_arm=None):
     group = period
     if group in ("standard-dated", "matched-dated"):
@@ -47,7 +59,7 @@ def analyze(root, period, single_arm=None):
         arms = ["standard_replay"]
     elif group == "matched-dated":
         arms = ["compute_replay"]
-    elif group == "dated" and manifest.get("model") == "allenai/OLMo-2-1124-7B":
+    elif group == "dated" and (manifest.get("source_balance") or manifest.get("model") == "allenai/OLMo-2-1124-7B"):
         arms.remove("replay_stored")
     folder = root / "results" / group
     if single_arm is not None:
@@ -77,10 +89,15 @@ def analyze(root, period, single_arm=None):
     rates = {}
     seed_daily = {}
     common_base = None
-    with tmp.open("w") as csv_file:
+    categories = [*manifest["sources"], "all_except_code"] if manifest.get("source_balance") else []
+    paths = {name: folder / f"category-{name}-by-exposure-day.csv" for name in categories}
+    with ExitStack() as stack:
+        csv_file = stack.enter_context(tmp.open("w"))
         writer = csv.writer(csv_file)
-        writer.writerow(
-            (
+        by_category = {name: csv.writer(stack.enter_context(path.with_suffix(".tmp").open("w")))
+                       for name, path in paths.items()}
+        for table in (writer, *by_category.values()):
+            table.writerow((
                 "arm",
                 "seed",
                 "lesson",
@@ -97,8 +114,7 @@ def analyze(root, period, single_arm=None):
                 "delta_base_acc",
                 "delta_pre_acc",
                 "delta_post_acc",
-            )
-        )
+            ))
         for arm in arms:
             for seed in (0, 1):
                 run = root / "runs" / group / f"seed-{seed}" / arm
@@ -159,10 +175,16 @@ def analyze(root, period, single_arm=None):
                             vals = [r["gold_logp"], r["correct"]]
                             for metric in ("gold_logp", "correct"):
                                 vals.extend(r[metric] - ref[key][metric] for ref in (base, pre, post))
-                            by[phase, lesson, bank[key]["split"]].append(vals)
-                    for (phase, lesson, split), vals in sorted(by.items()):
-                        vals = np.asarray(vals).mean(axis=0)
+                            by[phase, lesson, bank[key]["split"]].append((bank[key]["source"], vals))
+                    for (phase, lesson, split), items in sorted(by.items()):
+                        vals = np.mean([v for _, v in items], axis=0)
                         age = n - lesson
+                        if categories and (age in (0, 1, 7, 30, 90) or n == len(calendar)):
+                            subsets = category_means(items, manifest["sources"])
+                            for name, (count, mean) in subsets.items():
+                                by_category[name].writerow(
+                                    (arm, seed, lesson, calendar[lesson - 1], phase, age, split, count, *mean)
+                                )
                         writer.writerow(
                             (arm, seed, lesson, calendar[lesson - 1], phase, age, split, 20, *vals)
                         )
@@ -241,6 +263,8 @@ def analyze(root, period, single_arm=None):
                                 }
                             )
     tmp.replace(trajectories)
+    for path in paths.values():
+        path.with_suffix(".tmp").replace(path)
     with (folder / "source-month-losses.csv").open("w") as file:
         writer = csv.writer(file)
         writer.writerow(("arm", "seed", "night", "training_date", "heldout_bank", "nats_per_token"))
@@ -262,6 +286,10 @@ def analyze(root, period, single_arm=None):
     )
     if period != "pilot":
         return
+    if paths:
+        from paired_facts import paired_effects
+        for name, path in paths.items():
+            paired_effects(path, folder / f"category-{name}-effects.csv")
     arm = arms[0]
     draws = np.random.default_rng(3452026).integers(len(calendar), size=(20000, len(calendar)))
     estimates = {}
@@ -291,19 +319,20 @@ def analyze(root, period, single_arm=None):
     timing = json.loads((root / "runs/pilot/seed-0" / arm / "scorer-timing.json").read_text())
     early, late = (median(r["seconds"]) for r in timing)
     # Interpolate total seconds per nightly bank; pricing by endpoints keeps fixed call overhead.
-    sec = sum(early + (late - early) * (n - 1) / 179 for n in range(1, 181)) * 10
+    online_fits = 12 if manifest.get("source_balance") else 10
+    sec = sum(early + (late - early) * (n - 1) / 179 for n in range(1, 181)) * online_fits
     # One shared base would suffice scientifically. The worker also repeats it as a consistency check.
     estimate = {
         "device": "single L40S",
         "pilot_probe_sha256": bank_sha,
         "time_scorer": timing,
-        "routine_training_gpu_hours_budget": 44,
-        "nightly_questions": 6516000,
+        "routine_training_gpu_hours_budget": 44 * online_fits / 10,
+        "nightly_questions": 651600 * online_fits,
         "nightly_scorer_gpu_hours": sec / 3600,
-        "pre_exposure_questions": 72000,
-        "pre_exposure_scorer_gpu_hours": early * 1800 / 3600,
+        "pre_exposure_questions": 7200 * online_fits,
+        "pre_exposure_scorer_gpu_hours": early * 180 * online_fits / 3600,
         "base_questions_per_run": 7200,
-        "repeated_base_scorer_gpu_hours": late * 10 / 3600,
+        "repeated_base_scorer_gpu_hours": late * online_fits / 3600,
         "early_questions_per_second": 40 / early,
         "late_questions_per_second": 7200 / late,
         "method": "Linear interpolation between median times for 40 and 7200 questions. Scorer microbenchmarks exclude score-file I/O.",
@@ -313,6 +342,11 @@ def analyze(root, period, single_arm=None):
         generated = sum(r["elapsed"] for r in map(json.loads, attempts.read_text().splitlines()))
         estimate["pilot_generator_gpu_hours"] = generated / 3600
         estimate["official_generator_projected_gpu_hours"] = generated * 180 / 14 / 3600
+    if manifest.get("source_balance"):
+        generated = sum(json.loads(line)["gpu_hours"] for path in stream.parent.glob("pilot-part-*/attempts.jsonl")
+                        for line in path.read_text().splitlines())
+        estimate.update(pilot_generator_gpu_hours=generated, official_generator_projected_gpu_hours=generated * 180 / 14,
+                        scope="Twelve online fits. Two pooled IID fits are additional, capped at the new same-seed dreaming times. Training estimate scales the initial 10-fit forecast, writer estimate extrapolates single-day shards.")
     observed = {}
     caps = root / "results/capabilities/core"
     for task in ("hellaswag", "pubmedqa", "humaneval"):
@@ -328,7 +362,7 @@ def analyze(root, period, single_arm=None):
     estimate["reduced_suite_timing"] = observed
     if len(observed) == 3:
         estimate["official_reduced_suite_projected_gpu_hours"] = (
-            sum(r["median_seconds"] for r in observed.values()) * 60 / 3600
+            sum(r["median_seconds"] for r in observed.values()) * (6 * online_fits) / 3600
         )
     estimate["training_and_fact_scoring_gpu_hours"] = sum(
         estimate[k]

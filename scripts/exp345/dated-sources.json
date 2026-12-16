@@ -1,0 +1,116 @@
+[
+  {
+    "url": "https://huggingface.co/datasets/HuggingFaceFW/finewiki/resolve/8bd13e72e6a002407649b3e898535f42ceb1aeb9/data/enwiki/000_00000.parquet",
+    "sha256": "8770000c2b1fd62743601ea24cdebd784f943cf3fa7bbe33161521a6f5ca7c74",
+    "size": 2510037970,
+    "name": "000_00000.parquet"
+  },
+  {
+    "url": "https://huggingface.co/datasets/HuggingFaceFW/finewiki/resolve/8bd13e72e6a002407649b3e898535f42ceb1aeb9/data/enwiki/000_00001.parquet",
+    "sha256": "eb29c5b3d23010c17f225a9a6370049afa90b168f3d70744e5e015729455cb55",
+    "size": 2559070630,
+    "name": "000_00001.parquet"
+  },
+  {
+    "url": "https://huggingface.co/datasets/HuggingFaceFW/finewiki/resolve/8bd13e72e6a002407649b3e898535f42ceb1aeb9/data/enwiki/000_00002.parquet",
+    "sha256": "b98a10ff8a3f21291e4174564a5cbe186eab66fcca9c53c0920d182f718c5b9a",
+    "size": 2538629269,
+    "name": "000_00002.parquet"
+  },
+  {
+    "url": "https://huggingface.co/datasets/HuggingFaceFW/finewiki/resolve/8bd13e72e6a002407649b3e898535f42ceb1aeb9/data/enwiki/000_00003.parquet",
+    "sha256": "b8a6177f9c2135ab5182a95f33ada8a14d251eeaa052b006ab0f19fd2f24fd2d",
+    "size": 2650496988,
+    "name": "000_00003.parquet"
+  },
+  {
+    "url": "https://huggingface.co/datasets/flymin/stackexchange_20260331/resolve/0965a54ad5f70f5cca3a63512dfd0e530527b8b8/academia.stackexchange.com.7z",
+    "sha256": "669ff4bc2a2ad565672c25c7476ce997fc8433fbc4ffd80ee554991587e914ee",
+    "size": 216979031,
+    "name": "academia.stackexchange.com.7z"
+  },
+  {
+    "url": "https://huggingface.co/datasets/flymin/stackexchange_20260331/resolve/0965a54ad5f70f5cca3a63512dfd0e530527b8b8/astronomy.stackexchange.com.7z",
+    "sha256": "c49e1da9862c4198a061a0c7b2c7d2b814d8d815cf116357a31f53e4aca69784",
+    "size": 56936346,
+    "name": "astronomy.stackexchange.com.7z"
+  },
+  {
+    "url": "https://huggingface.co/datasets/flymin/stackexchange_20260331/resolve/0965a54ad5f70f5cca3a63512dfd0e530527b8b8/biology.stackexchange.com.7z",
+    "sha256": "a4947c64728ead901c870cde6f37f2ae43a95eb58031cbb718042f2b49408449",
+    "size": 87635763,
+    "name": "biology.stackexchange.com.7z"
+  },
+  {
+    "url": "https://huggingface.co/datasets/flymin/stackexchange_20260331/resolve/0965a54ad5f70f5cca3a63512dfd0e530527b8b8/chemistry.stackexchange.com.7z",
+    "sha256": "244c73332d548a76a550f5b7174b5e9e5a6ba41f5094ab387f4c92df5a787e0b",
+    "size": 138103367,
+    "name": "chemistry.stackexchange.com.7z"
+  },
+  {
+    "url": "https://huggingface.co/datasets/flymin/stackexchange_20260331/resolve/0965a54ad5f70f5cca3a63512dfd0e530527b8b8/earthscience.stackexchange.com.7z",
+    "sha256": "0058bfb323e53fff9e9384463a435a31e264f2c46a4b4eee87577385c4849a54",
+    "size": 24593315,
+    "name": "earthscience.stackexchange.com.7z"
+  },
+  {
+    "url": "https://huggingface.co/datasets/flymin/stackexchange_20260331/resolve/0965a54ad5f70f5cca3a63512dfd0e530527b8b8/economics.stackexchange.com.7z",
+    "sha256": "1fe99b3d513694b214597245be5a8cf66a17798abb36b9d7daeb5d9221dd1c43",
+    "size": 47102959,
+    "name": "economics.stackexchange.com.7z"
+  },
+  {
+    "url": "https://huggingface.co/datasets/flymin/stackexchange_20260331/resolve/0965a54ad5f70f5cca3a63512dfd0e530527b8b8/electronics.stackexchange.com.7z",
+    "sha256": "0857a8e0b11f7aa59b667e29196e6eaf142640054681da72a40c5c5713ac930c",
+    "size": 706880359,
+    "name": "electronics.stackexchange.com.7z"
+  },
+  {
+    "url": "https://huggingface.co/datasets/flymin/stackexchange_20260331/resolve/0965a54ad5f70f5cca3a63512dfd0e530527b8b8/engineering.stackexchange.com.7z",
+    "sha256": "481c5886c0031cf85a12dc714fcde55acd1d61a8d1130b858d1b1d39c04471f8",
+    "size": 48538788,
+    "name": "engineering.stackexchange.com.7z"
+  },
+  {
+    "url": "https://huggingface.co/datasets/flymin/stackexchange_20260331/resolve/0965a54ad5f70f5cca3a63512dfd0e530527b8b8/linguistics.stackexchange.com.7z",
+    "sha256": "870c41043b28cf3e359853a998c3142536c6c544e70adb387cb54878bb7344d7",
+    "size": 44785622,
+    "name": "linguistics.stackexchange.com.7z"
+  },
+  {
+    "url": "https://huggingface.co/datasets/flymin/stackexchange_20260331/resolve/0965a54ad5f70f5cca3a63512dfd0e530527b8b8/math.stackexchange.com.7z",
+    "sha256": "9beb24b5cfc4a12d2e433894dfac8157f618d72fdaf475bdbd38982365d02b4a",
+    "size": 3943157482,
+    "name": "math.stackexchange.com.7z"
+  },
+  {
+    "url": "https://huggingface.co/datasets/flymin/stackexchange_20260331/resolve/0965a54ad5f70f5cca3a63512dfd0e530527b8b8/mathoverflow.net.7z",
+    "sha256": "dafec372bc8252ac5abb3fb7842abfdd561c30550fea932d99f1c229aaf7c3c9",
+    "size": 562099162,
+    "name": "mathoverflow.net.7z"
+  },
+  {
+    "url": "https://huggingface.co/datasets/flymin/stackexchange_20260331/resolve/0965a54ad5f70f5cca3a63512dfd0e530527b8b8/philosophy.stackexchange.com.7z",
+    "sha256": "f3e0645c43950593c78d5a0a38f5e799bda38f5725f253f3a60324d421efb75f",
+    "size": 162647078,
+    "name": "philosophy.stackexchange.com.7z"
+  },
+  {
+    "url": "https://huggingface.co/datasets/flymin/stackexchange_20260331/resolve/0965a54ad5f70f5cca3a63512dfd0e530527b8b8/physics.stackexchange.com.7z",
+    "sha256": "2d975252d8f0bd35366923999e7beb8ad54b690cb4163a046655d4a954533752",
+    "size": 797793149,
+    "name": "physics.stackexchange.com.7z"
+  },
+  {
+    "url": "https://huggingface.co/datasets/flymin/stackexchange_20260331/resolve/0965a54ad5f70f5cca3a63512dfd0e530527b8b8/space.stackexchange.com.7z",
+    "sha256": "108cfdeb5c98e9ed37680acd91b47507e09439f7dca23b882b93c3ab31b65c6d",
+    "size": 86677492,
+    "name": "space.stackexchange.com.7z"
+  },
+  {
+    "url": "https://huggingface.co/datasets/flymin/stackexchange_20260331/resolve/0965a54ad5f70f5cca3a63512dfd0e530527b8b8/stats.stackexchange.com.7z",
+    "sha256": "cb13647c0ecdc00eda0308301bb3890a1160bf755c4a965447c14da378eaecad",
+    "size": 634712292,
+    "name": "stats.stackexchange.com.7z"
+  }
+]

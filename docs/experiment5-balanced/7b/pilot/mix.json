@@ -1,0 +1,38 @@
+{
+  "news": {
+    "train": 2128,
+    "minimum_daily": 152,
+    "maximum_daily": 152,
+    "histogram": {
+      "152": 14
+    },
+    "validation": 112
+  },
+  "science": {
+    "train": 2128,
+    "minimum_daily": 152,
+    "maximum_daily": 152,
+    "histogram": {
+      "152": 14
+    },
+    "validation": 112
+  },
+  "reference": {
+    "train": 2128,
+    "minimum_daily": 152,
+    "maximum_daily": 152,
+    "histogram": {
+      "152": 14
+    },
+    "validation": 112
+  },
+  "code": {
+    "train": 2128,
+    "minimum_daily": 152,
+    "maximum_daily": 152,
+    "histogram": {
+      "152": 14
+    },
+    "validation": 112
+  }
+}

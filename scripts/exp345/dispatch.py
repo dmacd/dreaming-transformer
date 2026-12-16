@@ -3,13 +3,14 @@
 import fcntl
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
 import time
 
 
-STUDY = Path("/data/dreaming-gpt2-exp345")
+STUDY = Path(os.environ.get("DREAMING_STUDY_ROOT", "/data/dreaming-gpt2-exp345"))
 METHODS = (
     "finetune_free",
     "finetune_nodream",

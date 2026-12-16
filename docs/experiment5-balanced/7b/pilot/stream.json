@@ -1,0 +1,462 @@
+{
+  "period": "pilot",
+  "dates": [
+    "2023-12-01",
+    "2023-12-02",
+    "2023-12-03",
+    "2023-12-04",
+    "2023-12-05",
+    "2023-12-06",
+    "2023-12-07",
+    "2023-12-08",
+    "2023-12-09",
+    "2023-12-10",
+    "2023-12-11",
+    "2023-12-12",
+    "2023-12-13",
+    "2023-12-14"
+  ],
+  "sources": [
+    "news",
+    "science",
+    "reference",
+    "code"
+  ],
+  "model": "allenai/OLMo-2-1124-7B",
+  "revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+  "width": 257,
+  "files": {
+    "documents.jsonl.gz": "7569d00af4aa6633186781c2ad14ffb0e2090e98141c7dab1b1c48bb17b91a31",
+    "windows.jsonl.gz": "910a37bbdc5a65a871b463fe0df4cf15d53d91b9115f6c5514b61085efd391aa",
+    "windows.safetensors": "d00ab0e51705511c521b01aac07098d30150deb55b5624a1544001c482bf0413"
+  },
+  "volume": {
+    "2023-12-01": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2023-12-02": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2023-12-03": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2023-12-04": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2023-12-05": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2023-12-06": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2023-12-07": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2023-12-08": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2023-12-09": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2023-12-10": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2023-12-11": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2023-12-12": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2023-12-13": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    },
+    "2023-12-14": {
+      "news": {
+        "train": 152,
+        "holdout": 8
+      },
+      "science": {
+        "train": 152,
+        "holdout": 8
+      },
+      "reference": {
+        "train": 152,
+        "holdout": 8
+      },
+      "code": {
+        "train": 152,
+        "holdout": 8
+      }
+    }
+  },
+  "monthly": {
+    "month/2023-12/code": 32,
+    "month/2023-12/news": 32,
+    "month/2023-12/reference": 32,
+    "month/2023-12/science": 32
+  },
+  "rejected": {
+    "month/shared_32gram": 3,
+    "holdout/shared_32gram": 144,
+    "train/shared_32gram": 672
+  },
+  "heldout_overlap_run_length": 32,
+  "family_crossings": 0,
+  "protected_pilot_document_hashes": 0,
+  "raw_daily_sha256": {
+    "news": {
+      "2023-12-01": "8673b434b50bd5c87598e5d77e61a0a0817af2f211f613001fd4ad957ab2a0a5",
+      "2023-12-02": "9b4b05674f559d45073346fd843913c42f1d0ce54422bf652e0948d39d96b57c",
+      "2023-12-03": "7958ed743ac789408c118c8d2433675b8324fe64ebe63c074354a9d497e7a7d1",
+      "2023-12-04": "3f71ac05522d21f000a1a4a0cfc2510a17ca9d6f3f35c0f274e397c394d07f2a",
+      "2023-12-05": "4dabbf3fa94283c1399d816671f11330e62059f4034ed3896f40533d1b2e8706",
+      "2023-12-06": "1e05be5ba3e6c9106e2a6c5727069902ad9a0da3d02ff9a708392743e57c2745",
+      "2023-12-07": "f5850a83e06c9d80dc5c74a6cda4bf47ea67495d6092ac2b3bba94dd2c1c481d",
+      "2023-12-08": "3d8718c19ab3d63da9053f303cef3b64a610f709bfce7163985f1cbfd653c29d",
+      "2023-12-09": "2001ad23510ab05494117d6a865273c86387bf782fcab2324a0a1d16100fdb64",
+      "2023-12-10": "f4a50f6a47e351121310d7d14c567b4ba2e122d90024b5221e04ec6d42b82810",
+      "2023-12-11": "25dd5b156846517c70679e17def2e3842ade81dd190c832fca4242a5adfd3bb0",
+      "2023-12-12": "afa771a05f097838fe4c005d08e160bbe12a8ba55f378446bdc4434114043600",
+      "2023-12-13": "a177571a505183ad5b5f5d329540277f658ec0d715a561259a57627c7cbde8c5",
+      "2023-12-14": "f05b6c6470359133d6a037d4fe762a8f9d079f7b63f6bf22a4a0a53a90e651ed"
+    },
+    "science": {
+      "2023-12-01": "7b667fc90d7c63b8c333664d150601fedffd9222679599095b0e4a2d2fc0471e",
+      "2023-12-02": "a0ce7fa6ba1856821b16e86993cc5a5e830b7e1f1af4c093803a96497ad1e006",
+      "2023-12-03": "39fd90f3c30eb3a7bb3524526754c20d3b8221066b72491ad61c57fad645b6ce",
+      "2023-12-04": "ea6dcb9f5feb9ce1908a027576a6dfe88d46e4b6a7d952aefedf2c0107e2aa3a",
+      "2023-12-05": "6a4700e8b907ca0c30757c652448bcfa0836bd666e902ec77319c71d32ce5735",
+      "2023-12-06": "a9770f65f5e9bb634718e43e361a060cd3185510e49d897b58ccf4c0874fe8f0",
+      "2023-12-07": "edb32ef5510f2b1c2521e45c272b18b10a851492218fba0bf005de0c41ed6f31",
+      "2023-12-08": "4ab0f480ca9bb99b5dd4091b0ec95e4e0abeb4e8cbe3fd02ed917b5edbcc395c",
+      "2023-12-09": "5e604fc3176fe1c0fe61aae32ac521ea1e6a7c7be485a42d4e1d0605f40e589b",
+      "2023-12-10": "7cf827159bbd08c4f6183b50525f797ba6d0c0cd152bf290551ea241a91e1b51",
+      "2023-12-11": "0ac69984b74aca9492b27a72f2fb6ae450fbda2245b590b59f330ffcd3de663b",
+      "2023-12-12": "b6a2c491cd68f13d4bf7c9b5bf648051dd1be849c95139501b2cc080b17b8f49",
+      "2023-12-13": "d71466f0e249fbc235dd2ed05a1e5cf02bf0ed443902d8694ac0afa9ab138d5c",
+      "2023-12-14": "7eda0449dd9142e5fae264bd19c492b378bc6ff57e0af377b0e69401490dbdfe"
+    },
+    "reference": {
+      "2023-12-01": "7de2c3c082dce323cea2e2598d6f3d69a2abf91e96d5145b1304b6327d5d4fc8",
+      "2023-12-02": "2b3a0309ee45df3c7fc33c06c0e0225e075a3ca2db7d2b0f5e8e0556912e400c",
+      "2023-12-03": "28c7c2e953348fc0c7584884384a353580e3da0d78c4b7498bb0639b376fa23a",
+      "2023-12-04": "0229c68e40f0017db1d8abfb113e2abe4382cc8119266ef268b31675a3d69636",
+      "2023-12-05": "45cd1e262e3e4078f367113bff5c8b4436dd3ccb1affe9bc9b969f57af9c88b6",
+      "2023-12-06": "75ec6a5d21d7bd6cd311cbea4614f353908d390d9d7ff2d14977820944132fe6",
+      "2023-12-07": "ac213805b165374588b19226352c126fc4f59c0f7b75d1dee1bfe34705a563ba",
+      "2023-12-08": "d085c332801edb4323337c8505638ac93af7150b71a8f659c557083e01257f58",
+      "2023-12-09": "35718d7e323e337ff29aab046a222dd88e9c1041c70d73533be7802a3c6616cd",
+      "2023-12-10": "7f41818455f301bd0f6ce5e79e66107c00f670cdf04126f4fdb472bc67d3800b",
+      "2023-12-11": "1c1926f03aebff50cc3dd8357e6cb9ab5666b41d06b99e3544f3a0ae6d60d509",
+      "2023-12-12": "ac41c6e88442cba7e4f9355ba71bce5a344c28e9fa0f6c88507d8037a7273e43",
+      "2023-12-13": "049ee7916994e3ea2a7f11d4e57a5363c2f951cf4cc3db1783b62092108c984e",
+      "2023-12-14": "6b0394ad59e3638900ab8e1aeacf55535424ac10c669c72fa7fb51eb71cc85fe"
+    },
+    "code": {
+      "2023-12-01": "953809e52cbf9f7401fba892a95676f43b02bee688e6dbcd19e52bdc5fbbf7f7",
+      "2023-12-02": "321ea4003dc61364abd8ac35de0b585dab95df16a53fe9cba8bf68c716991be7",
+      "2023-12-03": "408aba1d4e139b31a36c15b780efe14a45da0da2f37f96ca7a872bcedcbf1931",
+      "2023-12-04": "fba5515ffafca610a65a67e8fbfe06d006d6e126b429dab56f98b3a1dc5377a9",
+      "2023-12-05": "86934ae4b3163f3618c7779d2cc2949f7c3ec5ac627559f8acc916ee62466bfc",
+      "2023-12-06": "2ad487ee6a25b6316360bce6237c1a0b50e5b907ccbaa1acf10a6fe9813b00b6",
+      "2023-12-07": "7e57f8cafe9f1984d3203eb94a05f3096c11081d6a1d791a18ec43ba20c99d1a",
+      "2023-12-08": "9d3cc91d0146339da5da04cb1be88676ca81f135bf8026c2b3d5645bc16ced58",
+      "2023-12-09": "7113fae35684dfee81b1c54ad51e3200aa96dda5a115ab041eb251a04f238761",
+      "2023-12-10": "26f1fc1d291a650bda7a696c18178be7f554d141f0aca5f1387e479f85566d89",
+      "2023-12-11": "53e0d30b0e0636dcdfeb4ab2973d981359c358d8381af0577130651b8e76447c",
+      "2023-12-12": "5b53ca05ae4dc2db39950d2ccba287a5fbcb7ad25a4b66692a96df47cb1994cf",
+      "2023-12-13": "c2ce89860a933def743235f86dd9dcb62a6453fc9679b34c39c3be43abd2b6fd",
+      "2023-12-14": "db9dfeb53c9ea6f80c21fe3066b3c7c9591da6970d64ecee7b3168579dd356a2"
+    }
+  },
+  "source_balance": {
+    "version": "balanced-v1",
+    "target_per_category": {
+      "train": 152,
+      "holdout": 8,
+      "month": 32
+    },
+    "extra_unseen_probe_windows_at_most": 24,
+    "questions_per_category_per_side": 5,
+    "train_limits": {
+      "news": [
+        120,
+        168
+      ],
+      "science": [
+        120,
+        168
+      ],
+      "reference": [
+        120,
+        168
+      ],
+      "code": [
+        120,
+        152
+      ]
+    }
+  },
+  "probe_reserve": {
+    "probe/2023-12-01/code": 24,
+    "probe/2023-12-01/news": 24,
+    "probe/2023-12-01/reference": 24,
+    "probe/2023-12-01/science": 24,
+    "probe/2023-12-02/code": 24,
+    "probe/2023-12-02/news": 24,
+    "probe/2023-12-02/reference": 24,
+    "probe/2023-12-02/science": 24,
+    "probe/2023-12-03/code": 24,
+    "probe/2023-12-03/news": 24,
+    "probe/2023-12-03/reference": 24,
+    "probe/2023-12-03/science": 24,
+    "probe/2023-12-04/code": 24,
+    "probe/2023-12-04/news": 24,
+    "probe/2023-12-04/reference": 24,
+    "probe/2023-12-04/science": 24,
+    "probe/2023-12-05/code": 24,
+    "probe/2023-12-05/news": 24,
+    "probe/2023-12-05/reference": 24,
+    "probe/2023-12-05/science": 24,
+    "probe/2023-12-06/code": 24,
+    "probe/2023-12-06/news": 24,
+    "probe/2023-12-06/reference": 24,
+    "probe/2023-12-06/science": 24,
+    "probe/2023-12-07/code": 24,
+    "probe/2023-12-07/news": 24,
+    "probe/2023-12-07/reference": 24,
+    "probe/2023-12-07/science": 24,
+    "probe/2023-12-08/code": 24,
+    "probe/2023-12-08/news": 24,
+    "probe/2023-12-08/reference": 24,
+    "probe/2023-12-08/science": 24,
+    "probe/2023-12-09/code": 24,
+    "probe/2023-12-09/news": 24,
+    "probe/2023-12-09/reference": 24,
+    "probe/2023-12-09/science": 24,
+    "probe/2023-12-10/code": 24,
+    "probe/2023-12-10/news": 24,
+    "probe/2023-12-10/reference": 24,
+    "probe/2023-12-10/science": 24,
+    "probe/2023-12-11/code": 23,
+    "probe/2023-12-11/news": 24,
+    "probe/2023-12-11/reference": 24,
+    "probe/2023-12-11/science": 24,
+    "probe/2023-12-12/code": 24,
+    "probe/2023-12-12/news": 24,
+    "probe/2023-12-12/reference": 24,
+    "probe/2023-12-12/science": 24,
+    "probe/2023-12-13/code": 24,
+    "probe/2023-12-13/news": 24,
+    "probe/2023-12-13/reference": 24,
+    "probe/2023-12-13/science": 24,
+    "probe/2023-12-14/code": 24,
+    "probe/2023-12-14/news": 24,
+    "probe/2023-12-14/reference": 24,
+    "probe/2023-12-14/science": 24
+  },
+  "selection": "SHA-256 family split 70:20:10, bounded same-day quotas, protected 32-token matches, extra probe-only text isolated as holdout",
+  "train_tokens_by_provider": {
+    "crates.io": 546613,
+    "VOA": 117564,
+    "NWS": 428685,
+    "English Wikipedia": 545697,
+    "Europe PMC": 73792,
+    "Stack Exchange": 471358
+  }
+}
