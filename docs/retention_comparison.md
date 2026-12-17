@@ -18,7 +18,7 @@ The table gives prediction loss on unseen passages, averaged across the two repe
 | Evenly interleaved historical replay | 3.727 | 2.578 | 2.548 | 6.00 |
 | Historical replay with a final block | 3.800 | 2.736 | 2.581 | 6.00 |
 
-On the first German day, replay trained on each of its 608 stored Dutch passages about eight more times on average. In both repeats, loss on those replay batches fell from about 1.05 nats over the first 25 updates to about 0.055 over the last 25. Predictions on unseen Dutch articles worsened. That is evidence of overfitting to this small archive. How the comparison changes with a larger, more varied history remains open. [First replay trace](../runs/retention-switch/seed-0/replay/steps.csv) · [Second replay trace](../runs/retention-switch/seed-1/replay/steps.csv)
+On the first German day, replay trained on each of its 608 stored Dutch passages about eight more times on average. In both repeats, loss on those replay batches fell from about 1.05 nats over the first 25 updates to about 0.055 over the last 25. Predictions on unseen Dutch articles worsened. That is evidence of overfitting to this small archive. How the comparison changes with a larger, more varied history remains open. [First replay trace (external)](../ARTIFACTS.md#restoring-the-original-audit-files) (`../runs/retention-switch/seed-0/replay/steps.csv`) · [Second replay trace (external)](../ARTIFACTS.md#restoring-the-original-audit-files) (`../runs/retention-switch/seed-1/replay/steps.csv`)
 
 ## Training schedule
 

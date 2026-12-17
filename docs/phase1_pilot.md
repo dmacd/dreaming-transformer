@@ -37,7 +37,7 @@ The frozen source release `~/dreaming-transformer-phase1/releases/fp16-dream-1` 
 
 ## First timed day
 
-The initial `finetune_nodream` arm ran 114 text steps at seed 0 and learning rate 1e-5. The day took **449.72 seconds** including evaluation and **580.22 seconds** including container startup and base evaluation. Text updates took 364.79 seconds. Daily peak GPU memory was **20.39 GB allocated** and **33.96 GB reserved** on the highest rank. All step losses and gradient norms were finite. PyTorch emitted a memory-efficient attention backward determinism warning under the specified warn-only setting. [Nightly records](../runs/phase1-evidence/fp16/diagnostics/t4-first-comparison/timed/finetune_nodream/records.json) · [Step trace](../runs/phase1-evidence/fp16/diagnostics/t4-first-comparison/timed/finetune_nodream/steps-from-0001.csv)
+The initial `finetune_nodream` arm ran 114 text steps at seed 0 and learning rate 1e-5. The day took **449.72 seconds** including evaluation and **580.22 seconds** including container startup and base evaluation. Text updates took 364.79 seconds. Daily peak GPU memory was **20.39 GB allocated** and **33.96 GB reserved** on the highest rank. All step losses and gradient norms were finite. PyTorch emitted a memory-efficient attention backward determinism warning under the specified warn-only setting. [Nightly records](../runs/phase1-evidence/fp16/diagnostics/t4-first-comparison/timed/finetune_nodream/records.json) · [Step trace (external)](../ARTIFACTS.md#restoring-the-original-audit-files) (`../runs/phase1-evidence/fp16/diagnostics/t4-first-comparison/timed/finetune_nodream/steps-from-0001.csv`)
 
 | Held-out CE in nats | Night 0 | Night 1 |
 | --- | ---: | ---: |

@@ -1,27 +1,0 @@
-[W1119 17:22:41.955584880 socket.cpp:209] [c10d] The hostname of the client socket cannot be retrieved. err=-3
-[W1119 17:22:44.574403951 socket.cpp:209] [c10d] The hostname of the client socket cannot be retrieved. err=-3
-[W1119 17:22:45.719860429 socket.cpp:209] [c10d] The hostname of the client socket cannot be retrieved. err=-3
-[W1119 17:22:45.900615940 socket.cpp:209] [c10d] The hostname of the client socket cannot be retrieved. err=-3
-[W1119 17:22:45.135813607 socket.cpp:209] [c10d] The hostname of the client socket cannot be retrieved. err=-3
-[W1119 17:22:45.264970631 socket.cpp:209] [c10d] The hostname of the client socket cannot be retrieved. err=-3
-[W1119 17:22:45.268056664 socket.cpp:209] [c10d] The hostname of the client socket cannot be retrieved. err=-3
-[W1119 17:22:45.283250568 socket.cpp:209] [c10d] The hostname of the client socket cannot be retrieved. err=-3
-[W1119 17:22:45.308603747 socket.cpp:209] [c10d] The hostname of the client socket cannot be retrieved. err=-3
-Loading checkpoint shards:   0%|          | 0/6 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 6/6 [00:00<00:00, 308.98it/s]
-/opt/conda/lib/python3.11/site-packages/torch/autograd/graph.py:841: UserWarning: Memory Efficient attention defaults to a non-deterministic algorithm. To explicitly enable determinism call torch.use_deterministic_algorithms(True, warn_only=False). (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/attention_backward.cu:897.)
-  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
-/opt/conda/lib/python3.11/site-packages/torch/autograd/graph.py:841: UserWarning: Memory Efficient attention defaults to a non-deterministic algorithm. To explicitly enable determinism call torch.use_deterministic_algorithms(True, warn_only=False). (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/attention_backward.cu:897.)
-  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
-/opt/conda/lib/python3.11/site-packages/torch/autograd/graph.py:841: UserWarning: Memory Efficient attention defaults to a non-deterministic algorithm. To explicitly enable determinism call torch.use_deterministic_algorithms(True, warn_only=False). (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/attention_backward.cu:897.)
-  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
-/opt/conda/lib/python3.11/site-packages/torch/autograd/graph.py:841: UserWarning: Memory Efficient attention defaults to a non-deterministic algorithm. To explicitly enable determinism call torch.use_deterministic_algorithms(True, warn_only=False). (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/attention_backward.cu:897.)
-  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
-/opt/conda/lib/python3.11/site-packages/torch/autograd/graph.py:841: UserWarning: Memory Efficient attention defaults to a non-deterministic algorithm. To explicitly enable determinism call torch.use_deterministic_algorithms(True, warn_only=False). (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/attention_backward.cu:897.)
-  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
-/opt/conda/lib/python3.11/site-packages/torch/autograd/graph.py:841: UserWarning: Memory Efficient attention defaults to a non-deterministic algorithm. To explicitly enable determinism call torch.use_deterministic_algorithms(True, warn_only=False). (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/attention_backward.cu:897.)
-  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
-/opt/conda/lib/python3.11/site-packages/torch/autograd/graph.py:841: UserWarning: Memory Efficient attention defaults to a non-deterministic algorithm. To explicitly enable determinism call torch.use_deterministic_algorithms(True, warn_only=False). (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/attention_backward.cu:897.)
-  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
-/opt/conda/lib/python3.11/site-packages/torch/autograd/graph.py:841: UserWarning: Memory Efficient attention defaults to a non-deterministic algorithm. To explicitly enable determinism call torch.use_deterministic_algorithms(True, warn_only=False). (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/attention_backward.cu:897.)
-  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
-{'revision': '7df9a82518afdecae4e8c026b27adccc8c1f0032', 'world_size': 8, 'steps': ['text', 'dream'], 'tau': 776, 'ema_step_max_abs_delta': [0.0, 0.0], 'base_reference_immutable': True, 'fixed_parameters_immutable': True, 'fixed_targets_immutable': True, 'post_update_drift': 0.0006503834351948406, 'passed': True}

@@ -138,12 +138,11 @@ For long-running experiments with lots of data + results to communicate:
   being presented 
 - Double-check that text is legible (size, contrast, etc) on
   plots and renders 
-- When committing experimental artifacts, commit all generated figures and
-  enough of the logs so that a human or agent can write a detailed
-  scientific report. Exclude large, raw artifacts that would require extensive
-  code to analyze, unless specifically requested.
-- Do not generate a separate publication bundle. Just provide enough raw materials
-  in the tracked files in the artifacts path so that one can be generated.
+- Follow the [experiment storage policy](ARTIFACTS.md). Commit report figures,
+  compact results, manifests and checksums alongside the report. Use Git LFS
+  for essential frozen inputs and measurements. Keep raw traces, checkpoints
+  and intermediate outputs in external storage and document how to recover them.
+- Do not generate a separate publication bundle.
 - If the report concerns changes in datasets or the construction of datasets, 
   include a section diagramming a nested timeline view of train and test sequences 
   with concise but accurate symbolic notation. I should be able to read, at a glance, and understand

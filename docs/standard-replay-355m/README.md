@@ -1,5 +1,7 @@
 # Standard replay at 355M
 
+Git LFS holds the per-question Parquet files and compressed daily records in [the dated evidence directory](evidence/dated/). For full verification and historical report rebuilds, [restore the original audit files](../../ARTIFACTS.md#restoring-the-original-audit-files) first.
+
 The disjoint December pilot selected **0.2% of all previously arrived passages per new batch**. Both 38-day reruns finished within 0.004 nats/token of nightly dreaming. On the 180-day stream standard replay acquired less factual information during each lesson, then exceeded dreaming on the held-out-adjusted gain 90 nights later. Dreaming still assigned more probability to the correct answers at the final checkpoint. The comparison uses two training seeds. [Six-page report](report.pdf) · [Pilot measurements](selection.json) · [Acquisition and retention curves](factual-retention.png)
 
 Each arrival brings 16 new training passages. If `H` passages have already arrived and `f` is the selected historical fraction, sample `ceil(f × H)` of those passages uniformly without replacement. Take one Adam step on the combined token loss of the fresh and sampled passages. Then admit the 16 new passages to history. The next arrival can draw from them, including on the same date. Training-only global row IDs identify the complete archive. The first update has an empty archive.
@@ -37,7 +39,7 @@ Each standard fit took 0.319 L40S GPU-hours. It used 1,444 optimizer steps, 23,1
 
 ## 180-day factual results
 
-Each day supplied 20 questions from training passages and 20 from date- and source-matched held-out documents. For each lesson, we subtracted the held-out change in correct-answer log probability from the trained change, both measured from just before that lesson. The first three numeric columns use that measure. Age 90 includes the first 90 lessons. The final night includes all 180 lessons, at ages 0–179. Values are nats and give seeds 0 / 1. [Frozen stream](../experiment345-355m/inputs/dated-stream.json) · [Frozen probe bank](../experiment345-355m/inputs/dated-probes.json) · [Per-date and per-age measurements](by-exposure-day.csv)
+Each day supplied 20 questions from training passages and 20 from date- and source-matched held-out documents. For each lesson, we subtracted the held-out change in correct-answer log probability from the trained change, both measured from just before that lesson. The first three numeric columns use that measure. Age 90 includes the first 90 lessons. The final night includes all 180 lessons, at ages 0–179. Values are nats and give seeds 0 / 1. [Frozen stream](../experiment345-355m/inputs/dated-stream.json) · [Frozen probe bank](../experiment345-355m/inputs/dated-probes.json) · [Per-date and per-age measurements (external)](../../ARTIFACTS.md#restoring-the-original-audit-files) (`by-exposure-day.csv`)
 
 | Schedule | End of lesson | Age 90 | Final night | Final trained score minus pretrained |
 |---|---:|---:|---:|---:|
@@ -50,7 +52,7 @@ Compared with dreaming, standard replay acquired 1.681 fewer nats during the les
 
 At the final checkpoint, standard replay’s mean log probability of the correct answer on trained questions was −8.796 / −8.823, compared with −10.047 for the pretrained model. Accuracy was 890/3,600 (24.72%) and 887/3,600 (24.64%). The pretrained model answered 795/3,600 (22.08%) correctly and random choice would average 25%. On questions from held-out documents the final log-probability change from base was −0.297 / −0.296. Rust supplied 91.5% of training windows and 41.7% of questions. The original score-blind audit flagged wording, scope or supporting-evidence issues in 14 of 36 sampled official questions. [Absolute scores and forward transfer](summary.json) · [Outcomes by source](source-question-outcomes.csv) · [Question review](../experiment345-355m/inputs/dated-question-review.json)
 
-On the 5,760 official text holdouts, the selected fraction scored 2.597 and 2.611 nats/token with equal weights for the three sources. Those holdouts included 3,504 Rust windows, 1,459 news windows and 797 abstract windows. The final general-English WikiText loss rose 0.674 / 0.707 nats/token from base. [Losses by source, month and night](source-month-losses.csv) · [Full held-out text measurements](verified-delivery.json) · [Long-run measurements](dated-runs.csv)
+On the 5,760 official text holdouts, the selected fraction scored 2.597 and 2.611 nats/token with equal weights for the three sources. Those holdouts included 3,504 Rust windows, 1,459 news windows and 797 abstract windows. The final general-English WikiText loss rose 0.674 / 0.707 nats/token from base. [Losses by source, month and night (external)](../../ARTIFACTS.md#restoring-the-original-audit-files) (`source-month-losses.csv`) · [Full held-out text measurements](verified-delivery.json) · [Long-run measurements](dated-runs.csv)
 
 ## Capabilities, compute and verification
 

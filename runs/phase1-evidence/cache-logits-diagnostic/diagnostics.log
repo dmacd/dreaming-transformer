@@ -1,12 +1,0 @@
-[W1118 20:26:56.978479081 socket.cpp:209] [c10d] The hostname of the client socket cannot be retrieved. err=-3
-[W1118 20:26:59.571021036 socket.cpp:209] [c10d] The hostname of the client socket cannot be retrieved. err=-3
-[W1118 20:27:00.168742949 socket.cpp:209] [c10d] The hostname of the client socket cannot be retrieved. err=-3
-[W1118 20:27:00.176615960 socket.cpp:209] [c10d] The hostname of the client socket cannot be retrieved. err=-3
-[W1118 20:27:00.268850351 socket.cpp:209] [c10d] The hostname of the client socket cannot be retrieved. err=-3
-[W1118 20:27:00.304442991 socket.cpp:209] [c10d] The hostname of the client socket cannot be retrieved. err=-3
-[W1118 20:27:00.309532290 socket.cpp:209] [c10d] The hostname of the client socket cannot be retrieved. err=-3
-[W1118 20:27:00.372286924 socket.cpp:209] [c10d] The hostname of the client socket cannot be retrieved. err=-3
-[W1118 20:27:00.416129019 socket.cpp:209] [c10d] The hostname of the client socket cannot be retrieved. err=-3
-Loading checkpoint shards:   0%|          | 0/6 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 6/6 [00:00<00:00, 247.42it/s]
-bf16_fp32_logits_sdpa 0.02480166032910347
-bf16_fp32_logits_math 0.025768589228391647

@@ -2,7 +2,14 @@
 
 The combined branch contains the frozen task inputs, measured trajectories, answers and accounting records for the scaling, CITB, TRACE and OAKS-BABI studies. You can reanalyze these data on a CPU. To train new models you also need the pinned pretrained weights, tokenizers, GPU runtime and the compute specified by each study. To evaluate or resume a particular trained model you need its checkpoint. The [measurement guide](../docs/experiment-data/README.md) locates the observations for each study.
 
-## Inputs and measurements in Git
+## Inputs and measurements
+
+Run `git lfs pull` for the frozen inputs and measurements. The archive sizes
+below describe the original delivery. The runtime package cache and raw traces
+are held externally. [Restore the audit files](../ARTIFACTS.md#restoring-the-original-audit-files)
+before checking the full historical checksum list or running a trace verifier.
+For a CITB-only analysis, the inputs, report metadata, answers and measurement
+records are available through LFS.
 
 The nine archives occupy 219.99 MiB. Their 3,876 entries cover 3,871 distinct cluster paths and represent 562.08 MiB before compression, counting each archived copy. Identical files within an archive share a tar hard link. Paths start at the cluster user's home directory. The inventory gives the original byte length and SHA-256 for each member. [Member inventory](files.tsv) · [Archive checksums](SHA256SUMS)
 
@@ -13,7 +20,7 @@ The nine archives occupy 219.99 MiB. Their 3,876 entries cover 3,871 distinct cl
 | [OLMo 2 streams](olmo2-streams.tar.gz) | 32.93 | The 7B pilot and official training windows, novelty and retention-switch windows, their manifests and frozen raw corpus selections. All 11 items in the [registered checksum list](../docs/scaling-inputs.sha256) are included. |
 | [Economics inputs](economics-inputs.tar.gz) | 79.16 | The exact TRACE benchmark ZIP, OAKS-BABI world data and the upstream OAKS scorer. TRACE validates the ZIP as a whole. |
 | [Validation inputs](validation-inputs.tar.gz) | 9.48 | The strict GPT-2 smoke-test data and the stored Pythia precision-check pools. |
-| [Runtime additions](runtime-overlays.tar.gz) | 19.07 | The CITB scorer packages used by the workers, the PEFT wheel and the seven TRACE reporting wheels. |
+| [Runtime additions (external)](../ARTIFACTS.md#restoring-the-original-audit-files) (`runtime-overlays.tar.gz`) | 19.07 | The CITB scorer packages used by the workers, the PEFT wheel and the seven TRACE reporting wheels. |
 | [Frozen releases](frozen-releases.tar.gz) | 0.90 | Historical source, launch scripts and configs from the six project directories. The CITB source audit below maps individual files to their exact release revisions. |
 | [CITB completed-run metadata](citb-report-metadata.tar.gz) | 5.44 | Per-order analyses, job receipts, restart checks, optimizer decisions and pilot import records for the three completed studies. |
 | [OAKS-BABI completed-run records](oaks-report-records.tar.gz) | 4.05 | Native predictions, training and cost records, job receipts, checkpoint inventories and superseded attempts for the original report reducer. |
@@ -46,7 +53,7 @@ CITB_ROOT="$exposure" python -m economics.citb exposure-report "$archive_root/re
 
 All three reporting commands ran from the restored directories. All 50 published CSV tables and all four answer files matched byte for byte after decompression. The extension verifier checked 507 of its 508 imported pilot files. The remaining file is the shared warm checkpoint. To repeat that last provenance check, place the verified `warm/best-1.pt` in the extension's `run/warm/` directory and rerun the extension report. The pilot and higher-exposure verification JSON matched the publications in full.
 
-The four-way 355M verifier also reproduced its published results from the tracked daily records. All 135 tensor shapes and hashes across the 11 archived window bundles matched their data manifests. [355M verifier](../scripts/report_355m_baselines.py) · [Published 355M results](../docs/experiment1-355m/results.json)
+The four-way 355M verifier also reproduced its published results from the original daily records and restored traces. All 135 tensor shapes and hashes across the 11 archived window bundles matched their data manifests. [355M verifier](../scripts/report_355m_baselines.py) · [Published 355M results](../docs/experiment1-355m/results.json)
 
 For OAKS-BABI, unpack `economics-inputs` and `oaks-report-records` into the same empty directory and give the resulting `runs/oaks-babi-001` and `inputs` directories to `python -m economics.release`. From these records the native scorer verified 134,985 answer rows with zero mismatches. All eight published CSV tables reproduced byte for byte, including the 128-row preparation cost table. The report reducer sums query costs in a fixed order so that Python hash randomization cannot change its last decimal places. The worker recorded 654 additional reader probes as unavailable because their prompts and answer allowance exceeded the context limit. Ten original prefix-worker times were recovered to the nearest second. TRACE includes its nine native stage/reference archives in Git. Set `TRACE_ZIP` to the extracted benchmark ZIP to exercise its data-dependent tests. [OAKS instructions](../economics/README.md) · [Scorer counts](../economics/artifacts/oaks-babi-001/scorer-parity.json) · [TRACE instructions](../economics/trace/README.md)
 

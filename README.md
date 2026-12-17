@@ -66,4 +66,10 @@ Both repeats of the 38-day OLMo 2 7B study are complete. After the Dutch lessons
 
 ## Experiment data
 
+Read the [storage and restoration guide](ARTIFACTS.md) before adding results.
+Reports, figures and compact tables are ordinary Git files. Install Git LFS
+and run `git lfs pull` for the frozen inputs and item scores. To skip large
+downloads, clone with `GIT_LFS_SKIP_SMUDGE=1`. Historical audits that read
+the original batch traces also require the external archive.
+
 The `master` branch brings together the scaling experiments, CITB instruction learning and the TRACE and OAKS-BABI economics studies. The measurement guide locates the raw scores, training histories and cluster files. The reproduction guide gives archive sizes, restoration commands and the weights needed for retraining or checkpoint evaluation. [Measurement guide](docs/experiment-data/README.md) · [Reproduction guide](reproduction/README.md) · [TRACE and OAKS-BABI](economics/README.md)

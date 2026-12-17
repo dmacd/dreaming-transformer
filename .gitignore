@@ -5,3 +5,30 @@ __pycache__/
 runs/
 data/
 
+
+# See ARTIFACTS.md. Raw runs and restored audit material stay on disk.
+/artifacts-local/
+*.ckpt
+*.safetensors
+*.pt
+*.pth
+**/checkpoints/
+**/batches/
+**/arrivals/
+**/steps-from-*.csv
+**/worker.log
+/docs/*/evidence/**/*.tar.gz
+!/docs/*/evidence/capabilities*/seed-*.tar.gz
+!/docs/*/evidence/endpoint-holdout/seed-*.tar.gz
+/docs/*/inputs/*-documents.jsonl.gz
+/docs/*/inputs/*/probes-as-generated.jsonl.gz
+/docs/*/dated-by-exposure-day.csv
+/docs/*/by-exposure-day.csv
+/docs/*/*source-month-losses.csv
+!/docs/*/pilot-source-month-losses.csv
+/docs/experiment-data/supplemental-run-records.tar.gz
+/economics/artifacts/*/batch-traces.jsonl.gz
+/economics/artifacts/*/training-steps.jsonl.gz
+/economics/artifacts/*/replay-presentations.csv.gz
+/economics/artifacts/*/runtime-records.tar.gz
+/reproduction/runtime-overlays.tar.gz

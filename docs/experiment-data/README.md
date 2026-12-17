@@ -4,6 +4,11 @@ The `master` branch contains the scaling, CITB, TRACE and OAKS-BABI measurements
 
 ## Measurements by study
 
+The table covers both the distributed data and historical audit files.
+Use [Git LFS and the archive restoration instructions](../../ARTIFACTS.md)
+before running verifiers that need step, arrival or minibatch histories.
+
+
 | Study | Where to start | What can be measured |
 | --- | --- | --- |
 | GPT-2 validation and early numerical checks | [Phase 0 records](../../runs/phase0-evidence) | Per-update loss and gradient norm, nightly held-out loss, sampled dreams, one- and two-rank precision checks |
@@ -16,7 +21,7 @@ The `master` branch contains the scaling, CITB, TRACE and OAKS-BABI measurements
 
 The 355M replay rankings are JSON Lines, one arrival per line. For example, `runs/experiment1-355m/demand_replay/arrivals/day-01.jsonl` includes the specialist and pretrained losses for each arriving passage. Each update records the old candidates, loss gaps, selected IDs and learner loss. The [355M verifier](../../scripts/report_355m_baselines.py) reconstructs the comparisons from these files.
 
-The supplemental archive preserves 190 worker, controller and test logs, plus 18 progress records, checkpoint references and intermediate analysis files from the original worktree. They include the 355M numerical preflight output and the analysis snapshot made after the first 7B seed. The archive is 231.48 KiB compressed. Its index gives each file's original checkout-relative path, byte length and SHA-256. [Supplemental run records](supplemental-run-records.tar.gz) · [File index](supplemental-run-records.tsv)
+The supplemental archive preserves 190 worker, controller and test logs, plus 18 progress records, checkpoint references and intermediate analysis files from the original worktree. They include the 355M numerical preflight output and the analysis snapshot made after the first 7B seed. The archive is 231.48 KiB compressed. Its index gives each file's original checkout-relative path, byte length and SHA-256. [Supplemental run records (external)](../../ARTIFACTS.md#restoring-the-original-audit-files) (`supplemental-run-records.tar.gz`) · [File index](supplemental-run-records.tsv)
 
 ## Joining CITB answers to training history
 

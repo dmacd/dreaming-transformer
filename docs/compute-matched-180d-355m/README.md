@@ -1,5 +1,7 @@
 # Factual memory across 180 days on GPT-2 medium
 
+Git LFS holds the per-question Parquet files and compressed daily records in [the dated evidence directory](evidence/dated/). For full verification and historical report rebuilds, [restore the original audit files](../../ARTIFACTS.md#restoring-the-original-audit-files) first.
+
 Eight schedules finished at two seeds on the same January–June 2024 stream. Increasing standard replay from 0.2% to **0.3246%** matched nightly dreaming’s GPU time at both seeds. The larger fraction finished below the pretrained model on training-document questions and on held-out questions. It nevertheless retained more of the trained passages’ advantage over held-out passages 90 nights after exposure. The early-stopped offline learner had the highest final mean correct-answer log probability on both factual probe sets. [Six-page report](report.pdf) · [Retention curves](retention.png) · [IID validation curve](iid-validation.png)
 
 | Schedule | L40S fit hours, seeds 0 / 1 | Trained-question change from base, nats | Held-out-question change from base, nats |
@@ -23,7 +25,7 @@ Each mixed schedule made 6,840 optimizer updates. The larger fraction sampled 1,
 
 Pooled IID shuffled all 109,440 training passages each epoch. Both seeds restored the two-epoch weights after validation loss exceeded its minimum at 2.5 and 3 epochs. The three-epoch fits used 24.6% of the common dreaming allowance. Validation used 576 monthly windows. All 5,760 independent daily holdouts were reserved for testing. On training-document questions, IID accuracy was 25.1% and 25.4%, compared with 22.1% before training and a 25% chance level. A source-based audit flagged wording, scope or supporting evidence in 14 of 36 official questions. [Allocation and stopping rule](iid-allocation.json) · [Validation measurements](iid-selection.json) · [Factual scoring trajectory](iid-factual-trajectory.csv) · [Question audit](../experiment345-355m/inputs/dated-question-review.json)
 
-The 16 official fits used 71.93 L40S GPU-hours. Capability evaluation used 3.38, independent passage tests used 0.15 and the shared question bank used 3.63, for **79.09 L40S GPU-hours** in total. The disjoint 14-day replay-fraction pilot used a further 0.83. [Cost accounting](official-costs.json) · [Benchmark milestones and paired intervals](all-capabilities.csv) · [Independent passage loss by source and month](independent-heldout-by-month.csv) · [Nightly evaluation banks](all-chronological-source-month-losses.csv)
+The 16 official fits used 71.93 L40S GPU-hours. Capability evaluation used 3.38, independent passage tests used 0.15 and the shared question bank used 3.63, for **79.09 L40S GPU-hours** in total. The disjoint 14-day replay-fraction pilot used a further 0.83. [Cost accounting](official-costs.json) · [Benchmark milestones and paired intervals](all-capabilities.csv) · [Independent passage loss by source and month](independent-heldout-by-month.csv) · [Nightly evaluation banks (external)](../../ARTIFACTS.md#restoring-the-original-audit-files) (`all-chronological-source-month-losses.csv`)
 
 ## Reproducibility
 

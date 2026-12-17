@@ -43,6 +43,11 @@ Before you propose any design or experiment, you must ask: is this in keeping wi
 - The worktree may be dirty with unrelated user changes. Do not revert or stage
   unrelated files.
 - Commit only explicitly intended files.
+- Follow [the experiment storage policy](ARTIFACTS.md). Keep reports and compact
+  summaries in Git, reviewed frozen inputs and essential measurements in Git LFS,
+  and checkpoints, traces and regenerable outputs outside version control.
+  Run `python3 scripts/check_artifacts.py` on the staged index before committing
+  and `git lfs fsck` before pushing. Never force-add a run directory.
 - When starting an experiment from an older revision, carry the tracked
   `AGENTS.md` and `STYLE.md` into the new worktree with the setup commit.
 - Avoid destructive git commands unless the user explicitly requests them.

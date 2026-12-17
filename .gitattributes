@@ -12,3 +12,19 @@ docs/*/evidence/*/seed-*.parquet filter=lfs diff=lfs merge=lfs -text
 docs/*/evidence/*/seed-*.records.json.gz filter=lfs diff=lfs merge=lfs -text
 docs/lora-capacity/*probes.tar.gz filter=lfs diff=lfs merge=lfs -text
 docs/seven-day-comparison/measurements.tar.gz filter=lfs diff=lfs merge=lfs -text
+
+# Previously published study inputs and native measurements.
+docs/citb-*/*answers.jsonl.gz filter=lfs diff=lfs merge=lfs -text
+docs/citb-*/row-assignments.json.gz filter=lfs diff=lfs merge=lfs -text
+docs/citb-*/task-intervals.csv.gz filter=lfs diff=lfs merge=lfs -text
+runs/citb-*/measurement-records.jsonl.gz filter=lfs diff=lfs merge=lfs -text
+runs/experiment1/results.json filter=lfs diff=lfs merge=lfs -text
+economics/artifacts/*/cost-events.jsonl.gz filter=lfs diff=lfs merge=lfs -text
+economics/artifacts/oaks-babi-001/raw-predictions.jsonl.gz filter=lfs diff=lfs merge=lfs -text
+economics/artifacts/trace-001/raw-*.tar.gz filter=lfs diff=lfs merge=lfs -text
+economics/artifacts/trace-001/executable-release.tar.gz filter=lfs diff=lfs merge=lfs -text
+reproduction/*-inputs.tar.gz filter=lfs diff=lfs merge=lfs -text
+reproduction/*-streams.tar.gz filter=lfs diff=lfs merge=lfs -text
+reproduction/citb-report-metadata.tar.gz filter=lfs diff=lfs merge=lfs -text
+reproduction/oaks-report-records.tar.gz filter=lfs diff=lfs merge=lfs -text
+reproduction/frozen-releases.tar.gz filter=lfs diff=lfs merge=lfs -text

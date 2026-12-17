@@ -1,5 +1,7 @@
 # Experiments 3–5 on OLMo 2 7B
 
+Frozen inputs and native measurements are available through Git LFS. For full verification and historical report rebuilds, [restore the original audit files](../../ARTIFACTS.md#restoring-the-original-audit-files) first.
+
 > **December 16 update.** The original Experiment 5 pilot stopped after four nights because 91.4% of its training passages were Rust. The pilot material below documents that withdrawn sequence. The [replacement study](../experiment5-balanced/README.md) uses four balanced categories and fresh runs at both scales. The original 38-day measurements remain valid.
 
 The replication uses the project's full-weight OLMo 2 7B checkpoint at revision `7df9a82518afdecae4e8c026b27adccc8c1f0032` and its established learning rate of `3e-6`. An independent fit uses the same eight L40S GPUs and sharded FP32 Adam as the historical 7B comparison. The two original 38-day dreaming runs used 121.54 and 121.60 L40S GPU-hours at seeds 0 and 1.
